@@ -1,5 +1,23 @@
 # Version History
 
+## v1.17.2
+
+Date: 2026-11-29
+
+### 변경 내용
+
+* **선제 경보·자율 조치 Discord 채널(`channel_id=1479502990397407305`) 모든 알림 최상단에 발송 시각(`YYYY-MM-DD HH:MM:SS`) 자동 삽입**:
+  * `watchdog_common.py`: `_prepend_timestamp_if_missing()` 헬퍼 추가 및 `_send_discord()`·`record_proactive_alert()`·`send_autonomous_action_report()` 전 경로에 `YYYY-MM-DD HH:MM:SS` 첫 줄 강제 삽입(이중 삽입 방지 정규식 포함)
+
+### 수정 파일
+
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* 격리 단위 테스트(`_send_discord`, `record_proactive_alert`, `send_autonomous_action_report`), 4대 워치독 재기동, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.17.1
 
 Date: 2026-11-29
