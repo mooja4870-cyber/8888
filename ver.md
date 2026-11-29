@@ -1,5 +1,27 @@
 # Version History
 
+## v1.17.1
+
+Date: 2026-11-29
+
+### 변경 내용
+
+* **`📊 Total - 9개 봇` 디스코드 요약 하단에 플릿 통합 진입·승패 서브라인 추가**:
+  * `extract_bot_metrics.py`: 각 봇 초기화 이후 청산 내역 중 최근 20건의 타임스탬프·승패(`last20_events`) JSON 출력 추가
+  * `app.py`: `trade_metrics()`·봇 행 데이터에 `last20_events` 전달 연결
+  * `discord_alert.py`: `_process_total_summary()`에서 9개 활성 봇 합산 `1h/4h|12h/24h` 진입수, 누적 `W/L`, 최근 `24h` 승/패 및 전체 플릿 시간순 최신 20건 승/패(`  (xx/xx|xx/xx xxxW/xxxL : x/x & x/x)`) 라인 추가
+
+### 수정 파일
+
+* extract_bot_metrics.py
+* app.py
+* discord_alert.py
+* ver.md
+
+### 비고
+
+* `app.collect()` 실측 드라이런 및 `8888/app.py` 재기동 후 `[DISCORD 1MIN] ok=True`, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.17.0
 
 Date: 2026-11-28

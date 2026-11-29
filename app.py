@@ -392,6 +392,7 @@ def hist_metrics(path, perf_start, pos_count=0):
     seq_str, sun20, yeok20 = "", 0, 0
     sun20_w, sun20_l, yeok20_w, yeok20_l = 0, 0, 0, 0
     w24, l24, w20, l20 = 0, 0, 0, 0
+    last20_events = []
     
     # 헬퍼 스크립트를 통해 개별 봇의 실제 통합(grouped by entry) 내역을 가져온다
     bot_folder = os.path.dirname(os.path.dirname(path))
@@ -420,6 +421,7 @@ def hist_metrics(path, perf_start, pos_count=0):
             l24 = res.get("l24", 0)
             w20 = res.get("w20", 0)
             l20 = res.get("l20", 0)
+            last20_events = res.get("last20_events", [])
     except Exception:
         pass
 
@@ -535,6 +537,7 @@ def hist_metrics(path, perf_start, pos_count=0):
             "sun20_w": sun20_w, "sun20_l": sun20_l,
             "yeok20_w": yeok20_w, "yeok20_l": yeok20_l,
             "w24": w24, "l24": l24, "w20": w20, "l20": l20,
+            "last20_events": last20_events,
             "since_pnl": round(sum(since_grp.values()), 4),   # 초기화 이후 실현손익 = 봇 앱 누적손익
             "profit_factor": profit_factor, "avg_wl": avg_wl, "expectancy": expectancy, "sqn": sqn, "sortino": sortino,
             "avg_holding_hours": avg_holding_hours, "profit_per_hour": profit_per_hour,
@@ -1372,6 +1375,7 @@ def bot_status(folder, port, ex):
     r["l24"] = m.get("l24", 0)
     r["w20"] = m.get("w20", 0)
     r["l20"] = m.get("l20", 0)
+    r["last20_events"] = m.get("last20_events", [])
     if r.get("ex_balance") is not None and r.get("seed") and float(r.get("seed", 0)) > 0 and float(r.get("ex_balance", 0)) > 0:
         r["since_pnl"] = round(float(r["ex_balance"]) - float(r["seed"]), 4)  # 개별 봇 UI 공통 공식과 100% 일치
     elif r.get("total") is not None:

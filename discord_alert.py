@@ -792,11 +792,12 @@ def _classify_groups(bots):
 
 def _process_total_summary(data):
     """
-    [보스 특별 지침: 전체 6개 봇 Total 통합 요약 알림]
+    [보스 특별 지침: 전체 9개 봇 Total 통합 요약 알림]
     포맷:
     YYYY-MM-DD HH:MM:SS
     ======================================
-    📊 Total - 6개 봇 (xx.x일) : xx.xx +x.xx +xx.xx% [1m]$0.00- [1]$0.00-
+    📊 Total - 9개 봇 (xx.x일) : xx.xx +x.xx +xx.xx% [1m]$0.00- [1]$0.00-
+      (00/00|00/03 38W/55L : 4/2 & 10/10)
     ======================================
     """
     state_file = os.path.join(_DIR, "discord_state_total.json")
@@ -849,10 +850,43 @@ def _process_total_summary(data):
     ret_str = f"{avg_daily:+.2f}%"
     ts = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())
 
+    def _safe_int(val):
+        try:
+            return int(val or 0)
+        except (ValueError, TypeError):
+            return 0
+
+    ent1 = sum(_safe_int((b.get("entries_by_period") or {}).get("1h")) for b in bots)
+    ent4 = sum(_safe_int((b.get("entries_by_period") or {}).get("4h")) for b in bots)
+    ent12 = sum(_safe_int((b.get("entries_by_period") or {}).get("12h")) for b in bots)
+    ent24 = sum(_safe_int((b.get("entries_by_period") or {}).get("24h")) for b in bots)
+    sw = sum(_safe_int(b.get("since_w")) for b in bots)
+    sl = sum(_safe_int(b.get("since_l")) for b in bots)
+    w24 = sum(_safe_int(b.get("w24")) for b in bots)
+    l24 = sum(_safe_int(b.get("l24")) for b in bots)
+
+    all_events = []
+    for b in bots:
+        for ev in (b.get("last20_events") or []):
+            if isinstance(ev, (list, tuple)) and len(ev) >= 2:
+                try:
+                    all_events.append((float(ev[0] or 0.0), 1 if int(ev[1]) == 1 else 0))
+                except (ValueError, TypeError):
+                    pass
+    if all_events:
+        all_events.sort(key=lambda x: x[0])
+        recent20 = all_events[-20:]
+        w20 = sum(1 for _, win in recent20 if win == 1)
+        l20 = sum(1 for _, win in recent20 if win == 0)
+    else:
+        w20 = sum(_safe_int(b.get("w20")) for b in bots)
+        l20 = sum(_safe_int(b.get("l20")) for b in bots)
+
     lines = [
         ts,
         "=" * 38,
         f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str} [1m]{h1m} [1]{h1}",
+        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L : {w24}/{l24} & {w20}/{l20})",
         "=" * 38
     ]
     msg = "\n".join(lines)

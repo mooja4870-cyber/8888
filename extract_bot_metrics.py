@@ -131,6 +131,10 @@ try:
 
     # 최근 20개 거래 중 순/역 비중 및 승패
     last_20_trades = grouped_trades[-20:]
+    last20_events = [
+        [round(et.timestamp(), 3) if et != datetime.datetime.min else 0.0, 1 if pnl > 0 else 0]
+        for et, pnl, _ in last_20_trades
+    ]
     w20 = sum(1 for _, pnl, _ in last_20_trades if pnl > 0)
     l20 = sum(1 for _, pnl, _ in last_20_trades if pnl < 0)
     sun20_cnt, sun20_w, sun20_l = 0, 0, 0
@@ -190,7 +194,8 @@ try:
         "w24": w24,
         "l24": l24,
         "w20": w20,
-        "l20": l20
+        "l20": l20,
+        "last20_events": last20_events
     }
     
     # Restore stdout and print json
