@@ -28,12 +28,16 @@ webhook URL은 discord_webhook.txt(.gitignore)에서 읽는다(평문 시크릿 
 """
 import json
 import os
+import re
 import time
 import urllib.request
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
 WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook.txt")
 CHANGES_WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook_changes.txt")
+PROACTIVE_WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook_proactive.txt")
+_TIMESTAMP_WEBHOOK_IDS = ("1575657005253918871", "1575657009980637246")
+_TIMESTAMP_PREFIX_RE = re.compile(r"^\s*(?:```[^\n]*\n)?\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\b")
 STATE_FILE = os.path.join(_DIR, "discord_state.json")
 
 CHART_WIDTH = 40        # 차트 가로폭(점 40개)
@@ -336,10 +340,29 @@ def build_message(data, prev_total, prev_bots, history, title_prefix="전체", s
     return "```\n" + "\n".join(lines) + "\n```"
 
 
+def _needs_timestamp_prefix(url):
+    if not url:
+        return False
+    if any(f"/webhooks/{wid}/" in url for wid in _TIMESTAMP_WEBHOOK_IDS):
+        return True
+    try:
+        if os.path.exists(PROACTIVE_WEBHOOK_FILE):
+            with open(PROACTIVE_WEBHOOK_FILE, encoding="utf-8") as f:
+                pro_url = f.read().strip()
+            if pro_url and url == pro_url:
+                return True
+    except OSError:
+        pass
+    return False
+
+
 def _post(content, webhook_url=None):
     url = (webhook_url or "").strip() or _load_webhook()
     if not url:
         return False, "webhook URL 없음(discord_webhook.txt)"
+
+    if isinstance(content, str) and _needs_timestamp_prefix(url) and not _TIMESTAMP_PREFIX_RE.match(content):
+        content = f"{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime())}\n{content}"
     
     headers = {
         "Content-Type": "application/json",

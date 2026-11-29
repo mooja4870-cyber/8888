@@ -1,5 +1,25 @@
 # Version History
 
+## v1.17.3
+
+Date: 2026-11-29
+
+### 변경 내용
+
+* **선제경보·자율조치 전용 디스코드 웹훅(`discord_webhook_proactive.txt` 등) `_post()` 방어 가드 추가**:
+  * `discord_alert.py`: `_needs_timestamp_prefix()` 및 `_post()` 방어 가드 추가 (`1575657005253918871`, `1575657009980637246` 및 `discord_webhook_proactive.txt` 대상 직접 발송 시에도 첫 줄 `YYYY-MM-DD HH:MM:SS` 자동 삽입 및 중복 삽입 방지)
+  * `watchdog_common.py`: `record_proactive_alert()` 및 `send_autonomous_action_report()` 첫 줄 타임스탬프 일관성 유지
+
+### 수정 파일
+
+* discord_alert.py
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* 6건 단위 테스트(`ALL_6_UNIT_TESTS_PASSED`), 전 5개 `8888` 데몬 재기동, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.17.2
 
 Date: 2026-11-29

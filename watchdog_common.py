@@ -380,23 +380,11 @@ def bot_restart_locked(
         lf.close()
 
 
-_TS_PREFIX_RE = re.compile(r"^\s*\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\b")
-
-
-def _prepend_timestamp_if_missing(msg: str, ts_str: Optional[str] = None) -> str:
-    txt = str(msg or "")
-    if _TS_PREFIX_RE.match(txt):
-        return txt
-    stamp = ts_str or dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    return f"{stamp}\n{txt}"
-
-
 def _send_discord(msg: str, webhook_url: Optional[str] = None) -> bool:
     try:
         if BASE_8888 not in sys.path:
             sys.path.insert(0, BASE_8888)
         import discord_alert
-        msg = _prepend_timestamp_if_missing(msg)
         ok, _ = discord_alert._post(msg, webhook_url=webhook_url)
         return bool(ok)
     except Exception:
@@ -792,10 +780,10 @@ def send_autonomous_action_report(
 ) -> bool:
     """Post transparent post-action autonomous remediation report to the dedicated proactive Discord channel."""
     sev = str(severity or "INFO").upper()
+    now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     icon = "🚨" if sev == "CRITICAL" else "🤖"
     target_label = "중앙 관제(8888)" if str(bot_id) == "8888" else f"{bot_id}봇"
     acts_str = "\n".join(f"  - {a}" for a in (actions_taken or [])) or "  - 조치 완료"
-    now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     msg = (
         f"{now_str}\n"
         f"{icon} **[8888 자율 조치 완료 / {target_label}]** `{title}`\n"
