@@ -2423,25 +2423,36 @@ def remediate_oi_crowding_or_shadow_filter(
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
             cfg["COOLDOWN_HOURS"] = 6.0
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (OI/베이시스 과열 추격 억제)")
-    elif key == "prof_shadow_opp_cost" and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
+    elif key == "prof_shadow_opp_cost":
         meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
-        if not meta.get("opp_hit") or meta.get("dominant_filter") != "쿨다운":
-            return {"applied": False, "skipped": "drift_or_non_cooldown_monitor_only"}
-        # Mutual exclusion: do not relax cooldown if a defensive cooldown tightening ran within 24h
-        hist_doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
-        now_ts = time.time()
-        for def_pb in ("R2_mdd_warn", "R2_mdd_kill", "R3_alpha_tune", "R11_loss_streak_warn", "R11_loss_streak_kill", "R21_prof_session_seasonality", "R21_prof_funding_carry_drain"):
-            last_def = _safe_float((hist_doc.get("cooldowns") or {}).get(f"{bot_id}:{def_pb}"), 0.0)
-            if (now_ts - last_def) < 86400:
-                return {"applied": False, "skipped": f"cooldown_hardened_recently_{def_pb}"}
-        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-        if cur_cd > 4.0:
-            new_cd = max(4.0, round(cur_cd - 2.0, 1))
-            prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
-            cfg["COOLDOWN_HOURS"] = new_cd
-            block_sigs.append("COOLDOWN_HOURS")
-            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h (M44 탈락 알파 회수)")
-            eval_st = "pending"
+        if meta.get("opp_hit") and meta.get("dominant_filter") == "쿨다운" and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
+            # Mutual exclusion: do not relax cooldown if a defensive cooldown tightening ran within 24h
+            hist_doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
+            now_ts = time.time()
+            for def_pb in ("R2_mdd_warn", "R2_mdd_kill", "R3_alpha_tune", "R11_loss_streak_warn", "R11_loss_streak_kill", "R21_prof_session_seasonality", "R21_prof_funding_carry_drain"):
+                last_def = _safe_float((hist_doc.get("cooldowns") or {}).get(f"{bot_id}:{def_pb}"), 0.0)
+                if (now_ts - last_def) < 86400:
+                    return {"applied": False, "skipped": f"cooldown_hardened_recently_{def_pb}"}
+            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+            if cur_cd > 4.0:
+                new_cd = max(4.0, round(cur_cd - 2.0, 1))
+                prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+                cfg["COOLDOWN_HOURS"] = new_cd
+                block_sigs.append("COOLDOWN_HOURS")
+                actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h (M44 탈락 알파 회수)")
+                eval_st = "pending"
+        elif meta.get("drift_hit") and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+            cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
+            if 0.005 <= cur_be < 0.025:
+                new_be = min(0.026, round(cur_be + 0.002, 4))
+                if new_be > cur_be + 1e-5:
+                    prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
+                    cfg["BE_GUARD_TRIGGER_PCT"] = new_be
+                    block_sigs.append("BE_GUARD_TRIGGER_PCT")
+                    actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (M44 청산후 순방향 표류 완화)")
+                    eval_st = "pending"
+        if not actions:
+            return {"applied": False, "skipped": "no_safe_drift_or_filter_adjustment"}
 
     if not actions:
         return {"applied": False, "skipped": "no_safe_adjustment"}

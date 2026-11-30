@@ -1,5 +1,32 @@
 # Version History
 
+## v1.19.0
+
+Date: 2026-11-30
+
+### 변경 내용
+
+* **무승인 최적 수익성 완결 원칙 영구 명문화 및 `M43/R23` 사각지대 보완·적자 봇 수익성 개선**:
+  * `.agents/AGENTS.md`: `[2026-11-30 보스 영구 위임 — 무승인 최적 수익성 완결 원칙]` 명문화 (문제·수익성 결함 감지 시 사전 승인·선택지 질의 없이 최적의 수익성 향상 방향으로 끝까지 자율 완결 처리 후 사후 보고, `ㄱㅇ`/`갓잇` 예외 유지)
+  * `core/profitability_phase2_auditor.py` (**M43**): 반대 방향 PF 하한(`>1.20 → ≥1.05`, BTC 추세 일치 시 `≥1.0`) 합리화로 하락장 `LONG` 편향 손실(`8403 PF 0.66`, `8408 PF 0.48`) 누락 사각지대 해소 (`M43` 3개 봇 `8403·8404·8408` 즉시 포착 확인)
+  * `core/auto_remediator.py` (**R23**): `M44 청산후 +4h 순방향 표류(drift_hit)` 발생 시 `monitor_only`로 종료하던 경로를 제거하고 `BE_GUARD_TRIGGER_PCT +0.2%`(상한 `+2.6%`) 자율 완화 및 R8 사후 검증 연동
+  * **적자 봇 즉시 수익성 개선 연동**:
+    - `8403 (v11.6.1)`: `BLOCK_COUNTER_TREND_LONG_IN_BEAR=true`, `BE_GUARD_TRIGGER_PCT: 0.015→0.018`
+    - `8405 (v12.1.1)`: `BE_GUARD_TRIGGER_PCT: 0.022→0.025`
+    - `8408 (v12.4.1)`: `BLOCK_COUNTER_TREND_LONG_IN_BEAR=true` 및 `app.py` 사이드바 `[📐 매매 설정]`에 `BEAR롱차단 ON/OFF` 표시 추가
+
+### 수정 파일
+
+* .agents/AGENTS.md
+* core/profitability_phase2_auditor.py
+* core/auto_remediator.py
+* ver.md
+* (연동 봇) `8403 (v11.6.1)`, `8405 (v12.1.1)`, `8408 (v12.4.1)`
+
+### 비고
+
+* `M43` 실측 3봇 포착, `R23 drift_hit` 단위 테스트(`M43_AND_R23_TESTS_PASS`), `M36~M44` (`오류 0건`), 전 9개 봇 UI HTTP `200`, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.18.0
 
 Date: 2026-11-30

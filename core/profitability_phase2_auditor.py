@@ -306,10 +306,10 @@ def audit_directional_expectancy_skew(bots: List[str]) -> Dict[str, Any]:
         weak_side = None
         skew_reason = ""
         if ls["n"] >= 12 and ss["n"] >= 12:
-            if ls["pf"] < 0.75 and ss["pf"] > 1.20:
+            if ls["pf"] < 0.75 and (ss["pf"] >= 1.05 or (btc_trend < 0 and ss["pf"] >= 1.0)):
                 weak_side = "long"
                 skew_reason = f"LONG 편향 손실(PF {ls['pf']:.2f} vs SHORT {ss['pf']:.2f})"
-            elif ss["pf"] < 0.75 and ls["pf"] > 1.20:
+            elif ss["pf"] < 0.75 and (ls["pf"] >= 1.05 or (btc_trend > 0 and ls["pf"] >= 1.0)):
                 weak_side = "short"
                 skew_reason = f"SHORT 편향 손실(PF {ss['pf']:.2f} vs LONG {ls['pf']:.2f})"
 
