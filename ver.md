@@ -1,5 +1,25 @@
 # Version History
 
+## v1.17.4
+
+Date: 2026-11-30
+
+### 변경 내용
+
+* **`8404` (`v11.6.0`) 안 1·안 2 통합 수리 동기화 및 `R27` 오버레이 재축소 원천 차단**:
+  * `core/auto_remediator.py` (**R27**): `small_account_equity_scale_lt1` 보정 시 `EQUITY_SCALE_FACTOR=1.0`과 함께 `USE_EQUITY_CURVE_OVERLAY=False`를 동시 고정하여 개별 봇의 `EQUITY OVERLAY` 루프가 다음 틱에 다시 비중을 축소하는 줄다리기 충돌 원천 차단
+  * `8404` (`v11.6.0` 통합 반영): `USE_EQUITY_CURVE_OVERLAY=False` & `EQUITY_SCALE_FACTOR=1.0` 고정, `BEAR` 국면 역추세 `LONG` 차단(`BLOCK_COUNTER_TREND_LONG_IN_BEAR=True`), `BE GUARD` `if ok:` + 상태 저장 동기화, `app.py` `Passive Overwrite` 제거(`on_change` 콜백 격리)
+
+### 수정 파일
+
+* core/auto_remediator.py
+* ver.md
+* (연동 봇) 8404 (`v11.6.0`): `core/config.py`, `core/trailing_stop_manager.py`, `core/regime_router.py`, `app.py`, `config.json`, `ver.md`
+
+### 비고
+
+* `8404` + `8888` 단위 테스트, `M45` (`passive_overwrite=False`)·`M48` (`hazards=[]`), `verify_all.py` 100% PASS 검증 완료
+
 ## v1.17.3
 
 Date: 2026-11-29

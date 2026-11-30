@@ -2642,6 +2642,10 @@ def remediate_config_hazards(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Di
         prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
         cfg["EQUITY_SCALE_FACTOR"] = 1.0
         actions.append(f"EQUITY_SCALE_FACTOR: {orig_cfg.get('EQUITY_SCALE_FACTOR')}→1.0 (소액 최소주문 충돌 방지)")
+        if cfg.get("USE_EQUITY_CURVE_OVERLAY") is not False:
+            prev_values["USE_EQUITY_CURVE_OVERLAY"] = orig_cfg.get("USE_EQUITY_CURVE_OVERLAY")
+            cfg["USE_EQUITY_CURVE_OVERLAY"] = False
+            actions.append("USE_EQUITY_CURVE_OVERLAY: False 고정 (오버레이 재축소 원천 차단)")
 
     if "stale_auto_trading_false" in hazards and cfg.get("AUTO_TRADING") is False:
         prev_values["AUTO_TRADING"] = False
