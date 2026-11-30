@@ -2268,6 +2268,7 @@ def remediate_funding_seasonality_or_skew(
     elif key == "prof_dir_expectancy_skew":
         m43_bot = (((suite_report or {}).get("m43_dir_skew") or {}).get("per_bot") or {}).get(str(bot_id)) or {}
         weak_side = m43_bot.get("weak_side")
+        btc_trend = int(_safe_float(m43_bot.get("btc_4h_ema200_trend"), 0))
         is_trend_bot = str(bot_id) in ("8401", "8402", "8405", "8407", "8409", "8410")
         if weak_side == "short" and (not is_trend_bot) and not _is_action_blocked(bot_id, f"{pb}:ASYMMETRIC_SHORT_TP"):
             cur_asym = _safe_float(cfg.get("ASYMMETRIC_SHORT_TP"), 1.0)
@@ -2276,6 +2277,20 @@ def remediate_funding_seasonality_or_skew(
                 cfg["ASYMMETRIC_SHORT_TP"] = 0.85
                 block_sigs.append("ASYMMETRIC_SHORT_TP")
                 actions.append(f"ASYMMETRIC_SHORT_TP: {cur_asym:.2f}→0.85 (비추세 봇 숏 손익비 보수화)")
+                eval_st = "pending"
+        elif weak_side == "long" and btc_trend < 0 and not _is_action_blocked(bot_id, f"{pb}:BLOCK_COUNTER_TREND_LONG_IN_BEAR"):
+            cfg_py_path = os.path.join(cwd, "core", "config.py")
+            supports_bear_long_guard = False
+            if os.path.exists(cfg_py_path):
+                try:
+                    supports_bear_long_guard = "BLOCK_COUNTER_TREND_LONG_IN_BEAR" in open(cfg_py_path, "r", encoding="utf-8", errors="ignore").read()
+                except Exception:
+                    supports_bear_long_guard = False
+            if supports_bear_long_guard and cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR") is not True:
+                prev_values["BLOCK_COUNTER_TREND_LONG_IN_BEAR"] = orig_cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)
+                cfg["BLOCK_COUNTER_TREND_LONG_IN_BEAR"] = True
+                block_sigs.append("BLOCK_COUNTER_TREND_LONG_IN_BEAR")
+                actions.append("BLOCK_COUNTER_TREND_LONG_IN_BEAR: False→True (하락장 역추세 LONG 편향 손실 자율 차단)")
                 eval_st = "pending"
         if not cfg.get("USE_DYNAMIC_REGIME", False):
             prev_values["USE_DYNAMIC_REGIME"] = orig_cfg.get("USE_DYNAMIC_REGIME", False)
@@ -2638,10 +2653,11 @@ def remediate_config_hazards(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Di
         cfg["USE_WEBSOCKET"] = False
         actions.append("USE_WEBSOCKET: True→False (WS 크래시 부채 차단)")
 
-    if "small_account_equity_scale_lt1" in hazards and _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0) < 0.99:
-        prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
-        cfg["EQUITY_SCALE_FACTOR"] = 1.0
-        actions.append(f"EQUITY_SCALE_FACTOR: {orig_cfg.get('EQUITY_SCALE_FACTOR')}→1.0 (소액 최소주문 충돌 방지)")
+    if "small_account_equity_scale_lt1" in hazards or "small_account_overlay_unprotected" in hazards:
+        if _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0) < 0.99:
+            prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
+            cfg["EQUITY_SCALE_FACTOR"] = 1.0
+            actions.append(f"EQUITY_SCALE_FACTOR: {orig_cfg.get('EQUITY_SCALE_FACTOR')}→1.0 (소액 최소주문 충돌 방지)")
         if cfg.get("USE_EQUITY_CURVE_OVERLAY") is not False:
             prev_values["USE_EQUITY_CURVE_OVERLAY"] = orig_cfg.get("USE_EQUITY_CURVE_OVERLAY")
             cfg["USE_EQUITY_CURVE_OVERLAY"] = False

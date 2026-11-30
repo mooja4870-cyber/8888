@@ -1,5 +1,34 @@
 # Version History
 
+## v1.18.0
+
+Date: 2026-11-30
+
+### 변경 내용
+
+* **Aegis V10.6 — 플릿 9개 봇 전수 사각지대 일괄 치료 및 `M48/R21/R27` 영구 자가치유 고도화**:
+  * **`core/historical_incident_auditor.py` (`M48`)**:
+    - 소액(`<$20`) 계좌에서 `bot.py`가 `USE_EQUITY_CURVE_OVERLAY`를 읽고 있으나 `config.json`에 `False` 고정이 누락됐거나 `core/config.py` 선언이 빠진 봇(`small_account_overlay_unprotected`)을 비중 축소 사고 **이전에 선제 적발**
+    - 최근 24시간 내 `R27` 보정 후에도 `EQUITY_SCALE_FACTOR < 0.99`가 재발하면 `CRITICAL` (`r27_tug_of_war`)로 즉시 에스컬레이션
+  * **`core/auto_remediator.py` (`R21` / `R27`)**:
+    - **R21 (`prof_dir_expectancy_skew`)**: `M43`에서 `weak_side=="long"` 및 `btc_4h_ema200_trend < 0` 포착 시 `BLOCK_COUNTER_TREND_LONG_IN_BEAR=True`를 자율 활성화해 하락장 역추세 롱 편향 손실 차단
+    - **R27 (`remediate_config_hazards`)**: `small_account_overlay_unprotected` 탐지 시에도 `EQUITY_SCALE_FACTOR=1.0`·`USE_EQUITY_CURVE_OVERLAY=False`를 즉시 동시 고정
+  * **전 8개 잔여 활성 봇(`8401, 8402, 8403, 8405, 8407, 8408, 8409, 8410`) 전수 동기화**:
+    - `core/config.py`·`config.json`: `USE_EQUITY_CURVE_OVERLAY=False`·`BLOCK_COUNTER_TREND_LONG_IN_BEAR` 선언 및 `EQUITY_SCALE_FACTOR=1.0` 일괄 복원(`8401 0.5→1.0`, `8405 0.71→1.0`, `8409 0.81→1.0`, `8410 0.83→1.0`)
+    - `core/regime_router.py`: `BLOCK_COUNTER_TREND_LONG_IN_BEAR` 훅 전 플릿 탑재(기본 `False`, `R21` 자율 제어 가능)
+    - `8403·8405·8407·8408` `app.py`: `Passive Overwrite` 제거(`on_change` 콜백 전용 격리)
+
+### 수정 파일
+
+* core/historical_incident_auditor.py
+* core/auto_remediator.py
+* ver.md
+* (연동 봇 8종) `8401 (v11.6.0)`, `8402 (v11.6.0)`, `8403 (v11.6.0)`, `8405 (v12.1.0)`, `8407 (v13.2.0)`, `8408 (v12.4.0)`, `8409 (v12.5.0)`, `8410 (v11.7.0)`
+
+### 비고
+
+* 전 9개 봇 `M45 passive_overwrite=False` (9/9)·`M48 hazards=[]` (9/9), `8401/8408 BEAR LONG` 단위 테스트, `R21` 단위 테스트, 전 9개 UI HTTP `200`, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.17.4
 
 Date: 2026-11-30

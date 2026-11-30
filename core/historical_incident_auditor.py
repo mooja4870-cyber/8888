@@ -40,6 +40,7 @@ PEAK_ASSETS_FILE = os.path.join(BASE_8888, "peak_assets.json")
 SENTINEL_CACHE_FILE = os.path.join(BASE_8888, "data", "sentinel_live_cache.json")
 LIFECYCLE_STATUS_FILE = os.path.join(BASE_8888, "data", "lifecycle_status.json")
 BASELINES_FILE = os.path.join(BASE_8888, "strategy_baselines.json")
+AUTO_REMED_HISTORY_FILE = os.path.join(BASE_8888, "data", "auto_remediation_history.json")
 
 _PASSIVE_OVERWRITE_RE = re.compile(
     r"if\s+selected_tf\s*!=\s*current_tf\s*:[\s\S]{0,240}save_config"
@@ -324,6 +325,15 @@ def check_config_hazards_and_stale_halt(bots: List[Any]) -> Dict[str, Any]:
     per_bot: Dict[str, Any] = {}
     live_cache = (_load_json(SENTINEL_CACHE_FILE, {}) or {}).get("bots") or {}
     lifecycle = (_load_json(LIFECYCLE_STATUS_FILE, {}) or {}).get("bots") or {}
+    remed_events = (_load_json(AUTO_REMED_HISTORY_FILE, {}) or {}).get("events") or []
+    now_ts = time.time()
+    recent_r27_bots = {
+        str(ev.get("bot_id") or "")
+        for ev in remed_events
+        if isinstance(ev, dict)
+        and ev.get("playbook") == "R27_config_hazard_fix"
+        and (now_ts - _safe_float(ev.get("ts"), 0.0)) <= 86400.0
+    }
     active_pa = (load_proactive_alerts().get("active") or {})
     blackswan_on = any(
         str((v or {}).get("alert_key") or "") == "blackswan_usdt_depeg"
@@ -331,8 +341,9 @@ def check_config_hazards_and_stale_halt(bots: List[Any]) -> Dict[str, Any]:
     )
 
     for bid in _active_bot_dirs(bots):
-        cfg = _load_json(os.path.join(BASE_PROJECT, bid, "config.json"), {}) or {}
-        stats = _load_json(os.path.join(BASE_PROJECT, bid, "data", "stats.json"), {}) or {}
+        bdir = os.path.join(BASE_PROJECT, bid)
+        cfg = _load_json(os.path.join(bdir, "config.json"), {}) or {}
+        stats = _load_json(os.path.join(bdir, "data", "stats.json"), {}) or {}
         bal = _safe_float((live_cache.get(bid) or {}).get("balance"), _safe_float(stats.get("seed_money"), 10.0))
 
         hazards: List[str] = []
@@ -342,6 +353,22 @@ def check_config_hazards_and_stale_halt(bots: List[Any]) -> Dict[str, Any]:
         eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
         if bal > 0 and bal < 20.0 and eq_scale < 0.99:
             hazards.append("small_account_equity_scale_lt1")
+            if bid in recent_r27_bots:
+                hazards.append("r27_tug_of_war")
+
+        # Proactive check: small account (<$20) whose bot.py runs EQUITY_CURVE_OVERLAY without config opt-out/field
+        if bal > 0 and bal < 20.0:
+            bot_py_p = os.path.join(bdir, "bot.py")
+            cfg_py_p = os.path.join(bdir, "core", "config.py")
+            try:
+                bot_txt = open(bot_py_p, "r", encoding="utf-8", errors="ignore").read() if os.path.exists(bot_py_p) else ""
+                cfg_py_txt = open(cfg_py_p, "r", encoding="utf-8", errors="ignore").read() if os.path.exists(cfg_py_p) else ""
+                if "USE_EQUITY_CURVE_OVERLAY" in bot_txt and (
+                    cfg.get("USE_EQUITY_CURVE_OVERLAY") is not False or "USE_EQUITY_CURVE_OVERLAY" not in cfg_py_txt
+                ):
+                    hazards.append("small_account_overlay_unprotected")
+            except Exception:
+                pass
 
         if cfg.get("AUTO_TRADING") is False and (not blackswan_on):
             lc = lifecycle.get(bid) or {}
@@ -353,12 +380,13 @@ def check_config_hazards_and_stale_halt(bots: List[Any]) -> Dict[str, Any]:
 
         per_bot[bid] = {"balance": round(bal, 2), "eq_scale": eq_scale, "hazards": hazards}
         if hazards:
+            sev = "CRITICAL" if "r27_tug_of_war" in hazards else "WARN"
             alerts.append({
                 "bot_id": bid,
                 "key": "hist_config_hazard",
-                "severity": "WARN",
+                "severity": sev,
                 "title": f"M48 잠재 설정 위험 감지 ({', '.join(hazards)})",
-                "details": f"잔고=${bal:.2f}, EQUITY_SCALE={eq_scale}, WS={cfg.get('USE_WEBSOCKET')}, AUTO={cfg.get('AUTO_TRADING')}",
+                "details": f"잔고=${bal:.2f}, EQUITY_SCALE={eq_scale}, OVERLAY={cfg.get('USE_EQUITY_CURVE_OVERLAY')}, WS={cfg.get('USE_WEBSOCKET')}, AUTO={cfg.get('AUTO_TRADING')}",
                 "recommendation": "R27 안전 설정 자동 정규화 연동",
                 "meta": {"hazards": hazards},
             })
