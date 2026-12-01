@@ -691,7 +691,7 @@ def run_once(run_alpha_suite: bool = True):
                 "errors": suite_rep.get("errors") or {},
             }
             _log(
-                f"🧠 [Aegis V11.5 수익·4계절감사 M36~M55] {suite_rep.get('elapsed_sec', 0):.2f}s | "
+                f"🧠 [Aegis V11.5 수익·4계절감사 M36~M56] {suite_rep.get('elapsed_sec', 0):.2f}s | "
                 f"경보 {len(prof_alerts)}건 | 플릿평균상관 ρ={m42.get('avg_corr', 0):.3f} | "
                 f"날씨={fs.get('season_code', '?')}/{fs.get('vol_regime', '?')} | "
                 f"금고=${fs.get('total_reserved_usdt', 0.0):.2f}·회수=${fs.get('total_withdrawn_usdt', 0.0):.2f} | "

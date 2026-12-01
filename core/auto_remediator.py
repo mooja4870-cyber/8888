@@ -22,12 +22,14 @@ Playbooks:
   - Deferred Apply: 보유 포지션 청산 직후 유예된 config 재기동 자동 완결
   - Helper: 외부 모듈(bot_sentinel R6/R7, autonomous_auditor R5/R16) 이력 기록 및 보고
 """
+import ast
 import copy
 import csv
 import datetime as dt
 import fcntl
 import json
 import os
+import py_compile
 import re
 import shutil
 import signal
@@ -2526,6 +2528,8 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_four_season_mode(bid, cwd, a)
         elif key in ("season_monthly_scorecard", "season_monthly_meta_rebalance"):
             res = remediate_monthly_meta_rebalance(a, bots)
+        elif key == "checkpoint_verdict" and bid in allowed_bots:
+            res = remediate_checkpoint_verdict_and_transplant(bid, cwd, a, bots)
 
         if res is not None:
             if res.get("applied"):
@@ -3297,6 +3301,415 @@ def remediate_monthly_meta_rebalance(alert: Dict[str, Any], bots: List[Any]) -> 
         force_restart_with_pos=False, prev_values=prev_values,
         baseline_metrics=base_metrics, eval_status="pending",
     )
+
+
+# ── [Playbook R35] Scheduled Checkpoint Verdict & Autonomous Strategy Transplant ─────────
+_TRANSPLANT_STRATEGY_KEYS = (
+    "TIMEFRAME", "STRATEGY_NAME",
+    "BB_PERIOD", "BB_STD_DEV", "BB_STD",
+    "BBTS_SL_ATR_MULT", "BBTS_TP_ATR_MULT",
+    "MR_SL_ATR_MULT", "MR_TP_MIN_RR", "MR_MAX_ADX", "ADX_TREND_THRESH",
+    "KC_PERIOD", "KC_MULT", "HURST_MR_THRESH", "HURST_TREND_THRESH",
+    "DON_LEN", "DON_VOL_LEN", "DON_VOL_MULT", "DON_SL_ATR_MULT", "DON_TP_ATR_MULT",
+    "BTC_EMA_LEN", "USE_BTC_TREND_FILTER",
+    "PB_ADX_MIN", "PB_VOL_MULT", "PB_TOUCH_TOL",
+    "ROC_LEN", "ROC_LOOKBACK", "ROC_MIN_PCT", "ROC_ADX_MIN", "ROC_VOL_MULT",
+    "SL_ATR_MULT", "TP_ATR_MULT", "DYNAMIC_SL_CAP_PCT", "MIN_SL_PCT",
+    "USE_TRAILING_STOP", "TRAILING_MODE", "TRAILING_ACTIVATE_PCT", "TRAILING_CALLBACK_PCT",
+    "USE_BE_GUARD", "BE_GUARD_TRIGGER_PCT", "BE_GUARD_PROTECT_PCT",
+    "BREAKEVEN_TRIGGER_PCT", "BREAKEVEN_FEE_BUFFER_PCT",
+    "GLOBAL_SL_PCT", "GLOBAL_TP_PCT", "STOP_LOSS_PCT", "TAKE_PROFIT_PCT",
+    "TARGET_TP_PCT", "ATR_TP_MULT",
+    "SCAN_INTERVAL_SEC", "REENTRY_BLOCK_MIN",
+    "ALLOW_ADX_COUNTER", "USE_DYNAMIC_REGIME", "DASHBOARD_META",
+)
+
+
+def _sync_missing_dataclass_fields(src_cfg_py: str, dst_cfg_py: str) -> List[str]:
+    """Copy missing TradingConfig dataclass fields from src/core/config.py into dst/core/config.py safely."""
+    with open(src_cfg_py, "r", encoding="utf-8") as f:
+        src_txt = f.read()
+    with open(dst_cfg_py, "r", encoding="utf-8") as f:
+        dst_txt = f.read()
+
+    src_tree = ast.parse(src_txt)
+    dst_tree = ast.parse(dst_txt)
+
+    def _collect_fields(tree: ast.AST) -> Tuple[List[Tuple[str, str]], set]:
+        pairs: List[Tuple[str, str]] = []
+        names = set()
+        for node in getattr(tree, "body", []):
+            if isinstance(node, ast.ClassDef) and node.name == "TradingConfig":
+                for item in node.body:
+                    if isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name):
+                        fname = item.target.id
+                        seg = ast.get_source_segment(src_txt if tree is src_tree else dst_txt, item)
+                        if seg:
+                            pairs.append((fname, f"    {seg}"))
+                        names.add(fname)
+        return pairs, names
+
+    src_fields, _ = _collect_fields(src_tree)
+    _, dst_names = _collect_fields(dst_tree)
+
+    missing_lines = [seg for fname, seg in src_fields if fname not in dst_names]
+    if not missing_lines:
+        return []
+
+    marker = "class TradingConfig:"
+    idx = dst_txt.find(marker)
+    if idx == -1:
+        return []
+    line_end = dst_txt.find("\n", idx)
+    if line_end == -1:
+        line_end = len(dst_txt)
+    block = "\n    # ── [R35 자율 이식 동기화 필드] ──\n" + "\n".join(missing_lines) + "\n"
+    new_dst_txt = dst_txt[: line_end + 1] + block + dst_txt[line_end + 1 :]
+    with open(dst_cfg_py, "w", encoding="utf-8") as f:
+        f.write(new_dst_txt)
+    return [fname for fname, _ in src_fields if fname not in dst_names]
+
+
+def _strategy_family(strat_id: str) -> str:
+    s = str(strat_id or "").split("_TRANSPLANT")[0]
+    for suf in ("_OKX", "_BNC", "_BINANCE"):
+        if s.endswith(suf):
+            s = s[: -len(suf)]
+    return s
+
+
+def _select_best_donor(
+    dst_id: str,
+    candidates: List[str],
+    bl_bots: Dict[str, Any],
+    scorecard: Dict[str, Any],
+) -> Optional[Tuple[str, float, int]]:
+    """Select the strongest verified live winner donor with a different strategy family."""
+    dst_fam = _strategy_family((bl_bots.get(dst_id) or {}).get("strategy_id") or "")
+    ordered = []
+    for c in list(candidates) + ["8404", "8407", "8405", "8402", "8401"]:
+        sc = str(c)
+        if sc not in ordered and sc != dst_id:
+            ordered.append(sc)
+
+    best: Optional[Tuple[float, str, float, int]] = None
+    fs_doc = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    cp_map = fs_doc.get("m56_checkpoints") or {}
+    sc_map = scorecard or ((fs_doc.get("m55_monthly_scorecard") or {}).get("per_bot") or {})
+
+    for src in ordered:
+        sdir = os.path.join(BASE_PROJECT, src)
+        if os.path.exists(os.path.join(sdir, ".stopped")) or not os.path.exists(os.path.join(sdir, "core", "strategy.py")):
+            continue
+        src_bl = bl_bots.get(src) or {}
+        src_fam = _strategy_family(src_bl.get("strategy_id") or "")
+        if dst_fam and src_fam and src_fam == dst_fam:
+            continue
+
+        sc = sc_map.get(src) or {}
+        cp = cp_map.get(src) or {}
+        n_30d = int(_safe_float(sc.get("n_30d"), 0))
+        pf_30d = _safe_float(sc.get("pf_30d"), 0.0)
+        net_30d = _safe_float(sc.get("net_30d_usdt"), 0.0)
+        n_cp = int(_safe_float(cp.get("n"), 0))
+        pf_cp = _safe_float(cp.get("pf"), 0.0)
+        net_cp = _safe_float(cp.get("net_usdt"), 0.0)
+
+        # Prefer proven 30d rolling sample (N>=8); require at least N>=8 trades to be a donor
+        if n_30d >= 8:
+            pf, net, n = pf_30d, net_30d, n_30d
+        elif n_cp >= 8:
+            pf, net, n = pf_cp, net_cp, n_cp
+        else:
+            continue
+
+        if pf < 1.02 or net <= 0.0:
+            continue
+        score = min(pf, 3.0) * (1.0 + 0.02 * min(n, 60)) + min(net, 5.0) * 0.25
+        if best is None or score > best[0]:
+            best = (score, src, pf, n)
+
+    if best is None:
+        return None
+    return best[1], round(best[2], 2), best[3]
+
+
+def _transplant_strategy_safely(
+    src_id: str,
+    dst_id: str,
+    dst_dir: str,
+    now_str: str,
+) -> Dict[str, Any]:
+    """Transplant winner strategy brain (strategy.py, regime_router.py, config keys, app.py UI) preserving dst identity."""
+    src_dir = os.path.join(BASE_PROJECT, src_id)
+    ts_tag = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+    backups: List[Tuple[str, str]] = []
+
+    def _backup(rel_p: str) -> str:
+        full = os.path.join(dst_dir, rel_p)
+        bak = f"{full}.auto_bak_r35_{ts_tag}"
+        if os.path.exists(full):
+            shutil.copy2(full, bak)
+            backups.append((full, bak))
+        return full
+
+    def _rollback() -> None:
+        for orig, bak in backups:
+            if os.path.exists(bak):
+                shutil.copy2(bak, orig)
+
+    try:
+        dst_strat = _backup("core/strategy.py")
+        dst_router = _backup("core/regime_router.py")
+        dst_cfg_py = _backup("core/config.py")
+        dst_cfg_json = _backup("config.json")
+        dst_app = _backup("app.py")
+
+        shutil.copy2(os.path.join(src_dir, "core", "strategy.py"), dst_strat)
+        if os.path.exists(os.path.join(src_dir, "core", "regime_router.py")):
+            shutil.copy2(os.path.join(src_dir, "core", "regime_router.py"), dst_router)
+
+        added_fields = _sync_missing_dataclass_fields(
+            os.path.join(src_dir, "core", "config.py"), dst_cfg_py
+        )
+
+        with open(os.path.join(src_dir, "config.json"), "r", encoding="utf-8") as f:
+            src_cfg = json.load(f)
+        with open(dst_cfg_json, "r", encoding="utf-8") as f:
+            dst_cfg = json.load(f)
+
+        dst_ex = str(dst_cfg.get("EXCHANGE_ID") or ("okx" if int(dst_id) <= 8405 else "binance")).lower()
+        src_ex = str(src_cfg.get("EXCHANGE_ID") or ("okx" if int(src_id) <= 8405 else "binance")).lower()
+
+        for k in _TRANSPLANT_STRATEGY_KEYS:
+            if k in src_cfg:
+                dst_cfg[k] = copy.deepcopy(src_cfg[k])
+
+        # Ensure DASHBOARD_META carries accurate timeframe tag & provenance
+        tf_val = str(dst_cfg.get("TIMEFRAME") or "1h")
+        meta_d = dict(dst_cfg.get("DASHBOARD_META") or {})
+        meta_d["timeframe"] = tf_val
+        meta_d["transplanted_from"] = src_id
+        meta_d["transplanted_at"] = now_str
+        dst_cfg["DASHBOARD_META"] = meta_d
+        _atomic_write_json(dst_cfg_json, dst_cfg)
+
+        # Transplant & adapt app.py UI + exchange identity
+        src_app_path = os.path.join(src_dir, "app.py")
+        if os.path.exists(src_app_path):
+            with open(src_app_path, "r", encoding="utf-8") as f:
+                app_txt = f.read()
+            app_txt = app_txt.replace(f"--server.port {src_id}", f"--server.port {dst_id}")
+            app_txt = app_txt.replace(f"{src_id} [", f"{dst_id} [")
+            app_txt = app_txt.replace(f"{src_id} 봇", f"{dst_id} 봇")
+            app_txt = app_txt.replace(f"[{src_id} 이식", f"[{dst_id} R35 이식")
+            app_txt = re.sub(rf"\b{re.escape(src_id)}\b", dst_id, app_txt)
+            if dst_ex != src_ex:
+                if dst_ex == "okx":
+                    app_txt = (
+                        app_txt.replace("BINANCE_API_KEY", "OKX_API_KEY")
+                        .replace("BINANCE_SECRET_KEY", "OKX_SECRET_KEY")
+                        .replace("BINANCE_PASSPHRASE", "OKX_PASSPHRASE")
+                        .replace("Binance 연결", "OKX 연결")
+                    )
+                else:
+                    app_txt = (
+                        app_txt.replace("OKX_API_KEY", "BINANCE_API_KEY")
+                        .replace("OKX_SECRET_KEY", "BINANCE_SECRET_KEY")
+                        .replace("OKX_PASSPHRASE", "BINANCE_PASSPHRASE")
+                        .replace("OKX 연결", "Binance 연결")
+                    )
+            with open(dst_app, "w", encoding="utf-8") as f:
+                f.write(app_txt)
+
+        # Compile check before finishing
+        for pyf in (dst_strat, dst_router, dst_cfg_py, dst_app):
+            if os.path.exists(pyf):
+                py_compile.compile(pyf, doraise=True)
+
+        return {
+            "ok": True,
+            "new_tf": tf_val,
+            "new_strategy": meta_d.get("strategy", ""),
+            "added_fields": added_fields,
+        }
+    except Exception as exc:
+        _rollback()
+        return {"ok": False, "error": str(exc)}
+
+
+def remediate_checkpoint_verdict_and_transplant(
+    bot_id: str,
+    cwd: str,
+    alert: Dict[str, Any],
+    bots: List[Any],
+) -> Dict[str, Any]:
+    """[Playbook R35] Record M56 checkpoint verdict; auto-transplant verified winner strategy on FAIL."""
+    if os.path.exists(os.path.join(cwd, ".stopped")):
+        return {"applied": False, "skipped": "bot_stopped"}
+
+    pb = "R35_checkpoint_verdict"
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    verdict = str(meta.get("verdict") or "")
+    since_str = str(meta.get("since") or "")
+    if verdict not in ("PASS", "FAIL"):
+        return {"applied": False, "skipped": "invalid_verdict"}
+
+    bl_path = os.path.join(BASE_8888, "strategy_baselines.json")
+    bl_doc = _load_json(bl_path, {}) or {}
+    bl_bots = bl_doc.setdefault("bots", {})
+    bl = bl_bots.get(str(bot_id))
+    if not isinstance(bl, dict):
+        return {"applied": False, "skipped": "missing_baseline"}
+    cp = bl.setdefault("checkpoint", {})
+    if cp.get("resolved_for_since") == since_str and cp.get("status") in ("PASSED", "TRANSPLANTED", "FAIL_DEFENDED"):
+        return {"applied": False, "skipped": "already_resolved"}
+
+    now_dt = dt.datetime.now()
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
+    n_val = int(_safe_float(meta.get("n"), 0))
+    pf_val = _safe_float(meta.get("pf"), 0.0)
+    net_val = _safe_float(meta.get("net_usdt"), 0.0)
+
+    if verdict == "PASS":
+        cp["status"] = "PASSED"
+        cp["resolved_at"] = now_str
+        cp["resolved_for_since"] = since_str
+        cp["verdict_metrics"] = {"n": n_val, "pf": pf_val, "net_usdt": net_val, "wr_pct": meta.get("wr_pct")}
+        _atomic_write_json(bl_path, bl_doc)
+        acts = [
+            f"M56 체크포인트 합격 확정: {cp.get('label', '')}",
+            f"실적({since_str}~): N={n_val}건, PF={pf_val:.2f}, 순손익=${net_val:+.4f}",
+        ]
+        _append_history_event(
+            bot_id, pb, f"M56 체크포인트 합격(PASS) — 현행 전략 유지", acts,
+            str(alert.get("details") or pb), severity="INFO", notify_discord=True,
+            extra={"eval_status": "skipped_na"},
+        )
+        return {"applied": True, "actions": acts}
+
+    # verdict == "FAIL"
+    on_fail = str(meta.get("on_fail") or "transplant_best_compatible")
+    donor = None
+    if on_fail == "transplant_best_compatible":
+        donor = _select_best_donor(
+            str(bot_id),
+            [str(x) for x in (meta.get("candidate_sources") or [])],
+            bl_bots,
+            meta.get("scorecard") or {},
+        )
+
+    if donor is not None:
+        if _should_hold_restart_for_positions(cwd):
+            return {"applied": False, "skipped": "deferred_active_position"}
+
+        src_id, donor_pf, donor_n = donor
+        res_tr = _transplant_strategy_safely(src_id, str(bot_id), cwd, now_str)
+        if not res_tr.get("ok"):
+            _append_history_event(
+                bot_id, pb, f"R35 자율 전략이식 실패 롤백 ({res_tr.get('error', '')[:80]})",
+                [f"사유: {res_tr.get('error', '')}"], str(alert.get("details") or pb),
+                severity="CRITICAL", notify_discord=True, extra={"eval_status": "skipped_na"},
+            )
+            return {"applied": False, "skipped": f"transplant_failed:{res_tr.get('error', '')[:40]}"}
+
+        src_bl = copy.deepcopy(bl_bots.get(src_id) or {})
+        old_strat = str(bl.get("strategy_id") or "")
+        next_eval_date = (now_dt + dt.timedelta(days=30)).strftime("%Y-%m-%d")
+
+        bl["previous_strategy_id"] = old_strat
+        bl["strategy_id"] = f"{src_bl.get('strategy_id', src_id)}_TRANSPLANT_{src_id}"
+        bl["timeframe"] = res_tr["new_tf"]
+        bl["strategy_effective_since"] = now_str
+        if isinstance(src_bl.get("backtest"), dict):
+            bl["backtest"] = copy.deepcopy(src_bl["backtest"])
+        bl["checkpoint"] = {
+            "label": f"R35 승자({src_id}) 자율 이식 후 30일 검증",
+            "since": now_str,
+            "eval_date": next_eval_date,
+            "grace_days": 7,
+            "min_trades": 20,
+            "pass_pf": 1.0,
+            "pass_min_net_usdt": 0.0,
+            "on_fail": "transplant_best_compatible",
+            "candidate_sources": [c for c in ["8404", "8407", "8405", "8402", "8401"] if c not in (str(bot_id), src_id)],
+            "status": "PENDING",
+            "last_transplant": {
+                "from_bot": src_id,
+                "from_strategy": src_bl.get("strategy_id"),
+                "donor_pf": donor_pf,
+                "donor_n": donor_n,
+                "replaced_strategy": old_strat,
+                "failed_metrics": {"since": since_str, "n": n_val, "pf": pf_val, "net_usdt": net_val},
+                "at": now_str,
+            },
+        }
+        _atomic_write_json(bl_path, bl_doc)
+
+        # Restart bot.py AND Streamlit UI
+        ok_bot, det_bot = bot_restart_locked(
+            str(bot_id), cwd, source=f"aegis_v115_{pb}", reason=f"R35 승자({src_id}) 자율 이식", cooldown_sec=60
+        )
+        res_ui = remediate_bot_ui_only(str(bot_id), cwd, {"key": "r35_ui_sync", "details": f"R35 {src_id}->{bot_id}"})
+        acts = [
+            f"기존({old_strat}) 불합격(N={n_val}, PF={pf_val:.2f}, ${net_val:+.4f}) → 승자 {src_id}(PF={donor_pf:.2f}) 자율 이식 완료",
+            f"신규 전략: {res_tr['new_strategy']} ({res_tr['new_tf']}) | 다음 판정일={next_eval_date}",
+            f"재기동: bot={'OK' if ok_bot else det_bot}, ui={'OK' if res_ui.get('applied') else res_ui.get('skipped')}",
+        ]
+        _sync_ver_md(cwd, f"R35 체크포인트 불합격 → {src_id} 승자 전략 자율 이식", acts)
+        _sync_ver_md(BASE_8888, f"[{bot_id}] R35 {src_id} 승자 전략 자율 이식", acts)
+        _append_history_event(
+            bot_id, pb, f"M56 불합격 → R35 승자({src_id}) 자율 전략 교체 완료", acts,
+            str(alert.get("details") or pb), severity="CRITICAL", notify_discord=True,
+            extra={"eval_status": "skipped_na"},
+        )
+        return {"applied": True, "actions": acts}
+
+    # Safe defensive compression fallback when on_fail=defend_and_alert or no positive donor exists
+    cfg_path, cfg = _load_bot_config_with_backup(cwd)
+    actions: List[str] = []
+    if cfg:
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values: Dict[str, Any] = {}
+        cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
+        if cur_mp > 1:
+            prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
+            cfg["MAX_POSITIONS"] = 1
+            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (체크포인트 부진 방어 압축)")
+        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+        if cur_cd < 10.0:
+            prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+            cfg["COOLDOWN_HOURS"] = 10.0
+            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→10.0h (부진 진입 억제)")
+        exch = str(cfg.get("EXCHANGE_ID") or ("okx" if int(bot_id) <= 8405 else "binance")).lower()
+        min_cmp = 22.0 if exch == "binance" else 18.0
+        cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), min_cmp)
+        if cfg.get("USE_AUTO_COMPOUND") and cur_cmp > min_cmp:
+            prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
+            cfg["AUTO_COMPOUND_PCT"] = min_cmp
+            actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{min_cmp:.1f}% (리스크 최소축소)")
+
+    cp["status"] = "FAIL_DEFENDED"
+    cp["resolved_at"] = now_str
+    cp["resolved_for_since"] = since_str
+    cp["verdict_metrics"] = {"n": n_val, "pf": pf_val, "net_usdt": net_val, "wr_pct": meta.get("wr_pct")}
+    _atomic_write_json(bl_path, bl_doc)
+
+    if actions and cfg:
+        return _apply_and_restart(
+            bot_id, cwd, pb, f"M56 체크포인트 부진 방어 압축 (적격 이식후보 부재/보존모드)", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity="CRITICAL", force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+        )
+
+    acts = [f"M56 불합격(N={n_val}, PF={pf_val:.2f}, ${net_val:+.4f}) → 안전 방어 상태 유지(FAIL_DEFENDED)"]
+    _append_history_event(
+        bot_id, pb, "M56 체크포인트 불합격 방어 보고", acts,
+        str(alert.get("details") or pb), severity="CRITICAL", notify_discord=True,
+        extra={"eval_status": "skipped_na"},
+    )
+    return {"applied": True, "actions": acts}
+
 
 
 

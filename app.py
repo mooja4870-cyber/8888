@@ -1766,6 +1766,7 @@ def collect_bots(bot_tuples):
             "review_target_days": _bl_th.get("review_target_days"),
         }
         b["lifecycle"] = _lc
+        b["checkpoint"] = ((_four_season_doc.get("m56_checkpoints") or {}).get(bid)) or (_bl.get("checkpoint") or {})
 
     _live_snap = {}
     for b in bots:
@@ -2050,7 +2051,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(rep_path, "r", encoding="utf-8") as rf:
                     rep_obj = json.load(rf)
             except Exception:
-                rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54", "M55"], "status": "not_generated_yet"}
+                rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54", "M55", "M56"], "status": "not_generated_yet"}
             body = json.dumps(rep_obj, ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
 

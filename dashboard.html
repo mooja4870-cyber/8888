@@ -756,21 +756,26 @@ function render(d,anim){
        }
        return { key: n, val: '<span style="color:#fb923c">수수료 ' + fee.toFixed(0) + '% (' + Number(yrs).toFixed(0) + 'y)</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">' + (n === '8404' ? 'OKX' : 'BNC') + ' 5전3패 순/역 검증</span>' };
      })}
-     ${_cRow("향후 운영방향 (수명 · 재판정)", "var(--card)", b => {
-       const bl = b.baseline || {}, lc = b.lifecycle || {}, n = (b.name || '').trim();
-       const minD = bl.min_sample_days || 30, tgtD = bl.review_target_days || 60;
-       const sd = lc.sample_days != null ? Number(lc.sample_days).toFixed(0) : null;
-       const prog = sd != null ? (' · ' + sd + '/' + tgtD + 'd') : '';
-       if (n === '8401') return { key: '8401', val: '<span style="color:#38bdf8">뼈대 유지 · ' + tgtD + '일 관측</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">Peak -20% 도달 시 교체보고' + prog + '</span>' };
-       if (n === '8402') return { key: '8402', val: '<span style="color:#38bdf8">8401 패리티 ' + tgtD + '일 비교</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">사이징 개선효과 후 유지/전환' + prog + '</span>' };
-       if (n === '8409') return { key: '8409', val: '<span style="color:#38bdf8">8401 이식 · ' + tgtD + '일 관측</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">BNC 1h QVT 스나이퍼' + prog + '</span>' };
-       if (n === '8410') return { key: '8410', val: '<span style="color:#38bdf8">8402 이식 · ' + tgtD + '일 비교</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">BNC SL캡1.5% 패리티' + prog + '</span>' };
-       if (n === '8403') return { key: '8403', val: '<span style="color:#f87171">최우선 퇴출·교체 감시 (' + tgtD + '일)</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">ADX차단 실패시 4h전환 보고' + prog + '</span>' };
-       if (n === '8404') return { key: '8404', val: '<span style="color:#fb923c">OKX 표본 ' + minD + '~' + tgtD + '일 수집</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">5전3패 스위칭 vs 고정 판정' + prog + '</span>' };
-       if (n === '8405') return { key: '8405', val: '<span style="color:var(--green)">핵심 분산축 · 장기 가동 (' + tgtD + '일)</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">4h Donchian20 유일 +EV 축' + prog + '</span>' };
-       if (n === '8407') return { key: '8407', val: '<span style="color:var(--green)">핵심 분산축 · 1h 검증 (' + tgtD + '일)</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">1h Donchian20 이식 (BNC)' + prog + '</span>' };
-       if (n === '8408') return { key: '8408', val: '<span style="color:#fb923c">BNC 표본 ' + minD + '~' + tgtD + '일 수집</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">$5 최소주문 · 스위칭 vs 고정 판정' + prog + '</span>' };
-       return tgtD + '일 관측';
+     ${_cRow("향후 운영방향 (자동 판정 · 교체일)", "var(--card)", b => {
+       const bl = b.baseline || {}, lc = b.lifecycle || {}, cp = b.checkpoint || {}, n = (b.name || '').trim();
+       const evalD = cp.eval_date || '—';
+       const dLeft = cp.days_left != null ? Number(cp.days_left).toFixed(0) : null;
+       const dTxt = (evalD !== '—' ? evalD.slice(5) : '—') + (dLeft != null && Number(dLeft) > 0 ? ' (D-' + dLeft + ')' : '');
+       const cpN = cp.n != null ? Number(cp.n) : 0;
+       const cpMin = cp.min_trades || 15;
+       const cpPf = cp.pf != null ? Number(cp.pf).toFixed(2) : '—';
+       const cpNet = cp.net_usdt != null ? Number(cp.net_usdt) : 0;
+       const cpSince = cp.since ? String(cp.since).slice(5, 10) : '';
+       const st = cp.status || 'OBSERVING';
+       let stLabel = '관측중';
+       let stCol = '#38bdf8';
+       if (st === 'PASSED') { stLabel = '합격 PASS'; stCol = '#2dbd85'; }
+       else if (st === 'TRANSPLANTED') { stLabel = '자율이식 완료'; stCol = '#a78bfa'; }
+       else if (st === 'READY_FAIL' || st === 'FAIL_DEFENDED') { stLabel = '미달 방어/전환'; stCol = '#f87171'; }
+       else if (st === 'AWAITING_SAMPLES') { stLabel = '표본대기'; stCol = '#fbbf24'; }
+       else if (st === 'MONITORING_WINNER') { stLabel = '승자 검증'; stCol = '#2dbd85'; }
+       const sub = (cpSince ? cpSince + '~ ' : '') + 'N=' + cpN + '/' + cpMin + ' · PF ' + cpPf + ' · $' + (cpNet >= 0 ? '+' : '') + cpNet.toFixed(2);
+       return { key: n + '_' + st + '_' + cpN + '_' + evalD, val: '<span style="color:' + stCol + '">' + dTxt + ' · ' + stLabel + '</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">' + sub + '</span>' };
      })}
      ${_cRow("4계절 유지관리 · 수익금고", "var(--card2)", b => {
        const c = b.config || {};

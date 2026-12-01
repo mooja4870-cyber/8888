@@ -1,5 +1,38 @@
 # Version History
 
+## v1.22.0
+
+Date: 2026-12-02
+
+### 변경 내용
+
+* **`M56 / R35` 예약 체크포인트 자동 판정 & 무승인 승자 전략 자율 이식 엔진 구축**:
+  * **`strategy_baselines.json`**:
+    - 전 9개 봇(`8401~8410`)에 `checkpoint` 기준표 등록 (`8403·8405·8408`: `2026-11-30` 처치 이후 `12/16` 2주 재판정 / `8401·8402·8409·8410`: `2026-11-28` 4h 개편 `12/28` 30일 졸업 판정 / `8404·8407`: `12/30` 승자 유지 검증)
+  * **`core/profitability_phase4_auditor.py` (`M56: audit_strategy_checkpoints`) + `core/alpha_profitability_suite.py`**:
+    - `checkpoint.since` 이후 청산 거래만 분리 채점(`N`, `WR`, `PF`, `순손익`, `D-Day`)하여 `eval_date` 및 최소 표본(`grace_days` 포함) 충족 시 합격(`PASS`)/불합격(`FAIL`) 자동 판정
+  * **`core/auto_remediator.py` (`R35: remediate_checkpoint_verdict_and_transplant`)**:
+    - `PASS` 시 기준표 확정 및 Discord 성적표 발송
+    - `FAIL` 시 동일 전략 계열 제외한 실측 승자 봇(`N≥8`, `PF≥1.02`, 순손익 `+`) 자동 선발 후 무포지션 상태에서 `core/strategy.py`, `core/regime_router.py`, `core/config.py`(AST 필드 동기화), 전략 config, `app.py`(거래소·포트 자아 보존) 안전 이식 + 백업(`.auto_bak_r35_*`) + `py_compile` 검증 + `bot`/`UI` 자동 재기동(`defend_and_alert` 안전 방어 폴백 포함)
+  * **`app.py` / `dashboard.html` / `verify_all.py`**:
+    - 8888 중앙 관제소 `향후 운영방향 (자동 판정 · 교체일)` 행에 D-Day · 판정 상태 · 기준일 이후 `N/PF/순손익` 실시간 표시 및 `verify_all.py` 전략 이식 호환 검증 확장
+
+### 수정 파일
+
+* strategy_baselines.json
+* core/profitability_phase4_auditor.py
+* core/alpha_profitability_suite.py
+* core/auto_remediator.py
+* watchdog_profitability.py
+* app.py
+* dashboard.html
+* verify_all.py
+* ver.md
+
+### 비고
+
+* `verify_all.py` 100% PASS, Python 3.14/3.9 구문 검증, `/api/status`·`/api/alpha_report`·실제 R35 후보선발/이식 드라이런 검증 완료 후 원격 푸시 완료
+
 ## v1.21.1
 
 Date: 2026-12-02

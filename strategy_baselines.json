@@ -40,7 +40,19 @@
         "require_dynamic_regime": true
       },
       "previous_strategy_id": "QVT_Pullback_1h",
-      "strategy_effective_since": "2026-11-28 11:52:00"
+      "strategy_effective_since": "2026-11-28 11:52:00",
+      "checkpoint": {
+        "label": "11/28 4h 개편 30일 졸업 판정",
+        "since": "2026-11-28 11:52:00",
+        "eval_date": "2026-12-28",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8404", "8407", "8405", "8402"],
+        "status": "PENDING"
+      }
     },
     "8402": {
       "strategy_id": "ROC16_Momentum_4h_M4",
@@ -76,7 +88,19 @@
         "require_dynamic_regime": true
       },
       "previous_strategy_id": "QVT_Pullback_1h",
-      "strategy_effective_since": "2026-11-28 11:52:00"
+      "strategy_effective_since": "2026-11-28 11:52:00",
+      "checkpoint": {
+        "label": "11/28 4h 개편 30일 졸업 판정",
+        "since": "2026-11-28 11:52:00",
+        "eval_date": "2026-12-28",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8404", "8407", "8405", "8401"],
+        "status": "PENDING"
+      }
     },
     "8403": {
       "strategy_id": "BB_MR_15m",
@@ -107,6 +131,18 @@
         "recommend_max_drawdown_pct": 0.2,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
+      },
+      "checkpoint": {
+        "label": "11/30 BEAR롱차단 2주 재판정",
+        "since": "2026-11-30 11:00:00",
+        "eval_date": "2026-12-16",
+        "grace_days": 5,
+        "min_trades": 10,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8404", "8405", "8407", "8401"],
+        "status": "PENDING"
       }
     },
     "8404": {
@@ -140,6 +176,18 @@
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
+      },
+      "checkpoint": {
+        "label": "승자 전략 30일 유지 검증",
+        "since": "2026-11-30 11:00:00",
+        "eval_date": "2026-12-30",
+        "grace_days": 7,
+        "min_trades": 15,
+        "pass_pf": 1.05,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "defend_and_alert",
+        "candidate_sources": ["8405", "8407", "8401"],
+        "status": "MONITORING_WINNER"
       }
     },
     "8405": {
@@ -176,7 +224,19 @@
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
       },
-      "previous_strategy_id": "BB_MR_15m"
+      "previous_strategy_id": "BB_MR_15m",
+      "checkpoint": {
+        "label": "11/30 MON제외·방어강화 2주 재판정",
+        "since": "2026-11-30 11:00:00",
+        "eval_date": "2026-12-16",
+        "grace_days": 7,
+        "min_trades": 8,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8407", "8404", "8401", "8402"],
+        "status": "PENDING"
+      }
     },
     "8407": {
       "strategy_id": "Donchian20_Vol1.2_BTC200EMA_1h_M4",
@@ -212,7 +272,19 @@
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
       },
-      "previous_strategy_id": "QVT_Pullback_15m"
+      "previous_strategy_id": "QVT_Pullback_15m",
+      "checkpoint": {
+        "label": "승자 전략 30일 유지 검증",
+        "since": "2026-11-30 11:00:00",
+        "eval_date": "2026-12-30",
+        "grace_days": 7,
+        "min_trades": 15,
+        "pass_pf": 1.05,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "defend_and_alert",
+        "candidate_sources": ["8405", "8404", "8401"],
+        "status": "MONITORING_WINNER"
+      }
     },
     "8408": {
       "strategy_id": "FUSION_1h_BNC",
@@ -245,6 +317,18 @@
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
+      },
+      "checkpoint": {
+        "label": "11/30 BEAR롱차단 2주 재판정",
+        "since": "2026-11-30 11:00:00",
+        "eval_date": "2026-12-16",
+        "grace_days": 5,
+        "min_trades": 10,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8407", "8405", "8410", "8409"],
+        "status": "PENDING"
       }
     },
     "8409": {
@@ -281,7 +365,19 @@
         "require_dynamic_regime": true
       },
       "previous_strategy_id": "QVT_Pullback_1h",
-      "strategy_effective_since": "2026-11-28 11:52:00"
+      "strategy_effective_since": "2026-11-28 11:52:00",
+      "checkpoint": {
+        "label": "11/28 4h 개편 30일 졸업 판정",
+        "since": "2026-11-28 11:52:00",
+        "eval_date": "2026-12-28",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8404", "8407", "8405", "8410"],
+        "status": "PENDING"
+      }
     },
     "8410": {
       "strategy_id": "ROC16_Momentum_4h_M4",
@@ -317,7 +413,19 @@
         "require_dynamic_regime": true
       },
       "previous_strategy_id": "QVT_Pullback_1h",
-      "strategy_effective_since": "2026-11-28 11:52:00"
+      "strategy_effective_since": "2026-11-28 11:52:00",
+      "checkpoint": {
+        "label": "11/28 4h 개편 30일 졸업 판정",
+        "since": "2026-11-28 11:52:00",
+        "eval_date": "2026-12-28",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": ["8404", "8407", "8405", "8409"],
+        "status": "PENDING"
+      }
     }
   }
 }

@@ -14,7 +14,7 @@ import calendar
 import math
 import os
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
@@ -23,6 +23,7 @@ from core.profitability_phase1_auditor import (
     _atomic_write_json,
     _bot_exchange,
     _load_json,
+    _parse_dt,
     _safe_float,
     fetch_bulk_market_tickers,
     fetch_cached_klines,
@@ -900,11 +901,153 @@ def audit_monthly_goal_and_meta_rebalance(
     }
 
 
+# ── [M56] Scheduled Checkpoint Verdict & Autonomous Strategy Replacement Trigger ───────
+def audit_strategy_checkpoints(
+    bots: List[str],
+    state_doc: Dict[str, Any],
+    scorecard: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """
+    [M56] Track fixed checkpoint schedules (`12/16` 2-week fix check, `12/28` 30-day graduation check)
+    from `strategy_baselines.json` (`checkpoint` block) strictly using trades exited after `checkpoint.since`.
+    Emits `checkpoint_verdict` alerts once `eval_date` & sample sufficiency (or grace_days) are reached.
+    """
+    bl_doc = _load_json(STRATEGY_BASELINES_FILE, {}) or {}
+    bl_bots = bl_doc.get("bots") if isinstance(bl_doc.get("bots"), dict) else {}
+    now_dt = datetime.now()
+    per_bot: Dict[str, Dict[str, Any]] = {}
+    alerts: List[Dict[str, Any]] = []
+
+    for b in bots:
+        bid = str(b)
+        bdir = os.path.join(BASE_PROJECT, bid)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+
+        bl = bl_bots.get(bid) if isinstance(bl_bots.get(bid), dict) else {}
+        cp = bl.get("checkpoint") if isinstance(bl.get("checkpoint"), dict) else None
+        if not cp or not cp.get("eval_date"):
+            continue
+
+        since_str = str(cp.get("since") or bl.get("strategy_effective_since") or "").strip()
+        since_dt = _parse_dt(since_str) if since_str else None
+        eval_str = str(cp.get("eval_date") or "").strip()
+        try:
+            eval_dt = datetime.strptime(eval_str, "%Y-%m-%d")
+        except Exception:
+            continue
+
+        grace_days = int(_safe_float(cp.get("grace_days"), 7))
+        force_dt = eval_dt + timedelta(days=grace_days)
+        min_trades = int(_safe_float(cp.get("min_trades"), 15))
+        pass_pf = _safe_float(cp.get("pass_pf"), 1.0)
+        pass_min_net = _safe_float(cp.get("pass_min_net_usdt"), 0.0)
+        on_fail = str(cp.get("on_fail") or "transplant_best_compatible")
+        candidates = [str(x) for x in (cp.get("candidate_sources") or [])]
+
+        trades = load_paired_trades(bid, lookback_days=90)
+        cp_trades = [
+            t for t in trades
+            if since_dt is None or (t.get("exit_ts") and t["exit_ts"] >= since_dt)
+        ]
+        n = len(cp_trades)
+        pnls = [_safe_float(t.get("net_pnl")) for t in cp_trades]
+        fees = [_safe_float(t.get("fee")) for t in cp_trades]
+        gross = [_safe_float(t.get("pnl")) for t in cp_trades]
+        wins = [p for p in pnls if p > 0]
+        losses = [abs(p) for p in pnls if p < 0]
+        gw, gl = sum(wins), sum(losses)
+        pf = round(gw / gl, 2) if gl > 0 else (9.99 if gw > 0 else 0.0)
+        wr_pct = round((len(wins) / n) * 100.0, 1) if n > 0 else 0.0
+        net_usdt = round(sum(pnls), 4)
+        gross_usdt = round(sum(gross), 4)
+        fee_usdt = round(sum(fees), 4)
+        fee_ratio = (
+            round((fee_usdt / max(gross_usdt, 1e-6)) * 100.0, 1)
+            if gross_usdt > 0
+            else (999.0 if fee_usdt > 0 else 0.0)
+        )
+
+        days_elapsed = round(max(0.0, (now_dt - since_dt).total_seconds() / 86400.0), 1) if since_dt else 0.0
+        days_left = round(max(0.0, (eval_dt - now_dt).total_seconds() / 86400.0), 1)
+
+        prev_status = str(cp.get("status") or "PENDING")
+        resolved_for = str(cp.get("resolved_for_since") or "")
+        already_resolved = (
+            prev_status in ("PASSED", "TRANSPLANTED", "FAIL_DEFENDED")
+            and resolved_for == since_str
+        )
+
+        if already_resolved:
+            status = prev_status
+        elif now_dt < eval_dt:
+            status = "OBSERVING"
+        else:
+            sample_ready = (n >= min_trades) or (now_dt >= force_dt and n >= 5)
+            if not sample_ready:
+                status = "AWAITING_SAMPLES"
+            else:
+                passed = (pf >= pass_pf) and (net_usdt >= pass_min_net)
+                status = "READY_PASS" if passed else "READY_FAIL"
+                alerts.append({
+                    "bot_id": bid,
+                    "key": "checkpoint_verdict",
+                    "severity": "INFO" if passed else "CRITICAL",
+                    "title": (
+                        f"M56 체크포인트 {'합격(PASS)' if passed else '불합격(FAIL → 자율전환)'} "
+                        f"[{cp.get('label', eval_str)}]"
+                    ),
+                    "details": (
+                        f"기준일 {since_str} 이후 N={n}건 (최소 {min_trades}건) | "
+                        f"승률={wr_pct:.1f}% | PF={pf:.2f} (기준>={pass_pf:.2f}) | "
+                        f"순손익=${net_usdt:+.4f} | 수수료={fee_usdt:.4f}"
+                    ),
+                    "recommendation": (
+                        "R35 체크포인트 합격 확정" if passed else "R35 검증된 승자 전략 자율 이식/방어"
+                    ),
+                    "meta": {
+                        "verdict": "PASS" if passed else "FAIL",
+                        "since": since_str,
+                        "eval_date": eval_str,
+                        "label": cp.get("label", eval_str),
+                        "n": n,
+                        "wr_pct": wr_pct,
+                        "pf": pf,
+                        "net_usdt": net_usdt,
+                        "fee_usdt": fee_usdt,
+                        "fee_ratio_pct": fee_ratio,
+                        "on_fail": on_fail,
+                        "candidate_sources": candidates,
+                        "scorecard": scorecard or {},
+                    },
+                })
+
+        per_bot[bid] = {
+            "label": cp.get("label", ""),
+            "since": since_str,
+            "eval_date": eval_str,
+            "min_trades": min_trades,
+            "pass_pf": pass_pf,
+            "n": n,
+            "wins": len(wins),
+            "wr_pct": wr_pct,
+            "pf": pf,
+            "net_usdt": net_usdt,
+            "fee_usdt": fee_usdt,
+            "days_elapsed": days_elapsed,
+            "days_left": days_left,
+            "status": status,
+            "on_fail": on_fail,
+        }
+
+    return {"per_bot": per_bot, "alerts": alerts}
+
+
 def run_four_season_maintenance_audit(
     bots: List[Any],
     m43_report: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Run M51~M55 cohesively, persist `data/four_season_state.json`, and return unified directives."""
+    """Run M51~M56 cohesively, persist `data/four_season_state.json`, and return unified directives."""
     bot_strs = [str(b) for b in bots]
     state_doc = _load_json(FOUR_SEASON_STATE_FILE, {}) or {}
     if not isinstance(state_doc, dict):
@@ -921,6 +1064,7 @@ def run_four_season_maintenance_audit(
         bot_strs, btc_1d_bars, m51.get("vol_regime", "NORMAL"), m43_report=m43_report
     )
     m55 = audit_monthly_goal_and_meta_rebalance(bot_strs, state_doc, m54.get("season_code", "AUTUMN_CHOP"))
+    m56 = audit_strategy_checkpoints(bot_strs, state_doc, scorecard=m55.get("per_bot") or {})
 
     state_doc["updated"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     state_doc["season_code"] = m54.get("season_code")
@@ -947,6 +1091,7 @@ def run_four_season_maintenance_audit(
         "tot_30d_net_usdt": m55.get("tot_30d_net_usdt"),
         "per_bot": m55.get("per_bot") or {},
     }
+    state_doc["m56_checkpoints"] = m56.get("per_bot") or {}
     _atomic_write_json(FOUR_SEASON_STATE_FILE, state_doc)
 
     all_alerts = (
@@ -955,6 +1100,7 @@ def run_four_season_maintenance_audit(
         + (m53.get("alerts") or [])
         + (m54.get("alerts") or [])
         + (m55.get("alerts") or [])
+        + (m56.get("alerts") or [])
     )
     return {
         "m51_vol_hurst": m51,
@@ -962,6 +1108,7 @@ def run_four_season_maintenance_audit(
         "m53_profit_vault": m53,
         "m54_four_season": m54,
         "m55_monthly": m55,
+        "m56_checkpoints": m56,
         "alerts": all_alerts,
         "state": state_doc,
     }
