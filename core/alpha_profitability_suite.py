@@ -94,7 +94,7 @@ def run_alpha_profitability_suite(
     report = {
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "elapsed_sec": elapsed,
-        "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54"],
+        "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54", "M55"],
         "errors": errors,
         "m36_mae_mfe": m36,
         "m37_slippage_spread": m37,

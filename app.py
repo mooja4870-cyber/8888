@@ -817,8 +817,11 @@ def read_bot_config(folder):
             "use_btc_trend_filter": bool(cfg.get("USE_BTC_TREND_FILTER", False)),
             "allow_adx_counter": cfg.get("ALLOW_ADX_COUNTER"),
             "profit_reserve_usdt": float(cfg.get("PROFIT_RESERVE_USDT", 0.0) or 0.0),
+            "withdrawn_total_usdt": float(cfg.get("WITHDRAWN_TOTAL_USDT", 0.0) or 0.0),
+            "auto_wallet_sweep": bool(cfg.get("AUTO_WALLET_SWEEP", True)),
             "vol_regime_mode": str(cfg.get("VOL_REGIME_MODE", "NORMAL") or "NORMAL"),
             "use_funding_exit": bool(cfg.get("USE_FUNDING_EXIT", False)),
+            "use_funding_entry_gate": bool(cfg.get("USE_FUNDING_ENTRY_GATE", True)),
             "block_bear_long": bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)),
             "block_bull_short": bool(cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)),
             "last_baseline_reset_at": str(cfg.get("LAST_BASELINE_RESET_AT", "") or ""),
@@ -1719,8 +1722,9 @@ def collect_bots(bot_tuples):
         _cur_bal = b.get("ex_balance")
         _pk_val = _pk_entry.get("peak_asset") or _lc.get("peak_asset")
         try:
+            _wd_f = float(((b.get("config") or {}).get("withdrawn_total_usdt")) or ((_four_season_doc.get("withdrawn_by_bot") or {}).get(bid)) or 0.0)
             if _cur_bal is not None and _pk_val is not None and float(_pk_val) > 0:
-                _cur_f = float(_cur_bal)
+                _cur_f = float(_cur_bal) + _wd_f
                 _pk_eff = max(float(_pk_val), _cur_f)
                 b["peak_asset"] = round(_pk_eff, 2)
                 b["peak_dd_pct"] = round(min(0.0, ((_cur_f - _pk_eff) / _pk_eff) * 100.0), 2)
@@ -2046,7 +2050,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(rep_path, "r", encoding="utf-8") as rf:
                     rep_obj = json.load(rf)
             except Exception:
-                rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54"], "status": "not_generated_yet"}
+                rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54", "M55"], "status": "not_generated_yet"}
             body = json.dumps(rep_obj, ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
 

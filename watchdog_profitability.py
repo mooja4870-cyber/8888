@@ -327,18 +327,26 @@ def _eval_bot(bot_id, bot_baseline, live_ex_bots, latest_snap_bots, peak_assets_
     peak_entry = peak_assets_map.get(bot_id) or {}
     raw_peak = _safe_float(peak_entry.get("peak_asset"), 0.0)
     peak_ts = peak_entry.get("peak_ts")
-    if current_asset is not None and current_asset > raw_peak:
-        peak_asset = round(current_asset, 4)
+    fs_state_eval = _load_json(os.path.join(BASE_8888, "data", "four_season_state.json"), {}) or {}
+    fs_withdrawn = _safe_float(((fs_state_eval.get("withdrawn_by_bot") or {}).get(bot_id)), 0.0)
+    withdrawn_total = max(
+        _safe_float(cfg.get("WITHDRAWN_TOTAL_USDT"), 0.0),
+        _safe_float(stats.get("withdrawn_total_usdt"), 0.0),
+        fs_withdrawn,
+    )
+    mdd_eval_asset = round(current_asset + withdrawn_total, 4) if current_asset is not None else None
+    if mdd_eval_asset is not None and mdd_eval_asset > raw_peak:
+        peak_asset = round(mdd_eval_asset, 4)
         peak_ts = now_dt.strftime("%Y-%m-%d %H:%M:%S")
     elif raw_peak > 0:
         peak_asset = round(raw_peak, 4)
     else:
-        peak_asset = current_asset
+        peak_asset = mdd_eval_asset
 
     peak_dd_pct = None
     abs_peak_dd = 0.0
-    if peak_asset and peak_asset > 0 and current_asset is not None:
-        raw_dd = ((current_asset - peak_asset) / peak_asset) * 100.0
+    if peak_asset and peak_asset > 0 and mdd_eval_asset is not None:
+        raw_dd = ((mdd_eval_asset - peak_asset) / peak_asset) * 100.0
         peak_dd_pct = round(min(0.0, raw_dd), 2)
         abs_peak_dd = round(max(0.0, -peak_dd_pct), 2)
 
@@ -679,13 +687,14 @@ def run_once(run_alpha_suite: bool = True):
                 "season_label": fs.get("season_label"),
                 "vol_regime": fs.get("vol_regime"),
                 "total_reserved_usdt": fs.get("total_reserved_usdt"),
+                "total_withdrawn_usdt": fs.get("total_withdrawn_usdt"),
                 "errors": suite_rep.get("errors") or {},
             }
             _log(
-                f"🧠 [Aegis V11 수익·4계절감사 M36~M54] {suite_rep.get('elapsed_sec', 0):.2f}s | "
+                f"🧠 [Aegis V11.5 수익·4계절감사 M36~M55] {suite_rep.get('elapsed_sec', 0):.2f}s | "
                 f"경보 {len(prof_alerts)}건 | 플릿평균상관 ρ={m42.get('avg_corr', 0):.3f} | "
                 f"날씨={fs.get('season_code', '?')}/{fs.get('vol_regime', '?')} | "
-                f"수익금고=${fs.get('total_reserved_usdt', 0.0):.2f} | "
+                f"금고=${fs.get('total_reserved_usdt', 0.0):.2f}·회수=${fs.get('total_withdrawn_usdt', 0.0):.2f} | "
                 f"오류 {len(suite_rep.get('errors') or {})}건"
             )
         except Exception as exc:

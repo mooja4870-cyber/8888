@@ -2524,6 +2524,8 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_profit_harvest_lock(bid, cwd, a)
         elif key == "season_four_season_mode" and bid in allowed_bots:
             res = remediate_four_season_mode(bid, cwd, a)
+        elif key in ("season_monthly_scorecard", "season_monthly_meta_rebalance"):
+            res = remediate_monthly_meta_rebalance(a, bots)
 
         if res is not None:
             if res.get("applied"):
@@ -2812,12 +2814,20 @@ def _sl_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
     return keys or ["SL_ATR_MULT"]
 
 
+def _tp_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
+    keys: List[str] = []
+    for k in ("TP_ATR_MULT", "BBTS_TP_ATR_MULT", "DON_TP_ATR_MULT"):
+        if k in cfg and cfg.get(k) is not None:
+            keys.append(k)
+    return keys or ["TP_ATR_MULT"]
+
+
 def _bb_std_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
     return [k for k in ("BB_STD", "BB_STD_DEV") if k in cfg and cfg.get(k) is not None]
 
 
 def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
-    """[Playbook R30] Adapt volatility spacing/SL/cooldown across ULTRA_LOW / HIGH_EXPLOSION / MACRO_EVENT / NORMAL."""
+    """[Playbook R30] Adapt volatility spacing/SL/TP asymmetrically across all 9 bots."""
     if os.path.exists(os.path.join(cwd, ".stopped")):
         return {"applied": False, "skipped": "bot_stopped"}
 
@@ -2840,12 +2850,13 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
     vol_baselines = fs_state.setdefault("vol_baselines", {})
     sl_keys = _sl_mult_keys_for_bot(cfg)
+    tp_keys = _tp_mult_keys_for_bot(cfg)
     bb_keys = _bb_std_keys_for_bot(cfg)
 
     prev_mode = str(cfg.get("VOL_REGIME_MODE") or "NORMAL")
     if prev_mode == "NORMAL" and target_mode != "NORMAL":
         snap = {}
-        for k in set(sl_keys + bb_keys + ["COOLDOWN_HOURS", "MAX_POSITIONS"]):
+        for k in set(sl_keys + tp_keys + bb_keys + ["BE_GUARD_TRIGGER_PCT", "COOLDOWN_HOURS", "MAX_POSITIONS"]):
             if k in cfg:
                 snap[k] = cfg[k]
         vol_baselines[str(bot_id)] = snap
@@ -2864,6 +2875,23 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                         prev_values[bk] = orig_cfg.get(bk)
                         cfg[bk] = new_std
                         actions.append(f"{bk}: {cur_std:.2f}→{new_std:.2f} (저변동 촘촘 보정)")
+        else:
+            # Trend 6 bots: tighten ATR take-profit multiplier slightly for low-vol chop turnover
+            for tk in tp_keys:
+                cur_tp = _safe_float(cfg.get(tk), 4.5)
+                if cur_tp >= 4.2:
+                    new_tp = max(3.6, round(cur_tp - 0.7, 2))
+                    prev_values[tk] = orig_cfg.get(tk)
+                    cfg[tk] = new_tp
+                    actions.append(f"{tk}: {cur_tp:.2f}→{new_tp:.2f} (저변동 추세봇 TP 현실화)")
+                    break
+        cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.02)
+        be_floor = 0.014 if str(bot_id) in ("8403", "8404", "8408") else 0.018
+        if cur_be > be_floor + 0.001:
+            new_be = max(be_floor, round(cur_be - 0.002, 4))
+            prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
+            cfg["BE_GUARD_TRIGGER_PCT"] = new_be
+            actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (저변동 조기보호)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         if cur_cd > 3.5:
             new_cd = max(3.0, round(cur_cd - 1.0, 1))
@@ -2880,6 +2908,15 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                 prev_values[sk] = orig_cfg.get(sk)
                 cfg[sk] = new_sl
                 actions.append(f"{sk}: {cur_sl:.2f}→{new_sl:.2f} (고변동/이벤트 스톱헌팅 방어)")
+                break
+        # Asymmetric scaling: contract TP mult slightly to harvest before sharp high-vol reversal
+        for tk in tp_keys:
+            cur_tp = _safe_float(cfg.get(tk), 4.5)
+            if cur_tp > 3.4:
+                new_tp = max(3.2, round(cur_tp - 0.4, 2))
+                prev_values[tk] = orig_cfg.get(tk)
+                cfg[tk] = new_tp
+                actions.append(f"{tk}: {cur_tp:.2f}→{new_tp:.2f} (고변동 비대칭 TP 조기수확)")
                 break
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         if cur_cd < 6.0:
@@ -2905,25 +2942,29 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
 
     _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
     return _apply_and_restart(
-        bot_id, cwd, pb, f"M51 변동성 주기·간격 적응 ({target_mode})", actions,
+        bot_id, cwd, pb, f"M51 변동성 주기·비대칭 적응 ({target_mode})", actions,
         reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
         severity="INFO", force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
     )
 
 
 def remediate_range_breakout_reset(alert: Dict[str, Any], bots: List[Any]) -> Dict[str, Any]:
-    """[Playbook R31] Record 60d range breakout baseline reset across fleet without disrupting live positions."""
+    """[Playbook R31] Re-anchor 60d range breakout baselines and activate 48h active-position profit harvest protection."""
     pb = "R31_range_breakout_reset"
     allowed, rem = _check_and_mark_cooldown("8888", pb, cooldown_sec=14 * 86400, dry_run=True)
     if not allowed:
         return {"applied": False, "skipped": f"cooldown_{rem}s"}
 
     meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
-    now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    now_dt = dt.datetime.now()
+    now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
+    protect_hours = int(_safe_float(meta.get("harvest_protect_hours"), 48))
+    protect_until = (now_dt + dt.timedelta(hours=protect_hours)).strftime("%Y-%m-%d %H:%M:%S")
 
     fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
     fs_state["last_range_reset_ts"] = time.time()
     fs_state["last_range_reset_at"] = now_str
+    fs_state["harvest_protect_until"] = protect_until
     if _safe_float(meta.get("btc_price"), 0.0) > 0:
         fs_state["anchor_btc_price"] = round(float(meta["btc_price"]), 2)
     _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
@@ -2933,6 +2974,10 @@ def remediate_range_breakout_reset(alert: Dict[str, Any], bots: List[Any]) -> Di
     if isinstance(bl_doc, dict):
         bl_meta = bl_doc.setdefault("_meta", {})
         bl_meta["last_range_reset"] = f"{now_str} ({meta.get('direction', 'BREAKOUT')}: BTC ${meta.get('btc_price', '?')})"
+        bl_bots = bl_doc.setdefault("bots", {})
+        for b in bots:
+            if str(b) in bl_bots and isinstance(bl_bots[str(b)], dict):
+                bl_bots[str(b)]["last_range_reanchor"] = now_str
         _atomic_write_json(bl_path, bl_doc)
 
     stamped: List[str] = []
@@ -2944,18 +2989,23 @@ def remediate_range_breakout_reset(alert: Dict[str, Any], bots: List[Any]) -> Di
         cfg_path, cfg = _load_bot_config_with_backup(cwd)
         if cfg:
             cfg["LAST_BASELINE_RESET_AT"] = now_str
+            cfg["HARVEST_PROTECT_UNTIL"] = protect_until
             _save_bot_config_with_backup(cfg_path, cfg)
-            _sync_ver_md(cwd, f"M52 박스권 이탈({meta.get('direction', '')}) 베이스라인 리셋", [f"LAST_BASELINE_RESET_AT={now_str}"])
+            _sync_ver_md(
+                cwd,
+                f"M52 박스권 이탈({meta.get('direction', '')}) 리셋·48h 수익확정",
+                [f"LAST_BASELINE_RESET_AT={now_str}", f"HARVEST_PROTECT_UNTIL={protect_until}"],
+            )
             stamped.append(bid)
 
     _check_and_mark_cooldown("8888", pb, cooldown_sec=14 * 86400, dry_run=False)
-    acts = [f"BTC ${meta.get('btc_price', '?')} 박스권 이탈 기준선 리셋 완료 (봇 {','.join(stamped)})"]
-    _append_history_event("8888", pb, "M52 장기 박스권 이탈 베이스라인 리셋", acts, str(alert.get("details") or pb), severity="WARN", notify_discord=True, extra={"eval_status": "skipped_na"})
+    acts = [f"BTC ${meta.get('btc_price', '?')} 박스권 이탈 리셋 + 48h 수익확정(BE 25% 조임) 발동 ({','.join(stamped)})"]
+    _append_history_event("8888", pb, "M52 장기 박스권 이탈 수익확정·리셋", acts, str(alert.get("details") or pb), severity="WARN", notify_discord=True, extra={"eval_status": "skipped_na"})
     return {"applied": True, "actions": acts}
 
 
 def remediate_profit_harvest_lock(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
-    """[Playbook R32] Mechanically isolate realized net gains into PROFIT_RESERVE_USDT."""
+    """[Playbook R32] Isolate net profits into PROFIT_RESERVE_USDT and physically sweep Futures → Funding/Spot when enabled & flat."""
     if os.path.exists(os.path.join(cwd, ".stopped")):
         return {"applied": False, "skipped": "bot_stopped"}
 
@@ -2969,6 +3019,10 @@ def remediate_profit_harvest_lock(bot_id: str, cwd: str, alert: Dict[str, Any]) 
     new_watermark = round(_safe_float(meta.get("new_watermark"), 0.0), 2)
     cur_ym = str(meta.get("cur_ym") or dt.datetime.now().strftime("%Y-%m"))
     rec_pct = _safe_float(meta.get("principal_recovered_pct"), 0.0)
+    exch = str(meta.get("exch") or ("okx" if int(bot_id) <= 8405 else "binance")).lower()
+    min_seed_floor = _safe_float(meta.get("min_seed_floor"), 8.0 if exch == "binance" else 7.5)
+    auto_sweep = bool(meta.get("auto_sweep", False))
+    sweep_req_amt = round(_safe_float(meta.get("sweep_amt"), 0.0), 2)
 
     cfg_path, cfg = _load_bot_config_with_backup(cwd)
     if not cfg:
@@ -2976,13 +3030,55 @@ def remediate_profit_harvest_lock(bot_id: str, cwd: str, alert: Dict[str, Any]) 
 
     orig_cfg = copy.deepcopy(cfg)
     cur_reserve = round(_safe_float(cfg.get("PROFIT_RESERVE_USDT"), 0.0), 2)
-    if abs(target_reserve - cur_reserve) < 0.05:
-        return {"applied": False, "skipped": "already_at_target_reserve"}
-
-    prev_values = {"PROFIT_RESERVE_USDT": orig_cfg.get("PROFIT_RESERVE_USDT", 0.0)}
-    cfg["PROFIT_RESERVE_USDT"] = target_reserve
+    cur_withdrawn = round(_safe_float(cfg.get("WITHDRAWN_TOTAL_USDT"), 0.0), 2)
+    prev_values: Dict[str, Any] = {}
+    actions: List[str] = []
 
     fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    swept_amt = 0.0
+    sweep_dest = ""
+    if auto_sweep and sweep_req_amt >= (1.00 if exch == "binance" else 0.50) and not meta.get("reconcile"):
+        try:
+            from core.wallet_sweeper import attempt_internal_wallet_sweep
+            sw = attempt_internal_wallet_sweep(bot_id, exch, sweep_req_amt, min_seed_floor)
+            if sw.get("swept"):
+                swept_amt = round(_safe_float(sw.get("amount"), 0.0), 2)
+                sweep_dest = str(sw.get("dest") or "funding_or_spot")
+                fs_state.setdefault("sweep_perm_status", {})[str(bot_id)] = "active_ok"
+            elif sw.get("perm_denied"):
+                perm_map = fs_state.setdefault("sweep_perm_status", {})
+                was_perm = perm_map.get(str(bot_id))
+                perm_map[str(bot_id)] = "permission_needed"
+                if was_perm != "permission_needed":
+                    actions.append(f"내부자동이체 권한 미허용({sw.get('error', 'perm')}) → 장부금고 안전대체")
+        except Exception as exc:
+            actions.append(f"내부자동이체 예외({str(exc)[:60]}) → 장부금고 안전대체")
+
+    if swept_amt > 0:
+        new_withdrawn = round(cur_withdrawn + swept_amt, 2)
+        new_reserve = max(0.0, round(target_reserve - swept_amt, 2))
+        prev_values["WITHDRAWN_TOTAL_USDT"] = cur_withdrawn
+        prev_values["PROFIT_RESERVE_USDT"] = cur_reserve
+        cfg["WITHDRAWN_TOTAL_USDT"] = new_withdrawn
+        cfg["PROFIT_RESERVE_USDT"] = new_reserve
+        fs_state.setdefault("withdrawn_by_bot", {})[str(bot_id)] = new_withdrawn
+        stats_p = os.path.join(cwd, "data", "stats.json")
+        st_doc = _load_json(stats_p, {}) or {}
+        if isinstance(st_doc, dict):
+            st_doc["withdrawn_total_usdt"] = new_withdrawn
+            _atomic_write_json(stats_p, st_doc)
+        actions.append(
+            f"실물 내부자동이체 완료: 선물→{sweep_dest} ${swept_amt:.2f} (누적회수 ${cur_withdrawn:.2f}→${new_withdrawn:.2f}, 원금회수 {rec_pct:.1f}%)"
+        )
+    elif abs(target_reserve - cur_reserve) >= 0.05:
+        prev_values["PROFIT_RESERVE_USDT"] = orig_cfg.get("PROFIT_RESERVE_USDT", 0.0)
+        cfg["PROFIT_RESERVE_USDT"] = target_reserve
+        note = "재정렬" if meta.get("reconcile") else f"원금회수 {rec_pct:.1f}%"
+        actions.append(f"PROFIT_RESERVE_USDT: ${cur_reserve:.2f}→${target_reserve:.2f} ({note}, 복리 제외 금고잠금)")
+    elif not actions:
+        _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+        return {"applied": False, "skipped": "already_at_target_reserve"}
+
     hstate = fs_state.setdefault("harvest_state", {})
     hstate[str(bot_id)] = {
         "watermark": new_watermark,
@@ -2991,17 +3087,20 @@ def remediate_profit_harvest_lock(bot_id: str, cwd: str, alert: Dict[str, Any]) 
     }
     _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
 
-    note = "재정렬" if meta.get("reconcile") else f"원금회수 {rec_pct:.1f}%"
-    actions = [f"PROFIT_RESERVE_USDT: ${cur_reserve:.2f}→${target_reserve:.2f} ({note}, 복리 재투자 제외 잠금)"]
+    if not prev_values:
+        _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=False)
+        _append_history_event(bot_id, pb, "M53 실물이체 권한안내(장부금고 유지)", actions, str(alert.get("details") or pb), severity="INFO", notify_discord=True, extra={"eval_status": "skipped_na"})
+        return {"applied": True, "actions": actions}
+
     return _apply_and_restart(
-        bot_id, cwd, pb, "M53 기계적 수익금 격리(수익 금고 잠금)", actions,
+        bot_id, cwd, pb, "M53 수익금 기계적 격리·내부이체", actions,
         reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
         severity="INFO", force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
     )
 
 
 def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
-    """[Playbook R33] Apply 4-season funding exit, bull/bear counter-trend blocking & winter cash defense."""
+    """[Playbook R33] Apply 4-season funding exit, entry gate, directional & winter Time-in-Cash selectivity."""
     if os.path.exists(os.path.join(cwd, ".stopped")):
         return {"applied": False, "skipped": "bot_stopped"}
 
@@ -3023,7 +3122,12 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
     if cfg.get("USE_FUNDING_EXIT") is not True:
         prev_values["USE_FUNDING_EXIT"] = orig_cfg.get("USE_FUNDING_EXIT")
         cfg["USE_FUNDING_EXIT"] = True
-        actions.append("USE_FUNDING_EXIT: False→True (과다 펀딩비 청산 가드 활성화)")
+        actions.append("USE_FUNDING_EXIT: False→True (2단계 펀딩비 청산 활성화)")
+
+    if cfg.get("USE_FUNDING_ENTRY_GATE") is not True:
+        prev_values["USE_FUNDING_ENTRY_GATE"] = orig_cfg.get("USE_FUNDING_ENTRY_GATE")
+        cfg["USE_FUNDING_ENTRY_GATE"] = True
+        actions.append("USE_FUNDING_ENTRY_GATE: False→True (진입전 펀딩비 게이트 활성화)")
 
     desired_blk_long = bool(meta.get("desired_blk_long", cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)))
     desired_blk_short = bool(meta.get("desired_blk_short", cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)))
@@ -3062,19 +3166,47 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
             prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
             cfg["EQUITY_SCALE_FACTOR"] = 0.80
             actions.append(f"EQUITY_SCALE_FACTOR: {cur_eq_scale:.2f}→0.80 (겨울 현금 유보 20% 확대)")
+
+        # Selectivity tightening (increases Time-in-Cash safely even on MAX_POSITIONS=1 small accounts)
+        if "PB_ADX_MIN" in cfg and "PB_ADX_MIN" not in snap_w:
+            v = _safe_float(cfg.get("PB_ADX_MIN"), 20.0)
+            if v < 23.0:
+                snap_w["PB_ADX_MIN"] = v
+                prev_values["PB_ADX_MIN"] = v
+                cfg["PB_ADX_MIN"] = 23.0
+                actions.append(f"PB_ADX_MIN: {v:g}→23 (겨울 B급 진입 억제)")
+        if "ROC_ADX_MIN" in cfg and "ROC_ADX_MIN" not in snap_w:
+            v = _safe_float(cfg.get("ROC_ADX_MIN"), 22.0)
+            if v < 25.0:
+                snap_w["ROC_ADX_MIN"] = v
+                prev_values["ROC_ADX_MIN"] = v
+                cfg["ROC_ADX_MIN"] = 25.0
+                actions.append(f"ROC_ADX_MIN: {v:g}→25 (겨울 B급 돌파 억제)")
+        if "DON_VOL_MULT" in cfg and "DON_VOL_MULT" not in snap_w:
+            v = _safe_float(cfg.get("DON_VOL_MULT"), 1.2)
+            if v < 1.40:
+                snap_w["DON_VOL_MULT"] = v
+                prev_values["DON_VOL_MULT"] = v
+                cfg["DON_VOL_MULT"] = 1.40
+                actions.append(f"DON_VOL_MULT: {v:.2f}→1.40 (겨울 가짜돌파 차단)")
+        if "MR_MAX_ADX" in cfg and "MR_MAX_ADX" not in snap_w:
+            v = _safe_float(cfg.get("MR_MAX_ADX"), 30.0)
+            if v > 26.0:
+                snap_w["MR_MAX_ADX"] = v
+                prev_values["MR_MAX_ADX"] = v
+                cfg["MR_MAX_ADX"] = 26.0
+                actions.append(f"MR_MAX_ADX: {v:g}→26 (겨울 칼날받기 차단)")
+
         if snap_w:
             winter_baselines[str(bot_id)] = snap_w
     else:
         saved_w = winter_baselines.pop(str(bot_id), None)
         if isinstance(saved_w, dict):
-            if saved_w.get("MAX_POSITIONS") and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) < int(saved_w["MAX_POSITIONS"]):
-                prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-                cfg["MAX_POSITIONS"] = int(saved_w["MAX_POSITIONS"])
-                actions.append(f"MAX_POSITIONS: 복원 →{int(saved_w['MAX_POSITIONS'])} (겨울방어 해제)")
-            if saved_w.get("EQUITY_SCALE_FACTOR") and _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0) < 0.99:
-                prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
-                cfg["EQUITY_SCALE_FACTOR"] = float(saved_w["EQUITY_SCALE_FACTOR"])
-                actions.append(f"EQUITY_SCALE_FACTOR: 복원 →{float(saved_w['EQUITY_SCALE_FACTOR']):.2f}")
+            for wk, wv in saved_w.items():
+                if wv is not None and cfg.get(wk) != wv:
+                    prev_values[wk] = orig_cfg.get(wk)
+                    cfg[wk] = wv
+                    actions.append(f"{wk}: 복원 →{wv} (겨울방어 해제)")
 
     _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
 
@@ -3082,11 +3214,90 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
         return {"applied": False, "skipped": "already_synced_with_season"}
 
     return _apply_and_restart(
-        bot_id, cwd, pb, f"M54 4계절 펀딩·방향 모드 전환 ({season_code})", actions,
+        bot_id, cwd, pb, f"M54 4계절 펀딩·방향·현금방어 ({season_code})", actions,
         reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
         severity="WARN" if season_code == "WINTER_BEAR" else "INFO",
         force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
     )
+
+
+def remediate_monthly_meta_rebalance(alert: Dict[str, Any], bots: List[Any]) -> Dict[str, Any]:
+    """[Playbook R34] Dispatch monthly KPI Discord summary and weekly winner/loser budget rebalancing."""
+    key = str(alert.get("key") or "")
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+
+    if key == "season_monthly_scorecard":
+        cur_ym = str(meta.get("cur_ym") or dt.datetime.now().strftime("%Y-%m"))
+        fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+        if fs_state.get("monthly_report_ym") == cur_ym:
+            return {"applied": False, "skipped": "monthly_report_already_sent"}
+        fs_state["monthly_report_ym"] = cur_ym
+        _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+        sc = meta.get("scorecard") or {}
+        top_lines = []
+        for bid in sorted(sc.keys()):
+            r = sc[bid]
+            top_lines.append(f"{bid}: {r.get('ret_30d_pct', 0):+.1f}% (PF {r.get('pf_30d', 0):.2f}, {r.get('tier', 'NEUTRAL')})")
+        acts = [
+            f"30일 플릿 수익률 {meta.get('fleet_ret_30d', 0):+.2f}% (${meta.get('tot_30d_net', 0):+.2f})",
+            " | ".join(top_lines[:5]),
+            " | ".join(top_lines[5:]) if len(top_lines) > 5 else "",
+        ]
+        acts = [x for x in acts if x]
+        _append_history_event("8888", "R34_monthly_scorecard", f"M55 월간 적정수익 결산 ({cur_ym})", acts, str(alert.get("details") or key), severity="INFO", notify_discord=True, extra={"eval_status": "skipped_na"})
+        return {"applied": True, "actions": acts[:1]}
+
+    bid = str(alert.get("bot_id") or "")
+    cwd = os.path.join(BASE_PROJECT, bid)
+    if os.path.exists(os.path.join(cwd, ".stopped")) or not bid.isdigit():
+        return {"applied": False, "skipped": "bot_stopped_or_invalid"}
+
+    pb = "R34_monthly_meta_rebalance"
+    allowed, rem = _check_and_mark_cooldown(bid, pb, cooldown_sec=7 * 86400, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    cfg_path, cfg = _load_bot_config_with_backup(cwd)
+    if not cfg:
+        return {"applied": False, "skipped": "missing_config"}
+    orig_cfg = copy.deepcopy(cfg)
+    prev_values: Dict[str, Any] = {}
+    actions: List[str] = []
+
+    act_type = str(meta.get("action") or "")
+    if act_type == "boost" and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
+        cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
+        tgt_cmp = _safe_float(meta.get("target_cmp"), cur_cmp)
+        if tgt_cmp > cur_cmp + 0.4:
+            prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
+            cfg["AUTO_COMPOUND_PCT"] = tgt_cmp
+            actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{tgt_cmp:.1f}% (M55 월간 승자 증액)")
+    elif act_type == "compress":
+        cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
+        tgt_cmp = _safe_float(meta.get("target_cmp"), cur_cmp)
+        if cfg.get("USE_AUTO_COMPOUND") and tgt_cmp < cur_cmp - 0.4:
+            prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
+            cfg["AUTO_COMPOUND_PCT"] = tgt_cmp
+            actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{tgt_cmp:.1f}% (M55 월간 부진 압축)")
+        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+        tgt_cd = _safe_float(meta.get("target_cd"), cur_cd)
+        if tgt_cd > cur_cd + 0.4:
+            prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+            cfg["COOLDOWN_HOURS"] = tgt_cd
+            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{tgt_cd:.1f}h (M55 월간 적자 쿨다운)")
+
+    if not actions:
+        return {"applied": False, "skipped": "no_rebalance_change"}
+
+    base_metrics = _compute_window_metrics(cwd, since_ts=time.time() - 7 * 86400)
+    return _apply_and_restart(
+        bid, cwd, pb, "M55 월간 성과기반 자본·쿨다운 재분배", actions,
+        reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+        severity="WARN" if act_type == "compress" else "INFO",
+        force_restart_with_pos=False, prev_values=prev_values,
+        baseline_metrics=base_metrics, eval_status="pending",
+    )
+
 
 
 

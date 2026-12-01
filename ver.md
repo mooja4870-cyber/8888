@@ -1,5 +1,40 @@
 # Version History
 
+## v1.21.0
+
+Date: 2026-12-02
+
+### 변경 내용
+
+* **Aegis V11.5 — 4계절 유지·관리 7대 사각지대 완결 보완 (`M51~M55` / `R30~R34` + 선물→현물/펀딩 지갑 실물 내부자동이체 `ON`)**:
+  * **`core/wallet_sweeper.py` (신규) + `M53 / R32`**:
+    - `AUTO_WALLET_SWEEP=True` 정식 가동: 무포지션 및 최소시드 안전하한(`$7.5~$8.0`) 유지 조건 하에 `OKX(trading→funding)` / `Binance(future→spot/funding)` CCXT 실물 내부이체 실행(권한 미허용 거래소는 에러 없이 `PROFIT_RESERVE_USDT` 장부금고로 안전 대체 + 1회 안내)
+    - **`WITHDRAWN_TOTAL_USDT` 영구 원장 및 Peak-MDD·자본잠식 면제**: `watchdog_profitability.py` `_eval_bot()`, `8888/app.py`, 전 9개 봇 `bot.py` (`WATCHDOG 4` 1시간 자본잠식) 및 `core/trader.py` (`MAX_DRAWDOWN_PCT` 킬스위치) 4곳 모두 `실잔고 + WITHDRAWN_TOTAL_USDT` 기준으로 계산해 수익금 인출/이체 후 오작동 정지 원천 차단
+  * **전 9개 봇 진입 전 펀딩비 게이트 & 2단계 펀딩비 탈출**:
+    - `core/trader.py` (`USE_FUNDING_ENTRY_GATE=True`): 정산 T-20m 이내 역방향 펀딩 `≥0.04%` 또는 상시 `≥0.08%` 극단 역펀딩 신규 진입 차단
+    - `core/trailing_stop_manager.py`: 기존 수익권(`+0.35%↑`) `0.05%` 익절 탈출 유지 + 소폭 손실권(`-0.80%` 이내)이라도 극단 펀딩(`≥0.12%`) 시 선제 탈출(2단계) 탑재
+  * **`M51 / R30` 전 9개 봇 비대칭 ATR 간격·TP/SL 적응 + 옵션만기·스프레드 쇼크**:
+    - 추세 6봇(`8401/8402/8405/8407/8409/8410`) `ULTRA_LOW` TP 현실화(`4.5→3.8`) 및 고변동 `HIGH_EXPLOSION` 비대칭 TP 수축(`-0.4x`) + 월간/분기 마지막 금요일 옵션만기(08:00Z)·PCE·FOMC 의사록·실시간 `≥25bps` 스프레드 쇼크 가드 추가
+  * **`M52 / R31` 박스권 이탈 48h 실수익 확정 보호 (`HARVEST_PROTECT_UNTIL`)**: 돌파 감지 시 48시간 동안 전 9개 봇 BE 가드 25% 조임 + `strategy_baselines.json` 재앵커링
+  * **`M54 / R33` `WINTER_BEAR` 전 봇 현금유보 선별 강화**: `PB_ADX_MIN↑`·`ROC_ADX_MIN↑`·`DON_VOL_MULT↑`·`MR_MAX_ADX↓`로 B급 진입 억제 및 봄/가을 자동 복원
+  * **`M55 / R34` 월간 적정수익 결산 & 메타 자본 배분**: 30일 PF/수익률 기반 월간 리포트 발송 및 승자 봇(`8404 +11.1% PF 1.27` → 복리 `28%→30%`) / 적자 봇 비중 자율 재분배
+
+### 수정 파일
+
+* core/wallet_sweeper.py (신규)
+* core/profitability_phase4_auditor.py
+* core/alpha_profitability_suite.py
+* core/auto_remediator.py
+* watchdog_profitability.py
+* app.py
+* dashboard.html
+* ver.md
+* (연동 봇 9개 `v11.6.x~v13.2.2`): `core/config.py`, `config.json`, `bot.py`, `core/trader.py`, `core/trailing_stop_manager.py`, `app.py`, `ver.md`
+
+### 비고
+
+* `M51~M55` 실측 가동(`오류 0건`), `8404` 월간 승자 증액(`R34`), 전 봇 겨울 선별 방어(`R33`), 실물 내부이체(`AUTO_WALLET_SWEEP=True`)·`WITHDRAWN_TOTAL_USDT` 4중 Peak-MDD 면제 완결 및 `verify_all.py` 100% PASS 확인
+
 ## v1.20.0
 
 Date: 2026-12-01
