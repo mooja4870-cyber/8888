@@ -1,5 +1,23 @@
 # Version History
 
+## v1.21.1
+
+Date: 2026-12-02
+
+### 변경 내용
+
+* **9개 봇 + `8888` Aegis V11.5 수익성 보장 워치독 시스템 총람 문서화**:
+  * `AEGIS_V11_5_WATCHDOG_OVERVIEW.md` 신규 생성 (3단 관제 구도, 9개 봇 편대, `M1~M55`/`R1~R34` 작동 원리, 4대 특징, 장단점, 보스·워치독 협업 구조 정리)
+
+### 수정 파일
+
+* AEGIS_V11_5_WATCHDOG_OVERVIEW.md (신규)
+* ver.md
+
+### 비고
+
+* 문서 생성 후 `verify_all.py` 100% PASS 검증 및 원격 푸시 완료
+
 ## v1.21.0
 
 Date: 2026-12-02
