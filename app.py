@@ -816,6 +816,12 @@ def read_bot_config(folder):
             "use_dynamic_regime": bool(cfg.get("USE_DYNAMIC_REGIME", False)),
             "use_btc_trend_filter": bool(cfg.get("USE_BTC_TREND_FILTER", False)),
             "allow_adx_counter": cfg.get("ALLOW_ADX_COUNTER"),
+            "profit_reserve_usdt": float(cfg.get("PROFIT_RESERVE_USDT", 0.0) or 0.0),
+            "vol_regime_mode": str(cfg.get("VOL_REGIME_MODE", "NORMAL") or "NORMAL"),
+            "use_funding_exit": bool(cfg.get("USE_FUNDING_EXIT", False)),
+            "block_bear_long": bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)),
+            "block_bull_short": bool(cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)),
+            "last_baseline_reset_at": str(cfg.get("LAST_BASELINE_RESET_AT", "") or ""),
         }
     except (OSError, json.JSONDecodeError, ValueError):
         return {k: "—" for k in ["leverage", "margin_usdt", "max_positions", "stop_loss_pct",
@@ -1699,6 +1705,7 @@ def collect_bots(bot_tuples):
     _lifecycle_doc = safe_load_json(os.path.join(_dir_8888, "data", "lifecycle_status.json"), {}) or {}
     _lifecycle = _lifecycle_doc.get("bots") or {}
     _proactive_doc = safe_load_json(os.path.join(_dir_8888, "data", "proactive_alerts.json"), {}) or {}
+    _four_season_doc = safe_load_json(os.path.join(_dir_8888, "data", "four_season_state.json"), {}) or {}
     _peaks_map = load_peak_assets() or {}
 
     for b in bots:
@@ -1819,6 +1826,7 @@ def collect_bots(bot_tuples):
         "bots": bots,
         "stale_min": STALE_MIN,
         "watchdog": watchdog_logs,
+        "four_season": _four_season_doc,
         "proactive_alerts": {
             "active": _active_alerts,
             "updated": _proactive_doc.get("updated"),
@@ -2038,7 +2046,7 @@ class Handler(BaseHTTPRequestHandler):
                 with open(rep_path, "r", encoding="utf-8") as rf:
                     rep_obj = json.load(rf)
             except Exception:
-                rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44"], "status": "not_generated_yet"}
+                rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54"], "status": "not_generated_yet"}
             body = json.dumps(rep_obj, ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
 

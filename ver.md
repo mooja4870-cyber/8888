@@ -1,5 +1,38 @@
 # Version History
 
+## v1.20.0
+
+Date: 2026-12-01
+
+### 변경 내용
+
+* **Aegis V11 — 4계절 장기생존 유지·관리 시스템(`M51~M54` / `R30~R33`) 구축 및 전 9개 봇 일체형 동기화 (보스 지시 4대 핵심 영역 완전자율 반영)**:
+  * **`core/profitability_phase4_auditor.py` (`M51~M54`)** 신규 구축 및 `alpha_profitability_suite.py` / `watchdog_profitability.py` 편입:
+    - **M51 (`R30`)**: BTC 4h ATR 백분위(60일) + Yang-Zhang Vol-of-Vol + Hurst Exponent·ER + FOMC/CPI/NFP 거시 이벤트 가드 연동 변동성 주기·간격 적응(`ULTRA_LOW` 촘촘 보정 / `HIGH_EXPLOSION·MACRO_EVENT` SL 여유·동시보유 축소 / `NORMAL` 히스테리시스 자동 복원)
+    - **M52 (`R31`)**: BTC 60일 박스권 2연속 일봉 돌파/레벨업 감지 시 기수익 확정(Harvesting)·`LAST_BASELINE_RESET_AT` 및 `strategy_baselines.json` 리셋 자동 실행(14일 쿨다운)
+    - **M53 (`R32`)**: 기계적 수익 격리 금고(`PROFIT_RESERVE_USDT`) 도입 — 월 1회 또는 순수익 `+15%` 달성 시 미격리 수익의 `40%`(`PROFIT_HARVEST_RATIO`, `30~50%`)를 복리·사이징 모수에서 영구 잠금(`$7.5~$8.0` 소액 최소주문 안전하한 클램프 준수)
+    - **M54 (`R33`)**: BTC 일봉 `EMA200+ADX14` 및 실시간 평균 펀딩비 기반 **4계절 시장 날씨(`SPRING_RECOVERY` / `SUMMER_BULL` / `AUTUMN_CHOP` / `WINTER_BEAR`)** 자동 스위칭 (`USE_FUNDING_EXIT=True` 상시 활성화, `SUMMER_BULL` 역추세 숏 차단 `BLOCK_COUNTER_TREND_SHORT_IN_BULL`, `WINTER_BEAR` 롱 차단·`MAX_POSITIONS=1` 현금 방어 비중 확대 및 봄/가을 복원)
+  * **전 9개 봇(`8401~8405`, `8407~8410`) 코어·설정·UI 일체형 동기화**:
+    - `core/trader.py`: `PROFIT_RESERVE_USDT` 격리 금고 복리·M4 사이징 모수 차감 훅 탑재
+    - `core/regime_router.py`: `BLOCK_COUNTER_TREND_SHORT_IN_BULL` 대칭 차단 및 `update_trend()` 갱신 연동
+    - `core/config.py`, `config.json`, `app.py`, `ver.md`: 신규 키 선언 및 사이드바 `[4계절유지]` 실시간 읽기 전용 표시 반영
+  * **`8888/app.py`, `dashboard.html`**: `/api/status` 내 `four_season` 상태 노출, 상단 시장 날씨 배너 및 비교표 `4계절 유지관리 · 수익금고`·`자율 조치 권한(100% 무승인 완전자율)` 행 반영
+
+### 수정 파일
+
+* core/profitability_phase4_auditor.py (신규)
+* core/alpha_profitability_suite.py
+* core/auto_remediator.py
+* watchdog_profitability.py
+* app.py
+* dashboard.html
+* ver.md
+* (연동 봇 9개) `8401 (v11.5.1)`, `8402 (v11.5.1)`, `8403 (v11.6.2)`, `8404 (v11.6.1)`, `8405 (v12.1.2)`, `8407 (v13.2.1)`, `8408 (v12.4.2)`, `8409 (v12.5.1)`, `8410 (v11.7.1)`
+
+### 비고
+
+* `M51~M54` 실측 가동(`오류 0건`), `8404 R32` 수익금고 `$0.45` 자동 격리 예약 및 `8409/8410 R33` 겨울 현금방어(`MAX_POSITIONS 2→1`) 작동 확인, 3중 검증 + `verify_all.py` 100% PASS 검증 완료
+
 ## v1.19.0
 
 Date: 2026-11-30

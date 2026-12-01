@@ -29,6 +29,7 @@ from core.profitability_phase3_auditor import (
     audit_oi_basis_crowding,
     audit_shadow_signals_and_post_exit_drift,
 )
+from core.profitability_phase4_auditor import run_four_season_maintenance_audit
 from watchdog_common import BASE_8888
 
 ALPHA_REPORT_FILE = os.path.join(BASE_8888, "data", "alpha_profitability_report.json")
@@ -67,6 +68,7 @@ def run_alpha_profitability_suite(
     m41 = _safe_call("M41", audit_oi_basis_crowding, bot_strs)
     m42 = _safe_call("M42", audit_live_correlation_and_hrp_budget, bot_strs)
     m44 = _safe_call("M44", audit_shadow_signals_and_post_exit_drift, bot_strs)
+    p4 = _safe_call("M51_M54", run_four_season_maintenance_audit, bot_strs, m43_report=m43)
 
     per_bot_summary: Dict[str, Dict[str, Any]] = {}
     hrp_weights = m42.get("hrp_weights") or {}
@@ -92,7 +94,7 @@ def run_alpha_profitability_suite(
     report = {
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "elapsed_sec": elapsed,
-        "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44"],
+        "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54"],
         "errors": errors,
         "m36_mae_mfe": m36,
         "m37_slippage_spread": m37,
@@ -103,6 +105,7 @@ def run_alpha_profitability_suite(
         "m42_corr_hrp": m42,
         "m43_dir_skew": m43,
         "m44_shadow_drift": m44,
+        "m51_m54_four_season": p4.get("state") or {},
         "per_bot_summary": per_bot_summary,
         "alerts": alerts,
     }

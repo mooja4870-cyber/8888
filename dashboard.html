@@ -772,15 +772,18 @@ function render(d,anim){
        if (n === '8408') return { key: '8408', val: '<span style="color:#fb923c">BNC 표본 ' + minD + '~' + tgtD + '일 수집</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">$5 최소주문 · 스위칭 vs 고정 판정' + prog + '</span>' };
        return tgtD + '일 관측';
      })}
-     ${_cRow("설정변경 승인횟수", "var(--card2)", b => {
-       const n = (b.name || '').trim();
-       if (['8401', '8402', '8403', '8405'].includes(n)) {
-         return { key: '5회', val: '<span style="color:#ff5a5a;font-size:12.5px">5회</span> <span style="font-size:10px;color:#8b93a5;font-weight:400">(5단계)</span>' };
-       } else if (['8404', '8408', '8410'].includes(n)) {
-         return { key: '2회', val: '<span style="color:#f59e0b;font-size:12.5px">2회</span> <span style="font-size:10px;color:#8b93a5;font-weight:400">(2단계)</span>' };
-       } else {
-         return { key: '1회', val: '<span style="color:#2dbd85;font-size:12.5px">1회</span> <span style="font-size:10px;color:#8b93a5;font-weight:400">(기본)</span>' };
-       }
+     ${_cRow("4계절 유지관리 · 수익금고", "var(--card2)", b => {
+       const c = b.config || {};
+       const res = Number(c.profit_reserve_usdt || 0);
+       const vmod = c.vol_regime_mode || 'NORMAL';
+       const fe = c.use_funding_exit ? 'ON' : 'OFF';
+       const gd = (c.block_bear_long ? 'L차단 ' : '') + (c.block_bull_short ? 'S차단' : '');
+       const gdTxt = gd.trim() || '양방향';
+       const vCol = vmod === 'NORMAL' ? '#2dbd85' : (vmod === 'ULTRA_LOW' ? '#38bdf8' : '#f59e0b');
+       return { key: res + '_' + vmod + '_' + fe + '_' + gdTxt, val: '<span style="color:#fbbf24">금고 $' + res.toFixed(2) + '</span> · <span style="color:' + vCol + '">' + vmod + '</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">펀딩청산 ' + fe + ' · ' + gdTxt + '</span>' };
+     })}
+     ${_cRow("자율 조치 권한", "var(--card2)", b => {
+       return { key: 'auto100', val: '<span style="color:#2dbd85;font-size:12.5px">100% 무승인 완전자율</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">Aegis V11 (4계절 · 사후보고)</span>' };
      })}
      <tr style="border-top:1px solid var(--border);background:var(--card2)">
        <td style="padding:8px;font-weight:600;text-align:center;white-space:nowrap;">구분</td>
@@ -949,7 +952,14 @@ function render(d,anim){
     else regimeDesc = '⚖️ 횡보장 (박스권)';
   }
   const rb = document.getElementById('regimeBanner');
-  if (rb) rb.innerHTML = '💡 현재 시장 국면(Regime) 추정: ' + regimeDesc + ' <span style="font-weight:400;color:var(--muted);font-size:11px">(24h BTC 변동폭 기준)</span>';
+  const fs = d.four_season || {};
+  const fsBadge = fs.season_label
+    ? (' &nbsp;|&nbsp; 🌐 <b>4계절 유지관리:</b> ' + fs.season_label +
+       ' · 변동성 <b>' + (fs.vol_regime || 'NORMAL') + '</b> (ATR ' + (fs.atr_pct_rank != null ? fs.atr_pct_rank + '%' : '—') + ', H=' + (fs.hurst != null ? fs.hurst : '—') + ')' +
+       ' · 금고총액 <b style="color:#fbbf24">$' + Number(fs.total_reserved_usdt || 0).toFixed(2) + '</b>' +
+       ' · 평균펀딩 <b>' + (fs.avg_funding_pct != null ? (Number(fs.avg_funding_pct) >= 0 ? '+' : '') + Number(fs.avg_funding_pct).toFixed(4) + '%' : '—') + '</b>')
+    : '';
+  if (rb) rb.innerHTML = '💡 현재 시장 국면(Regime) 추정: ' + regimeDesc + ' <span style="font-weight:400;color:var(--muted);font-size:11px">(24h BTC)</span>' + fsBadge;
 
   document.getElementById('comparisonTable').innerHTML=compTable;
 

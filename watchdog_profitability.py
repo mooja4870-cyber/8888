@@ -594,12 +594,12 @@ def _eval_bot(bot_id, bot_baseline, live_ex_bots, latest_snap_bots, peak_assets_
 
 
 def _sync_prof_alerts(alerts):
-    """Sync M36~M44 `prof_*` alerts cleanly without touching other alert namespaces."""
+    """Sync M36~M54 `prof_*` & `season_*` alerts cleanly without touching other alert namespaces."""
     detected = set()
     for a in (alerts or []):
         bid = str(a.get("bot_id") or "8888")
         akey = str(a.get("key") or "")
-        if not akey.startswith("prof_"):
+        if not (akey.startswith("prof_") or akey.startswith("season_")):
             continue
         detected.add((bid, akey))
         sev = str(a.get("severity") or "WARN").upper()
@@ -619,7 +619,7 @@ def _sync_prof_alerts(alerts):
         for _, entry in list(active.items()):
             bid = str((entry or {}).get("bot_id") or "")
             akey = str((entry or {}).get("alert_key") or "")
-            if akey.startswith("prof_") and (bid, akey) not in detected:
+            if (akey.startswith("prof_") or akey.startswith("season_")) and (bid, akey) not in detected:
                 clear_proactive_alert(bid, akey)
     except Exception:
         pass
@@ -669,17 +669,23 @@ def run_once(run_alpha_suite: bool = True):
             )
             _sync_prof_alerts(prof_alerts)
             m42 = suite_rep.get("m42_corr_hrp") or {}
+            fs = suite_rep.get("m51_m54_four_season") or {}
             alpha_suite_summary = {
                 "updated": suite_rep.get("updated"),
                 "elapsed_sec": suite_rep.get("elapsed_sec"),
                 "alerts_count": len(prof_alerts),
                 "avg_corr": m42.get("avg_corr"),
                 "hrp_weights": m42.get("hrp_weights"),
+                "season_label": fs.get("season_label"),
+                "vol_regime": fs.get("vol_regime"),
+                "total_reserved_usdt": fs.get("total_reserved_usdt"),
                 "errors": suite_rep.get("errors") or {},
             }
             _log(
-                f"🧠 [Aegis V10 알파수익감사 M36~M44] {suite_rep.get('elapsed_sec', 0):.2f}s | "
+                f"🧠 [Aegis V11 수익·4계절감사 M36~M54] {suite_rep.get('elapsed_sec', 0):.2f}s | "
                 f"경보 {len(prof_alerts)}건 | 플릿평균상관 ρ={m42.get('avg_corr', 0):.3f} | "
+                f"날씨={fs.get('season_code', '?')}/{fs.get('vol_regime', '?')} | "
+                f"수익금고=${fs.get('total_reserved_usdt', 0.0):.2f} | "
                 f"오류 {len(suite_rep.get('errors') or {})}건"
             )
         except Exception as exc:

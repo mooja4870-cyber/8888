@@ -2516,6 +2516,14 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_corr_spike_and_hrp_budget(a, bots, rep.get("m42_corr_hrp") or {})
         elif key in ("prof_oi_basis_crowding", "prof_shadow_opp_cost") and bid in allowed_bots:
             res = remediate_oi_crowding_or_shadow_filter(bid, cwd, a)
+        elif key == "season_vol_spacing" and bid in allowed_bots:
+            res = remediate_vol_spacing_adapt(bid, cwd, a)
+        elif key == "season_range_breakout_reset":
+            res = remediate_range_breakout_reset(a, bots)
+        elif key == "season_profit_harvest" and bid in allowed_bots:
+            res = remediate_profit_harvest_lock(bid, cwd, a)
+        elif key == "season_four_season_mode" and bid in allowed_bots:
+            res = remediate_four_season_mode(bid, cwd, a)
 
         if res is not None:
             if res.get("applied"):
@@ -2790,6 +2798,296 @@ def dispatch_historical_incident_remediations(
         kept.append(a)
 
     return kept
+
+
+# ── [Aegis V11 Playbooks R30 ~ R33: Four-Season Long-Term Survival & Vault] ───────
+_FOUR_SEASON_STATE_FILE = os.path.join(BASE_8888, "data", "four_season_state.json")
+
+
+def _sl_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
+    keys: List[str] = []
+    for k in ("SL_ATR_MULT", "BBTS_SL_ATR_MULT", "DON_SL_ATR_MULT"):
+        if k in cfg and cfg.get(k) is not None:
+            keys.append(k)
+    return keys or ["SL_ATR_MULT"]
+
+
+def _bb_std_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
+    return [k for k in ("BB_STD", "BB_STD_DEV") if k in cfg and cfg.get(k) is not None]
+
+
+def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
+    """[Playbook R30] Adapt volatility spacing/SL/cooldown across ULTRA_LOW / HIGH_EXPLOSION / MACRO_EVENT / NORMAL."""
+    if os.path.exists(os.path.join(cwd, ".stopped")):
+        return {"applied": False, "skipped": "bot_stopped"}
+
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    target_mode = str(meta.get("vol_regime") or "NORMAL")
+    pb = "R30_vol_spacing_adapt"
+    cd_sec = 1800 if (target_mode == "MACRO_EVENT" or "MACRO_EVENT" in str(alert.get("title") or "")) else 21600
+    allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=cd_sec, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    cfg_path, cfg = _load_bot_config_with_backup(cwd)
+    if not cfg:
+        return {"applied": False, "skipped": "missing_config"}
+
+    orig_cfg = copy.deepcopy(cfg)
+    prev_values: Dict[str, Any] = {}
+    actions: List[str] = []
+
+    fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    vol_baselines = fs_state.setdefault("vol_baselines", {})
+    sl_keys = _sl_mult_keys_for_bot(cfg)
+    bb_keys = _bb_std_keys_for_bot(cfg)
+
+    prev_mode = str(cfg.get("VOL_REGIME_MODE") or "NORMAL")
+    if prev_mode == "NORMAL" and target_mode != "NORMAL":
+        snap = {}
+        for k in set(sl_keys + bb_keys + ["COOLDOWN_HOURS", "MAX_POSITIONS"]):
+            if k in cfg:
+                snap[k] = cfg[k]
+        vol_baselines[str(bot_id)] = snap
+
+    prev_values["VOL_REGIME_MODE"] = orig_cfg.get("VOL_REGIME_MODE", "NORMAL")
+    cfg["VOL_REGIME_MODE"] = target_mode
+    actions.append(f"VOL_REGIME_MODE: {prev_mode}→{target_mode}")
+
+    if target_mode == "ULTRA_LOW":
+        if str(bot_id) in ("8403", "8404", "8408") and bb_keys:
+            for bk in bb_keys:
+                cur_std = _safe_float(cfg.get(bk), 2.0)
+                if cur_std > 2.0:
+                    new_std = max(2.0, round(cur_std - 0.3, 2))
+                    if new_std < cur_std - 0.05:
+                        prev_values[bk] = orig_cfg.get(bk)
+                        cfg[bk] = new_std
+                        actions.append(f"{bk}: {cur_std:.2f}→{new_std:.2f} (저변동 촘촘 보정)")
+        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+        if cur_cd > 3.5:
+            new_cd = max(3.0, round(cur_cd - 1.0, 1))
+            if new_cd < cur_cd - 0.1:
+                prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+                cfg["COOLDOWN_HOURS"] = new_cd
+                actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h (저변동 회전 보정)")
+
+    elif target_mode in ("HIGH_EXPLOSION", "MACRO_EVENT"):
+        for sk in sl_keys:
+            cur_sl = _safe_float(cfg.get(sk), 2.0)
+            new_sl = min(2.5, round(cur_sl + 0.2, 2))
+            if new_sl > cur_sl + 0.05:
+                prev_values[sk] = orig_cfg.get(sk)
+                cfg[sk] = new_sl
+                actions.append(f"{sk}: {cur_sl:.2f}→{new_sl:.2f} (고변동/이벤트 스톱헌팅 방어)")
+                break
+        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+        if cur_cd < 6.0:
+            prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+            cfg["COOLDOWN_HOURS"] = 6.0
+            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (과변동 뇌동체결 차단)")
+        cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
+        if cur_mp > 1:
+            prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
+            cfg["MAX_POSITIONS"] = 1
+            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (고변동 노출 압축)")
+
+    elif target_mode == "NORMAL":
+        saved = vol_baselines.get(str(bot_id)) or {}
+        for k, orig_v in saved.items():
+            if orig_v is not None and not _is_action_blocked(bot_id, f"{pb}:{k}"):
+                cur_v = cfg.get(k)
+                if cur_v != orig_v:
+                    prev_values[k] = cur_v
+                    cfg[k] = orig_v
+                    actions.append(f"{k}: {cur_v}→{orig_v} (정상 변동성 복원)")
+        vol_baselines.pop(str(bot_id), None)
+
+    _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+    return _apply_and_restart(
+        bot_id, cwd, pb, f"M51 변동성 주기·간격 적응 ({target_mode})", actions,
+        reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+        severity="INFO", force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+    )
+
+
+def remediate_range_breakout_reset(alert: Dict[str, Any], bots: List[Any]) -> Dict[str, Any]:
+    """[Playbook R31] Record 60d range breakout baseline reset across fleet without disrupting live positions."""
+    pb = "R31_range_breakout_reset"
+    allowed, rem = _check_and_mark_cooldown("8888", pb, cooldown_sec=14 * 86400, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    fs_state["last_range_reset_ts"] = time.time()
+    fs_state["last_range_reset_at"] = now_str
+    if _safe_float(meta.get("btc_price"), 0.0) > 0:
+        fs_state["anchor_btc_price"] = round(float(meta["btc_price"]), 2)
+    _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+
+    bl_path = os.path.join(BASE_8888, "strategy_baselines.json")
+    bl_doc = _load_json(bl_path, {}) or {}
+    if isinstance(bl_doc, dict):
+        bl_meta = bl_doc.setdefault("_meta", {})
+        bl_meta["last_range_reset"] = f"{now_str} ({meta.get('direction', 'BREAKOUT')}: BTC ${meta.get('btc_price', '?')})"
+        _atomic_write_json(bl_path, bl_doc)
+
+    stamped: List[str] = []
+    for b in bots:
+        bid = str(b)
+        cwd = os.path.join(BASE_PROJECT, bid)
+        if os.path.exists(os.path.join(cwd, ".stopped")):
+            continue
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if cfg:
+            cfg["LAST_BASELINE_RESET_AT"] = now_str
+            _save_bot_config_with_backup(cfg_path, cfg)
+            _sync_ver_md(cwd, f"M52 박스권 이탈({meta.get('direction', '')}) 베이스라인 리셋", [f"LAST_BASELINE_RESET_AT={now_str}"])
+            stamped.append(bid)
+
+    _check_and_mark_cooldown("8888", pb, cooldown_sec=14 * 86400, dry_run=False)
+    acts = [f"BTC ${meta.get('btc_price', '?')} 박스권 이탈 기준선 리셋 완료 (봇 {','.join(stamped)})"]
+    _append_history_event("8888", pb, "M52 장기 박스권 이탈 베이스라인 리셋", acts, str(alert.get("details") or pb), severity="WARN", notify_discord=True, extra={"eval_status": "skipped_na"})
+    return {"applied": True, "actions": acts}
+
+
+def remediate_profit_harvest_lock(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
+    """[Playbook R32] Mechanically isolate realized net gains into PROFIT_RESERVE_USDT."""
+    if os.path.exists(os.path.join(cwd, ".stopped")):
+        return {"applied": False, "skipped": "bot_stopped"}
+
+    pb = "R32_profit_harvest_lock"
+    allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    target_reserve = max(0.0, round(_safe_float(meta.get("target_reserve"), 0.0), 2))
+    new_watermark = round(_safe_float(meta.get("new_watermark"), 0.0), 2)
+    cur_ym = str(meta.get("cur_ym") or dt.datetime.now().strftime("%Y-%m"))
+    rec_pct = _safe_float(meta.get("principal_recovered_pct"), 0.0)
+
+    cfg_path, cfg = _load_bot_config_with_backup(cwd)
+    if not cfg:
+        return {"applied": False, "skipped": "missing_config"}
+
+    orig_cfg = copy.deepcopy(cfg)
+    cur_reserve = round(_safe_float(cfg.get("PROFIT_RESERVE_USDT"), 0.0), 2)
+    if abs(target_reserve - cur_reserve) < 0.05:
+        return {"applied": False, "skipped": "already_at_target_reserve"}
+
+    prev_values = {"PROFIT_RESERVE_USDT": orig_cfg.get("PROFIT_RESERVE_USDT", 0.0)}
+    cfg["PROFIT_RESERVE_USDT"] = target_reserve
+
+    fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    hstate = fs_state.setdefault("harvest_state", {})
+    hstate[str(bot_id)] = {
+        "watermark": new_watermark,
+        "last_month": cur_ym,
+        "last_harvest_ts": time.time(),
+    }
+    _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+
+    note = "재정렬" if meta.get("reconcile") else f"원금회수 {rec_pct:.1f}%"
+    actions = [f"PROFIT_RESERVE_USDT: ${cur_reserve:.2f}→${target_reserve:.2f} ({note}, 복리 재투자 제외 잠금)"]
+    return _apply_and_restart(
+        bot_id, cwd, pb, "M53 기계적 수익금 격리(수익 금고 잠금)", actions,
+        reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+        severity="INFO", force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+    )
+
+
+def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
+    """[Playbook R33] Apply 4-season funding exit, bull/bear counter-trend blocking & winter cash defense."""
+    if os.path.exists(os.path.join(cwd, ".stopped")):
+        return {"applied": False, "skipped": "bot_stopped"}
+
+    pb = "R33_four_season_mode"
+    allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=14400, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    season_code = str(meta.get("season_code") or "AUTUMN_CHOP")
+    cfg_path, cfg = _load_bot_config_with_backup(cwd)
+    if not cfg:
+        return {"applied": False, "skipped": "missing_config"}
+
+    orig_cfg = copy.deepcopy(cfg)
+    prev_values: Dict[str, Any] = {}
+    actions: List[str] = []
+
+    if cfg.get("USE_FUNDING_EXIT") is not True:
+        prev_values["USE_FUNDING_EXIT"] = orig_cfg.get("USE_FUNDING_EXIT")
+        cfg["USE_FUNDING_EXIT"] = True
+        actions.append("USE_FUNDING_EXIT: False→True (과다 펀딩비 청산 가드 활성화)")
+
+    desired_blk_long = bool(meta.get("desired_blk_long", cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)))
+    desired_blk_short = bool(meta.get("desired_blk_short", cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)))
+
+    if bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)) != desired_blk_long:
+        prev_values["BLOCK_COUNTER_TREND_LONG_IN_BEAR"] = orig_cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR")
+        cfg["BLOCK_COUNTER_TREND_LONG_IN_BEAR"] = desired_blk_long
+        actions.append(f"BLOCK_COUNTER_TREND_LONG_IN_BEAR: {not desired_blk_long}→{desired_blk_long}")
+
+    if bool(cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)) != desired_blk_short:
+        prev_values["BLOCK_COUNTER_TREND_SHORT_IN_BULL"] = orig_cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL")
+        cfg["BLOCK_COUNTER_TREND_SHORT_IN_BULL"] = desired_blk_short
+        actions.append(f"BLOCK_COUNTER_TREND_SHORT_IN_BULL: {not desired_blk_short}→{desired_blk_short}")
+
+    fs_state = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    winter_baselines = fs_state.setdefault("winter_baselines", {})
+
+    if meta.get("winter_cash_defense"):
+        snap_w: Dict[str, Any] = dict(winter_baselines.get(str(bot_id)) or {})
+        cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
+        if cur_mp > 1:
+            snap_w.setdefault("MAX_POSITIONS", cur_mp)
+            prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
+            cfg["MAX_POSITIONS"] = 1
+            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (겨울 하락장 현금비중 확대)")
+        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+        if cur_cd < 6.0:
+            snap_w.setdefault("COOLDOWN_HOURS", cur_cd)
+            prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+            cfg["COOLDOWN_HOURS"] = 6.0
+            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (하락장 신중 진입)")
+        live_bal = _safe_float(meta.get("live_bal"), 10.0)
+        cur_eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
+        if live_bal >= 20.0 and cur_eq_scale > 0.85:
+            snap_w.setdefault("EQUITY_SCALE_FACTOR", cur_eq_scale)
+            prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
+            cfg["EQUITY_SCALE_FACTOR"] = 0.80
+            actions.append(f"EQUITY_SCALE_FACTOR: {cur_eq_scale:.2f}→0.80 (겨울 현금 유보 20% 확대)")
+        if snap_w:
+            winter_baselines[str(bot_id)] = snap_w
+    else:
+        saved_w = winter_baselines.pop(str(bot_id), None)
+        if isinstance(saved_w, dict):
+            if saved_w.get("MAX_POSITIONS") and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) < int(saved_w["MAX_POSITIONS"]):
+                prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
+                cfg["MAX_POSITIONS"] = int(saved_w["MAX_POSITIONS"])
+                actions.append(f"MAX_POSITIONS: 복원 →{int(saved_w['MAX_POSITIONS'])} (겨울방어 해제)")
+            if saved_w.get("EQUITY_SCALE_FACTOR") and _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0) < 0.99:
+                prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
+                cfg["EQUITY_SCALE_FACTOR"] = float(saved_w["EQUITY_SCALE_FACTOR"])
+                actions.append(f"EQUITY_SCALE_FACTOR: 복원 →{float(saved_w['EQUITY_SCALE_FACTOR']):.2f}")
+
+    _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+
+    if not actions:
+        return {"applied": False, "skipped": "already_synced_with_season"}
+
+    return _apply_and_restart(
+        bot_id, cwd, pb, f"M54 4계절 펀딩·방향 모드 전환 ({season_code})", actions,
+        reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+        severity="WARN" if season_code == "WINTER_BEAR" else "INFO",
+        force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+    )
+
 
 
 
