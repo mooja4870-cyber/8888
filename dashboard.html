@@ -192,8 +192,8 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 <div id="comparisonTable" style="overflow-x:auto;margin-bottom:22px"></div>
 
 <h2>봇별 총자산 추이</h2>
-<div id="botAssetTabs" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap"></div>
-<div style="position:relative;background:linear-gradient(135deg,#1e2638,#141923);border:1px solid #3b475d;border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.5);margin-bottom:22px;">
+<div id="botAssetTabs" role="tablist" aria-label="봇별 총자산 추이 선택" style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"></div>
+<div id="botAssetPanel" role="tabpanel" style="position:relative;background:linear-gradient(135deg,#1e2638,#141923);border:1px solid #3b475d;border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.5);margin-bottom:22px;">
  <div style="font-weight:700;font-size:16px;color:#2dbd85;margin-bottom:12px;padding-right:48px;" id="botAssetTitle">📊 [전체] 총자산 잔고($) 추이</div>
  <div id="botAssetPopper" style="position:absolute;top:18px;right:22px;display:none;pointer-events:none;z-index:5;"></div>
  <div style="position:relative;height:300px;width:100%"><canvas id="botAssetChartCanvas"></canvas></div>
@@ -1628,12 +1628,15 @@ function renderBotAssetSection(d, force = false) {
     activeBots.forEach(b => {
         if (!tabs.includes(b.name)) tabs.push(b.name);
     });
+    if (tabs.length > 0 && !tabs.includes('Total')) {
+        tabs.push('Total');
+    }
 
     if (!tabs.includes(_selectedBotForAsset) && _selectedBotForAsset !== '전체') {
         _selectedBotForAsset = tabs[0] || '8401';
     }
     
-    // 매매전략 유형별 폰트 색상 (유형1-노랑, 유형2-빨강, 유형3-파랑)
+    // 매매전략 유형별 폰트 색상 (유형1-노랑, 유형2-빨강, 유형3-파랑, Total-에메랄드)
     const typeColors = {
         '8401': '#ffd21e', // 유형1 QVT 눌림목 스나이퍼 (노랑)
         '8402': '#ffd21e',
@@ -1643,18 +1646,21 @@ function renderBotAssetSection(d, force = false) {
         '8405': '#ff5252',
         '8407': '#ff5252',
         '8404': '#4da6ff', // 유형3 Various Fusion (파랑)
-        '8408': '#4da6ff'
+        '8408': '#4da6ff',
+        'Total': '#2dbd85' // 9개 봇 전체 합산 (에메랄드)
     };
 
     let tabsHtml = tabs.map(t => {
-        const isSel = (t === _selectedBotForAsset);
+        const isSel = (t === _selectedBotForAsset) || (t === 'Total' && _selectedBotForAsset === '전체');
         const col = typeColors[t] || 'var(--text)';
         const bg = isSel ? 'rgba(255,255,255,0.14)' : 'var(--card2)';
         const border = isSel ? `2px solid ${col}` : '1px solid var(--border)';
-        const shadow = isSel ? `box-shadow:0 0 10px ${col}55;` : '';
-        return `<button onclick="selectBotAsset('${t}')" style="background:${bg};color:${col};border:${border};${shadow}border-radius:7px;font-size:14px;font-weight:700;padding:8px 16px;cursor:pointer;transition:all 0.15s">${t}</button>`;
+        const underline = isSel ? `border-bottom:3px solid ${col};` : '';
+        return `<button type="button" id="bot-tab-${t}" role="tab" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectBotAsset('${t}')" style="flex:none;background:${bg};color:${col};border:${border};${underline}border-radius:7px;font-size:14px;font-weight:700;padding:8px 16px;cursor:pointer;transition:background-color 0.15s">${t}</button>`;
     }).join('');
     document.getElementById('botAssetTabs').innerHTML = tabsHtml;
+    const _assetPanelEl = document.getElementById('botAssetPanel');
+    if (_assetPanelEl) _assetPanelEl.setAttribute('aria-labelledby', `bot-tab-${_selectedBotForAsset === '전체' ? 'Total' : _selectedBotForAsset}`);
 
     let chartData = { labels: [], data: [], data_ret: [] };
     let chartTitle = '';
@@ -1669,10 +1675,10 @@ function renderBotAssetSection(d, force = false) {
         return ts;
     };
 
-    if (_selectedBotForAsset === '전체') {
+    if (_selectedBotForAsset === 'Total' || _selectedBotForAsset === '전체') {
         let min_perf_start = null;
         let min_ts = Infinity;
-        const calcBots = allBots.filter(b => b.alive !== false && ![''].includes(b.name));
+        const calcBots = (d.bots && d.bots.length ? d.bots : activeBots).filter(b => b.alive !== false);
         calcBots.forEach(b => {
             if (b.perf_start) {
                 const t = new Date(b.perf_start.replace(' ', 'T')).getTime();
@@ -1683,7 +1689,6 @@ function renderBotAssetSection(d, force = false) {
             }
         });
         const elStr = min_perf_start ? ` (${elapsed(min_perf_start)})` : '';
-        chartTitle = `📊 [전체] 총자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}</span>`;
         // 전체 합산 로직
         let all_ts = new Set();
         calcBots.forEach(b => { if(b.metrics && b.metrics.history_ts) b.metrics.history_ts.forEach(ts => all_ts.add(ts)); });
@@ -1712,43 +1717,48 @@ function renderBotAssetSection(d, force = false) {
                     }
                 }
                 let s = b.seed || 10;
-                sum += last_known[b.name];
-                sum_ret += (last_known_ret[b.name] || 0) * s;
+                sum += Number(last_known[b.name]) || 0;
+                sum_ret += (Number(last_known_ret[b.name]) || 0) * s;
                 tot_seed += s;
             });
-            total_assets.push(sum);
+            total_assets.push(Number(sum.toFixed(2)));
             total_returns.push(tot_seed ? sum_ret / tot_seed : 0);
         });
 
-        // 렌더링 부하 방지 다운샘플링 (최대 100개)
+        // 극점(Peak) 보존 다운샘플링 (최대 ~100개)
         if (sorted_ts.length > 100) {
             let step = Math.max(1, Math.floor(sorted_ts.length / 80));
-            let _s = [], _t = [], _r = [];
-            for (let i = 0; i < sorted_ts.length; i += step) {
-                _s.push(sorted_ts[i]); _t.push(total_assets[i]); _r.push(total_returns[i]);
+            let peakIdx = 0;
+            for (let i = 1; i < total_assets.length; i++) {
+                if (total_assets[i] > total_assets[peakIdx]) peakIdx = i;
             }
-            if (_s[_s.length - 1] !== sorted_ts[sorted_ts.length - 1]) {
-                _s.push(sorted_ts[sorted_ts.length - 1]);
-                _t.push(total_assets[total_assets.length - 1]);
-                _r.push(total_returns[total_returns.length - 1]);
-            }
-            sorted_ts = _s; total_assets = _t; total_returns = _r;
+            let keepIdx = new Set();
+            for (let i = 0; i < sorted_ts.length; i += step) keepIdx.add(i);
+            keepIdx.add(peakIdx);
+            keepIdx.add(sorted_ts.length - 1);
+            let orderedIdx = Array.from(keepIdx).sort((a, b) => a - b);
+            sorted_ts = orderedIdx.map(i => sorted_ts[i]);
+            total_assets = orderedIdx.map(i => total_assets[i]);
+            total_returns = orderedIdx.map(i => total_returns[i]);
         }
         chartData.labels = sorted_ts;
         chartData.data = total_assets;
         chartData.data_ret = total_returns;
         chartData.seed = 0;
         calcBots.forEach(b => { chartData.seed += (b.seed || 10); });
-        let curTotBal = 0;
-        calcBots.forEach(b => {
-            const bal = (b.metrics && b.metrics.curr_bal != null) ? b.metrics.curr_bal : ((b.ex_balance != null) ? b.ex_balance : (b.balance || 0));
-            curTotBal += Number(bal) || 0;
-        });
+        let curTotBal = (d.summary && d.summary.assets != null) ? Number(d.summary.assets) : 0;
+        if (!curTotBal) {
+            calcBots.forEach(b => {
+                const bal = (b.metrics && b.metrics.curr_bal != null) ? b.metrics.curr_bal : ((b.ex_balance != null) ? b.ex_balance : (b.balance || 0));
+                curTotBal += Number(bal) || 0;
+            });
+        }
+        curTotBal = Number(curTotBal.toFixed(2));
         let maxTotAsset = -Infinity;
         let maxTotTs = '';
-        if (data.summary && data.summary.max_asset != null && data.summary.max_asset_ts) {
-            maxTotAsset = Number(data.summary.max_asset);
-            maxTotTs = data.summary.max_asset_ts;
+        if (d.summary && d.summary.max_asset != null && d.summary.max_asset_ts) {
+            maxTotAsset = Number(d.summary.max_asset);
+            maxTotTs = d.summary.max_asset_ts;
         } else if (total_assets && total_assets.length) {
             for (let i = 0; i < total_assets.length; i++) {
                 let v = Number(total_assets[i]);
@@ -1760,9 +1770,9 @@ function renderBotAssetSection(d, force = false) {
         }
         if (curTotBal > maxTotAsset) {
             maxTotAsset = curTotBal;
-            const now = new Date();
+            const nowDt = new Date();
             const pad = n => String(n).padStart(2, '0');
-            maxTotTs = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+            maxTotTs = `${nowDt.getFullYear()}-${pad(nowDt.getMonth()+1)}-${pad(nowDt.getDate())} ${pad(nowDt.getHours())}:${pad(nowDt.getMinutes())}:${pad(nowDt.getSeconds())}`;
         }
         let maxTotStr = '';
         if (maxTotAsset > -Infinity) {
@@ -1786,17 +1796,25 @@ function renderBotAssetSection(d, force = false) {
                 totBalColor = '#ff5a5a'; // 10% 초과 빨강색
             }
         }
-        chartTitle = `📊 [전체] 총자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${totBalStr}${maxTotStr}</span>`;
+        const totBalStr = finalTotVal > 0 ? ` : <span style="color:${totBalColor};">$ ${finalTotVal.toFixed(2)}</span>${totDiamond}` : '';
+        chartTitle = `📊 [Total · ${calcBots.length}개 봇 합산] 총자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${totBalStr}${maxTotStr}</span>`;
 
         // [보스 특별 지침: 전체 ATH 최고점 차트 무결성 보장] maxTotAsset이 데이터의 최대값보다 크면 정확한 시간 위치에 삽입
         if (maxTotAsset > -Infinity && maxTotTs && chartData.data.length > 0) {
             const maxInData = Math.max(...chartData.data.map(Number));
             if (maxTotAsset > maxInData) {
                 let insIdx = chartData.labels.findIndex(ts => ts > maxTotTs);
-                if (insIdx === -1) insIdx = chartData.labels.length - 1;
+                if (insIdx === -1) insIdx = chartData.labels.length;
                 chartData.labels.splice(insIdx, 0, maxTotTs);
                 chartData.data.splice(insIdx, 0, maxTotAsset);
-                chartData.data_ret.splice(insIdx, 0, chartData.data_ret[insIdx] || 0);
+                chartData.data_ret.splice(insIdx, 0, chartData.data_ret[Math.max(0, insIdx - 1)] || 0);
+            }
+        }
+        // 차트 우측 끝점을 실시간 합산 잔고(finalTotVal)와 1:1 일치시킴
+        if (finalTotVal > 0 && chartData.data.length > 0) {
+            const lastVal = Number(chartData.data[chartData.data.length - 1]);
+            if (Math.abs(lastVal - finalTotVal) >= 0.01) {
+                chartData.data[chartData.data.length - 1] = finalTotVal;
             }
         }
     } else {

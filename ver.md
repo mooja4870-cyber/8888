@@ -1,5 +1,25 @@
 # Version History
 
+## v1.22.1
+
+Date: 2026-12-02
+
+### 변경 내용
+
+* **`8888` 중앙 관제소 [봇별 총자산 추이] 차트에 9개 봇 합산 `Total` 탭 추가 및 합산 차트 결함 수정 (`dashboard.html`)**:
+  * `botAssetTabs` 탭 목록(`8401~8410`) 끝에 9개 봇 합산 `Total` 탭 추가 (`role="tablist"`/`role="tab"`, `aria-selected` 및 하단 밑줄 인디케이터 적용)
+  * 기존 미사용 전체 합산 분기의 `data.summary` 오타(`ReferenceError`) 및 미정의 변수 `totBalStr` 버그 수정
+  * 전체 합산 차트에 극점 보존(Peak-Preserving) 다운샘플링과 `summary.assets` / `summary.max_asset` 1:1 정합성 적용
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* 브라우저 실제 렌더링(Total 탭 클릭·차트 타이틀·콘솔 에러 0건) 및 `verify_all.py` 100% PASS 확인 후 원격 푸시 완료
+
 ## v1.22.0
 
 Date: 2026-12-02
