@@ -236,6 +236,48 @@ def _load_exits(path):
     return exits
 
 
+_NET_CF_CACHE = {}
+
+
+def _load_net_cashflows(path):
+    """trade_history.csv의 전 행(진입·청산)에서 실현 순손익 변동(청산수익 - 수수료)을 (시각, net_delta)로 파싱. mtime 캐시."""
+    try:
+        mt = os.path.getmtime(path)
+        sz = os.path.getsize(path)
+    except OSError:
+        return []
+    c = _NET_CF_CACHE.get(path)
+    if c and c[0] == mt and c[1] == sz:
+        return c[2]
+    flows = []
+    try:
+        with open(path, encoding="utf-8-sig", errors="replace") as f:
+            for r in csv.reader(f):
+                if len(r) < 7:
+                    continue
+                ts = r[0].strip()[:19]
+                if not ts[:4].isdigit():
+                    continue
+                if any(col.strip().upper() == "MOCK" for col in r[2:]):
+                    continue
+                cat = r[2].strip()
+                gross = _pnl(r) if "청산" in cat else 0.0
+                fee = 0.0
+                if len(r) > 12:
+                    try:
+                        fee = abs(float(r[12] or 0.0))
+                    except (TypeError, ValueError):
+                        fee = 0.0
+                net_delta = gross - fee
+                if abs(net_delta) > 1e-12:
+                    flows.append((ts, net_delta))
+        flows.sort(key=lambda x: x[0])
+    except OSError:
+        return []
+    _NET_CF_CACHE[path] = (mt, sz, flows)
+    return flows
+
+
 def _load_exits_modes(path):
     """trade_history.csv의 청산 행을 파싱. 진입 시 기록된 매매모드(순방향/역방향)를 우선 적용함. mtime 캐시."""
     try:
@@ -1520,30 +1562,52 @@ def calc_bot_metrics(folder, bot_dict):
         
         d = os.path.join(BASE, folder, "data")
         csv_path = os.path.join(d, "trade_history.csv")
-        exits = sorted(_load_exits(csv_path), key=lambda x: x[0]) if os.path.exists(csv_path) else []
+        flows = _load_net_cashflows(csv_path) if os.path.exists(csv_path) else []
         if p_clean:
-            exits = [e for e in exits if e[0] >= p_clean]
+            flows = [fl for fl in flows if fl[0] >= p_clean]
 
         snap_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "snapshots.json")
         snaps = safe_load_json(snap_path, [])
+        # snapshots.json 중 실자산 일치 검증을 통과한 스냅샷만 (epoch, bot_bal)로 색인
+        valid_snaps = []
+        for s in (snaps if isinstance(snaps, list) else []):
+            st_ts = s.get("ts") or ""
+            sbots = s.get("bots") or {}
+            tot_a = s.get("total_assets")
+            if not st_ts or not isinstance(sbots, dict) or folder not in sbots or tot_a is None:
+                continue
+            try:
+                sb_sum = sum(float(v) for v in sbots.values())
+                if abs(sb_sum - float(tot_a)) >= 0.30:
+                    continue
+                s_ep = int(time.mktime(time.strptime(st_ts[:16], "%Y-%m-%d %H:%M")))
+                valid_snaps.append((s_ep, float(sbots[folder])))
+            except Exception:
+                continue
 
         records = []
+        cum_net = 0.0
+        cf_idx = 0
+        n_flows = len(flows)
+        snap_idx = 0
+        n_snaps = len(valid_snaps)
         for t in range(start_epoch, now_epoch + 1, 300):
             t_str = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t))
-            t_short = time.strftime("%Y-%m-%d %H:%M", time.localtime(t))
-            
+            while cf_idx < n_flows and flows[cf_idx][0] <= t_str:
+                cum_net += flows[cf_idx][1]
+                cf_idx += 1
+
             found_asset = None
-            for s in snaps:
-                st_ts = s.get("ts") or ""
-                if st_ts and st_ts[:15] == t_short[:15]:
-                    bots = s.get("bots") or {}
-                    if isinstance(bots, dict) and folder in bots:
-                        found_asset = float(bots[folder])
-                        break
-            
+            while snap_idx + 1 < n_snaps and valid_snaps[snap_idx + 1][0] <= t + 150:
+                if abs(valid_snaps[snap_idx + 1][0] - t) <= abs(valid_snaps[snap_idx][0] - t):
+                    snap_idx += 1
+                else:
+                    break
+            if n_snaps > 0 and abs(valid_snaps[snap_idx][0] - t) <= 150:
+                found_asset = valid_snaps[snap_idx][1]
+
             if found_asset is None:
-                cum_pnl = sum(pnl for ex_ts, pnl, oid in exits if ex_ts <= t_str)
-                found_asset = seed + cum_pnl
+                found_asset = seed + cum_net
 
             cum_delta = found_asset - seed
             cum_ret = (cum_delta / seed) * 100.0 if seed else 0.0
@@ -1799,10 +1863,13 @@ def collect_bots(bot_tuples):
     if assets > 0:
         tot_peak_val, tot_peak_ts = record_peak_asset("ALL", assets)
 
+    total_asset_history = _build_total_asset_history(bots, assets, tot_peak_val, tot_peak_ts)
+
     summary = {
         "assets": round(assets, 2),
         "max_asset": tot_peak_val,
         "max_asset_ts": tot_peak_ts,
+        "total_asset_history": total_asset_history,
         "cum_ret": cum_ret,
         "cum_delta": round(assets - seed, 2),
         "daily_ret": daily_ret,
@@ -1877,7 +1944,12 @@ def record_snapshot():
     ts = time.strftime("%Y-%m-%d %H:%M")
     row = {"ts": ts, "t": time.strftime("%H:%M"),
            "total_assets": data["summary"]["assets"],
-           "bots": {b["name"]: round((b.get("total") or 0) + (b.get("seed") or 0), 2) for b in data["bots"]}}
+           "bots": {
+               b["name"]: round(float(b["ex_balance"]), 2)
+               if (b.get("ex_ok") and b.get("ex_balance") is not None)
+               else round((b.get("total") or 0) + (b.get("seed") or 0), 2)
+               for b in data["bots"]
+           }}
     with SNAP_LOCK:
         snaps = load_snapshots()
         if snaps and snaps[-1].get("ts") == ts:      # 같은 분 중복 → 대체
@@ -1911,6 +1983,110 @@ ASSET_LOCK = threading.Lock()
 
 def load_asset_history():
     return safe_load_json(ASSET_PATH, [])
+
+
+def _build_total_asset_history(bots, live_total, peak_val=None, peak_ts=None):
+    """9개 봇 합산 총자산 정밀 시계열 생성:
+    1) asset_history.json 시작 이전 구간: 봇별 수수료 차감 Net-PnL 합산
+    2) asset_history.json(11/25~현재): 1분 단위 실제 거래소 잔고 합산
+    3) 최고가(ATH) 및 구간별 로컬 극점 보존 다운샘플링(~110 포인트)
+    """
+    ah_rows = [r for r in (load_asset_history() or []) if isinstance(r, dict) and r.get("ts") and r.get("v") is not None]
+    ah_rows.sort(key=lambda r: r["ts"])
+    first_ah_ts = ah_rows[0]["ts"] if ah_rows else None
+
+    active_bots = [b for b in (bots or []) if b.get("alive") is not False]
+    tot_seed = round(sum(float(b.get("seed") or 10.0) for b in active_bots), 2)
+
+    pts = []
+    # Phase A: asset_history.json 시작 전 구간은 Net-PnL 기반 봇 시계열 합산
+    pre_pts = []
+    pre_ts_set = set()
+    for b in active_bots:
+        hts = (b.get("metrics") or {}).get("history_ts") or []
+        for ts in hts:
+            if first_ah_ts is None or ts < first_ah_ts:
+                pre_ts_set.add(ts)
+    if pre_ts_set:
+        pre_sorted = sorted(pre_ts_set)
+        last_known = {b["name"]: float(b.get("seed") or 10.0) for b in active_bots}
+        bot_maps = {}
+        for b in active_bots:
+            m = b.get("metrics") or {}
+            hts = m.get("history_ts") or []
+            ah = m.get("asset_history") or []
+            bot_maps[b["name"]] = dict(zip(hts, ah))
+        for ts in pre_sorted:
+            s_val = 0.0
+            for b in active_bots:
+                nm = b["name"]
+                if ts in bot_maps[nm] and bot_maps[nm][ts] is not None:
+                    last_known[nm] = float(bot_maps[nm][ts])
+                s_val += last_known[nm]
+            pre_pts.append((ts, round(s_val, 2)))
+
+    # Phase B: asset_history.json (실거래소 1분 합산 잔고)
+    post_pts = []
+    for r in ah_rows:
+        try:
+            post_pts.append((str(r["ts"])[:19], round(float(r["v"]), 2)))
+        except (TypeError, ValueError):
+            continue
+
+    # ATH 포인트 및 현재 실시간 포인트를 해당 구간에 반영
+    if peak_val is not None and peak_ts:
+        pk_t = str(peak_ts)[:19]
+        pk_p = (pk_t, round(float(peak_val), 2))
+        if first_ah_ts is None or pk_t < first_ah_ts:
+            pre_pts.append(pk_p)
+        else:
+            post_pts.append(pk_p)
+    if live_total and float(live_total) > 0:
+        now_p = (time.strftime("%Y-%m-%d %H:%M:%S"), round(float(live_total), 2))
+        if post_pts or first_ah_ts is not None:
+            post_pts.append(now_p)
+        else:
+            pre_pts.append(now_p)
+
+    def _downsample_preserve_extrema(seq, max_buckets):
+        if not seq:
+            return []
+        seq_sorted = sorted(seq, key=lambda x: x[0])
+        dedup = []
+        for ts, val in seq_sorted:
+            if dedup and dedup[-1][0] == ts:
+                dedup[-1] = (ts, max(dedup[-1][1], val))
+            else:
+                dedup.append((ts, val))
+        m = len(dedup)
+        if m <= max_buckets * 2 + 2:
+            return dedup
+        keep = {0, m - 1}
+        keep.add(max(range(m), key=lambda i: dedup[i][1]))
+        keep.add(min(range(m), key=lambda i: dedup[i][1]))
+        bsize = max(1, m // max_buckets)
+        for start in range(0, m, bsize):
+            end = min(m, start + bsize)
+            keep.add(max(range(start, end), key=lambda i: dedup[i][1]))
+            keep.add(min(range(start, end), key=lambda i: dedup[i][1]))
+        return [dedup[i] for i in sorted(keep)]
+
+    pts = _downsample_preserve_extrema(pre_pts, 22) + _downsample_preserve_extrema(post_pts, 35)
+    if not pts:
+        return {"labels": [], "data": [], "seed": tot_seed}
+
+    dedup = []
+    for ts, val in sorted(pts, key=lambda x: x[0]):
+        if dedup and dedup[-1][0] == ts:
+            dedup[-1] = (ts, max(dedup[-1][1], val))
+        else:
+            dedup.append((ts, val))
+
+    return {
+        "labels": [p[0] for p in dedup],
+        "data": [p[1] for p in dedup],
+        "seed": tot_seed,
+    }
 
 
 def _seed_asset_history():

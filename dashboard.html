@@ -1689,63 +1689,51 @@ function renderBotAssetSection(d, force = false) {
             }
         });
         const elStr = min_perf_start ? ` (${elapsed(min_perf_start)})` : '';
-        // 전체 합산 로직
-        let all_ts = new Set();
-        calcBots.forEach(b => { if(b.metrics && b.metrics.history_ts) b.metrics.history_ts.forEach(ts => all_ts.add(ts)); });
-        let sorted_ts = Array.from(all_ts).sort();
-        let total_assets = [];
-        let total_returns = [];
-        let last_known = {};
-        let last_known_ret = {};
-        calcBots.forEach(b => {
-            last_known[b.name] = b.seed || 10;
-            last_known_ret[b.name] = 0;
-        });
-        
-        sorted_ts.forEach(ts => {
-            let sum = 0;
-            let sum_ret = 0;
-            let tot_seed = 0;
+        const srvHist = (d.summary && d.summary.total_asset_history && Array.isArray(d.summary.total_asset_history.labels) && d.summary.total_asset_history.labels.length > 0)
+            ? d.summary.total_asset_history
+            : null;
+        if (srvHist) {
+            chartData.labels = [...srvHist.labels];
+            chartData.data = srvHist.data.map(Number);
+            chartData.data_ret = chartData.labels.map(() => 0);
+            chartData.seed = Number(srvHist.seed || 90);
+        } else {
+            // 폴백 합산 로직
+            let all_ts = new Set();
+            calcBots.forEach(b => { if(b.metrics && b.metrics.history_ts) b.metrics.history_ts.forEach(ts => all_ts.add(ts)); });
+            let sorted_ts = Array.from(all_ts).sort();
+            let total_assets = [];
+            let total_returns = [];
+            let last_known = {};
+            let last_known_ret = {};
             calcBots.forEach(b => {
-                if (b.metrics && b.metrics.history_ts && b.metrics.history_ts.includes(ts)) {
-                    let idx = b.metrics.history_ts.indexOf(ts);
-                    if (b.metrics.asset_history && b.metrics.asset_history[idx] != null) {
-                        last_known[b.name] = b.metrics.asset_history[idx];
-                    }
-                    if (b.metrics.rolling_history && b.metrics.rolling_history[idx] != null) {
-                        last_known_ret[b.name] = b.metrics.rolling_history[idx];
-                    }
-                }
-                let s = b.seed || 10;
-                sum += Number(last_known[b.name]) || 0;
-                sum_ret += (Number(last_known_ret[b.name]) || 0) * s;
-                tot_seed += s;
+                last_known[b.name] = b.seed || 10;
+                last_known_ret[b.name] = 0;
             });
-            total_assets.push(Number(sum.toFixed(2)));
-            total_returns.push(tot_seed ? sum_ret / tot_seed : 0);
-        });
-
-        // 극점(Peak) 보존 다운샘플링 (최대 ~100개)
-        if (sorted_ts.length > 100) {
-            let step = Math.max(1, Math.floor(sorted_ts.length / 80));
-            let peakIdx = 0;
-            for (let i = 1; i < total_assets.length; i++) {
-                if (total_assets[i] > total_assets[peakIdx]) peakIdx = i;
-            }
-            let keepIdx = new Set();
-            for (let i = 0; i < sorted_ts.length; i += step) keepIdx.add(i);
-            keepIdx.add(peakIdx);
-            keepIdx.add(sorted_ts.length - 1);
-            let orderedIdx = Array.from(keepIdx).sort((a, b) => a - b);
-            sorted_ts = orderedIdx.map(i => sorted_ts[i]);
-            total_assets = orderedIdx.map(i => total_assets[i]);
-            total_returns = orderedIdx.map(i => total_returns[i]);
+            sorted_ts.forEach(ts => {
+                let sum = 0, sum_ret = 0, tot_seed = 0;
+                calcBots.forEach(b => {
+                    if (b.metrics && b.metrics.history_ts && b.metrics.history_ts.includes(ts)) {
+                        let idx = b.metrics.history_ts.indexOf(ts);
+                        if (b.metrics.asset_history && b.metrics.asset_history[idx] != null) last_known[b.name] = b.metrics.asset_history[idx];
+                        if (b.metrics.rolling_history && b.metrics.rolling_history[idx] != null) last_known_ret[b.name] = b.metrics.rolling_history[idx];
+                    }
+                    let s = b.seed || 10;
+                    sum += Number(last_known[b.name]) || 0;
+                    sum_ret += (Number(last_known_ret[b.name]) || 0) * s;
+                    tot_seed += s;
+                });
+                total_assets.push(Number(sum.toFixed(2)));
+                total_returns.push(tot_seed ? sum_ret / tot_seed : 0);
+            });
+            chartData.labels = sorted_ts;
+            chartData.data = total_assets;
+            chartData.data_ret = total_returns;
+            chartData.seed = 0;
+            calcBots.forEach(b => { chartData.seed += (b.seed || 10); });
         }
-        chartData.labels = sorted_ts;
-        chartData.data = total_assets;
-        chartData.data_ret = total_returns;
-        chartData.seed = 0;
-        calcBots.forEach(b => { chartData.seed += (b.seed || 10); });
+        let sorted_ts = chartData.labels;
+        let total_assets = chartData.data;
         let curTotBal = (d.summary && d.summary.assets != null) ? Number(d.summary.assets) : 0;
         if (!curTotBal) {
             calcBots.forEach(b => {

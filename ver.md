@@ -1,5 +1,28 @@
 # Version History
 
+## v1.22.2
+
+Date: 2026-12-05
+
+### 변경 내용
+
+* **`Total` 및 9개 봇 총자산 추이 차트 왜곡(수수료 미차감 · 끝점 절벽 하락) 정밀 수정 (`app.py`, `dashboard.html`)**:
+  * **원인 1 (수수료 `$2.06` 누락 해소)**: `app.py`에 `_load_net_cashflows()` 신설 및 `calc_bot_metrics()`에 적용해 진입·청산 수수료를 전량 차감한 실현 순손익(Net PnL)으로 개별 봇 시계열을 재구성(`8403/8404/8408` 등 봇별 `-$0.46~$0.49` 과대계상 및 차트 끝점 수직 낙하 제거)
+  * **원인 2 (`snapshots.json` 불일치 보정)**: `record_snapshot()`이 `bots` 맵에 Gross 추정치 대신 실시간 `ex_balance`를 기록하도록 수정하고, `calc_bot_metrics()`가 `sum(bots) ≈ total_assets` 검증 통과 스냅샷만 `±150s` 매칭하도록 개선
+  * **원인 3 (`Total` 1분 실자산 결합 시계열 탑재)**: `_build_total_asset_history()` 신설 — `11/25` 이전은 9개 봇 Net-PnL 합산, `11/25~현재`는 `asset_history.json`(1분 실거래소 합산 잔고) 및 `summary.assets`·ATH(`$93.52`)를 구간별 균등 극점 보존 다운샘플링해 `summary.total_asset_history`로 제공
+  * **부가 정합화 (`8401/config.json`)**: `8401` `DASHBOARD_META`가 실제 `4h` `EMA 추세 눌림목 V2`와 불일치(`QVT (1h)`)하던 잔존 메타 복원
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+* 8401/config.json
+* ver.md
+
+### 비고
+
+* `/api/status` 9개 봇 `tail_v` vs `ex_balance` 정합성, `Total` 시계열 일별 극점 대조, Node 차트 시뮬레이션 및 `verify_all.py` 100% PASS 검증 후 원격 푸시 완료
+
 ## v1.22.1
 
 Date: 2026-12-02
