@@ -1,5 +1,30 @@
 # Version History
 
+## v1.23.0
+
+Date: 2026-12-06
+
+### 변경 내용
+
+* **`8406` OKX 부활 및 적응형 올인원 앙상블 (`1h` 실행 / `4h·1d` MTF) 10개 봇 편대 확장 완료**:
+  * **3년 백테스트 실증 (`lab/backtest_8406_ensemble.py`, `lab/tune_8406_ensemble.py`, `lab/tune_8406_mtf.py`)**:
+    - 15개 코인 3년(26,280 1h봉, 12bps/16bps) 검증 결과, 단순 1h 신호 조합(`PF 0.83~0.96`) 대비 `4h` 3대 직교 엔진(`ROC16 모멘텀 돌파` + `EMA20 눌림목 V2` + `BB MR 횡보평균회귀`) + `1h` 출구/트레일링·펀딩 관리 결합(`M5_BASE`)이 **`N=808, WR=69.3%, PF=1.29 (+270.3% 고정 / +841.2% 복리), 16bps PF=1.26, BULL(1.25)·BEAR(1.23)·RANGE(1.46) 전 국면 흑자`** 달성
+  * **`8406` 전면 재건 및 계좌 정합화**:
+    - `8406/api.md` 실계좌(`$30.67 USDT`)와 불일치하던 구 `8401` 복제 `.env` 교정 및 V11.5 런타임(`8404` 기반) + `Adaptive_AllWeather_Ensemble` 탑재, `stats.json` / `peak_assets.json` 리셋, `.stopped` 해제 후 `bot.py` + Streamlit(`:8406`) 기동
+  * **`8888` 중앙 관제소·워치독·디스코드 10개 봇 통합**:
+    - `app.py`, `dashboard.html`(`Total` 및 보라색 `8406` 탭), `watchdog_profitability/entry/exit/position/99.py`, `discord_alert.py`, `discord_bot_listener.py`, `strategy_baselines.json`(`M56` `2027-01-05` 체크포인트), `<=8406` OKX 거래소 판정 통일
+
+### 수정 파일
+
+* 8406/core/strategy.py, 8406/core/regime_router.py, 8406/core/config.py, 8406/core/trader.py, 8406/core/trailing_stop_manager.py, 8406/config.json, 8406/app.py, 8406/bot.py, 8406/data/stats.json, 8406/ver.md
+* 8888/app.py, 8888/dashboard.html, 8888/watchdog_profitability.py, 8888/watchdog_entry.py, 8888/watchdog_exit.py, 8888/watchdog_position.py, 8888/watchdog_99.py
+* 8888/discord_alert.py, 8888/discord_bot_listener.py, 8888/strategy_baselines.json, 8888/peak_assets.json, 8888/ver.md
+* 8888/core/profitability_phase1_auditor.py, 8888/core/auto_remediator.py, 8888/core/exchange_infra_auditor.py, 8888/core/historical_incident_auditor.py
+
+### 비고
+
+* `8406` 실시간 스캐너 4h/1d 시그널 평가 테스트, `8888` 10개 봇 `/api/status`·`Total` 차트 검증, 전체 10개 봇 `verify_all.py` 100% PASS 검증 후 원격 푸시 완료
+
 ## v1.22.2
 
 Date: 2026-12-05

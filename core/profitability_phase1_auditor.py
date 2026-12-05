@@ -106,7 +106,7 @@ def sym_to_binance_inst(sym: str) -> str:
 def _bot_exchange(bot_id: str, cfg: Optional[Dict[str, Any]] = None) -> str:
     if cfg and cfg.get("EXCHANGE_ID"):
         return str(cfg["EXCHANGE_ID"]).lower()
-    return "okx" if int(bot_id) <= 8405 else "binance"
+    return "okx" if int(bot_id) <= 8406 else "binance"
 
 
 def load_paired_trades(bot_id: str, lookback_days: int = 30) -> List[Dict[str, Any]]:

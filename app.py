@@ -74,13 +74,13 @@ SEED_OVERRIDE = None     # 전체 기준금(초기자본금 합). None=각 봇 s
                          # 봇 재초기화 시 seed_money가 갱신되므로 고정값이 아니라 자동합산해야
                          # 봇별 누적수익률과 전체 누적수익률이 항상 정합(전체 cum_delta = Σ봇별 cum_delta).
 
-# [2026-11-20] 집계 및 관제 대상 9개 봇 (8401, 8402, 8403, 8404, 8405, 8407, 8408, 8409, 8410)
+# [2026-12-06] 집계 및 관제 대상 10개 봇 (8401, 8402, 8403, 8404, 8405, 8406, 8407, 8408, 8409, 8410)
 BOTS = [
     ("8401", 8401, "OKX"),    ("8402", 8402, "OKX"),
     ("8403", 8403, "OKX"),    ("8404", 8404, "OKX"),
-    ("8405", 8405, "OKX"),    ("8407", 8407, "BNC"),
-    ("8408", 8408, "BNC"),    ("8409", 8409, "BNC"),
-    ("8410", 8410, "BNC"),
+    ("8405", 8405, "OKX"),    ("8406", 8406, "OKX"),
+    ("8407", 8407, "BNC"),    ("8408", 8408, "BNC"),
+    ("8409", 8409, "BNC"),    ("8410", 8410, "BNC"),
 ]
 
 
@@ -812,11 +812,11 @@ def read_bot_config(folder):
             rr_str = f"1:{_rr_ratio:g} (ATR×{_don_tp:g})"
         elif folder in ["8404", "8408"]:
             rr_str = "MR 1.5R+ / BBTS 1:3"
-        elif folder in ["8401", "8402", "8409", "8410"]:
+        elif folder in ["8401", "8402", "8406", "8409", "8410"]:
             _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
             _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
             _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.25
-            rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})"
+            rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})" if folder != "8406" else "추세1:2.25 / 횡보1.6R"
         elif "SMA" in tp_str or "BB Mid" in tp_str:
             rr_str = "SMA(동적)"
         elif "(1:3)" in tp_str or "(1:3.0)" in tp_str:
@@ -2556,7 +2556,7 @@ def discord_listener_loop():
 def run_check_auto_mode_switch_all():
     """전체 8개 봇 실시간 매매방향 자동 스위칭(최근 5전 중 2패 이상 시 대칭 반전) 격리 프로세스 실행 함수"""
     import subprocess
-    target_bots = ["8401", "8402", "8403", "8404", "8405", "8407", "8408", "8409", "8410"]
+    target_bots = ["8401", "8402", "8403", "8404", "8405", "8406", "8407", "8408", "8409", "8410"]
     for b in target_bots:
         bot_path = os.path.join(os.path.dirname(BASE), str(b))
         if os.path.exists(f"{bot_path}/core/engine.py"):
@@ -2593,7 +2593,7 @@ def get_file_hash(path):
 def checksum_guard_loop():
     """8개 봇의 핵심 로직 파일 변조 감시 및 자동 롤백 스레드"""
     time.sleep(10)
-    target_bots = ["8401", "8402", "8403", "8404", "8405", "8407", "8408", "8409", "8410"]
+    target_bots = ["8401", "8402", "8403", "8404", "8405", "8406", "8407", "8408", "8409", "8410"]
     target_files = ["bot.py", "core/strategy.py", "core/trader.py", "core/engine.py", "config.json"]
     
     while True:

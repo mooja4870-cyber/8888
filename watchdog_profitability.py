@@ -54,7 +54,7 @@ from core.auto_remediator import (  # noqa: E402
 )
 from core.alpha_profitability_suite import run_alpha_profitability_suite  # noqa: E402
 
-ACTIVE_BOTS = ["8401", "8402", "8403", "8404", "8405", "8407", "8408", "8409", "8410"]
+ACTIVE_BOTS = ["8401", "8402", "8403", "8404", "8405", "8406", "8407", "8408", "8409", "8410"]
 CHECK_INTERVAL_SEC = 300
 LOCK_PATH = "/tmp/watchdog_profitability.lock"
 LOG_PATH = os.path.join(BASE_8888, "watchdog_profitability.log")

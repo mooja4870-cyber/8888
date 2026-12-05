@@ -637,7 +637,7 @@ def _get_recent_bot_changes(days=7):
     - 다중 봇 메타라인/안내문 필터링 강화
     - 개별 봇 로컬 ver.md 우선 수집
     """
-    bots = ['8401', '8402', '8403', '8404', '8405', '8407', '8408', '8409', '8410']
+    bots = ['8401', '8402', '8403', '8404', '8405', '8406', '8407', '8408', '8409', '8410']
     all_bot_changes = {str(b): [] for b in bots}
 
     STRAT_KEYWORDS = [
@@ -759,6 +759,7 @@ def _get_recent_bot_changes(days=7):
         '8403': 'BB MR 볼린저 평균회귀 (15m) 전략 정상 가동 중',
         '8404': 'TTM 스퀴즈 + 허스트 퓨전 (1h) 전략 가동 중',
         '8405': 'Donchian20 돌파 (4h) 전략 가동 중',
+        '8406': '적응형 올인원 앙상블 (1h·4h MTF) 전략 가동 중',
         '8407': 'Donchian20 돌파 (1h) 전략 가동 중',
         '8408': 'BBTS 변동성 돌파 (1h) 전략 가동 중',
         '8409': 'EMA 추세 눌림목 V2 (4h) 전략 정상 가동 중',
@@ -826,7 +827,7 @@ def _process_total_summary(data):
     state_file = os.path.join(_DIR, "discord_state_total.json")
     prev_total, prev_bots, history, prev_sub_total, series, asset_history, asset_series, bot_series = _load_state(state_file)
 
-    active_names = ["8401", "8402", "8403", "8404", "8405", "8407", "8408", "8409", "8410"]
+    active_names = ["8401", "8402", "8403", "8404", "8405", "8406", "8407", "8408", "8409", "8410"]
     bots = [b for b in data.get("bots", []) if str(b.get("name")) in active_names]
 
     assets = 0.0
@@ -960,7 +961,7 @@ def tick(data, tick_count=0, include_bot_charts=False):
     # 유형2: 8403, 8405, 8407 (BB MR 평균회귀 / Donchian 돌파 전략)
     # 유형1: 8401, 8402, 8409, 8410 (4h 추세눌림 V2 · ROC16 모멘텀 돌파 전략)
     types = [
-        (3, "유형3 Various Fusion", ["8404", "8408"]),
+        (3, "유형3 Various Fusion · 적응형 앙상블", ["8404", "8406", "8408"]),
         (2, "유형2 BB MR 평균회귀", ["8403", "8405", "8407"]),
         (1, "유형1 4h 추세눌림·ROC모멘텀", ["8401", "8402", "8409", "8410"]),
     ]

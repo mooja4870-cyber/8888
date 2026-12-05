@@ -172,7 +172,7 @@ def check_identity_and_cross_exchange_symbols(bots: List[Any]) -> Dict[str, Any]
     for bid in _active_bot_dirs(bots):
         bdir = os.path.join(BASE_PROJECT, bid)
         cfg = _load_json(os.path.join(bdir, "config.json"), {}) or {}
-        ex = str(cfg.get("EXCHANGE_ID", "okx" if int(bid) <= 8405 else "binance")).lower()
+        ex = str(cfg.get("EXCHANGE_ID", "okx" if int(bid) <= 8406 else "binance")).lower()
         env_map = _parse_env_keys(os.path.join(bdir, ".env"))
 
         expected_var = "OKX_API_KEY" if ex == "okx" else "BINANCE_API_KEY"

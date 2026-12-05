@@ -2271,7 +2271,7 @@ def remediate_funding_seasonality_or_skew(
         m43_bot = (((suite_report or {}).get("m43_dir_skew") or {}).get("per_bot") or {}).get(str(bot_id)) or {}
         weak_side = m43_bot.get("weak_side")
         btc_trend = int(_safe_float(m43_bot.get("btc_4h_ema200_trend"), 0))
-        is_trend_bot = str(bot_id) in ("8401", "8402", "8405", "8407", "8409", "8410")
+        is_trend_bot = str(bot_id) in ("8401", "8402", "8405", "8406", "8407", "8409", "8410")
         if weak_side == "short" and (not is_trend_bot) and not _is_action_blocked(bot_id, f"{pb}:ASYMMETRIC_SHORT_TP"):
             cur_asym = _safe_float(cfg.get("ASYMMETRIC_SHORT_TP"), 1.0)
             if cur_asym > 0.85:
@@ -3023,7 +3023,7 @@ def remediate_profit_harvest_lock(bot_id: str, cwd: str, alert: Dict[str, Any]) 
     new_watermark = round(_safe_float(meta.get("new_watermark"), 0.0), 2)
     cur_ym = str(meta.get("cur_ym") or dt.datetime.now().strftime("%Y-%m"))
     rec_pct = _safe_float(meta.get("principal_recovered_pct"), 0.0)
-    exch = str(meta.get("exch") or ("okx" if int(bot_id) <= 8405 else "binance")).lower()
+    exch = str(meta.get("exch") or ("okx" if int(bot_id) <= 8406 else "binance")).lower()
     min_seed_floor = _safe_float(meta.get("min_seed_floor"), 8.0 if exch == "binance" else 7.5)
     auto_sweep = bool(meta.get("auto_sweep", False))
     sweep_req_amt = round(_safe_float(meta.get("sweep_amt"), 0.0), 2)
@@ -3478,8 +3478,8 @@ def _transplant_strategy_safely(
         with open(dst_cfg_json, "r", encoding="utf-8") as f:
             dst_cfg = json.load(f)
 
-        dst_ex = str(dst_cfg.get("EXCHANGE_ID") or ("okx" if int(dst_id) <= 8405 else "binance")).lower()
-        src_ex = str(src_cfg.get("EXCHANGE_ID") or ("okx" if int(src_id) <= 8405 else "binance")).lower()
+        dst_ex = str(dst_cfg.get("EXCHANGE_ID") or ("okx" if int(dst_id) <= 8406 else "binance")).lower()
+        src_ex = str(src_cfg.get("EXCHANGE_ID") or ("okx" if int(src_id) <= 8406 else "binance")).lower()
 
         for k in _TRANSPLANT_STRATEGY_KEYS:
             if k in src_cfg:
@@ -3681,7 +3681,7 @@ def remediate_checkpoint_verdict_and_transplant(
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
             cfg["COOLDOWN_HOURS"] = 10.0
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→10.0h (부진 진입 억제)")
-        exch = str(cfg.get("EXCHANGE_ID") or ("okx" if int(bot_id) <= 8405 else "binance")).lower()
+        exch = str(cfg.get("EXCHANGE_ID") or ("okx" if int(bot_id) <= 8406 else "binance")).lower()
         min_cmp = 22.0 if exch == "binance" else 18.0
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), min_cmp)
         if cfg.get("USE_AUTO_COMPOUND") and cur_cmp > min_cmp:

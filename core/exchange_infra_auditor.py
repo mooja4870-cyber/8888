@@ -82,7 +82,7 @@ def _collect_bot_symbols(bots: List[int]) -> Dict[str, Dict[str, Any]]:
             continue
         cfg = _load_json(os.path.join(bdir, "config.json"), {}) or {}
         act = _load_json(os.path.join(bdir, "data", "active_positions.json"), {}) or {}
-        ex = str(cfg.get("EXCHANGE_ID", "okx" if int(b) <= 8405 else "binance")).lower()
+        ex = str(cfg.get("EXCHANGE_ID", "okx" if int(b) <= 8406 else "binance")).lower()
         lev = int(float(cfg.get("LEVERAGE", 3) or 3))
         wl = cfg.get("SYMBOL_WHITELIST") or cfg.get("SYMBOLS") or []
         if not isinstance(wl, list):
