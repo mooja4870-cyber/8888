@@ -1,5 +1,27 @@
 # Version History
 
+## v1.23.1
+
+Date: 2026-12-06
+
+### 변경 내용
+
+* **`8406` 매매전략 2페이지 PDF 요약서 생성 및 `8406` 실전 게이트 보완**:
+  * [8406_STRATEGY_SUMMARY.pdf](file:///Users/l/project/8888/8406_STRATEGY_SUMMARY.pdf): `8406` 적응형 올인원 앙상블 3대 엔진(모멘텀 가속 돌파 `ROC16_Momentum`, 추세 눌림목 추종 `EMA_PullbackV2`, 박스권 튕기기 `Mean Reversion`) 및 3중 안전벨트·3년 백테스트 성과를 A4 2장 PDF로 요약 정리
+  * `8406` `core/trader.py`(`EMA_PullbackV2`/`Mean Reversion` `required_strength = 70`) 및 `config.json`(`BLOCK_COUNTER_TREND_LONG_IN_BEAR`·`BLOCK_COUNTER_TREND_SHORT_IN_BULL` `true`) 실전 정합화
+
+### 수정 파일
+
+* 8888/8406_STRATEGY_SUMMARY.pdf
+* 8888/ver.md
+* 8406/core/trader.py
+* 8406/config.json
+* 8406/ver.md
+
+### 비고
+
+* `pdfinfo`(2페이지 A4 확인) 및 페이지별 PNG 시각 검증, `8406` 재기동 로그 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.0
 
 Date: 2026-12-06
