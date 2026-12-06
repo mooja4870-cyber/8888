@@ -1,5 +1,23 @@
 # Version History
 
+## v1.23.4
+
+Date: 2026-12-06
+
+### 변경 내용
+
+* **포지션 보유 봇 카드 테두리 황금색(깜빡임) 변경 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 기존 흰색(`#ffffff`) 고정 테두리를 황금색(`#ffd700`, `1.5mm`) 깜빡임 애니메이션(`.card.holding-gold` + `@keyframes gold-blink`)으로 교체해 보유 중 봇 즉시 식별 가능
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* JS 문법 검사, `http://127.0.0.1:8888/` 실시간 렌더링 스크린샷 시각 검증 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.3
 
 Date: 2026-12-06
