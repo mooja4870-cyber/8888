@@ -1,5 +1,24 @@
 # Version History
 
+## v1.23.2
+
+Date: 2026-12-06
+
+### 변경 내용
+
+* **적자 봇 카드 바탕색 Light Grey 변경 및 텍스트 대비 정합화 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 기존 적자 봇 카드 클래스(`.card.loss-pink`, 다크 핑크/레드 계열)를 `.card.loss-grey`(Light Grey 그라데이션 `#e5e7eb → #d1d5db`)로 전면 교체
+  * 밝은 회색 배경 위에서 봇 번호·전략명·행 배경·Expectancy·수익(빨강 `#dc2626`)·손실(파랑 `#1d4ed8`)·무진입/무포지션 강조색(`#92400e`)의 가독성이 깨지지 않도록 `.card.loss-grey` 전용 대비 스타일 일괄 적용
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* JS 문법 검사, `http://127.0.0.1:8888/` 실시간 렌더링 스크린샷 시각 검증 및 `verify_all.py` 전 봇(10개) 100% PASS 검증 완료
+
 ## v1.23.1
 
 Date: 2026-12-06
