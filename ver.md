@@ -1,5 +1,23 @@
 # Version History
 
+## v1.23.3
+
+Date: 2026-12-06
+
+### 변경 내용
+
+* **각 봇 카드 테두리 두께 `1.5mm` 통일 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 무포지션(빨강 `#e24b4a`), 보유(흰색 `#ffffff`), 쿨다운(노랑 `#ffd700`), 스위칭락(핑크 `#ff2d75`), `.card.holding`(연두 `#a3e635`) 등 모든 상태별 봇 카드 테두리 두께를 기존 `0.165~0.85mm`에서 **`1.5mm`** 로 일괄 상향해 시인성 강화
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* JS 문법 검사, `http://127.0.0.1:8888/` 실시간 렌더링 스크린샷 시각 검증 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.2
 
 Date: 2026-12-06
