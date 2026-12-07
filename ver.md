@@ -1,5 +1,27 @@
 # Version History
 
+## v1.23.6
+
+Date: 2026-12-07
+
+### 변경 내용
+
+* **전 10개 봇(`8401~8410`) Streamlit UI 초기 로딩 지연(5~14초·새로고침 필요 현상) 근본 해결**:
+  * **원인 1 (`sync_trades_to_csv()` UI 블로킹 제거)**: 신규 브라우저 접속 시 `connect_api()`가 모든 화이트리스트 심볼 체결을 동기 조회(`8407` `8.17s` / `8401` `9.83s`)하며 화면 렌더링을 멈추던 문제를 백그라운드 데몬 스레드(`_trigger_bg_trade_sync`, `180s` 쓰로틀)로 전환하고, 이미 초기화된 엔진(`engine.is_ready`)은 즉시 연결 반환
+  * **원인 2 (`_async_lock` 이중 초기화 경합 해소)**: `core/engine.py` `_initialize_async()`의 `_initialized` 중복 체크를 `async with self._async_lock:` 내부로 이동해 `_auto_init_engine()`과 `connect_api()`가 동시에 `load_markets()`를 2회 실행하며 `[FSM]` 경고 및 `+2s` 지연이 추가되던 경합 제거 (`_time.sleep(0.5)`도 제거)
+  * **부가 캐시 최적화**: `get_app_version()` 캐시 `ttl=5→300`, `ui/dashboard_tab.py` `_cached_exchange_costs` 캐시 `ttl=30→120` 상향
+
+### 수정 파일
+
+* 8401~8410/app.py
+* 8401~8410/core/engine.py
+* 8401~8410/ui/dashboard_tab.py
+* 8888/ver.md
+
+### 비고
+
+* 10개 봇 Streamlit 재기동, Chrome Headless 전 봇(`8401~8410`) 실측 로딩 검증·`8407` 렌더링 스크린샷 확인 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.5
 
 Date: 2026-12-07
