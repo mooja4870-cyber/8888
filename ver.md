@@ -1,5 +1,24 @@
 # Version History
 
+## v1.23.7
+
+Date: 2026-12-07
+
+### 변경 내용
+
+* **디스코드 선제 경보·자율 조치 보고서 쉬운 한글(중딩 버전) 자동 변환 탑재 ([watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py))**:
+  * `_SKIP_REASON_KR`, `_plain_korean_text()`, `_format_plain_proactive_discord()` 신설로 `record_proactive_alert()` 및 `send_autonomous_action_report()` 발송 시 `M36~M56` 코드·`PnL`·`already_hardened_or_no_safe_change`·`Level 2+` 같은 어려운 영어/약어를 일상 한국어(`자리세(펀딩비)`, `매매로 번 돈`, `방어막이 이미 최대로 켜져 있어 그대로 안전 감시 중`, `보스는 아무것도 안 하셔도 돼요!`)로 자동 변환
+  * 내부 JSON(`data/proactive_alerts.json`) 스키마 및 감사 로직 호환성은 100% 그대로 유지
+
+### 수정 파일
+
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* `M39`·`M36`·`fee_ratio CRITICAL` 포맷팅 단위 테스트, 4대 워치독 재기동 로그 오류 0건 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.6
 
 Date: 2026-12-07

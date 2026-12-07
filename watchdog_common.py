@@ -671,6 +671,157 @@ def _save_proactive_alerts_unlocked(data: dict) -> None:
     os.replace(tmp, PROACTIVE_ALERTS_FILE)
 
 
+_SKIP_REASON_KR = {
+    "already_hardened_or_no_safe_change": "방어막이 이미 최대로 켜져 있어, 괜히 건드려 수익 놓치지 않도록 그대로 안전 감시 중이에요.",
+    "already_hardened": "방어막이 이미 최대로 켜져 있어 그대로 안전 감시 중이에요.",
+    "fleet_already_hardened": "전체 봇 방어 설정이 이미 단단히 켜져 있어 그대로 감시 중이에요.",
+    "fleet_already_compressed": "전체 봇 위험 비중이 이미 줄여져 있어 그대로 지켜보는 중이에요.",
+    "already_at_defensive_floor": "이미 가장 안전한 최소 방어선까지 내려와 있어 더 줄이지 않고 지켜보는 중이에요.",
+    "already_at_target_reserve": "수익 금고 금액이 이미 목표치에 딱 맞춰져 있어요.",
+    "already_at_baseline": "이미 기본 전략 설정으로 돌아와 있어 추가 수정이 필요 없어요.",
+    "already_synced": "장부와 설정이 이미 똑같이 맞춰져 있어요.",
+    "already_synced_with_season": "현재 계절(시장 분위기)에 맞는 설정이 이미 적용되어 있어요.",
+    "already_clean": "이미 깨끗하게 정리된 상태라 건드릴 게 없어요.",
+    "already_safe": "이미 안전한 상태라 추가 조치 없이 지켜봅니다.",
+    "already_tuned_or_blocked": "이미 조정이 끝났거나 안전 규칙상 추가 변경을 막아 두었어요.",
+    "already_resolved": "이미 해결 처리된 항목이에요.",
+    "no_safe_change": "지금 상태에서 안전하게 바꿀 부분이 없어 그대로 감시 중이에요.",
+    "no_safe_adjustment": "괜히 건드리면 손해 볼 수 있어 현재 설정을 유지하고 있어요.",
+    "no_safe_drift_or_filter_adjustment": "지금 필터를 바꾸는 게 오히려 불리해 현재 기준을 유지하고 있어요.",
+    "no_further_safe_tuning": "안전 범위 안에서는 이미 최적으로 맞춰져 있어요.",
+    "no_actionable_gap": "고칠 만큼 큰 차이가 없어서 지켜만 보고 있어요.",
+    "no_bleeding_symbols": "계속 손해만 보는 나쁜 코인이 없어서 종목 정리를 건너뛰었어요.",
+    "no_bad_symbols": "문제 있는 코인 종목이 발견되지 않았어요.",
+    "no_peak_lag": "최고 자산 기록이 정상적으로 최신 상태예요.",
+    "no_hazards": "위험한 설정 충돌이 발견되지 않았어요.",
+    "no_rebalance_change": "지금 투자 비중을 바꿀 필요가 없어 그대로 유지해요.",
+    "warn_monitoring": "아직 경고 단계라 바로 건드리지 않고 지켜보는 중이에요.",
+    "warn_hrp_monitoring_only": "참고용 주의 단계라 자금 비중은 그대로 두고 추세만 살피는 중이에요.",
+    "deferred_active_position": "현재 코인 포지션을 들고 있어서 청산된 뒤에 안전하게 고치려고 대기 중이에요.",
+    "open_pos_or_no_safe_change": "포지션 보유 중이거나 안전하게 바꿀 항목이 없어 기다리는 중이에요.",
+    "insufficient_trades": "아직 거래 횟수가 너무 적어 섣불리 바꾸지 않고 데이터를 더 모으는 중이에요.",
+    "whitelist_at_floor": "거래 종목 수가 이미 최소 개수라 더 줄이지 않고 유지해요.",
+    "whitelist_min_floor": "거래 종목 수가 이미 최소 기준이라 더 빼지 않고 유지해요.",
+    "requires_code_fix_or_already_synced": "설정은 맞고 코드 점검 영역이라 감시를 계속 유지 중이에요.",
+    "bot_stopped": "봇이 정지 상태라 건드리지 않았어요.",
+    "정상 대기": "특이 이상이 없어 그대로 안전 감시 중이에요.",
+}
+
+
+def _plain_korean_text(text: str, kind: str = "detail") -> str:
+    """전문 용어·코드 슬러그를 중학생도 바로 이해하는 쉬운 한국어 표현으로 바꾼다."""
+    import re
+    s = str(text or "").strip()
+    if not s:
+        return s
+
+    if kind == "title":
+        title_rules = [
+            (r"^M39\s+펀딩비\s*캐리\s*유출/정산\s*휩쏘", "자리세(펀딩비)가 많이 빠져나가고 있어요"),
+            (r"^M40\s+시간대·주말\s*유동성\s*손실\s*구간\s*감지", "특정 시간대·주말에 손실이 잦아 피하는 중이에요"),
+            (r"^M43\s+방향성\s*비대칭\s*기대값\s*경고", "롱/숏 한쪽 방향에서 손실이 더 커지고 있어요"),
+            (r"^M36\s+MAE/MFE\s*청산효율\s*저하", "익절·손절 타이밍 효율이 평소보다 조금 낮아요"),
+            (r"^M38\s+순차\s*알파\s*감쇠\s*조기경보", "전략 성과가 잠시 약해져 주의 깊게 살피고 있어요"),
+            (r"^M41\s+추격돌파\s*봇\s*과열\s*포지션\s*감지", "남들이 많이 몰린 과열 구간에 포지션이 잡혔어요"),
+            (r"^M42\s+플릿\s*상관관계\s*급등", "여러 봇이 같은 방향으로 몰려 위험을 줄이는 중이에요"),
+            (r"^M44\s+미진입\s*기회비용·조기청산\s*표류\s*감지", "아쉽게 놓친 타점이나 일찍 익절한 흐름이 보였어요"),
+            (r"^M46\s+복수\s*봇\s*간\s*동일\s*API\s*키\s*중복\s*감지", "같은 거래소 계정을 함께 쓰는 봇 안내"),
+            (r"^M51\s+변동성\s*주기·비대칭\s*TP/SL\s*보정", "시장 출렁임에 맞춰 손절·익절 폭을 조절했어요"),
+            (r"^M52\s+장기\s*박스권\s*이탈\s*감지", "오랜 횡보 구간을 벗어나 큰 방향이 나왔어요"),
+            (r"^M53\s+수익\s*금고", "수익 금고(안전 저축)"),
+            (r"^M54\s+4계절\s*펀딩·방향·현금비중\s*전환", "시장 계절 변화에 맞춰 투자 모드를 바꿨어요"),
+            (r"^M55\s+월간\s*성과\s*우수\s*봇\s*리스크\s*예산\s*증액", "이번 달 성적이 좋은 봇에 투자 비중을 조금 늘려요"),
+            (r"^M55\s+월간\s*부진\s*봇\s*방어\s*압축", "이번 달 성적이 아쉬운 봇은 안전하게 몸을 사립니다"),
+            (r"^M55\s+월간\s*결산·적정수익\s*리포트", "이번 달 봇 전체 성적표 요약"),
+            (r"^M56\s+", "전략 성적 중간 점검 "),
+            (r"^누적\s*수수료\s*적자", "번 돈보다 거래 수수료가 더 많이 나갔어요"),
+            (r"^Peak-MDD\s*주의\s*구간", "최고 자산 대비 수익이 조금 빠진 주의 구간이에요"),
+            (r"^치명적\s*런타임\s*에러\s*발생", "봇 실행 중 큰 오류가 생겨 잠시 멈췄어요"),
+            (r"^구조적\s*주문/모드\s*오류\s*감지", "주문 조건이나 계정 설정이 안 맞아 오류가 났어요"),
+        ]
+        for pat, rep in title_rules:
+            if re.search(pat, s):
+                s = re.sub(pat, rep, s, count=1)
+                break
+        s = re.sub(r"^M\d+\s+", "", s)
+
+    if kind == "rec":
+        m = re.search(r"\(([^()]+)\)\s*$", s)
+        code = m.group(1).strip() if m else ""
+        if code in _SKIP_REASON_KR:
+            return _SKIP_REASON_KR[code]
+        if code.startswith("cooldown_") and code.endswith("s"):
+            sec = int(re.sub(r"\D", "", code) or 0)
+            mins = max(1, round(sec / 60))
+            return f"방금 한 번 점검·조정해서 앞으로 약 {mins}분간 쉬며 결과를 지켜보는 중이에요."
+        s = re.sub(r"Level\s*2\+\s*자율\s*감시\s*유지", "지금 상태 그대로 안전 감시 중", s)
+        s = re.sub(r"Level\s*2\+\s*자율\s*감시\s*지속", "계속 지켜보며 필요시 바로 고칠 준비 중", s)
+        s = re.sub(r"Level\s*2\+\s*", "자동 관리 기능 ", s)
+        s = re.sub(r"\bR\d+\s+", "", s)
+        return s
+
+    repls = [
+        (r"(\d+)일\s*펀딩\s*정산\s*(\d+)회\s*통과:", r"최근 \1일 동안 자리세 정산을 \2번 지나는 동안:"),
+        (r"누적\s*펀딩\s*유출", "자리세로 나간 돈"),
+        (r"가격PnL", "매매로 번 돈"),
+        (r"추정펀딩PnL", "자리세(펀딩비) 손익"),
+        (r"정산±5분\s*진입\s*PF", "정산 전후 5분 진입 수익비율"),
+        (r"정산±5분\s*승률", "정산 전후 5분 타이밍 승률"),
+        (r"청산효율", "수익 챙긴 비율"),
+        (r"조기본절/익절반납", "본절·익절 밀림"),
+        (r"E-Ratio", "손익 비율"),
+        (r"순차\s*알파\s*감쇠", "전략 힘 약해짐"),
+        (r"Gross<=0\s*적자", "수수료 빼기 전부터 손실"),
+        (r"OI/베이시스\s*과열\s*구간\s*보유", "남들이 너무 많이 몰린 구간에 보유 중"),
+        (r"섀도우\s*표본", "놓친 가상 타점"),
+        (r"가상승률", "놓친 타점 승률"),
+        (r"실전PF", "실전 수익비율"),
+        (r"청산후표류", "판 뒤 같은 방향으로 더 간 횟수"),
+        (r"청산후\s*\+4h\s*동일방향\s*표류\s*중앙값", "판 뒤 4시간 동안 더 간 평균 폭"),
+        (r"LONG\s*편향\s*손실", "상승(롱) 쪽에서만 손실이 많음"),
+        (r"SHORT\s*편향\s*손실", "하락(숏) 쪽에서만 손실이 많음"),
+        (r"공동\s*사용\s*중", "같이 쓰고 있음"),
+        (r"HRP\s*권장\s*비중\s*상위", "안전 추천 비중 높은 봇"),
+        (r"평균\s*상관계수", "비슷하게 움직이는 정도"),
+        (r"Peak-MDD", "최고점 대비 하락폭"),
+        (r"\bPF\b", "수익비율"),
+    ]
+    for pat, rep in repls:
+        s = re.sub(pat, rep, s)
+    return s
+
+
+def _format_plain_proactive_discord(
+    bot_id: str,
+    sev: str,
+    title: str,
+    details: str,
+    recommendation: str,
+    esc_count: int,
+    is_escalation: bool,
+    now_str: str,
+) -> str:
+    icon = "🚨" if sev == "CRITICAL" else "⚠️"
+    esc_tag = f"[다시 알림 #{esc_count}] " if is_escalation else ""
+    target_label = "전체 관제(8888)" if str(bot_id) == "8888" else f"{bot_id}봇"
+    p_title = _plain_korean_text(title, kind="title")
+    p_details = _plain_korean_text(details, kind="detail")
+    p_rec = _plain_korean_text(recommendation, kind="rec") if recommendation else ""
+
+    msg = (
+        f"{now_str}\n"
+        f"{icon} **[{esc_tag}8888 알림 / {target_label}]** {p_title}\n"
+        f"• 최근 상황: {p_details}\n"
+    )
+    if p_rec:
+        msg += f"• 지금 대처 상태: {p_rec}\n"
+    if sev == "CRITICAL":
+        msg += "• 안내: 중요한 상태 변화라 보스께 바로 알려드렸어요. (자동 관리 모드 작동 중)"
+    else:
+        msg += "• 자동 관리 안내: 감시 봇이 알아서 점검·조치하고 결과만 보고하는 자동 모드가 켜져 있으니, 보스는 아무것도 안 하셔도 돼요!"
+    return msg
+
+
 def record_proactive_alert(
     bot_id: str,
     alert_key: str,
@@ -754,17 +905,16 @@ def record_proactive_alert(
             fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
     if should_notify:
-        icon = "🚨" if sev == "CRITICAL" else "⚠️"
-        esc_tag = f"[미해소 에스컬레이션 #{esc_count}] " if is_escalation else ""
-        target_label = "중앙 관제(8888)" if str(bot_id) == "8888" else f"{bot_id}봇"
-        msg = (
-            f"{now_str}\n"
-            f"{icon} **[{esc_tag}8888 선제 경보 / {target_label}]** `{title}`\n"
-            f"• 관측 수치: {details}\n"
+        msg = _format_plain_proactive_discord(
+            bot_id=bot_id,
+            sev=sev,
+            title=title,
+            details=details,
+            recommendation=recommendation,
+            esc_count=esc_count,
+            is_escalation=is_escalation,
+            now_str=now_str,
         )
-        if recommendation:
-            msg += f"• 자율 조치 / 권고: {recommendation}\n"
-        msg += "• 원칙: Level 2+ 완전 자율 적기 조치 모드 활성 (사후 투명 보고)"
         _send_discord(msg, webhook_url=_load_proactive_discord_webhook())
         if sev == "CRITICAL":
             _send_telegram(msg)
@@ -778,18 +928,21 @@ def send_autonomous_action_report(
     reason: str = "",
     severity: str = "INFO",
 ) -> bool:
-    """Post transparent post-action autonomous remediation report to the dedicated proactive Discord channel."""
+    """Post transparent plain-Korean post-action autonomous remediation report to Discord."""
     sev = str(severity or "INFO").upper()
     now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     icon = "🚨" if sev == "CRITICAL" else "🤖"
-    target_label = "중앙 관제(8888)" if str(bot_id) == "8888" else f"{bot_id}봇"
-    acts_str = "\n".join(f"  - {a}" for a in (actions_taken or [])) or "  - 조치 완료"
+    target_label = "전체 관제(8888)" if str(bot_id) == "8888" else f"{bot_id}봇"
+    p_title = _plain_korean_text(title, kind="title")
+    p_reason = _plain_korean_text(reason or "감시 봇이 이상 신호를 발견했어요", kind="detail")
+    p_acts = [_plain_korean_text(str(a), kind="detail") for a in (actions_taken or [])]
+    acts_str = "\n".join(f"  - {a}" for a in p_acts) or "  - 안전 점검 및 조치 완료"
     msg = (
         f"{now_str}\n"
-        f"{icon} **[8888 자율 조치 완료 / {target_label}]** `{title}`\n"
-        f"• 사유: {reason or '워치독 이상 감지'}\n"
-        f"• 조치 내역:\n{acts_str}\n"
-        f"• 검증: 사전 백업(.auto_bak) 및 안전 클램프 적용 완료"
+        f"{icon} **[8888 자동 조치 완료 / {target_label}]** {p_title}\n"
+        f"• 고친 이유: {p_reason}\n"
+        f"• 바꾼 내용:\n{acts_str}\n"
+        f"• 안전 확인: 고치기 전 원본 백업 완료 & 안전 범위 내에서만 적용했어요"
     )
     ok = _send_discord(msg, webhook_url=_load_proactive_discord_webhook())
     if sev == "CRITICAL":
