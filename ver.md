@@ -1,5 +1,23 @@
 # Version History
 
+## v1.23.5
+
+Date: 2026-12-07
+
+### 변경 내용
+
+* **`bot_sentinel.py` 수익금고 실물이체(`withdrawn_total_usdt`) 차감 정합화 ([bot_sentinel.py](file:///Users/l/project/8888/bot_sentinel.py))**:
+  * 선물→펀딩/현물 내부 자동이체(`AUTO_WALLET_SWEEP`)로 실이체된 금액(`withdrawn_total_usdt`, 예: `8404` `$0.97`)을 `theo_bal` 계산에서 차감하지 않아 `watchdog_entry.py`에서 반복 발생하던 거짓 `잔고 괴리 / 보안 잔고급감 경보 ($-0.9781)` 핑퐁 루프 원천 해소
+
+### 수정 파일
+
+* bot_sentinel.py
+* ver.md
+
+### 비고
+
+* `8404` 센티넬 감사 실측(`drift` `$-0.9781 → $-0.0081`), `watchdog_entry.py` 재기동 로그 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.4
 
 Date: 2026-12-06

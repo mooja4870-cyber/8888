@@ -752,7 +752,18 @@ async def audit_bot(b: int):
         gross_pnl = sum(_safe_float(t.get("수익(USDT)") or t.get("pnl"), 0.0) for t in exits)
         fees = sum(_safe_float(t.get("수수료(USDT)") or t.get("fee"), 0.0) for t in local_trades)
         net_pnl = gross_pnl - fees
-        theo_bal = seed_money + net_pnl + u_pnl
+        withdrawn_usdt = 0.0
+        try:
+            st_file = os.path.join(cwd, "data", "stats.json")
+            if os.path.exists(st_file):
+                with open(st_file, "r", encoding="utf-8") as stf:
+                    withdrawn_usdt = max(withdrawn_usdt, _safe_float(json.load(stf).get("withdrawn_total_usdt"), 0.0))
+            if os.path.exists(cfg_file):
+                with open(cfg_file, "r", encoding="utf-8") as cf:
+                    withdrawn_usdt = max(withdrawn_usdt, _safe_float(json.load(cf).get("WITHDRAWN_TOTAL_USDT"), 0.0))
+        except Exception:
+            pass
+        theo_bal = seed_money + net_pnl - withdrawn_usdt + u_pnl
 
         drift = round(total_bal - theo_bal, 4)
         report["balance_diff"] = drift
