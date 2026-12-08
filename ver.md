@@ -1,5 +1,30 @@
 # Version History
 
+## v1.23.9
+
+Date: 2026-12-08
+
+### 변경 내용
+
+* **디스코드 알림 미수신 원인 수정 및 샌드박스 프록시/인증서 환경변수 영구 격리**:
+  * **근본 원인**: `8888/app.py` 및 워치독 프로세스가 에이전트 셸에서 재기동될 때 만료되는 임시 샌드박스 프록시/CA 경로(`HTTP_PROXY`, `HTTPS_PROXY`, `REQUESTS_CA_BUNDLE=.../proxy_cert_*.pem` 등)를 상속해 `CA bundle invalid path` / `Connection refused`로 모든 디스코드 웹훅 전송이 차단됨
+  * [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py): `sanitize_sandbox_proxy_env()` 추가 및 모듈 로드 시 자동 실행(임시 `proxy_cert_*`·미존재 CA 경로·죽은 로컬 프록시 자동 제거)
+  * [discord_alert.py](file:///Users/l/project/8888/discord_alert.py): `_direct_requests_session()`(`trust_env=False`) 및 `urllib.request.ProxyHandler({})` 적용으로 프록시 환경변수 영향 원천 차단, 7일 변경 요약 웹훅 상태코드 검증 보강
+  * [app.py](file:///Users/l/project/8888/app.py), [watchdog_keeper.sh](file:///Users/l/project/8888/watchdog_keeper.sh): 기동 시 샌드박스 프록시/CA 환경변수 일괄 정리 적용
+
+### 수정 파일
+
+* watchdog_common.py
+* discord_alert.py
+* app.py
+* watchdog_keeper.sh
+* ver.md
+
+### 비고
+
+* `8888/app.py` 및 4대 워치독(`watchdog_profitability/entry/exit/position`) 무프록시 클린 환경 재기동 완료
+* `app.log` 실측 `[DISCORD 1MIN] ... ok=True ... Total:status=204 / T3:status=204 / T2:status=204 / T1:status=204` 복구 검증 완료
+
 ## v1.23.8
 
 Date: 2026-12-08

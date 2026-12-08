@@ -29,10 +29,18 @@ webhook URL은 discord_webhook.txt(.gitignore)에서 읽는다(평문 시크릿 
 import json
 import os
 import re
+import sys
 import time
 import urllib.request
 
 _DIR = os.path.dirname(os.path.abspath(__file__))
+if _DIR not in sys.path:
+    sys.path.insert(0, _DIR)
+try:
+    from watchdog_common import sanitize_sandbox_proxy_env
+    sanitize_sandbox_proxy_env()
+except Exception:
+    sanitize_sandbox_proxy_env = lambda: 0
 WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook.txt")
 CHANGES_WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook_changes.txt")
 PROACTIVE_WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook_proactive.txt")
@@ -356,7 +364,16 @@ def _needs_timestamp_prefix(url):
     return False
 
 
+def _direct_requests_session():
+    """Return a requests.Session immune to inherited sandbox proxy/CA env vars."""
+    import requests as _req
+    sess = _req.Session()
+    sess.trust_env = False
+    return sess
+
+
 def _post(content, webhook_url=None):
+    sanitize_sandbox_proxy_env()
     url = (webhook_url or "").strip() or _load_webhook()
     if not url:
         return False, "webhook URL 없음(discord_webhook.txt)"
@@ -370,11 +387,11 @@ def _post(content, webhook_url=None):
     }
     payload_data = {"content": content, "username": USERNAME}
 
-    # 1순위: requests 라이브러리 사용 (네트워크/IP 변경 시에도 소켓 stale 방지 및 안정적 전송)
+    # 1순위: requests 라이브러리 사용 (네트워크/IP 변경 시에도 소켓 stale 방지 및 프록시 환경변수 격리)
     err_req = ""
     try:
-        import requests
-        res = requests.post(url, json=payload_data, headers=headers, timeout=10)
+        with _direct_requests_session() as sess:
+            res = sess.post(url, json=payload_data, headers=headers, timeout=10)
         if res.status_code in (200, 204):
             return True, f"status={res.status_code}"
         else:
@@ -382,11 +399,12 @@ def _post(content, webhook_url=None):
     except Exception as e_req:
         err_req = str(e_req)[:100]
 
-    # 2순위 폴백: urllib.request
+    # 2순위 폴백: urllib.request (환경변수 프록시 우회)
     try:
         payload = json.dumps(payload_data).encode("utf-8")
         req = urllib.request.Request(url, data=payload, headers=headers)
-        with urllib.request.urlopen(req, timeout=10) as r:
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=10) as r:
             return (r.status in (200, 204)), f"status={r.status}"
     except Exception as e_url:
         return False, f"req_err={err_req} | url_err={str(e_url)[:100]}"
@@ -943,8 +961,12 @@ def tick(data, tick_count=0, include_bot_charts=False):
                     webhook_url = open(CHANGES_WEBHOOK_FILE, "r").read().strip()
                 else:
                     webhook_url = open(WEBHOOK_FILE, "r").read().strip()
-                requests.post(webhook_url, json={"embeds": embeds}, timeout=10)
-                info_changes = "OK"
+                with _direct_requests_session() as sess:
+                    res = sess.post(webhook_url, json={"embeds": embeds}, timeout=10)
+                if res.status_code in (200, 204):
+                    info_changes = "OK"
+                else:
+                    info_changes = f"Fail(status={res.status_code})"
                 time.sleep(1)
     except Exception as e:
         print(f"변경 요약 전송 실패: {e}")

@@ -20,6 +20,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import tempfile
 import shutil
 
+try:
+    from watchdog_common import sanitize_sandbox_proxy_env
+    sanitize_sandbox_proxy_env()
+except Exception:
+    pass
+
 def atomic_save_json(path, data, indent=None):
     """원자적 JSON 파일 저장 (Atomic Write + 안전 .bak 백업 생성)"""
     os.makedirs(os.path.dirname(path), exist_ok=True)

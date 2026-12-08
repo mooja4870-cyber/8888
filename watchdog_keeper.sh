@@ -10,6 +10,7 @@
 # ---------------------------------------------------------
 
 export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/opt/homebrew/sbin
+unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy REQUESTS_CA_BUNDLE SSL_CERT_FILE CURL_CA_BUNDLE AWS_CA_BUNDLE GIT_SSL_CAINFO GRPC_DEFAULT_SSL_ROOTS_FILE_PATH NODE_EXTRA_CA_CERTS PIP_CERT npm_config_cafile
 BASE_DIR="/Users/l/project/8888"
 KEEPER_LOG="$BASE_DIR/watchdog_keeper.log"
 MAINT_FILE="/tmp/watchdog_maintenance.json"

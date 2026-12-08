@@ -20,6 +20,67 @@ import threading
 import time
 from typing import Callable, Optional, Tuple
 
+_SANDBOX_CA_ENV_KEYS = (
+    "REQUESTS_CA_BUNDLE",
+    "SSL_CERT_FILE",
+    "CURL_CA_BUNDLE",
+    "AWS_CA_BUNDLE",
+    "GIT_SSL_CAINFO",
+    "GRPC_DEFAULT_SSL_ROOTS_FILE_PATH",
+    "NODE_EXTRA_CA_CERTS",
+    "PIP_CERT",
+    "npm_config_cafile",
+)
+_PROXY_ENV_KEYS = (
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "ALL_PROXY",
+    "http_proxy",
+    "https_proxy",
+    "all_proxy",
+)
+
+
+def _is_dead_local_proxy(proxy_url: str) -> bool:
+    """Return True if proxy_url targets an unreachable 127.0.0.1/localhost port."""
+    m = re.match(r"^(?:https?|socks\d*h?)://(?:127\.0\.0\.1|localhost):(\d+)", str(proxy_url or "").strip(), re.I)
+    if not m:
+        return False
+    import socket
+    try:
+        with socket.create_connection(("127.0.0.1", int(m.group(1))), timeout=0.3):
+            return False
+    except OSError:
+        return True
+
+
+def sanitize_sandbox_proxy_env() -> int:
+    """Remove ephemeral sandbox proxy_cert_* CA paths and local sandbox proxy vars."""
+    removed = 0
+    saw_sandbox_cert = False
+    for key in _SANDBOX_CA_ENV_KEYS:
+        val = os.environ.get(key)
+        if not val:
+            continue
+        if "proxy_cert_" in val or not os.path.exists(val):
+            os.environ.pop(key, None)
+            removed += 1
+            if "proxy_cert_" in val:
+                saw_sandbox_cert = True
+    for key in _PROXY_ENV_KEYS:
+        val = os.environ.get(key)
+        if not val:
+            continue
+        is_local = bool(re.match(r"^(?:https?|socks\d*h?)://(?:127\.0\.0\.1|localhost):\d+", val.strip(), re.I))
+        if (saw_sandbox_cert and is_local) or _is_dead_local_proxy(val):
+            os.environ.pop(key, None)
+            removed += 1
+    return removed
+
+
+sanitize_sandbox_proxy_env()
+
+
 BASE_8888 = "/Users/l/project/8888"
 BASE_PROJECT = "/Users/l/project"
 RESTART_STATE_FILE = "/tmp/watchdog_restart_state.json"
