@@ -1,5 +1,27 @@
 # Version History
 
+## v1.24.1
+
+Date: 2026-12-09
+
+### 변경 내용
+
+* **Aegis V12 (`M62`/`R43`, `M63`/`R44`) 심층 점검 보완**:
+  * [quant_alpha_auditor.py](file:///Users/l/project/8888/core/quant_alpha_auditor.py), [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py): `M62 Bandit`이 상위 승자뿐 아니라 부진 봇(`weak_bots`, 예: `8403`)의 과대 복리(`USE_AUTO_COMPOUND`)도 개별 압축하도록 확장하고 `M61`과 복리 비율 충돌 제거
+  * `R44 (M63 기회 기근 완화)`에서 `fee_ratio`·`prof_m57_fee_edge_gate`·`alpha_decay_early` 방어 쿨다운 중인 봇의 `COOLDOWN_HOURS`를 다시 낮추는 `R38↔R44` 핑퐁 원천 차단
+  * [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py): `M62` 부진 봇 압축 안내문 쉬운 우리말 번역 추가
+
+### 수정 파일
+
+* core/quant_alpha_auditor.py
+* core/auto_remediator.py
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* 심층 코드·로그·설정 검증 후 `watchdog_profitability.py --once` 및 `verify_all.py` 100% PASS 확인 완료
+
 ## v1.24.0
 
 Date: 2026-12-09

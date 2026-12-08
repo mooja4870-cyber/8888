@@ -654,15 +654,31 @@ def audit_bandit_capital_allocation(
 
     if top_bots:
         desc = ", ".join(f"{b}({win_probs[b]*100:.0f}%)" for b in top_bots[:3])
-        alerts.append({
-            "bot_id": top_bots[0],
-            "key": "prof_m62_bandit_allocation",
-            "severity": "INFO",
-            "title": f"M62 Bandit 승자 예산 집중 권장 [{desc}]",
-            "details": f"Thompson Sampling 500회 추출 승률 상위: {desc} | 하위 탐색군: {','.join(weak_bots) or '없음'}",
-            "recommendation": "R43 승자 봇 복리/포지션 집중 및 부진 봇 최소 탐색 유지",
-            "meta": {"top_bots": top_bots, "weak_bots": weak_bots, "win_probs": win_probs},
-        })
+        for tb in top_bots[:2]:
+            tb_cfg = _bot_cfg(tb)
+            tb_cmp = _safe_float(tb_cfg.get("AUTO_COMPOUND_PCT"), 18.0)
+            if (not tb_cfg.get("USE_AUTO_COMPOUND", False)) or tb_cmp < 22.0:
+                alerts.append({
+                    "bot_id": tb,
+                    "key": "prof_m62_bandit_allocation",
+                    "severity": "INFO",
+                    "title": f"M62 Bandit 승자 예산 집중 권장 [{desc}]",
+                    "details": f"Thompson Sampling 500회 추출 승률 상위({win_probs[tb]*100:.0f}%) | 하위 탐색군: {','.join(weak_bots) or '없음'}",
+                    "recommendation": "R43 승자 봇 복리/예산 집중 및 부진 봇 최소 탐색 유지",
+                    "meta": {"role": "winner", "top_bots": top_bots, "weak_bots": weak_bots, "win_probs": win_probs},
+                })
+    for wb in weak_bots:
+        wb_cfg = _bot_cfg(wb)
+        if wb_cfg.get("USE_AUTO_COMPOUND", False) or int(_safe_float(wb_cfg.get("MAX_POSITIONS"), 1)) > 1:
+            alerts.append({
+                "bot_id": wb,
+                "key": "prof_m62_bandit_allocation",
+                "severity": "WARN",
+                "title": f"M62 Bandit 부진 봇 최소 탐색 슬롯 압축 ({win_probs[wb]*100:.0f}%)",
+                "details": f"Thompson Sampling 승률 {win_probs[wb]*100:.1f}% · 30일 순손익 ${_safe_float(posteriors[wb].get('net_30d'), 0):+.2f} — 복리 해제 및 1슬롯 탐색 유지",
+                "recommendation": "R43 부진 봇 자동복리 해제 및 최소 1슬롯 탐색 유지",
+                "meta": {"role": "weak", "top_bots": top_bots, "weak_bots": weak_bots, "win_probs": win_probs},
+            })
 
     return {"per_bot": posteriors, "win_probs": win_probs, "top_bots": top_bots, "weak_bots": weak_bots, "alerts": alerts}
 

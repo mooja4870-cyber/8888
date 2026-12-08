@@ -3818,15 +3818,28 @@ def remediate_quant_alpha_alert(
             if bot_id in (meta.get("top_bots") or []):
                 if not cfg.get("USE_AUTO_COMPOUND", False):
                     _set_field("USE_AUTO_COMPOUND", True, "Bandit 최상위 승자 복리 가동")
-                if cur_cmp < 24.0:
-                    _set_field("AUTO_COMPOUND_PCT", min(26.0, round(cur_cmp + 2.0, 1)), "Bandit 승자 예산 집중")
+                if cur_cmp < 22.0:
+                    _set_field("AUTO_COMPOUND_PCT", min(24.0, round(cur_cmp + 2.0, 1)), "Bandit 승자 기본 예산 집중")
+            elif bot_id in (meta.get("weak_bots") or []):
+                if cfg.get("USE_AUTO_COMPOUND", False):
+                    _set_field("USE_AUTO_COMPOUND", False, "Bandit 부진 봇 복리 해제(탐색 슬롯)")
+                if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > 1:
+                    _set_field("MAX_POSITIONS", 1, "Bandit 부진 봇 최소 1슬롯 탐색 제한")
 
     elif key == "prof_m63_zero_trade_starvation":
         if "REENTRY_BLOCK_MIN" in cfg and _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 0.0) > 240.0:
             _set_field("REENTRY_BLOCK_MIN", 180.0, "장기 재진입 차단 완화(기회 기근 해소)")
         elif "COOLDOWN_HOURS" in cfg and _safe_float(cfg.get("COOLDOWN_HOURS"), 0.0) > 6.0:
-            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
-            _set_field("COOLDOWN_HOURS", max(4.0, round(cur_cd - 2.0, 1)), "과도 쿨다운 2h 완화")
+            # Never lower defensive COOLDOWN_HOURS while fee-deficit/decay protection is active (prevents R38<->R44 ping-pong)
+            active_pa = load_proactive_alerts().get("active") or {}
+            has_fee_def = any(
+                f"{bot_id}:{ak}" in active_pa
+                for ak in ("fee_ratio", "alpha_decay_early", "prof_m57_fee_edge_gate")
+            )
+            m57_net = _safe_float((((qa.get("m57_fee_edge_gate") or {}).get("per_bot") or {}).get(bot_id) or {}).get("net_20"), 0.0)
+            if not has_fee_def and m57_net >= 0.0:
+                cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
+                _set_field("COOLDOWN_HOURS", max(4.0, round(cur_cd - 2.0, 1)), "과도 쿨다운 2h 완화")
 
     if not actions:
         return {"applied": False, "skipped": "already_optimal_or_blocked"}
