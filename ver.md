@@ -1,5 +1,30 @@
 # Version History
 
+## v1.23.10
+
+Date: 2026-12-08
+
+### 변경 내용
+
+* **8888 디스코드 알림 장애 3중 자율 감시·자가복구(Auto-Healing) 체계 구축**:
+  * **워치독 60초 상시 감시·자가치유** ([watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py), [watchdog_entry.py](file:///Users/l/project/8888/watchdog_entry.py)): `check_and_heal_8888_discord_delivery()` 탑재 — 프로세스 생존뿐 아니라 `ps eww` 프록시/인증서 오염, `[DISCORD 1MIN]` 2회 연속 실패, `210초+` 무응답 정체(Silent Freeze)를 자동 탐지하고, 외부 웹훅 직접 연결 확인 후 공유 락(`/tmp/watchdog_8888_heal.lock`, 180s 쿨다운)으로 `8888/app.py`를 무프록시 클린 환경 자동 재기동 + 디스코드/텔레그램 사후 투명 보고 수행
+  * **8888 내부 1차 자가치유 및 구조화 헬스 기록** ([app.py](file:///Users/l/project/8888/app.py)): `data/discord_delivery_health.json` 매 분 갱신, 3회 연속 실패 시 환경변수 정리 후 자동 `os.execv` 재기동
+  * **크론 1분 백업 감시망 연동** ([watchdog_keeper.sh](file:///Users/l/project/8888/watchdog_keeper.sh)): `PATH` 최우선 Homebrew Python 3.14 지정 및 매 분 `check_and_heal_8888_discord_delivery()` 폴백 감시 추가
+  * **404 변경요약 웹훅 1시간 백오프** ([discord_alert.py](file:///Users/l/project/8888/discord_alert.py)): 삭제/만료된 `discord_webhook_changes.txt`(`HTTP 404`) 매 분 재호출 방지(`/tmp/discord_changes_404_cache.json`, 파일 수정 시 즉시 재시도)
+
+### 수정 파일
+
+* watchdog_common.py
+* watchdog_entry.py
+* app.py
+* discord_alert.py
+* watchdog_keeper.sh
+* ver.md
+
+### 비고
+
+* `8888/app.py` + 4대 워치독 클린 재기동 후 실제 `[DISCORD 1MIN]` 발송(`ok=True`), `data/discord_delivery_health.json`, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.9
 
 Date: 2026-12-08

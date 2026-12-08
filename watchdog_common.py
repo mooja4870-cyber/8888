@@ -54,28 +54,36 @@ def _is_dead_local_proxy(proxy_url: str) -> bool:
         return True
 
 
+def clean_subprocess_env(base_env: Optional[dict] = None) -> dict:
+    """Return an environment dict stripped of ephemeral sandbox proxy/CA vars."""
+    env = dict(base_env if base_env is not None else os.environ)
+    saw_cert = any("proxy_cert_" in str(env.get(k, "")) for k in _SANDBOX_CA_ENV_KEYS)
+    for k in _SANDBOX_CA_ENV_KEYS:
+        v = env.get(k)
+        if v and ("proxy_cert_" in v or not os.path.exists(v)):
+            env.pop(k, None)
+    for k in _PROXY_ENV_KEYS:
+        v = env.get(k)
+        if not v:
+            continue
+        is_local = bool(re.match(r"^(?:https?|socks\d*h?)://(?:127\.0\.0\.1|localhost):\d+", str(v).strip(), re.I))
+        if (saw_cert and is_local) or _is_dead_local_proxy(v):
+            env.pop(k, None)
+    return env
+
+
 def sanitize_sandbox_proxy_env() -> int:
-    """Remove ephemeral sandbox proxy_cert_* CA paths and local sandbox proxy vars."""
+    """Remove ephemeral sandbox proxy_cert_* CA paths and dead local proxy vars in-place."""
+    cleaned = clean_subprocess_env(os.environ)
     removed = 0
-    saw_sandbox_cert = False
-    for key in _SANDBOX_CA_ENV_KEYS:
-        val = os.environ.get(key)
-        if not val:
-            continue
-        if "proxy_cert_" in val or not os.path.exists(val):
-            os.environ.pop(key, None)
-            removed += 1
-            if "proxy_cert_" in val:
-                saw_sandbox_cert = True
-    for key in _PROXY_ENV_KEYS:
-        val = os.environ.get(key)
-        if not val:
-            continue
-        is_local = bool(re.match(r"^(?:https?|socks\d*h?)://(?:127\.0\.0\.1|localhost):\d+", val.strip(), re.I))
-        if (saw_sandbox_cert and is_local) or _is_dead_local_proxy(val):
-            os.environ.pop(key, None)
+    for k in _SANDBOX_CA_ENV_KEYS + _PROXY_ENV_KEYS:
+        if k in os.environ and k not in cleaned:
+            os.environ.pop(k, None)
             removed += 1
     return removed
+
+
+sanitize_sandbox_proxy_env()
 
 
 sanitize_sandbox_proxy_env()
@@ -402,6 +410,7 @@ def bot_restart_locked(
         res = subprocess.run(
             ["bash", "run.sh"],
             cwd=bot_dir,
+            env=clean_subprocess_env(),
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -1059,6 +1068,254 @@ def prune_expired_proactive_alerts(max_age_sec: int = 7200) -> int:
         finally:
             fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
     return removed
+
+
+def _get_pid_uptime_sec(pid: int) -> int:
+    try:
+        et = subprocess.check_output(["ps", "-p", str(pid), "-o", "etime="], text=True).strip()
+        if not et:
+            return 0
+        days = 0
+        if "-" in et:
+            dp, et = et.split("-", 1)
+            days = int(dp) if dp.isdigit() else 0
+        parts = [int(x) if x.isdigit() else 0 for x in et.split(":")]
+        if len(parts) == 3:
+            return days * 86400 + parts[0] * 3600 + parts[1] * 60 + parts[2]
+        if len(parts) == 2:
+            return days * 86400 + parts[0] * 60 + parts[1]
+        return days * 86400 + (parts[0] if parts else 0)
+    except Exception:
+        return 0
+
+
+def _is_pid_proxy_contaminated(pid: int) -> str:
+    """Inspect process env via `ps eww` for ephemeral sandbox proxy_cert_ or local proxy vars."""
+    try:
+        out = subprocess.check_output(["ps", "eww", "-p", str(pid)], text=True, errors="ignore")
+        m_ca = re.search(
+            r"(?:^|\s)((?:REQUESTS_CA_BUNDLE|SSL_CERT_FILE|CURL_CA_BUNDLE|AWS_CA_BUNDLE)=[^\s]*proxy_cert_[^\s]*)",
+            out,
+        )
+        if m_ca:
+            return m_ca.group(1)[:120]
+        m_px = re.search(
+            r"(?:^|\s)((?:HTTPS?_PROXY|https?_proxy|ALL_PROXY|all_proxy)=https?://(?:127\.0\.0\.1|localhost):\d+[^\s]*)",
+            out,
+        )
+        if m_px:
+            return m_px.group(1)[:120]
+    except Exception:
+        pass
+    return ""
+
+
+def _recent_discord_1min_fail_streak(app_log_path: str) -> int:
+    """Count trailing consecutive `[DISCORD 1MIN] ... ok=False` entries at tail of 8888/app.log."""
+    if not os.path.exists(app_log_path):
+        return 0
+    try:
+        sz = os.path.getsize(app_log_path)
+        with open(app_log_path, "rb") as f:
+            if sz > 32768:
+                f.seek(sz - 32768)
+            chunk = f.read().decode("utf-8", errors="ignore")
+        lines = [ln for ln in chunk.splitlines() if "[DISCORD 1MIN]" in ln]
+        streak = 0
+        for ln in reversed(lines):
+            if "ok=True" in ln:
+                break
+            if "ok=False" in ln or "예외:" in ln:
+                streak += 1
+        return streak
+    except Exception:
+        return 0
+
+
+def check_and_heal_8888_discord_delivery(logger=None) -> dict:
+    """
+    [Autonomous Self-Healing] Verify 8888 dashboard Discord delivery health and auto-heal.
+    Detects process crash, sandbox proxy/CA env pollution, consecutive 1-min failures, or
+    silent notification freeze (>210s), then cleanly restarts 8888/app.py under a shared
+    flock + 180s cooldown and reports transparently to Discord/Telegram.
+    """
+    def _log(msg: str, warn: bool = False) -> None:
+        if logger is None:
+            return
+        try:
+            if warn and hasattr(logger, "warning"):
+                logger.warning(msg)
+            elif hasattr(logger, "info"):
+                logger.info(msg)
+            elif callable(logger):
+                logger(msg)
+        except Exception:
+            pass
+
+    maint_on, maint_reason = is_maintenance_active()
+    if maint_on:
+        return {"status": "skipped", "reason": f"maintenance:{maint_reason}"}
+    net_down, net_reason = is_external_network_down()
+    if net_down:
+        return {"status": "skipped", "reason": f"net_down:{net_reason}"}
+
+    app_script = os.path.join(BASE_8888, "app.py")
+    app_log = os.path.join(BASE_8888, "app.log")
+    state_total = os.path.join(BASE_8888, "discord_state_total.json")
+    health_file = os.path.join(BASE_8888, "data", "discord_delivery_health.json")
+    now = time.time()
+
+    pids = []
+    try:
+        out = subprocess.check_output(["pgrep", "-f", app_script], text=True)
+        pids = [int(x.strip()) for x in out.splitlines() if x.strip().isdigit()]
+    except subprocess.CalledProcessError:
+        pids = []
+    except Exception:
+        pids = []
+
+    issue_reason = ""
+    uptime = 0
+    fail_streak = _recent_discord_1min_fail_streak(app_log)
+    last_ok_ts = 0.0
+    if os.path.exists(state_total):
+        try:
+            last_ok_ts = max(last_ok_ts, float(os.path.getmtime(state_total)))
+        except Exception:
+            pass
+    if os.path.exists(health_file):
+        try:
+            with open(health_file, "r", encoding="utf-8") as hf:
+                hdoc = json.load(hf)
+            last_ok_ts = max(last_ok_ts, float(hdoc.get("last_ok_ts") or 0.0))
+            if int(hdoc.get("fail_streak") or 0) > fail_streak:
+                fail_streak = int(hdoc.get("fail_streak") or 0)
+        except Exception:
+            pass
+
+    state_age = (now - last_ok_ts) if last_ok_ts > 0 else 0.0
+
+    if not pids:
+        issue_reason = "8888 관제/디스코드 알림 프로세스 중단 감지"
+    else:
+        pid = pids[0]
+        uptime = _get_pid_uptime_sec(pid)
+        contam = _is_pid_proxy_contaminated(pid)
+        if contam and uptime >= 30:
+            issue_reason = f"8888 프로세스 환경변수 오염 감지({contam})"
+        elif uptime >= 120 and fail_streak >= 2:
+            issue_reason = f"1분 주기 디스코드 알림 연속 실패({fail_streak}회)"
+        elif uptime >= 210 and last_ok_ts > 0 and state_age >= 210:
+            issue_reason = f"1분 주기 디스코드 발송 {int(state_age)}초 이상 무응답 정체(Silent Freeze)"
+
+    if not issue_reason:
+        clear_proactive_alert("8888", "discord_delivery_outage")
+        return {"status": "ok", "pids": pids, "uptime": uptime, "state_age": round(state_age, 1)}
+
+    lock_path = "/tmp/watchdog_8888_heal.lock"
+    cd_path = "/tmp/watchdog_8888_heal_state.json"
+    with open(lock_path, "w") as lf:
+        try:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {"status": "locked", "reason": issue_reason}
+        try:
+            last_heal = 0.0
+            try:
+                if os.path.exists(cd_path):
+                    with open(cd_path, "r", encoding="utf-8") as cf:
+                        last_heal = float(json.load(cf).get("last_heal_ts") or 0.0)
+            except Exception:
+                pass
+            if now - last_heal < 180:
+                return {"status": "cooldown", "reason": issue_reason, "rem_sec": int(180 - (now - last_heal))}
+
+            # Verify direct Discord webhook connectivity before restarting 8888
+            webhook_url = _load_discord_webhook()
+            if webhook_url:
+                try:
+                    if BASE_8888 not in sys.path:
+                        sys.path.insert(0, BASE_8888)
+                    import discord_alert
+                    with discord_alert._direct_requests_session() as sess:
+                        r = sess.get(webhook_url, timeout=6)
+                    if r.status_code >= 500:
+                        return {"status": "discord_upstream_err", "code": r.status_code}
+                except Exception as net_e:
+                    record_proactive_alert(
+                        "8888",
+                        "discord_delivery_outage",
+                        "WARN",
+                        "디스코드 웹훅 외부 연결 지연/실패 감지",
+                        f"{issue_reason} | 직접 점검 오류: {str(net_e)[:100]}",
+                        "외부 네트워크 또는 디스코드 API 복구 대기 중 (불필요한 재기동 보류)",
+                        cooldown_sec=900,
+                        notify_discord=False,
+                    )
+                    return {"status": "external_unreachable", "err": str(net_e)[:120]}
+
+            _log(f"🚨 [8888 자가치유] {issue_reason} → 무프록시 클린 환경으로 자동 재기동합니다.", warn=True)
+            for p in pids:
+                try:
+                    os.kill(p, 15)
+                except Exception:
+                    pass
+            if pids:
+                time.sleep(2)
+            for p in pids:
+                try:
+                    os.kill(p, 9)
+                except Exception:
+                    pass
+
+            clean_env = clean_subprocess_env()
+            for k in _SANDBOX_CA_ENV_KEYS + _PROXY_ENV_KEYS:
+                if k in clean_env and ("proxy_cert_" in str(clean_env[k]) or re.match(r"^https?://(?:127\.0\.0\.1|localhost):", str(clean_env[k]), re.I)):
+                    clean_env.pop(k, None)
+
+            py_exe = "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/Resources/Python.app/Contents/MacOS/Python"
+            if not os.path.exists(py_exe):
+                py_exe = sys.executable
+
+            with open(app_log, "a", encoding="utf-8") as log_f, open(os.devnull, "rb") as devnull:
+                proc = subprocess.Popen(
+                    [py_exe, "-u", app_script],
+                    cwd=BASE_8888,
+                    env=clean_env,
+                    stdin=devnull,
+                    stdout=log_f,
+                    stderr=subprocess.STDOUT,
+                    start_new_session=True,
+                )
+            with open(os.path.join(BASE_8888, "app.pid"), "w", encoding="utf-8") as pf:
+                pf.write(f"{proc.pid}\n")
+            with open(cd_path, "w", encoding="utf-8") as cf:
+                json.dump({"last_heal_ts": time.time(), "pid": proc.pid, "reason": issue_reason}, cf)
+
+            record_proactive_alert(
+                "8888",
+                "discord_delivery_outage",
+                "CRITICAL",
+                "8888 디스코드 알림 장애 탐지 → 자동 복구 실행",
+                issue_reason,
+                f"새 PID {proc.pid} 무프록시 클린 재기동 완료 (약 30초 후 1분 알림 자동 재개)",
+                cooldown_sec=900,
+                notify_discord=False,
+            )
+            send_autonomous_action_report(
+                "8888",
+                "디스코드 알림 끊김 자동 감지 및 복구 완료",
+                [
+                    "샌드박스 프록시/임시 인증서 환경변수 전부 제거 후 8888 재기동",
+                    f"복구된 8888 프로세스 PID: {proc.pid} (약 30초 후 1분 요약 알림 재개)",
+                ],
+                reason=issue_reason,
+                severity="CRITICAL",
+            )
+            _log(f"✅ [8888 자가치유 완료] 새 PID={proc.pid} 기동 및 디스코드/텔레그램 보고 완료")
+            return {"status": "healed", "new_pid": proc.pid, "reason": issue_reason}
+        finally:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
 
 def get_bot_processes(bots) -> dict:

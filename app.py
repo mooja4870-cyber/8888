@@ -2291,14 +2291,49 @@ def _check_and_reload_if_modified():
 
 
 
+def _write_discord_health(ok: bool, fail_streak: int, last_ok_ts: float, info: str) -> None:
+    """Persist structured 1-min Discord delivery health for watchdogs."""
+    try:
+        health_path = os.path.join(_BASE_DIR, "data", "discord_delivery_health.json")
+        os.makedirs(os.path.dirname(health_path), exist_ok=True)
+        tmp_path = f"{health_path}.{os.getpid()}.tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(
+                {
+                    "ok": bool(ok),
+                    "fail_streak": int(fail_streak),
+                    "last_ok_ts": float(last_ok_ts),
+                    "last_tick_ts": time.time(),
+                    "info": str(info or "")[:200],
+                    "pid": os.getpid(),
+                },
+                f,
+                ensure_ascii=False,
+            )
+        os.replace(tmp_path, health_path)
+    except Exception:
+        pass
+
+
 def discord_1min_loop():
-    """기존 매 1분(60초) 간격 디스코드 실시간 관제 알림 스레드 (기존 깔끔한 2개 그룹 양식)."""
+    """기존 매 1분(60초) 간격 디스코드 실시간 관제 알림 스레드 (기존 깔끔한 2개 그룹 양식 + 자가치유)."""
     import discord_alert
     import importlib
     time.sleep(30)   # 거래소 캐시(EX_CACHE) 워밍업 후 첫 발송
     loop_count = 0
+    fail_streak = 0
+    last_ok_ts = 0.0
+    try:
+        hp = os.path.join(_BASE_DIR, "data", "discord_delivery_health.json")
+        if os.path.exists(hp):
+            with open(hp, "r", encoding="utf-8") as f:
+                last_ok_ts = float(json.load(f).get("last_ok_ts") or 0.0)
+    except Exception:
+        pass
     while True:
         t0 = time.time()
+        ok = False
+        info = ""
         try:
             _check_and_reload_if_modified()
             run_check_auto_mode_switch_all()
@@ -2310,8 +2345,25 @@ def discord_1min_loop():
             loop_count += 1
             print(f"[DISCORD 1MIN] {time.strftime('%H:%M:%S')} ok={ok} {info} "
                   f"collect={t1-t0:.1f}s post={t2-t1:.1f}s", flush=True)
+            if ok:
+                fail_streak = 0
+                last_ok_ts = time.time()
+            else:
+                fail_streak += 1
         except Exception as e:
+            fail_streak += 1
+            info = f"예외:{str(e)[:120]}"
             print(f"[DISCORD 1MIN] {time.strftime('%H:%M:%S')} 예외: {str(e)[:150]}", flush=True)
+        _write_discord_health(ok, fail_streak, last_ok_ts, info)
+        if not ok:
+            try:
+                from watchdog_common import sanitize_sandbox_proxy_env
+                sanitize_sandbox_proxy_env()
+            except Exception:
+                pass
+            if fail_streak >= 3:
+                print(f"🚨 [DISCORD 1MIN 자가치유] 연속 {fail_streak}회 실패 감지({info}) — 클린 환경으로 자가 재기동합니다.", flush=True)
+                os.execv(sys.executable, [sys.executable] + sys.argv)
         time.sleep(max(1, 60 - (time.time() - t0)))
 
 

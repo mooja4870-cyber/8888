@@ -9,7 +9,7 @@
 # 4. [M24] keeper 로그 자체 로테이션(5MB 상한)
 # ---------------------------------------------------------
 
-export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/opt/homebrew/sbin
+export PATH=/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy ALL_PROXY all_proxy REQUESTS_CA_BUNDLE SSL_CERT_FILE CURL_CA_BUNDLE AWS_CA_BUNDLE GIT_SSL_CAINFO GRPC_DEFAULT_SSL_ROOTS_FILE_PATH NODE_EXTRA_CA_CERTS PIP_CERT npm_config_cafile
 BASE_DIR="/Users/l/project/8888"
 KEEPER_LOG="$BASE_DIR/watchdog_keeper.log"
@@ -126,12 +126,21 @@ check_and_heal_daemon "watchdog_position" "watchdog_position.py" "$BASE_DIR/watc
 # 3. watchdog_exit.py (M19 heartbeat 180s)
 check_and_heal_daemon "watchdog_exit" "watchdog_exit.py" "$BASE_DIR/watchdog_exit.log" 180 0
 
-# 4. 8888 통합 관제 대시보드 (app.py) 확인
+# 4. 8888 통합 관제 대시보드 (app.py) 및 디스코드 알림 자가복구 확인
 if ! pgrep -f ".*8888/app.py" > /dev/null 2>&1; then
     echo "$(date '+%F %T') [KEEPER] 🚨 8888 app.py 다운 감지! 재기동합니다..." >> "$KEEPER_LOG"
     cd "$BASE_DIR" || exit
     nohup python3 "$BASE_DIR/app.py" >> "$BASE_DIR/app.log" 2>&1 &
     echo $! > "$BASE_DIR/app.pid"
+else
+    python3 -c '
+import sys
+sys.path.insert(0, "/Users/l/project/8888")
+from watchdog_common import check_and_heal_8888_discord_delivery
+res = check_and_heal_8888_discord_delivery()
+if res.get("status") not in ("ok", "skipped", "cooldown", "locked"):
+    print(f"[KEEPER] 📡 8888 디스코드 자가치유: {res}")
+' >> "$KEEPER_LOG" 2>&1 || true
 fi
 
 # 5. watchdog_profitability.py (M19 heartbeat 900s)

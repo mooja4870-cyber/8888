@@ -1334,6 +1334,13 @@ def main():
         
         run_entry_recovery_global()
 
+        try:
+            heal_res = check_and_heal_8888_discord_delivery(logger=logger)
+            if heal_res.get("status") not in ("ok", "skipped", "cooldown", "locked"):
+                logger.info(f"📡 [8888 디스코드 감시] 상태={heal_res.get('status')} | {heal_res}")
+        except Exception as de:
+            logger.error(f"⚠️ [8888 디스코드 감시] 예외: {de}")
+
         logger.info(f"--- 순찰 사이클 {cycle} 시작 (Config 검증: {do_config_check}, 무포지션 감사: {do_flat_check}, 33대 감사: {do_audit_33}) ---")
         for bot in BOT_LIST:
             try:

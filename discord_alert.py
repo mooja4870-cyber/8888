@@ -957,17 +957,36 @@ def tick(data, tick_count=0, include_bot_charts=False):
                     "description": desc.strip(),
                     "color": 15158332
                 })
+                changes_mtime = 0.0
                 if os.path.exists(CHANGES_WEBHOOK_FILE) and open(CHANGES_WEBHOOK_FILE, "r").read().strip():
                     webhook_url = open(CHANGES_WEBHOOK_FILE, "r").read().strip()
+                    changes_mtime = os.path.getmtime(CHANGES_WEBHOOK_FILE)
                 else:
                     webhook_url = open(WEBHOOK_FILE, "r").read().strip()
-                with _direct_requests_session() as sess:
-                    res = sess.post(webhook_url, json={"embeds": embeds}, timeout=10)
-                if res.status_code in (200, 204):
-                    info_changes = "OK"
+                skip_changes_404 = False
+                _c404_path = "/tmp/discord_changes_404_cache.json"
+                if changes_mtime > 0 and os.path.exists(_c404_path):
+                    try:
+                        _c404 = json.load(open(_c404_path, "r", encoding="utf-8"))
+                        if abs(float(_c404.get("mtime", 0)) - changes_mtime) < 1e-3 and time.time() < float(_c404.get("until", 0)):
+                            skip_changes_404 = True
+                    except Exception:
+                        pass
+                if skip_changes_404:
+                    info_changes = "Skipped(404)"
                 else:
-                    info_changes = f"Fail(status={res.status_code})"
-                time.sleep(1)
+                    with _direct_requests_session() as sess:
+                        res = sess.post(webhook_url, json={"embeds": embeds}, timeout=10)
+                    if res.status_code in (200, 204):
+                        info_changes = "OK"
+                    else:
+                        info_changes = f"Fail(status={res.status_code})"
+                        if res.status_code == 404 and changes_mtime > 0:
+                            try:
+                                json.dump({"mtime": changes_mtime, "until": time.time() + 3600}, open(_c404_path, "w", encoding="utf-8"))
+                            except Exception:
+                                pass
+                    time.sleep(1)
     except Exception as e:
         print(f"변경 요약 전송 실패: {e}")
         info_changes = f"Fail({e})"
