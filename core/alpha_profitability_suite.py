@@ -30,6 +30,7 @@ from core.profitability_phase3_auditor import (
     audit_shadow_signals_and_post_exit_drift,
 )
 from core.profitability_phase4_auditor import run_four_season_maintenance_audit
+from core.quant_alpha_auditor import run_quant_alpha_suite
 from watchdog_common import BASE_8888
 
 ALPHA_REPORT_FILE = os.path.join(BASE_8888, "data", "alpha_profitability_report.json")
@@ -69,6 +70,7 @@ def run_alpha_profitability_suite(
     m42 = _safe_call("M42", audit_live_correlation_and_hrp_budget, bot_strs)
     m44 = _safe_call("M44", audit_shadow_signals_and_post_exit_drift, bot_strs)
     p4 = _safe_call("M51_M54", run_four_season_maintenance_audit, bot_strs, m43_report=m43)
+    qa = _safe_call("M57_M63", run_quant_alpha_suite, bot_strs, m37_report=m37)
 
     per_bot_summary: Dict[str, Dict[str, Any]] = {}
     hrp_weights = m42.get("hrp_weights") or {}
@@ -88,13 +90,24 @@ def run_alpha_profitability_suite(
             },
             "m43": (m43.get("per_bot") or {}).get(bid, {}),
             "m44": (m44.get("per_bot") or {}).get(bid, {}),
+            "m57": ((qa.get("m57_fee_edge_gate") or {}).get("per_bot") or {}).get(bid, {}),
+            "m58": ((qa.get("m58_vpin_obi_toxic") or {}).get("per_bot") or {}).get(bid, {}),
+            "m59": ((qa.get("m59_shadow_exec_leakage") or {}).get("per_bot") or {}).get(bid, {}),
+            "m60": ((qa.get("m60_dsr_psr") or {}).get("per_bot") or {}).get(bid, {}),
+            "m61": ((qa.get("m61_vol_kelly") or {}).get("per_bot") or {}).get(bid, {}),
+            "m62": ((qa.get("m62_bandit_allocation") or {}).get("per_bot") or {}).get(bid, {}),
+            "m63": ((qa.get("m63_zero_trade_starvation") or {}).get("per_bot") or {}).get(bid, {}),
         }
 
     elapsed = round(time.time() - t0, 2)
     report = {
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "elapsed_sec": elapsed,
-        "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54", "M55", "M56"],
+        "modules": [
+            "M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44",
+            "M51", "M52", "M53", "M54", "M55", "M56",
+            "M57", "M58", "M59", "M60", "M61", "M62", "M63",
+        ],
         "errors": errors,
         "m36_mae_mfe": m36,
         "m37_slippage_spread": m37,
@@ -106,6 +119,7 @@ def run_alpha_profitability_suite(
         "m43_dir_skew": m43,
         "m44_shadow_drift": m44,
         "m51_m54_four_season": p4.get("state") or {},
+        "m57_m63_quant_alpha": qa,
         "per_bot_summary": per_bot_summary,
         "alerts": alerts,
     }

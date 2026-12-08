@@ -1,5 +1,41 @@
 # Version History
 
+## v1.24.0
+
+Date: 2026-12-09
+
+### 변경 내용
+
+* **Aegis V12 월 4%+ 수익 달성 및 무인 운영 완결용 퀀트 감시·자율조치 체계 (`M57~M65` + `R36~R44`) 탑재**:
+  * **Phase 1 — 인프라·실행 완결성 (`M64`, `M65` + `R36`, `R37`)** ([exchange_infra_auditor.py](file:///Users/l/project/8888/core/exchange_infra_auditor.py), [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py)):
+    * `M64`: 전 봇 `scan_results.json` 피드 신선도·지연 및 최근 30분 주문 타임아웃/중복 위험 감사
+    * `M65`: 전 봇 `core/exchange.py`의 `adjustForTimeDifference=True` 검증 및 `-1021`/`50102` 시계 오차 오류 탐지
+  * **Phase 2 — 체결 비용·미시구조 (`M57`, `M58`, `M59` + `R38`, `R39`, `R40`)** ([quant_alpha_auditor.py](file:///Users/l/project/8888/core/quant_alpha_auditor.py)):
+    * `M57`: Perold Implementation Shortfall + OKX `contract_sizes.json` 정밀 스케일링 기반 Taker 비중, 수수료/기대폭 잠식률, 소액 반올림 왜곡 감시 → Maker 우선·`POST_ONLY_WAIT_SEC` 보정(`R38`)
+    * `M58`: 5분봉 Bulk-Volume VPIN + Top-5 호가 불균형(OBI) 독성 주문흐름 탐지 → 역추세 봇 휩쏘 방어(`R39`)
+    * `M59`: Shadow Paper Twin(이론 vs 실전 괴리) 실행 알파 누수 분리 진단 → 지정가 대기·익절폭 개선(`R40`)
+  * **Phase 3 — 통계적 우위 검증 (`M60` + `R41`)**:
+    * `M60`: Bailey & López de Prado(2014) **PSR** & 10봇 다중검정 보정 **DSR** 계산 → 통계적 진성 알파 봇 자동복리 승격 및 음(-) 기대값 봇 복리 차단(`R41`)
+  * **Phase 4 — 월 4%+ 가속 자본배분·변동성 사이징·기회기근 해소 (`M61`, `M62`, `M63` + `R42`, `R43`, `R44`)**:
+    * `M61`: Moreira & Muir(2017) `1/σ²` 변동성 관리 + 0.25-Fractional Kelly 리스크 비율 최적화(`R42`)
+    * `M62`: CVaR 차감 30일 월간 기대수익 기반 Thompson Sampling Bandit 승자 예산 집중(`R43`)
+    * `M63`: 72시간+ 무진입 및 장기 재진입차단/쿨다운 과도 필터링 탐지·완화(`R44`)
+  * **통합 오케스트레이션 및 쉬운 우리말(중딩버전) 디스코드 보고** ([alpha_profitability_suite.py](file:///Users/l/project/8888/core/alpha_profitability_suite.py), [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py), [watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py))
+
+### 수정 및 신규 파일
+
+* core/quant_alpha_auditor.py (신규)
+* core/alpha_profitability_suite.py
+* core/exchange_infra_auditor.py
+* core/auto_remediator.py
+* watchdog_common.py
+* watchdog_profitability.py
+* ver.md
+
+### 비고
+
+* `watchdog_profitability.py --once` (`M36~M63` 4.65s, 오류 0건), `M64~M65` 인프라 감사(`10/10` 정상), `verify_all.py` 100% PASS 검증 완료
+
 ## v1.23.10
 
 Date: 2026-12-08

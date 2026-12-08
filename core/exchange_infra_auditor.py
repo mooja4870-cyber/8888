@@ -9,6 +9,8 @@ Covers Aegis V6 modules (Read-Only detection + alert/rotation, NEVER mutates bot
   - M20: Funding Rate Extremes & Short-Interval Drain for currently held positions
   - M23: API Key Auth/IP Failure Log Scan (-2015, 50111, 50113, 401/403) + TTL Expiry Check
   - M24: Host Disk, Process RSS, Long-running Orphan Helpers, Open FD & Safe Copy-Truncate Rotation
+  - M64: Feed Freshness (scan_results.json / candle lag) & Order Timeout / Idempotency Audit
+  - M65: System Clock Drift Verification + Per-Bot `adjustForTimeDifference` & -1021/50102 Audit
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
 import json
@@ -716,16 +718,153 @@ def check_host_resources_and_rotate_logs(bots: List[int]) -> Dict[str, Any]:
     }
 
 
+_CLOCK_SYNC_ERR_RE = re.compile(r"(-1021|50102|timestamp for this request|request timestamp expired)", re.I)
+_ORDER_TIMEOUT_RE = re.compile(r"(create_order.*?(?:timed?\s*out|NetworkError|RequestTimeout)|주문\s*(?:요청|전송).*?(?:timed?\s*out|시간\s*초과)|duplicate\s*cl(?:ient)?ord(?:er)?id)", re.I)
+
+
+def _count_log_pattern_recent(log_path: str, pattern: re.Pattern, minutes: int = 30) -> int:
+    """Count regex matches inside the trailing 64KB of log_path within the recent `minutes` window."""
+    if not os.path.exists(log_path):
+        return 0
+    cutoff = datetime.now() - timedelta(minutes=minutes)
+    hits = 0
+    try:
+        with open(log_path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            sz = f.tell()
+            f.seek(max(0, sz - 65536))
+            chunk = f.read().decode("utf-8", errors="ignore")
+        for line in chunk.splitlines():
+            if len(line) >= 19:
+                try:
+                    if datetime.strptime(line[:19], "%Y-%m-%d %H:%M:%S") < cutoff:
+                        continue
+                except ValueError:
+                    pass
+            if pattern.search(line):
+                hits += 1
+    except Exception:
+        pass
+    return hits
+
+
+def check_feed_freshness_and_idempotency(bots: List[int]) -> Dict[str, Any]:
+    """[M64] Audit scan_results.json feed freshness and order-timeout/idempotency safety in bot logs."""
+    alerts: List[Dict[str, Any]] = []
+    per_bot: Dict[str, Any] = {}
+    now_ts = time.time()
+
+    for b in bots:
+        bs = str(b)
+        bdir = os.path.join(BASE_PROJECT, bs)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+        cfg = _load_json(os.path.join(bdir, "config.json"), {}) or {}
+        rt = _load_json(os.path.join(bdir, "data", "bot_runtime.json"), {}) or {}
+        scan_interval = float(cfg.get("SCAN_INTERVAL_SEC") or 300)
+        scanner_on = bool(rt.get("scanner_on", True))
+        scan_path = os.path.join(bdir, "scan_results.json")
+        feed_age = None
+        if os.path.exists(scan_path):
+            try:
+                feed_age = round(now_ts - os.path.getmtime(scan_path), 1)
+            except Exception:
+                feed_age = None
+
+        stale_limit = max(900.0, scan_interval * 3.0)
+        timeout_hits = _count_log_pattern_recent(os.path.join(bdir, "bot_engine.log"), _ORDER_TIMEOUT_RE, 30)
+
+        per_bot[bs] = {
+            "scanner_on": scanner_on,
+            "scan_interval_sec": scan_interval,
+            "feed_age_sec": feed_age,
+            "stale_limit_sec": stale_limit,
+            "order_timeout_hits_30m": timeout_hits,
+        }
+
+        if scanner_on and feed_age is not None and feed_age > stale_limit:
+            sev = "CRITICAL" if feed_age > stale_limit * 2.0 else "WARN"
+            alerts.append({
+                "bot_id": bs,
+                "key": "infra_feed_idempotency",
+                "severity": sev,
+                "title": f"M64 스캔/캔들 피드 지연 감지 ({int(feed_age)}s)",
+                "details": f"scan_results.json 갱신 지연 {int(feed_age)}s > 한계 {int(stale_limit)}s (SCAN_INTERVAL={int(scan_interval)}s)",
+                "recommendation": f"[{bs}봇] 피드 갱신 스레드 재기동 복구 권고",
+            })
+        elif timeout_hits >= 2:
+            alerts.append({
+                "bot_id": bs,
+                "key": "infra_feed_idempotency",
+                "severity": "WARN",
+                "title": f"M64 주문 타임아웃/중복위험 로그 ({timeout_hits}회/30m)",
+                "details": f"최근 30분 내 주문 타임아웃·중복주문 경고 {timeout_hits}회 감지",
+                "recommendation": "거래소 미체결/포지션 장부 대조 및 주문 재시도 안전 점검",
+            })
+
+    return {"alerts": alerts, "details": per_bot}
+
+
+def check_bot_clock_sync_safety(bots: List[int], m18_details: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """[M65] Verify per-bot adjustForTimeDifference=True and scan logs for -1021/50102 clock errors."""
+    alerts: List[Dict[str, Any]] = []
+    per_bot: Dict[str, Any] = {}
+
+    for b in bots:
+        bs = str(b)
+        bdir = os.path.join(BASE_PROJECT, bs)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+        ex_py = os.path.join(bdir, "core", "exchange.py")
+        has_adj = False
+        if os.path.exists(ex_py):
+            try:
+                with open(ex_py, "r", encoding="utf-8", errors="ignore") as f:
+                    txt = f.read()
+                has_adj = bool(re.search(r'["\']adjustForTimeDifference["\']\s*:\s*True', txt))
+            except Exception:
+                has_adj = False
+
+        clock_errs = _count_log_pattern_recent(os.path.join(bdir, "bot_engine.log"), _CLOCK_SYNC_ERR_RE, 30)
+
+        per_bot[bs] = {
+            "adjustForTimeDifference": has_adj,
+            "clock_errors_30m": clock_errs,
+        }
+        if not has_adj:
+            alerts.append({
+                "bot_id": bs,
+                "key": "infra_clock_bot_sync",
+                "severity": "WARN",
+                "title": "M65 거래소 시간 자동보정(adjustForTimeDifference) 미설정",
+                "details": f"{bs}/core/exchange.py 내 adjustForTimeDifference=True 미확인",
+                "recommendation": "CCXT 시간 오차 자동보정 설정 적용 권고",
+            })
+        elif clock_errs >= 1:
+            alerts.append({
+                "bot_id": bs,
+                "key": "infra_clock_bot_sync",
+                "severity": "CRITICAL" if clock_errs >= 2 else "WARN",
+                "title": f"M65 거래소 시계 서명오류(-1021/50102) 감지 ({clock_errs}회/30m)",
+                "details": f"최근 30분 내 API 타임스탬프 오류 {clock_errs}회 발생",
+                "recommendation": f"[{bs}봇] 엔진 안전 재기동으로 CCXT 시간 오차 재동기화 실행",
+            })
+
+    return {"alerts": alerts, "details": per_bot}
+
+
 def run_exchange_infra_audit(bots: List[int], include_listings: bool = False) -> Dict[str, Any]:
-    """Run M17/M18/M20/M23/M24 checks, persist data/infra_health.json, and return unified alert list."""
+    """Run M17/M18/M20/M23/M24/M64/M65 checks, persist data/infra_health.json, and return unified alert list."""
     m17 = check_exchange_maintenance_and_listings(bots, include_listings=include_listings)
     m18 = check_clock_drift_and_latency(bots)
     m20 = check_funding_rates_for_positions(bots)
     m23 = check_api_key_lifecycle_and_auth_logs(bots)
     m24 = check_host_resources_and_rotate_logs(bots)
+    m64 = check_feed_freshness_and_idempotency(bots)
+    m65 = check_bot_clock_sync_safety(bots, m18_details=m18["details"])
 
     all_alerts = (
-        m17["alerts"] + m18["alerts"] + m20["alerts"] + m23["alerts"] + m24["alerts"]
+        m17["alerts"] + m18["alerts"] + m20["alerts"] + m23["alerts"] + m24["alerts"] + m64["alerts"] + m65["alerts"]
     )
 
     payload = {
@@ -736,6 +875,8 @@ def run_exchange_infra_audit(bots: List[int], include_listings: bool = False) ->
         "m20_funding_rates": m20["details"],
         "m23_api_auth_lifecycle": m23["details"],
         "m24_host_resources": m24["details"],
+        "m64_feed_idempotency": m64["details"],
+        "m65_bot_clock_sync": m65["details"],
         "alert_count": len(all_alerts),
     }
     try:

@@ -1564,9 +1564,16 @@ def remediate_infra_or_security_alert(alert: Dict[str, Any], bots: List[Any]) ->
         )
         return {"applied": True, "actions": actions}
 
-    # e) Memory leak / FD leak / Frozen feed / Stale scan -> safe restart (or defer)
-    if key in ("infra_memory_leak", "infra_fd_leak", "feed_stale_scan", "feed_frozen_prices"):
-        if key in ("infra_memory_leak", "feed_stale_scan", "feed_frozen_prices") and sev != "CRITICAL":
+    # e) Memory leak / FD leak / Frozen feed / Stale scan / M64-M65 -> safe restart (or defer)
+    if key in (
+        "infra_memory_leak",
+        "infra_fd_leak",
+        "feed_stale_scan",
+        "feed_frozen_prices",
+        "infra_feed_idempotency",
+        "infra_clock_bot_sync",
+    ):
+        if key in ("infra_memory_leak", "feed_stale_scan", "feed_frozen_prices", "infra_feed_idempotency", "infra_clock_bot_sync") and sev != "CRITICAL":
             return {"applied": False, "skipped": f"{sev.lower()}_monitoring"}
         if bid not in allowed_bots:
             return {"applied": False, "skipped": "non_bot_target"}
@@ -2530,6 +2537,8 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_monthly_meta_rebalance(a, bots)
         elif key == "checkpoint_verdict" and bid in allowed_bots:
             res = remediate_checkpoint_verdict_and_transplant(bid, cwd, a, bots)
+        elif key.startswith("prof_m5") or key.startswith("prof_m6"):
+            res = remediate_quant_alpha_alert(bid, cwd, a, suite_report=rep)
 
         if res is not None:
             if res.get("applied"):
@@ -3709,6 +3718,137 @@ def remediate_checkpoint_verdict_and_transplant(
         extra={"eval_status": "skipped_na"},
     )
     return {"applied": True, "actions": acts}
+
+
+# ── [Playbooks R38 ~ R44] Quant Microstructure, DSR, Vol-Kelly, Bandit & Starvation ──────
+_QUANT_ALPHA_PB_MAP = {
+    "prof_m57_fee_edge_gate": ("R38_m57_fee_gate", 86400, "M57 수수료·메이커 비중 자율 보정"),
+    "prof_m58_vpin_toxic_flow": ("R39_m58_vpin_guard", 43200, "M58 독성흐름 역추세 방어 보정"),
+    "prof_m59_shadow_exec_leakage": ("R40_m59_exec_leak", 86400, "M59 실행 알파 누수 개선 보정"),
+    "prof_m60_dsr_psr": ("R41_m60_dsr_compound", 259200, "M60 통계 검증 기반 복리 게이트"),
+    "prof_m61_vol_kelly": ("R42_m61_vol_kelly", 172800, "M61 변동성 관리 Fractional Kelly 보정"),
+    "prof_m62_bandit_allocation": ("R43_m62_bandit_alloc", 172800, "M62 Bandit 승자 예산 집중"),
+    "prof_m63_zero_trade_starvation": ("R44_m63_starvation", 172800, "M63 기회 기근 과도필터 완화"),
+}
+
+
+def remediate_quant_alpha_alert(
+    bot_id: str,
+    cwd: str,
+    alert: Dict[str, Any],
+    suite_report: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """[Playbooks R38~R44] Safely apply bounded execution/capital fixes for M57~M63 alerts."""
+    key = str(alert.get("key") or "")
+    spec = _QUANT_ALPHA_PB_MAP.get(key)
+    if not spec or os.path.exists(os.path.join(cwd, ".stopped")) or not str(bot_id).isdigit():
+        return {"applied": False, "skipped": "unsupported_or_stopped"}
+
+    pb, cd_sec, report_title = spec
+    allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=cd_sec, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    cfg_path, cfg = _load_bot_config_with_backup(cwd)
+    if not cfg:
+        return {"applied": False, "skipped": "missing_config"}
+
+    orig_cfg = copy.deepcopy(cfg)
+    prev_values: Dict[str, Any] = {}
+    actions: List[str] = []
+    block_sigs: List[str] = []
+    qa = (suite_report or {}).get("m57_m63_quant_alpha") or {}
+    sev = str(alert.get("severity") or "INFO").upper()
+
+    def _set_field(k: str, new_val: Any, note: str) -> None:
+        if _is_action_blocked(bot_id, f"{pb}:{k}"):
+            return
+        if cfg.get(k) == new_val:
+            return
+        prev_values[k] = orig_cfg.get(k)
+        cfg[k] = new_val
+        block_sigs.append(k)
+        actions.append(f"{k}: {orig_cfg.get(k)}→{new_val} ({note})")
+
+    if key in ("prof_m57_fee_edge_gate", "prof_m59_shadow_exec_leakage"):
+        if not cfg.get("PREFER_MAKER_ORDER", False):
+            _set_field("PREFER_MAKER_ORDER", True, "수수료 절감 Maker 우선")
+        if "POST_ONLY_WAIT_SEC" in cfg:
+            cur_w = _safe_float(cfg.get("POST_ONLY_WAIT_SEC"), 20.0)
+            if cur_w < 25.0:
+                _set_field("POST_ONLY_WAIT_SEC", min(25.0, round(cur_w + 5.0, 1)), "지정가 체결 여유 확대")
+        if key == "prof_m57_fee_edge_gate":
+            m57_bot = ((qa.get("m57_fee_edge_gate") or {}).get("per_bot") or {}).get(bot_id) or {}
+            if _safe_float(m57_bot.get("fee_to_gross_edge"), 0.0) > 1.0 and "COOLDOWN_HOURS" in cfg:
+                cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
+                if cur_cd < 10.0:
+                    _set_field("COOLDOWN_HOURS", min(10.0, round(cur_cd + 1.5, 1)), "적자 빈도 억제")
+        elif "TP_ATR_MULT" in cfg:
+            cur_tp = _safe_float(cfg.get("TP_ATR_MULT"), 2.5)
+            if cur_tp < 3.6:
+                _set_field("TP_ATR_MULT", min(3.6, round(cur_tp + 0.2, 2)), "기대 익절폭 소폭 상향")
+
+    elif key == "prof_m58_vpin_toxic_flow":
+        if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > 1:
+            _set_field("MAX_POSITIONS", 1, "독성 흐름 구간 동시 포지션 1개 방어")
+        for sl_k in _sl_mult_keys_for_bot(cfg):
+            cur_sl = _safe_float(cfg.get(sl_k), 2.0)
+            if cur_sl < 2.8:
+                _set_field(sl_k, min(2.8, round(cur_sl + 0.2, 2)), "독성 급변 휩쏘 방어 여유")
+                break
+
+    elif key == "prof_m60_dsr_psr":
+        m60_bot = ((qa.get("m60_dsr_psr") or {}).get("per_bot") or {}).get(bot_id) or {}
+        tier = m60_bot.get("stat_tier")
+        if tier == "VERIFIED_ALPHA" and not cfg.get("USE_AUTO_COMPOUND", False):
+            _set_field("USE_AUTO_COMPOUND", True, "PSR/DSR 검증 진성 알파 자동복리 승격")
+        elif tier == "NEGATIVE_EDGE" and cfg.get("USE_AUTO_COMPOUND", False):
+            _set_field("USE_AUTO_COMPOUND", False, "통계적 음의 기대값 복리 차단")
+
+    elif key in ("prof_m61_vol_kelly", "prof_m62_bandit_allocation"):
+        cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 18.0)
+        if key == "prof_m61_vol_kelly":
+            m61_bot = ((qa.get("m61_vol_kelly") or {}).get("per_bot") or {}).get(bot_id) or {}
+            tgt = _safe_float(m61_bot.get("target_compound_pct"), cur_cmp)
+            step = max(10.0, min(26.0, round(cur_cmp + max(-3.0, min(3.0, tgt - cur_cmp)), 1)))
+            if abs(step - cur_cmp) >= 1.5:
+                _set_field("AUTO_COMPOUND_PCT", step, "M61 1/σ² Fractional Kelly 비중 조정")
+        else:
+            meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+            if bot_id in (meta.get("top_bots") or []):
+                if not cfg.get("USE_AUTO_COMPOUND", False):
+                    _set_field("USE_AUTO_COMPOUND", True, "Bandit 최상위 승자 복리 가동")
+                if cur_cmp < 24.0:
+                    _set_field("AUTO_COMPOUND_PCT", min(26.0, round(cur_cmp + 2.0, 1)), "Bandit 승자 예산 집중")
+
+    elif key == "prof_m63_zero_trade_starvation":
+        if "REENTRY_BLOCK_MIN" in cfg and _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 0.0) > 240.0:
+            _set_field("REENTRY_BLOCK_MIN", 180.0, "장기 재진입 차단 완화(기회 기근 해소)")
+        elif "COOLDOWN_HOURS" in cfg and _safe_float(cfg.get("COOLDOWN_HOURS"), 0.0) > 6.0:
+            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
+            _set_field("COOLDOWN_HOURS", max(4.0, round(cur_cd - 2.0, 1)), "과도 쿨다운 2h 완화")
+
+    if not actions:
+        return {"applied": False, "skipped": "already_optimal_or_blocked"}
+
+    base_metrics = _compute_window_metrics(cwd, since_ts=time.time() - 7 * 86400)
+    return _apply_and_restart(
+        bot_id,
+        cwd,
+        pb,
+        report_title,
+        actions,
+        reason=str(alert.get("details") or pb),
+        cfg_path=cfg_path,
+        cfg=cfg,
+        severity=sev,
+        force_restart_with_pos=False,
+        prev_values=prev_values,
+        baseline_metrics=base_metrics,
+        eval_status="pending",
+        block_sigs=block_sigs,
+    )
+
 
 
 
