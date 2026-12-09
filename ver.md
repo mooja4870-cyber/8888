@@ -1,5 +1,24 @@
 # Version History
 
+## v1.24.3
+
+Date: 2026-12-09
+
+### 변경 내용
+
+* **8888 대시보드 카드 테두리 색상 변경 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * **포지션 보유**: 기존 황금색(`holding-gold`) → **빨강색(`holding-red`, `#ff3b3b` 깜빡임, 1.5mm)**
+  * **포지션 미보유**: 기존 산호빨강(`#e24b4a`) → **진한 회색(`#6b7280`, 1.5mm)**
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* 브라우저 렌더링 스크린샷 시각 검증 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.24.2
 
 Date: 2026-12-09
