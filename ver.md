@@ -1,5 +1,24 @@
 # Version History
 
+## v1.24.4
+
+Date: 2026-12-09
+
+### 변경 내용
+
+* **상단 `가동 중` 요약 카드 색상 통일 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 보유 중 봇 수 `(${s.with_positions}/${s.count})`: 기존 노랑(`--amber`) → **빨강색(`#ff3b3b`)**
+  * 미보유 봇 목록 `[8402, ...]`: 기존 갈색(`brown`) → **진한 회색(`#6b7280`)**
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* 브라우저 스크린샷 시각 검증 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.24.3
 
 Date: 2026-12-09
