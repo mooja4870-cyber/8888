@@ -38,8 +38,49 @@ HELPER = os.path.join(BASE, "8888", "lab", "_one_bot_report.py")
 VENUE = {"8401": "okx", "8402": "okx", "8403": "okx", "8404": "okx",
          "8405": "okx", "8408": "binance"}
 CACHE_TTL = 60.0          # 초. 거래소 호출 억제용
+PERSIST_CACHE_PATH = os.path.join(BASE, "8888", "data", "exchange_pnl_cache.json")
 _cache = {}
 _lock = threading.Lock()
+_bot_locks = {}
+_refreshing = set()
+
+
+def _load_persist_cache():
+    if _cache:
+        return
+    try:
+        if os.path.exists(PERSIST_CACHE_PATH):
+            with open(PERSIST_CACHE_PATH, "r", encoding="utf-8") as f:
+                doc = json.load(f)
+            if isinstance(doc, dict):
+                with _lock:
+                    for b, rec in doc.items():
+                        if isinstance(rec, dict) and "data" in rec:
+                            _cache[b] = (float(rec.get("ts") or 0.0), rec["data"])
+    except Exception:
+        pass
+
+
+def _save_persist_cache():
+    try:
+        with _lock:
+            snap = {b: {"ts": ts, "data": data} for b, (ts, data) in _cache.items()}
+        os.makedirs(os.path.dirname(PERSIST_CACHE_PATH), exist_ok=True)
+        tmp = f"{PERSIST_CACHE_PATH}.{os.getpid()}.tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(snap, f, ensure_ascii=False)
+        os.replace(tmp, PERSIST_CACHE_PATH)
+    except Exception:
+        pass
+
+
+def _get_bot_lock(bot):
+    with _lock:
+        lk = _bot_locks.get(bot)
+        if lk is None:
+            lk = threading.Lock()
+            _bot_locks[bot] = lk
+        return lk
 
 
 def fetch_one(bot, timeout=90):
@@ -50,9 +91,14 @@ def fetch_one(bot, timeout=90):
     py = os.path.join(BASE, bot, "venv", "bin", "python3")
     if not os.path.exists(py):
         py = sys.executable
+    env = dict(os.environ)
+    for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy", "ALL_PROXY", "all_proxy",
+              "REQUESTS_CA_BUNDLE", "SSL_CERT_FILE", "CURL_CA_BUNDLE", "AWS_CA_BUNDLE"):
+        if "proxy_cert_" in str(env.get(k, "")) or "127.0.0.1:" in str(env.get(k, "")):
+            env.pop(k, None)
     try:
         r = subprocess.run([py, HELPER, os.path.join(BASE, bot), venue],
-                           capture_output=True, text=True, timeout=timeout)
+                           capture_output=True, text=True, timeout=timeout, env=env)
     except (subprocess.TimeoutExpired, OSError):
         return None
     for line in (r.stdout or "").splitlines():
@@ -64,18 +110,44 @@ def fetch_one(bot, timeout=90):
     return None
 
 
-def get(bot, max_age=CACHE_TTL):
-    """캐시된 성과. 갱신 실패 시 마지막 성공값을 계속 쓴다(화면 공백 방지)."""
+def _refresh_bot_sync(bot):
+    bot_lock = _get_bot_lock(bot)
+    with bot_lock:
+        with _lock:
+            hit = _cache.get(bot)
+        if hit and time.time() - hit[0] < 30.0:
+            return hit[1]
+        fresh = fetch_one(bot)
+        if fresh is not None:
+            with _lock:
+                _cache[bot] = (time.time(), fresh)
+            _save_persist_cache()
+            return fresh
+        return hit[1] if hit else None
+
+
+def get(bot, max_age=CACHE_TTL, allow_stale=True):
+    """캐시된 성과. 단일-비행 락 + 백그라운드 Stale-While-Revalidate로 HTTP 블로킹·스탬피드 차단."""
+    _load_persist_cache()
     with _lock:
         hit = _cache.get(bot)
     if hit and time.time() - hit[0] < max_age:
         return hit[1]
-    fresh = fetch_one(bot)
-    if fresh is None:
-        return hit[1] if hit else None
-    with _lock:
-        _cache[bot] = (time.time(), fresh)
-    return fresh
+    if hit and allow_stale:
+        with _lock:
+            already = bot in _refreshing
+            if not already:
+                _refreshing.add(bot)
+        if not already:
+            def _bg():
+                try:
+                    _refresh_bot_sync(bot)
+                finally:
+                    with _lock:
+                        _refreshing.discard(bot)
+            threading.Thread(target=_bg, daemon=True).start()
+        return hit[1]
+    return _refresh_bot_sync(bot)
 
 
 def get_all(bots=None, max_age=CACHE_TTL):

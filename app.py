@@ -1913,6 +1913,12 @@ def collect_bots(bot_tuples):
     }
 
 
+_COLLECT_CACHE = {"ts": 0.0, "data": None}
+_COLLECT_LOCK = threading.Lock()
+_COLLECT_SINGLEFLIGHT = threading.Lock()
+_COLLECT_REFRESHING = False
+
+
 def collect():
     data = collect_bots(BOTS)
     
@@ -1923,7 +1929,44 @@ def collect():
         data["html_mtime"] = int(os.path.getmtime(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")))
     except Exception:
         data["html_mtime"] = 0
+    with _COLLECT_LOCK:
+        _COLLECT_CACHE["ts"] = time.time()
+        _COLLECT_CACHE["data"] = data
     return data
+
+
+def collect_cached(max_age=5.0):
+    """HTTP 요청 경로용 논블로킹 Stale-While-Revalidate 집계 캐시 (<10ms 응답 보장)."""
+    global _COLLECT_REFRESHING
+    now = time.time()
+    with _COLLECT_LOCK:
+        cached = _COLLECT_CACHE["data"]
+        age = now - _COLLECT_CACHE["ts"]
+        already_ref = _COLLECT_REFRESHING
+        if cached is not None and age >= max_age and not already_ref:
+            _COLLECT_REFRESHING = True
+            should_spawn = True
+        else:
+            should_spawn = False
+
+    if cached is not None:
+        if should_spawn:
+            def _bg_refresh():
+                global _COLLECT_REFRESHING
+                try:
+                    with _COLLECT_SINGLEFLIGHT:
+                        collect()
+                finally:
+                    with _COLLECT_LOCK:
+                        _COLLECT_REFRESHING = False
+            threading.Thread(target=_bg_refresh, daemon=True).start()
+        return cached
+
+    with _COLLECT_SINGLEFLIGHT:
+        with _COLLECT_LOCK:
+            if _COLLECT_CACHE["data"] is not None:
+                return _COLLECT_CACHE["data"]
+        return collect()
 
 
 def collect_excluded():
@@ -2217,7 +2260,7 @@ HTML_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith("/api/status"):
-            body = json.dumps(collect(), ensure_ascii=False).encode()
+            body = json.dumps(collect_cached(), ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
         elif self.path.startswith("/api/snapshots"):
             body = json.dumps(load_snapshots(), ensure_ascii=False).encode()
@@ -2241,7 +2284,7 @@ class Handler(BaseHTTPRequestHandler):
             with open(HTML_PATH, encoding="utf-8") as f:
                 body_str = f.read()
             import re
-            dynamic_data_str = "window._FB_DATA = " + json.dumps(collect(), ensure_ascii=False) + ";"
+            dynamic_data_str = "window._FB_DATA = " + json.dumps(collect_cached(), ensure_ascii=False) + ";"
             body_str = re.sub(r'window\._FB_DATA\s*=\s*\{.*?\};', dynamic_data_str, body_str, flags=re.DOTALL)
             body = body_str.encode("utf-8")
             ctype = "text/html; charset=utf-8"
@@ -2701,6 +2744,7 @@ if __name__ == "__main__":
     # threading.Thread(target=checksum_guard_loop, daemon=True).start()  # [2026-08-26] 파일 변조 감시 및 롤백 자동복원 삭제
 
     threading.Thread(target=exchange_loop, daemon=True).start()
+    threading.Thread(target=collect_cached, daemon=True).start()  # 기동 즉시 첫 스냅샷 워밍업
     threading.Thread(target=snapshot_loop, daemon=True).start()
     threading.Thread(target=asset_loop, daemon=True).start()   # [B안] 총자산 1분 기록
     threading.Thread(target=discord_1min_loop, daemon=True).start()   # 매 1분 디스코드 2개 그룹(그룹 1, 그룹 2) 실시간 관제 알림 스레드

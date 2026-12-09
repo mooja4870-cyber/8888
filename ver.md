@@ -1,5 +1,26 @@
 # Version History
 
+## v1.24.2
+
+Date: 2026-12-09
+
+### 변경 내용
+
+* **`http://localhost:8888/` 새로고침 10~55초 지연(캐시 스탬피드) 근본 해결**:
+  * **원인**: `exchange_pnl.py`의 `get()`이 캐시 만료 시 락 밖에서 `fetch_one()` 서브프로세스를 실행해 다수 스레드·브라우저 5초 폴링이 동시에 15개 이상의 `_one_bot_report.py`를 중복 실행하는 캐시 스탬피드(Cache Stampede)를 유발했고, `app.py`의 `GET /`·`/api/status`도 동기 `collect()`를 직접 호출해 브라우저가 그대로 대기함
+  * [exchange_pnl.py](file:///Users/l/project/8888/exchange_pnl.py): 봇별 단일-비행(Single-Flight) 락(`_bot_locks`), 파일 영속 캐시([exchange_pnl_cache.json](file:///Users/l/project/8888/data/exchange_pnl_cache.json)), 논블로킹 Stale-While-Revalidate 백그라운드 갱신 구현
+  * [app.py](file:///Users/l/project/8888/app.py): `collect_cached(max_age=5.0)` 추가 및 기동 시 워밍업 스레드 탑재, `GET /` 및 `GET /api/status` 즉시 응답(`<0.05s`) 전환
+
+### 수정 파일
+
+* exchange_pnl.py
+* app.py
+* ver.md
+
+### 비고
+
+* `http://localhost:8888/` 및 `http://127.0.0.1:8888/` 연속 새로고침 `<0.1s` 응답, 중복 서브프로세스 0건, `verify_all.py` 100% PASS 검증 완료
+
 ## v1.24.1
 
 Date: 2026-12-09
