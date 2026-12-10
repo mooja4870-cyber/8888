@@ -836,7 +836,15 @@ def _plain_korean_text(text: str, kind: str = "detail") -> str:
         if code.startswith("cooldown_") and code.endswith("s"):
             sec = int(re.sub(r"\D", "", code) or 0)
             mins = max(1, round(sec / 60))
-            return f"방금 한 번 점검·조정해서 앞으로 약 {mins}분간 쉬며 결과를 지켜보는 중이에요."
+            if mins >= 1440:
+                days, rem_h = divmod(mins, 1440)
+                hrs = round(rem_h / 60)
+                span_txt = f"약 {days}일 {hrs}시간" if hrs else f"약 {days}일"
+            elif mins >= 120:
+                span_txt = f"약 {round(mins / 60)}시간"
+            else:
+                span_txt = f"약 {mins}분"
+            return f"이미 자동 조정을 마쳤고 봇은 정상 매매 중이에요 ({span_txt} 뒤 효과 재점검 예정)."
         s = re.sub(r"Level\s*2\+\s*자율\s*감시\s*유지", "지금 상태 그대로 안전 감시 중", s)
         s = re.sub(r"Level\s*2\+\s*자율\s*감시\s*지속", "계속 지켜보며 필요시 바로 고칠 준비 중", s)
         s = re.sub(r"Level\s*2\+\s*", "자동 관리 기능 ", s)

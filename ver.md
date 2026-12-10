@@ -1,5 +1,27 @@
 # Version History
 
+## v1.25.1
+
+Date: 2026-12-11
+
+### 변경 내용
+
+* **디스코드 허위 `Cost/Gross 999%` 경보·30분 반복 도배·오해 유발 문구 교정**:
+  * [core/quant_alpha_auditor.py](file:///Users/l/project/8888/core/quant_alpha_auditor.py): `M57` 평가 시 `gross_sum <= 0`일 때 `999%`로 폭주하던 왜곡을 제거하고 실제 승리 기대값 대비 수수료 비중(`cost_to_win_edge`) 기준으로 정확히 판정 (`8406·8409` 허위 경보 해소, 경보 `22건→20건`)
+  * [watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py): 이미 자율 조치를 마쳐 쿨다운·최적상태(`cooldown_*`, `already_optimal*`)인 경보는 30분마다 `🚨` 재알림을 반복 발송하지 않도록 `24시간` 주기로 진정
+  * [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py): `9810분간 쉬며`처럼 봇 매매 중단으로 오해되던 표현을 `이미 자동 조정을 마쳤고 봇은 정상 매매 중이에요 (약 X일 Y시간 뒤 효과 재점검 예정)`으로 명확화
+
+### 수정 파일
+
+* core/quant_alpha_auditor.py
+* watchdog_profitability.py
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* `watchdog_profitability.py` 재기동 후 첫 감사 사이클(`오류 0건`) 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.25.0
 
 Date: 2026-12-10

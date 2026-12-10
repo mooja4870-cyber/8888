@@ -611,15 +611,25 @@ def _sync_prof_alerts(alerts):
             continue
         detected.add((bid, akey))
         sev = str(a.get("severity") or "WARN").upper()
-        cd = 1800 if sev == "CRITICAL" else 14400
+        rec_str = str(a.get("recommendation") or "")
+        # 이미 자율 조치가 끝난(쿨다운 대기 또는 최적상태) 항목은 30분마다 재알림(도배)하지 않고 24시간 주기로 진정
+        already_handled = (
+            "cooldown_" in rec_str
+            or "already_optimal" in rec_str
+            or "already_hardened" in rec_str
+            or "자율 조치 완료" in rec_str
+        )
+        eff_sev = "WARN" if (sev == "CRITICAL" and already_handled) else sev
+        cd = 86400 if already_handled else (1800 if eff_sev == "CRITICAL" else 14400)
         record_proactive_alert(
             bid,
             akey,
-            sev,
+            eff_sev,
             str(a.get("title") or akey),
             str(a.get("details") or ""),
-            str(a.get("recommendation") or ""),
+            rec_str,
             cooldown_sec=cd,
+            escalation_sec=86400 if already_handled else 7200,
             notify_discord=True,
         )
     try:

@@ -156,7 +156,11 @@ def audit_small_account_fee_edge_gate(bots: List[str]) -> Dict[str, Any]:
         sum_win_gross = sum(win_gross_vals)
         gross_sum = sum(gross_vals)
         cost_to_win_edge = (sum_fees / sum_win_gross) if sum_win_gross > 1e-9 else (9.99 if sum_fees > 0 else 0.0)
-        fee_to_gross_edge = (sum_fees / gross_sum) if gross_sum > 1e-9 else (9.99 if sum_fees > 0 else 0.0)
+        fee_to_gross_edge = (
+            (sum_fees / gross_sum)
+            if gross_sum > 1e-9
+            else (cost_to_win_edge if sum_win_gross > 1e-9 else (9.99 if sum_fees > 0 else 0.0))
+        )
         net_sum = sum(net_vals)
         avg_rt_fee_bps = round(float(np.mean(fee_rates_rt)) * 100.0, 2) if fee_rates_rt else 0.0
 
@@ -173,16 +177,23 @@ def audit_small_account_fee_edge_gate(bots: List[str]) -> Dict[str, Any]:
         }
 
         if n >= 5 and (
-            (fee_to_gross_edge > 0.60 and net_sum <= 0)
+            (cost_to_win_edge > 0.45 and net_sum <= 0)
+            or (gross_sum > 1e-9 and fee_to_gross_edge > 0.60 and net_sum <= 0)
             or (taker_ratio >= 0.65 and net_sum <= 0)
             or amp_rate >= 0.35
         ):
-            sev = "CRITICAL" if (fee_to_gross_edge > 1.0 and net_sum < 0) or (taker_ratio >= 0.80 and net_sum < 0) else "WARN"
+            sev = (
+                "CRITICAL"
+                if (cost_to_win_edge > 0.80 and net_sum < 0)
+                or (taker_ratio >= 0.80 and net_sum < 0)
+                or amp_rate >= 0.50
+                else "WARN"
+            )
             alerts.append({
                 "bot_id": bid,
                 "key": "prof_m57_fee_edge_gate",
                 "severity": sev,
-                "title": f"M57 수수료·반올림 기대값 잠식 (Cost/Gross {fee_to_gross_edge*100:.0f}%, Taker {taker_ratio*100:.0f}%)",
+                "title": f"M57 수수료·반올림 기대값 잠식 (Cost/WinEdge {cost_to_win_edge*100:.0f}%, Taker {taker_ratio*100:.0f}%)",
                 "details": (
                     f"최근 {n}건: 왕복수수료 {avg_rt_fee_bps:.1f}bps | Cost/WinEdge={cost_to_win_edge:.2f} | "
                     f"Taker비중={taker_ratio*100:.0f}% | 반올림과대비율={amp_rate*100:.0f}% | Net=${net_sum:+.4f}"
