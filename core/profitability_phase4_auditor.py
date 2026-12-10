@@ -981,7 +981,47 @@ def audit_strategy_checkpoints(
         if already_resolved:
             status = prev_status
         elif now_dt < eval_dt:
-            status = "OBSERVING"
+            # [2026-12-10] 보스 지침: 명백한 구조적 부진 봇은 예정일(eval_date)까지 방치하지 않고 조기 자율 교체
+            early_fail = (
+                on_fail == "transplant_best_compatible"
+                and days_elapsed >= 7.0
+                and n >= 12
+                and pf < 0.80
+                and net_usdt <= -0.35
+            )
+            if early_fail:
+                status = "READY_EARLY_FAIL"
+                alerts.append({
+                    "bot_id": bid,
+                    "key": "checkpoint_verdict",
+                    "severity": "CRITICAL",
+                    "title": (
+                        f"M56 조기 불합격 → 승자 전략 자동 교체 [{cp.get('label', eval_str)}]"
+                    ),
+                    "details": (
+                        f"기준일 {since_str} 이후 {days_elapsed:.1f}일차 N={n}건에서 승률={wr_pct:.1f}% · "
+                        f"PF={pf:.2f}(<0.80) · 순손익=${net_usdt:+.4f}로 부진이 굳어져 예정일({eval_str}) 전 조기 교체합니다."
+                    ),
+                    "recommendation": "R35 검증된 승자 전략 자율 이식 및 경과일수 0일차 리셋",
+                    "meta": {
+                        "verdict": "FAIL",
+                        "early_fail": True,
+                        "since": since_str,
+                        "eval_date": eval_str,
+                        "label": cp.get("label", eval_str),
+                        "n": n,
+                        "wr_pct": wr_pct,
+                        "pf": pf,
+                        "net_usdt": net_usdt,
+                        "fee_usdt": fee_usdt,
+                        "fee_ratio_pct": fee_ratio,
+                        "on_fail": on_fail,
+                        "candidate_sources": candidates,
+                        "scorecard": scorecard or {},
+                    },
+                })
+            else:
+                status = "OBSERVING"
         else:
             sample_ready = (n >= min_trades) or (now_dt >= force_dt and n >= 5)
             if not sample_ready:

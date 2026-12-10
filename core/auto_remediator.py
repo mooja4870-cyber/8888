@@ -3315,6 +3315,10 @@ def remediate_monthly_meta_rebalance(alert: Dict[str, Any], bots: List[Any]) -> 
 # ── [Playbook R35] Scheduled Checkpoint Verdict & Autonomous Strategy Transplant ─────────
 _TRANSPLANT_STRATEGY_KEYS = (
     "TIMEFRAME", "STRATEGY_NAME",
+    "LEVERAGE", "MARGIN_USDT", "AUTO_COMPOUND_PCT", "USE_AUTO_COMPOUND",
+    "MAX_POSITIONS", "RISK_PER_TRADE_PCT",
+    "PREFER_MAKER_ORDER", "PREFER_MAKER_EXIT", "MAKER_EXIT_WAIT_SEC",
+    "COOLDOWN_LOSS_COUNT", "COOLDOWN_HOURS",
     "BB_PERIOD", "BB_STD_DEV", "BB_STD",
     "BBTS_SL_ATR_MULT", "BBTS_TP_ATR_MULT",
     "MR_SL_ATR_MULT", "MR_TP_MIN_RR", "MR_MAX_ADX", "ADX_TREND_THRESH",
@@ -3443,6 +3447,44 @@ def _select_best_donor(
     return best[1], round(best[2], 2), best[3]
 
 
+def _reset_elapsed_baseline_on_transplant(bot_id: str, dst_dir: str, now_str: str) -> float:
+    """Reset bot elapsed days (perf_start_time -> now) and seed_money to live equity after strategy replacement."""
+    stats_p = os.path.join(dst_dir, "data", "stats.json")
+    st_data = _load_json(stats_p, {}) or {}
+    live_bal = _safe_float(st_data.get("seed_money"), 10.0) + _safe_float(st_data.get("total_pnl_usdt"), 0.0)
+    try:
+        import urllib.request
+        req = urllib.request.Request("http://127.0.0.1:8888/api/status")
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=3) as resp:
+            api_st = json.loads(resp.read().decode("utf-8"))
+        for b in (api_st.get("bots") or []):
+            if str(b.get("name")) == str(bot_id) and b.get("ex_balance"):
+                live_bal = float(b["ex_balance"])
+                break
+    except Exception:
+        pass
+    live_bal = round(max(1.0, live_bal), 4)
+    st_data["today_date"] = now_str[:10]
+    st_data["orders_today"] = 0
+    st_data["daily_pnl_usdt"] = 0.0
+    st_data["total_pnl_usdt"] = 0.0
+    st_data["total_trades"] = 0
+    st_data["total_wins"] = 0
+    st_data["total_losses"] = 0
+    st_data["seed_money"] = live_bal
+    st_data["peak_equity_usdt"] = live_bal
+    st_data["perf_start_time"] = now_str
+    _atomic_write_json(stats_p, st_data)
+
+    seeds_p = os.path.join(BASE_8888, "seeds.json")
+    seeds_doc = _load_json(seeds_p, {}) or {}
+    if isinstance(seeds_doc, dict):
+        seeds_doc[str(bot_id)] = {"seed": live_bal, "perf_start": now_str}
+        _atomic_write_json(seeds_p, seeds_doc)
+    return live_bal
+
+
 def _transplant_strategy_safely(
     src_id: str,
     dst_id: str,
@@ -3531,8 +3573,30 @@ def _transplant_strategy_safely(
             with open(dst_app, "w", encoding="utf-8") as f:
                 f.write(app_txt)
 
+        # Sync ui/*.py panels so sidebar widgets match the transplanted strategy
+        src_ui_dir = os.path.join(src_dir, "ui")
+        dst_ui_dir = os.path.join(dst_dir, "ui")
+        ui_compiled: List[str] = []
+        if os.path.isdir(src_ui_dir) and os.path.isdir(dst_ui_dir):
+            for fn in os.listdir(src_ui_dir):
+                if not fn.endswith(".py"):
+                    continue
+                src_ui_f = os.path.join(src_ui_dir, fn)
+                dst_ui_f = _backup(os.path.join("ui", fn))
+                with open(src_ui_f, "r", encoding="utf-8") as f:
+                    ui_txt = f.read()
+                ui_txt = re.sub(rf"\b{re.escape(src_id)}\b", dst_id, ui_txt)
+                if dst_ex != src_ex:
+                    if dst_ex == "okx":
+                        ui_txt = ui_txt.replace("Binance", "OKX")
+                    else:
+                        ui_txt = ui_txt.replace("OKX", "Binance")
+                with open(dst_ui_f, "w", encoding="utf-8") as f:
+                    f.write(ui_txt)
+                ui_compiled.append(dst_ui_f)
+
         # Compile check before finishing
-        for pyf in (dst_strat, dst_router, dst_cfg_py, dst_app):
+        for pyf in [dst_strat, dst_router, dst_cfg_py, dst_app] + ui_compiled:
             if os.path.exists(pyf):
                 py_compile.compile(pyf, doraise=True)
 
@@ -3655,15 +3719,19 @@ def remediate_checkpoint_verdict_and_transplant(
         }
         _atomic_write_json(bl_path, bl_doc)
 
+        # Reset bot elapsed days (0일차) & seed baseline to live equity for fresh tracking
+        reset_seed = _reset_elapsed_baseline_on_transplant(str(bot_id), cwd, now_str)
+
         # Restart bot.py AND Streamlit UI
         ok_bot, det_bot = bot_restart_locked(
             str(bot_id), cwd, source=f"aegis_v115_{pb}", reason=f"R35 승자({src_id}) 자율 이식", cooldown_sec=60
         )
         res_ui = remediate_bot_ui_only(str(bot_id), cwd, {"key": "r35_ui_sync", "details": f"R35 {src_id}->{bot_id}"})
+        tag_mode = "조기 손절 후 자동 교체" if meta.get("early_fail") else "정기 판정 자동 교체"
         acts = [
-            f"기존({old_strat}) 불합격(N={n_val}, PF={pf_val:.2f}, ${net_val:+.4f}) → 승자 {src_id}(PF={donor_pf:.2f}) 자율 이식 완료",
-            f"신규 전략: {res_tr['new_strategy']} ({res_tr['new_tf']}) | 다음 판정일={next_eval_date}",
-            f"재기동: bot={'OK' if ok_bot else det_bot}, ui={'OK' if res_ui.get('applied') else res_ui.get('skipped')}",
+            f"쉽게 설명: 기존 전략이 계속 마이너스(N={n_val}건, PF={pf_val:.2f}, ${net_val:+.2f})여서, 잘 벌고 있는 {src_id}번 봇의 전략으로 자동 교체했습니다({tag_mode}).",
+            f"새 전략: {res_tr['new_strategy']} ({res_tr['new_tf']}) | 경과일수 0일차·기준시드 ${reset_seed:.2f} 리셋 | 다음 확인일={next_eval_date}",
+            f"재기동: 봇엔진={'완료' if ok_bot else det_bot}, 화면UI={'완료' if res_ui.get('applied') else res_ui.get('skipped')}",
         ]
         _sync_ver_md(cwd, f"R35 체크포인트 불합격 → {src_id} 승자 전략 자율 이식", acts)
         _sync_ver_md(BASE_8888, f"[{bot_id}] R35 {src_id} 승자 전략 자율 이식", acts)
@@ -3783,10 +3851,22 @@ def remediate_quant_alpha_alert(
                 cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
                 if cur_cd < 10.0:
                     _set_field("COOLDOWN_HOURS", min(10.0, round(cur_cd + 1.5, 1)), "적자 빈도 억제")
-        elif "TP_ATR_MULT" in cfg:
-            cur_tp = _safe_float(cfg.get("TP_ATR_MULT"), 2.5)
-            if cur_tp < 3.6:
-                _set_field("TP_ATR_MULT", min(3.6, round(cur_tp + 0.2, 2)), "기대 익절폭 소폭 상향")
+        elif key == "prof_m59_shadow_exec_leakage":
+            cur_ts = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0)
+            cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.0)
+            if cur_ts > 0 and cur_be > 0 and cur_ts > cur_be:
+                _set_field("TRAILING_ACTIVATE_PCT", max(0.018, round(cur_be - 0.002, 4)), "본절보다 먼저 트레일링이 돌도록 역전 교정")
+            if "TP_ATR_MULT" in cfg and "SL_ATR_MULT" in cfg:
+                cur_sl = _safe_float(cfg.get("SL_ATR_MULT"), 2.0)
+                cur_tp = _safe_float(cfg.get("TP_ATR_MULT"), 3.5)
+                if cur_sl > 2.2:
+                    _set_field("SL_ATR_MULT", 2.0, "과대 손절배수 정상화")
+                if cur_tp < 4.0:
+                    _set_field("TP_ATR_MULT", min(4.5, round(cur_tp + 0.5, 2)), "기대 익절폭 회복(손익비 개선)")
+            elif "TP_ATR_MULT" in cfg:
+                cur_tp = _safe_float(cfg.get("TP_ATR_MULT"), 2.5)
+                if cur_tp < 3.6:
+                    _set_field("TP_ATR_MULT", min(3.6, round(cur_tp + 0.2, 2)), "기대 익절폭 소폭 상향")
 
     elif key == "prof_m58_vpin_toxic_flow":
         if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > 1:

@@ -1,5 +1,33 @@
 # Version History
 
+## v1.25.0
+
+Date: 2026-12-10
+
+### 변경 내용
+
+* **`8410` 조기 전략 교체 (`8407 Donchian20 돌파 1h` 이식) 및 경과일수 초기화**:
+  * 기존 `ROC16_Momentum 4h` 부진(`N=15, PF 0.69, PSR 0.283`) 해소 위해 `8407` 전략·설정·UI 이식 (`Binance` 자아·계정 유지)
+  * `stats.json` · `seeds.json` · `strategy_baselines.json` 기준 시드(`$9.1271`) 및 경과일수(`0일차`) 초기화
+* **`8408` · `8409` 손실 누수 파라미터 즉시 교정**:
+  * `8408`: 동일 전략 승자 `8404` 대비 어긋난 `BBTS_SL_ATR_MULT(2.3→2.5)`, `TRAILING_ACTIVATE_PCT(0.026→0.023)`, `USE_AUTO_COMPOUND(false→true)`, `AUTO_COMPOUND_PCT(22.4→25.0)` 동기화
+  * `8409`: 과대 손절/축소 익절(`SL_ATR_MULT 2.5→2.0`, `TP_ATR_MULT 3.3→4.5`), 성급한 본절(`BE 2.6%→3.2%`, `TS 3.0%→3.5%`), 재진입 대기(`720m→240m`) 정상화
+* **워치독 자율 전략 수정·조기 이식·경과일수 자동 초기화 엔진 탑재 (`M56`/`R35`/`R40`)**:
+  * `core/profitability_phase4_auditor.py`: 예정일(`eval_date`) 전이라도 `7일+ & N≥12 & PF<0.80 & 순손익≤-$0.35` 확정 시 즉시 `READY_EARLY_FAIL` 판정(Fast-Track)
+  * `core/auto_remediator.py`: `R35` 자율 이식 시 UI·리스크 설정 풀동기화 및 `stats.json`/`seeds.json` 경과일수 `0일차` 자동 초기화, `M59` 트레일링/본절 역전 및 손익비 불균형 자동 교정 추가
+
+### 수정 파일
+
+* core/profitability_phase4_auditor.py
+* core/auto_remediator.py
+* seeds.json
+* strategy_baselines.json
+* ver.md (8888, 8408, 8409, 8410)
+
+### 비고
+
+* `verify_all.py` 10/10 100% PASS 및 봇/UI/워치독 실시간 기동 검증 완료
+
 ## v1.24.4
 
 Date: 2026-12-09
