@@ -1693,11 +1693,13 @@ function renderBotAssetSection(d, force = false) {
         const cNum = Number(currVal);
         const mxNum = (maxVal > -Infinity && maxVal > 0) ? Math.max(cNum, Number(maxVal)) : cNum;
         const mnNum = (minVal < Infinity && minVal > 0) ? Math.min(cNum, Number(minVal)) : cNum;
-        const mxTsStr = maxTs ? ` (${fmtDateTime(maxTs)})` : '';
-        const mnTsStr = minTs ? ` (${fmtDateTime(minTs)})` : '';
+        const mxTsStr = maxTs ? ` ${fmtDateTime(maxTs)}` : '';
+        const mnTsStr = minTs ? ` ${fmtDateTime(minTs)}` : '';
         const vsMaxPct = mxNum > 0 ? Math.max(0, ((mxNum - cNum) / mxNum) * 100) : 0;
         const vsMinPct = mnNum > 0 ? Math.max(0, ((cNum - mnNum) / mnNum) * 100) : 0;
-        return ` : 현재가: <span style="color:${balColor};">$ ${cNum.toFixed(2)}</span>${diamondHtml} (최고가: $ ${mxNum.toFixed(2)}${mxTsStr}, 최저가: $ ${mnNum.toFixed(2)}${mnTsStr}) <span style="font-size:0.88em;color:#cbd5e1;font-weight:normal;">현재가는 최고가 대비 ${vsMaxPct.toFixed(1)}% 낮은 상태이고, 최저가 대비 ${vsMinPct.toFixed(1)}% 높은 상태이다.</span>`;
+        const maxDiffStr = Number(vsMaxPct.toFixed(1)) > 0 ? `-${vsMaxPct.toFixed(1)}%` : '0.0%';
+        const minDiffStr = Number(vsMinPct.toFixed(1)) > 0 ? `+${vsMinPct.toFixed(1)}%` : '0.0%';
+        return ` : 현재가: <span style="color:${balColor};">$ ${cNum.toFixed(2)}</span>${diamondHtml} (최고가: $ ${mxNum.toFixed(2)}${mxTsStr} <span style="color:#ff5a5a;">${maxDiffStr}</span>, 최저가: $ ${mnNum.toFixed(2)}${mnTsStr} <span style="color:#4d9fff;">${minDiffStr}</span>)`;
     };
 
     if (_selectedBotForAsset === 'Total' || _selectedBotForAsset === '전체') {

@@ -1,5 +1,24 @@
 # Version History
 
+## v1.25.4
+
+Date: 2026-12-11
+
+### 변경 내용
+
+* **차트 상단 잔고 요약 문구 간결화 및 색상 강조 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 기존 문장형 표기를 `현재가: $ XX.XX (최고가: $ XX.XX YYYY.MM.DD HH:MM -X.X%, 최저가: $ XX.XX YYYY.MM.DD HH:MM +X.X%)` 형식으로 간결하게 변경
+  * 최고가 대비 하락(`-X.X%`)은 빨강색(`#ff5a5a`), 최저가 대비 상승(`+X.X%`)은 파랑색(`#4d9fff`) 적용
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* JS 문법 검증, `8888/` 실시간 HTML 반영 및 `verify_all.py` 100% PASS 완료
+
 ## v1.25.3
 
 Date: 2026-12-11
