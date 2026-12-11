@@ -1914,7 +1914,7 @@ function renderBotAssetSection(d, force = false) {
             }
             const headerMetricsStr = formatAssetHeaderMetrics(numCurrBal, maxAsset, maxAssetTs, minAsset, minAssetTs, balColor, diamond);
 
-            chartTitle = `📊 [${b.name} 봇] 실자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${headerMetricsStr}</span>`;
+            chartTitle = `📊 [${b.name} 봇]<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${headerMetricsStr}</span>`;
             chartData.labels = b.metrics.history_ts ? [...b.metrics.history_ts] : [];
             chartData.data = b.metrics.asset_history ? [...b.metrics.asset_history] : [];
             chartData.data_ret = b.metrics.rolling_history ? [...b.metrics.rolling_history] : [];

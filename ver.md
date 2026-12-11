@@ -1,5 +1,23 @@
 # Version History
 
+## v1.25.5
+
+Date: 2026-12-11
+
+### 변경 내용
+
+* **개별 봇 차트 제목에서 `실자산 잔고($) 추이` 문구 삭제 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * `📊 [${b.name} 봇] 실자산 잔고($) 추이` → `📊 [${b.name} 봇]`으로 간결화
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* JS 문법 검증, `8888/` 실시간 HTML 반영 및 `verify_all.py` 100% PASS 완료
+
 ## v1.25.4
 
 Date: 2026-12-11
