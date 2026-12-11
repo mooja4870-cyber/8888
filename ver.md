@@ -1,5 +1,28 @@
 # Version History
 
+## v1.25.2
+
+Date: 2026-12-11
+
+### 변경 내용
+
+* **`8410` 차트 리셋 전 고점(`2026-11-22 14:38 $10.28`) 잔존 버그 수정 및 시작 시각 정렬**:
+  * [app.py](file:///Users/l/project/8888/app.py): `record_peak_asset()` · `calc_bot_metrics()`가 `perf_start` 이전(전략 교체/초기화 전)의 과거 고점을 차트에 강제 삽입하던 문제 차단
+  * [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py): `R35` 전략 이식 시 `peak_assets.json` 고점 기록도 함께 초기화하도록 연동
+  * `8410` [stats.json](file:///Users/l/project/8410/data/stats.json) · [seeds.json](file:///Users/l/project/8888/seeds.json) · [peak_assets.json](file:///Users/l/project/8888/peak_assets.json) 시작 기준을 **`2026-12-10 10:38:00`** 으로 정리해 차트 첫 포인트(`2026-12-10 10:38:00`)부터 현재(`$9.21`)까지 정상 스케일링 검증
+
+### 수정 파일
+
+* app.py
+* core/auto_remediator.py
+* seeds.json
+* peak_assets.json
+* ver.md (8888, 8410)
+
+### 비고
+
+* `8888/api/status` 실시간 시계열 검증(`history_ts[0]=2026-12-10 10:38:00`, `max_asset=$9.21`) 및 `verify_all.py` 100% PASS 완료
+
 ## v1.25.1
 
 Date: 2026-12-11

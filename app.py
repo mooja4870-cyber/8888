@@ -977,18 +977,21 @@ def load_peak_assets():
     return safe_load_json(PEAK_ASSETS_PATH, {})
 
 
-def record_peak_asset(bot_name, val, ts=None):
-    """실시간 잔고 또는 역사적 잔고가 기존 최고가를 엄격히 초과(>)할 때만 갱신 및 디스크 영구 저장"""
+def record_peak_asset(bot_name, val, ts=None, perf_start=None):
+    """실시간 잔고 또는 역사적 잔고가 기존 최고가를 엄격히 초과(>)할 때만 갱신 및 디스크 영구 저장.
+    perf_start 이전(리셋 전) 고점은 자동으로 무효화하고 초기화 이후 최고가로 재시작한다."""
     if val is None:
         return None, None
     try:
         f_val = round(float(val), 2)
+        p_clean = str(perf_start).replace("T", " ")[:19] if perf_start else ""
         with _PEAK_LOCK:
             peaks = load_peak_assets()
             curr = peaks.get(bot_name, {})
             curr_val = float(curr.get("peak_asset", 0.0))
-            curr_ts = curr.get("peak_ts", "")
-            if f_val > curr_val:
+            curr_ts = str(curr.get("peak_ts") or "")
+            stale_pre_reset = bool(p_clean and curr_ts and curr_ts[:19] < p_clean)
+            if stale_pre_reset or f_val > curr_val:
                 new_ts = ts or time.strftime("%Y-%m-%d %H:%M:%S")
                 peaks[bot_name] = {"peak_asset": f_val, "peak_ts": new_ts}
                 atomic_save_json(PEAK_ASSETS_PATH, peaks, indent=2)
@@ -1636,10 +1639,10 @@ def calc_bot_metrics(folder, bot_dict):
         hist_val = round(max_asset_rec[2], 2) if max_asset_rec else seed
         hist_ts = max_asset_rec[0] if max_asset_rec else ""
 
-        record_peak_asset(folder, hist_val, hist_ts)
+        record_peak_asset(folder, hist_val, hist_ts, perf_start=p_clean)
         if curr_ex_bal and float(curr_ex_bal) > 0:
             c_val = round(float(curr_ex_bal), 2)
-            record_peak_asset(folder, c_val)
+            record_peak_asset(folder, c_val, perf_start=p_clean)
 
         # 3. 영속 저장된 최고치와 달성 시점 로드
         peaks = load_peak_assets()
@@ -1647,8 +1650,8 @@ def calc_bot_metrics(folder, bot_dict):
         max_asset_val = p_info.get("peak_asset", hist_val)
         max_asset_ts = p_info.get("peak_ts", hist_ts)
 
-        # 4. [보스 특별 지침: ATH 최고점 차트 유실 방지] 영속 최고가가 records 최고값보다 높으면 records에 삽입
-        if max_asset_val and max_asset_ts:
+        # 4. [보스 특별 지침: ATH 최고점 차트 유실 방지] 영속 최고가가 records 최고값보다 높고 초기화(p_clean) 이후이면 records에 삽입
+        if max_asset_val and max_asset_ts and (not p_clean or str(max_asset_ts)[:19] >= p_clean):
             cur_max_in_recs = max(r[2] for r in records)
             if float(max_asset_val) > float(cur_max_in_recs):
                 try:

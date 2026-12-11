@@ -3482,6 +3482,12 @@ def _reset_elapsed_baseline_on_transplant(bot_id: str, dst_dir: str, now_str: st
     if isinstance(seeds_doc, dict):
         seeds_doc[str(bot_id)] = {"seed": live_bal, "perf_start": now_str}
         _atomic_write_json(seeds_p, seeds_doc)
+
+    peaks_p = os.path.join(BASE_8888, "peak_assets.json")
+    peaks_doc = _load_json(peaks_p, {}) or {}
+    if isinstance(peaks_doc, dict):
+        peaks_doc[str(bot_id)] = {"peak_asset": round(live_bal, 2), "peak_ts": now_str}
+        _atomic_write_json(peaks_p, peaks_doc)
     return live_bal
 
 
