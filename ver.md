@@ -1,5 +1,25 @@
 # Version History
 
+## v1.25.6
+
+Date: 2026-12-11
+
+### 변경 내용
+
+* **소액 바이낸스 봇 진입 누락 방지(고가 최소단위 종목 정리) 및 `8402` 탄력적 ADX 정합화**:
+  * `8410`, `8409` [config.json](file:///Users/l/project/8410/config.json): `$9~$10` 소액 계좌에서 바이낸스 최소 주문금/단위가 `$8.8~$20` 이상으로 초과해 주문 불가/스킵되던 5종목(`ETH`, `LINK`, `LTC`, `BCH`, `AAVE`) 제외(`24→19개`) 및 `8410` `RISK_PER_TRADE_PCT` `0.6%→1.0%`(`DASHBOARD_META` `M4(1%)` 동기화)
+  * `8408` [config.json](file:///Users/l/project/8408/config.json): 최소 주문증거금 `$2.95` 초과 종목 `AAVE` 제외(`18→17개`)
+  * `8402` [config.json](file:///Users/l/project/8402/config.json): `strategy.py` 기본값·`DASHBOARD_META`(`ADX(22)`) 대비 과도하게 높던 `ROC_ADX_MIN`을 `25.0→22.0`으로 정합화해 기회 기근 완화
+
+### 수정 파일
+
+* 8410/config.json, 8409/config.json, 8408/config.json, 8402/config.json
+* ver.md (8888, 8402, 8408, 8409, 8410)
+
+### 비고
+
+* 4개 봇 재기동(`8410` `DASH` 보유 중 정상 가동 포함) 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.25.5
 
 Date: 2026-12-11
