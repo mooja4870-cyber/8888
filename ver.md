@@ -1,5 +1,25 @@
 # Version History
 
+## v1.25.3
+
+Date: 2026-12-11
+
+### 변경 내용
+
+* **차트 상단 잔고 추이 요약 헤더 확장 ([app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * [app.py](file:///Users/l/project/8888/app.py): `calc_bot_metrics()` 및 `_build_total_asset_history()`에 `min_asset`·`min_asset_ts`(초기화 이후 최저가·달성 시각) 산출 및 극점 보존 다운샘플링 추가
+  * [dashboard.html](file:///Users/l/project/8888/dashboard.html): 공통 포매터 `formatAssetHeaderMetrics()`를 추가해 개별 봇·Total 차트 상단을 `현재가: [현재가] (최고가: [최고가] (최고가 시기), 최저가: [최저가] (최저가 시기)) 현재가는 최고가 대비 [퍼센트] 낮은 상태이고, 최저가 대비 [퍼센트] 높은 상태이다.` 형식으로 개편
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+* ver.md
+
+### 비고
+
+* JS/Python 문법 검증, `8888/api/status` 실시간 데이터(`min_asset`/`max_asset`) 및 `verify_all.py` 100% PASS 완료
+
 ## v1.25.2
 
 Date: 2026-12-11

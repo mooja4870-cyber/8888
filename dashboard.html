@@ -1688,6 +1688,18 @@ function renderBotAssetSection(d, force = false) {
         return ts;
     };
 
+    const formatAssetHeaderMetrics = (currVal, maxVal, maxTs, minVal, minTs, balColor, diamondHtml) => {
+        if (currVal == null || !(currVal > 0)) return '';
+        const cNum = Number(currVal);
+        const mxNum = (maxVal > -Infinity && maxVal > 0) ? Math.max(cNum, Number(maxVal)) : cNum;
+        const mnNum = (minVal < Infinity && minVal > 0) ? Math.min(cNum, Number(minVal)) : cNum;
+        const mxTsStr = maxTs ? ` (${fmtDateTime(maxTs)})` : '';
+        const mnTsStr = minTs ? ` (${fmtDateTime(minTs)})` : '';
+        const vsMaxPct = mxNum > 0 ? Math.max(0, ((mxNum - cNum) / mxNum) * 100) : 0;
+        const vsMinPct = mnNum > 0 ? Math.max(0, ((cNum - mnNum) / mnNum) * 100) : 0;
+        return ` : 현재가: <span style="color:${balColor};">$ ${cNum.toFixed(2)}</span>${diamondHtml} (최고가: $ ${mxNum.toFixed(2)}${mxTsStr}, 최저가: $ ${mnNum.toFixed(2)}${mnTsStr}) <span style="font-size:0.88em;color:#cbd5e1;font-weight:normal;">현재가는 최고가 대비 ${vsMaxPct.toFixed(1)}% 낮은 상태이고, 최저가 대비 ${vsMinPct.toFixed(1)}% 높은 상태이다.</span>`;
+    };
+
     if (_selectedBotForAsset === 'Total' || _selectedBotForAsset === '전체') {
         let min_perf_start = null;
         let min_ts = Infinity;
@@ -1775,14 +1787,29 @@ function renderBotAssetSection(d, force = false) {
             const pad = n => String(n).padStart(2, '0');
             maxTotTs = `${nowDt.getFullYear()}-${pad(nowDt.getMonth()+1)}-${pad(nowDt.getDate())} ${pad(nowDt.getHours())}:${pad(nowDt.getMinutes())}:${pad(nowDt.getSeconds())}`;
         }
-        let maxTotStr = '';
-        if (maxTotAsset > -Infinity) {
-            const tsFormatted = maxTotTs ? ` ${fmtDateTime(maxTotTs)}` : '';
-            maxTotStr = ` (최고가 $ ${maxTotAsset.toFixed(2)}${tsFormatted})`;
+        let minTotAsset = Infinity;
+        let minTotTs = '';
+        if (d.summary && d.summary.total_asset_history && d.summary.total_asset_history.min_val != null) {
+            minTotAsset = Number(d.summary.total_asset_history.min_val);
+            minTotTs = d.summary.total_asset_history.min_ts || '';
+        } else if (total_assets && total_assets.length) {
+            for (let i = 0; i < total_assets.length; i++) {
+                let v = Number(total_assets[i]);
+                if (v > 0 && v < minTotAsset) {
+                    minTotAsset = v;
+                    minTotTs = sorted_ts ? sorted_ts[i] : '';
+                }
+            }
         }
         let totBalColor = '#ffffff';
         let totDiamond = '';
         const finalTotVal = curTotBal > 0 ? curTotBal : (total_assets.length ? Number(total_assets[total_assets.length - 1]) : 0);
+        if (finalTotVal > 0 && finalTotVal < minTotAsset) {
+            minTotAsset = finalTotVal;
+            const nowDt = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            minTotTs = `${nowDt.getFullYear()}-${pad(nowDt.getMonth()+1)}-${pad(nowDt.getDate())} ${pad(nowDt.getHours())}:${pad(nowDt.getMinutes())}:${pad(nowDt.getSeconds())}`;
+        }
         if (maxTotAsset > 0 && finalTotVal > 0) {
             const dropPct = ((maxTotAsset - finalTotVal) / maxTotAsset) * 100;
             if (dropPct <= 5.0) {
@@ -1797,8 +1824,8 @@ function renderBotAssetSection(d, force = false) {
                 totBalColor = '#ff5a5a'; // 10% 초과 빨강색
             }
         }
-        const totBalStr = finalTotVal > 0 ? ` : <span style="color:${totBalColor};">$ ${finalTotVal.toFixed(2)}</span>${totDiamond}` : '';
-        chartTitle = `📊 [Total · ${calcBots.length}개 봇 합산] 총자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${totBalStr}${maxTotStr}</span>`;
+        const totHeaderStr = formatAssetHeaderMetrics(finalTotVal, maxTotAsset, maxTotTs, minTotAsset, minTotTs, totBalColor, totDiamond);
+        chartTitle = `📊 [Total · ${calcBots.length}개 봇 합산] 총자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${totHeaderStr}</span>`;
 
         // [보스 특별 지침: 전체 ATH 최고점 차트 무결성 보장] maxTotAsset이 데이터의 최대값보다 크면 정확한 시간 위치에 삽입
         if (maxTotAsset > -Infinity && maxTotTs && chartData.data.length > 0) {
@@ -1845,10 +1872,25 @@ function renderBotAssetSection(d, force = false) {
                 const pad = n => String(n).padStart(2, '0');
                 maxAssetTs = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
             }
-            let maxStr = '';
-            if (maxAsset > -Infinity) {
-                const tsFormatted = maxAssetTs ? ` ${fmtDateTime(maxAssetTs)}` : '';
-                maxStr = ` (최고가 $ ${maxAsset.toFixed(2)}${tsFormatted})`;
+            let minAsset = Infinity;
+            let minAssetTs = '';
+            if (b.metrics.min_asset != null && b.metrics.min_asset_ts) {
+                minAsset = Number(b.metrics.min_asset);
+                minAssetTs = b.metrics.min_asset_ts;
+            } else if (b.metrics.asset_history && b.metrics.asset_history.length) {
+                for (let i = 0; i < b.metrics.asset_history.length; i++) {
+                    let v = Number(b.metrics.asset_history[i]);
+                    if (v > 0 && v < minAsset) {
+                        minAsset = v;
+                        minAssetTs = b.metrics.history_ts ? b.metrics.history_ts[i] : '';
+                    }
+                }
+            }
+            if (currBal != null && Number(currBal) > 0 && Number(currBal) < minAsset) {
+                minAsset = Number(currBal);
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                minAssetTs = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
             }
 
             let balColor = '#ffffff';
@@ -1868,9 +1910,9 @@ function renderBotAssetSection(d, force = false) {
                     balColor = '#ff5a5a'; // 10% 초과 빨강색
                 }
             }
-            const balStr = numCurrBal != null ? ` : <span style="color:${balColor};">$ ${numCurrBal.toFixed(2)}</span>${diamond}` : '';
+            const headerMetricsStr = formatAssetHeaderMetrics(numCurrBal, maxAsset, maxAssetTs, minAsset, minAssetTs, balColor, diamond);
 
-            chartTitle = `📊 [${b.name} 봇] 실자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${balStr}${maxStr}</span>`;
+            chartTitle = `📊 [${b.name} 봇] 실자산 잔고($) 추이<span style="font-size:1.06em;color:#ffffff;margin-left:8px;font-weight:bold">${elStr}${headerMetricsStr}</span>`;
             chartData.labels = b.metrics.history_ts ? [...b.metrics.history_ts] : [];
             chartData.data = b.metrics.asset_history ? [...b.metrics.asset_history] : [];
             chartData.data_ret = b.metrics.rolling_history ? [...b.metrics.rolling_history] : [];

@@ -1644,11 +1644,18 @@ def calc_bot_metrics(folder, bot_dict):
             c_val = round(float(curr_ex_bal), 2)
             record_peak_asset(folder, c_val, perf_start=p_clean)
 
-        # 3. 영속 저장된 최고치와 달성 시점 로드
+        # 3. 영속 저장된 최고치와 달성 시점 로드 + 초기화 이후 최저치 추출
         peaks = load_peak_assets()
         p_info = peaks.get(folder, {})
         max_asset_val = p_info.get("peak_asset", hist_val)
         max_asset_ts = p_info.get("peak_ts", hist_ts)
+
+        min_asset_rec = min(records, key=lambda r: r[2]) if records else None
+        min_asset_val = round(min_asset_rec[2], 2) if min_asset_rec else round(float(curr_ex_bal or seed), 2)
+        min_asset_ts = min_asset_rec[0] if min_asset_rec else p_clean
+        if curr_ex_bal and float(curr_ex_bal) > 0 and round(float(curr_ex_bal), 2) < min_asset_val:
+            min_asset_val = round(float(curr_ex_bal), 2)
+            min_asset_ts = time.strftime("%Y-%m-%d %H:%M:%S")
 
         # 4. [보스 특별 지침: ATH 최고점 차트 유실 방지] 영속 최고가가 records 최고값보다 높고 초기화(p_clean) 이후이면 records에 삽입
         if max_asset_val and max_asset_ts and (not p_clean or str(max_asset_ts)[:19] >= p_clean):
@@ -1690,11 +1697,13 @@ def calc_bot_metrics(folder, bot_dict):
             ret_24h = round((cur_asset - base_asset) / base_asset * 100, 2) if base_asset > 0 else 0.0
             rolling_24h_all.append(ret_24h)
 
-        # [보스 특별 지침: 극점 보존(Peak-Preserving) 다운샘플링] 최고점(ATH) 인덱스는 절대 누락되지 않도록 보장
+        # [보스 특별 지침: 극점 보존(Peak/Trough-Preserving) 다운샘플링] 최고점(ATH)·최저점 인덱스는 절대 누락되지 않도록 보장
         max_asset_idx = max(range(len(records)), key=lambda i: records[i][2])
+        min_asset_idx = min(range(len(records)), key=lambda i: records[i][2])
         sample_indices = set(range(0, len(records), step))
         sample_indices.add(len(records) - 1)
         sample_indices.add(max_asset_idx)
+        sample_indices.add(min_asset_idx)
         sorted_indices = sorted(list(sample_indices))
 
         _sampled = [records[i] for i in sorted_indices]
@@ -1719,6 +1728,8 @@ def calc_bot_metrics(folder, bot_dict):
             "curr_bal": round(float(curr_ex_bal), 2),
             "max_asset": max_asset_val,
             "max_asset_ts": max_asset_ts,
+            "min_asset": min_asset_val,
+            "min_asset_ts": min_asset_ts,
             "max_dr": max_val,
             "max_dr_ts": max_recs[-1][0],
             "max_dr_bal": round(max_recs[-1][2], 2),
@@ -2134,10 +2145,13 @@ def _build_total_asset_history(bots, live_total, peak_val=None, peak_ts=None):
         else:
             dedup.append((ts, val))
 
+    min_pt = min(dedup, key=lambda x: x[1])
     return {
         "labels": [p[0] for p in dedup],
         "data": [p[1] for p in dedup],
         "seed": tot_seed,
+        "min_val": min_pt[1],
+        "min_ts": min_pt[0],
     }
 
 
