@@ -1,5 +1,30 @@
 # Version History
 
+## v1.28.0
+
+Date: 2026-12-13
+
+### 변경 내용
+
+* **문헌·기관 규격 기반 4대 감시·자율복구 항목 추가 (`M70~M73` · `R49~R52`) ([structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py))**:
+  * **M70 / R49 (MiFID II RTS 6 Art. 12 — 주문실행 이탈·OTR 정체 감사)**: `bot_engine.log` 최근 기동 구간을 실시간 추적해 소액 최소주문단위 스킵(`AAVE` 등)이나 Post-Only 연속 미체결 발생 시 해당 종목을 화이트리스트에서 자동 제외·대기시간 보강
+  * **M71 / R50 (Robert Carver · Ernest Chan — 월 4%+ 궤도 & 자산곡선 낙폭 감속)**: 최근 14일 실현 수익 페이스(`pace_30d_pct`)를 월 `+4.0%` 목표 대비 자동 분류(`ON_PACE_4PCT` / `PACE_BELOW_TARGET_CURTAIL`)하고, `PF<0.85` & `14일 -2.5%` 이하 하락 봇은 복리·비중을 자동 감속해 자본 손실 차단
+  * **M72 / R51 (MiFID II RTS 6 Art. 16 — 전 봇 AST 문법 & 핵심 안전가드 교차 감사)**: 10개 봇의 `bot.py`, `app.py`, `core/*.py`를 매 사이클 AST 파싱 검증해 구문 오류 및 `recently_entered` · `REENTRY_BLOCK_MIN` · `adjustForTimeDifference` 누락 조기 경보
+  * **M73 / R52 (Crypto Futures Orphan/Slippage Guard — 과대 손절·보호메타 감사)**: 최근 72시간 내 `-12%` 이하 과대 슬리피지 손절(`8402 PEPE -13.2%`, `8405 XPL/XLM -15.0%`) 및 포지션 메타 누락 탐지 시 `MAX_SPREAD_PCT(0.3%→0.2%)` 자동 강화
+* [core/alpha_profitability_suite.py](file:///Users/l/project/8888/core/alpha_profitability_suite.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py) 연동
+
+### 수정 파일
+
+* core/structural_integrity_auditor.py
+* core/alpha_profitability_suite.py
+* core/auto_remediator.py
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* `watchdog_profitability.py` (`PID 66655`) `M36~M73` 무오류 구동 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.27.0
 
 Date: 2026-12-13

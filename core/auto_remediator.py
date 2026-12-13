@@ -2537,7 +2537,7 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_monthly_meta_rebalance(a, bots)
         elif key == "checkpoint_verdict" and bid in allowed_bots:
             res = remediate_checkpoint_verdict_and_transplant(bid, cwd, a, bots)
-        elif key.startswith(("prof_m66_", "prof_m67_", "prof_m68_", "prof_m69_")):
+        elif key.startswith(("prof_m66_", "prof_m67_", "prof_m68_", "prof_m69_", "prof_m70_", "prof_m71_", "prof_m72_", "prof_m73_")):
             res = remediate_structural_integrity_alert(bid, cwd, a, suite_report=rep)
         elif key.startswith("prof_m5") or key.startswith("prof_m6"):
             res = remediate_quant_alpha_alert(bid, cwd, a, suite_report=rep)
@@ -4112,5 +4112,93 @@ def remediate_structural_integrity_alert(
         _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=False)
         _append_history_event(bot_id, pb, "M67 구전략 기준선 정화 완료", actions, str(alert.get("details") or pb), severity=sev, notify_discord=True, extra={"eval_status": "skipped_na"})
         return {"applied": True, "actions": actions}
+
+    if key == "prof_m70_exec_funnel":
+        pb = "R49_m70_exec_funnel"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        skip_syms = set(meta.get("skipped_min_symbols") or [])
+        wl = list(cfg.get("SYMBOL_WHITELIST") or [])
+        if skip_syms and wl:
+            new_wl = [s for s in wl if s not in skip_syms]
+            if len(new_wl) < len(wl) and len(new_wl) >= 10:
+                prev_values["SYMBOL_WHITELIST"] = orig_cfg.get("SYMBOL_WHITELIST")
+                cfg["SYMBOL_WHITELIST"] = new_wl
+                actions.append(f"소액 주문단위 스킵 종목 자동 제외: {', '.join(sorted(skip_syms))} ({len(wl)}→{len(new_wl)}개)")
+        if meta.get("post_only_cancels", 0) >= 4 and meta.get("orders", 0) == 0 and "POST_ONLY_WAIT_SEC" in cfg:
+            cur_w = _safe_float(cfg.get("POST_ONLY_WAIT_SEC"), 20.0)
+            if cur_w < 28.0:
+                prev_values["POST_ONLY_WAIT_SEC"] = orig_cfg.get("POST_ONLY_WAIT_SEC")
+                cfg["POST_ONLY_WAIT_SEC"] = min(28.0, round(cur_w + 5.0, 1))
+                actions.append(f"POST_ONLY_WAIT_SEC: {cur_w}→{cfg['POST_ONLY_WAIT_SEC']}s (지정가 미체결 완화)")
+        if not actions:
+            return {"applied": False, "skipped": "already_pruned_or_no_safe_change"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M70 소액 주문이탈 종목 자동 정리 및 체결 보강", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+        )
+
+    if key == "prof_m71_carver_pace":
+        pb = "R50_m71_carver_pace"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        if not _is_action_blocked(bot_id, "R20_cusum_decay:AUTO_COMPOUND_PCT") and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
+            cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
+            if cur_cmp > 18.0:
+                new_cmp = max(18.0, round(cur_cmp - 5.0, 1))
+                prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
+                cfg["AUTO_COMPOUND_PCT"] = new_cmp
+                actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (Carver 낙폭 감속 방어)")
+        if _safe_float(meta.get("ret_14d_pct"), 0.0) <= -4.0 and cfg.get("USE_AUTO_COMPOUND", False) and not _is_action_blocked(bot_id, f"{pb}:USE_AUTO_COMPOUND"):
+            prev_values["USE_AUTO_COMPOUND"] = orig_cfg.get("USE_AUTO_COMPOUND")
+            cfg["USE_AUTO_COMPOUND"] = False
+            actions.append("USE_AUTO_COMPOUND: True→False (14일 -4% 이하 감속 복리 차단)")
+        if not actions:
+            return {"applied": False, "skipped": "already_curtailed_or_frozen"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M71 월 4% 궤도 이탈 Carver 자산곡선 감속 방어", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="pending",
+            baseline_metrics=_compute_window_metrics(cwd, since_ts=time.time() - 7 * 86400),
+        )
+
+    if key == "prof_m73_sl_slippage_outlier":
+        pb = "R52_m73_sl_outlier_guard"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        cur_sp = _safe_float(cfg.get("MAX_SPREAD_PCT"), 0.3)
+        if cur_sp > 0.2:
+            prev_values["MAX_SPREAD_PCT"] = orig_cfg.get("MAX_SPREAD_PCT")
+            cfg["MAX_SPREAD_PCT"] = 0.2
+            actions.append(f"MAX_SPREAD_PCT: {cur_sp:.2f}%→0.20% (과대 슬리피지 손절 방어)")
+        if not actions:
+            return {"applied": False, "skipped": "already_tightened"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M73 과대 슬리피지 손절 방어 강화", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+        )
 
     return {"applied": False, "skipped": "unhandled_structural_key"}

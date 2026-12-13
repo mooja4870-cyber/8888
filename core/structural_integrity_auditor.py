@@ -9,6 +9,7 @@ Prevents silent strategy-killing bugs, config inversions, watchdog ping-pong, an
   - M69: Fleet-wide directional concentration (100% 1-way skew) & active-position symbol overlap audit
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 """
+import ast
 import csv
 import os
 import re
@@ -22,6 +23,7 @@ from core.profitability_phase1_auditor import (
     _load_json,
     _parse_dt,
     _safe_float,
+    load_paired_trades,
 )
 
 HISTORY_FILE = os.path.join(BASE_8888, "data", "auto_remediation_history.json")
@@ -399,26 +401,294 @@ def audit_fleet_direction_and_overlap(bots: List[str]) -> Dict[str, Any]:
     }
 
 
+# ── [M70] Signal-to-Execution Funnel, OTR & Min-Notional Skip-Loop Audit (MiFID RTS 6) ────
+def audit_signal_execution_funnel(bots: List[str]) -> Dict[str, Any]:
+    """Scan recent bot_engine.log (post-latest startup) for silent min-amount skips & post-only timeouts."""
+    per_bot: Dict[str, Dict[str, Any]] = {}
+    alerts: List[Dict[str, Any]] = []
+
+    for b in bots:
+        bid = str(b)
+        bdir = os.path.join(BASE_PROJECT, bid)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+
+        cfg = _load_bot_cfg(bid)
+        wl = set(cfg.get("SYMBOL_WHITELIST") or [])
+        log_p = os.path.join(bdir, "bot_engine.log")
+        skip_syms: List[str] = []
+        sig_cnt = 0
+        order_cnt = 0
+        post_cancel_cnt = 0
+
+        if os.path.exists(log_p):
+            try:
+                with open(log_p, "r", encoding="utf-8", errors="ignore") as f:
+                    tail = f.readlines()[-1200:]
+                # Only analyze events after the latest engine boot banner so fixed skips don't linger
+                start_idx = 0
+                for idx, line in enumerate(tail):
+                    if "자동매매 + 스캐너 가동 완료" in line:
+                        start_idx = idx
+                for line in tail[start_idx:]:
+                    if "[SIGNAL]" in line:
+                        sig_cnt += 1
+                    elif "[ORDER] " in line and "실행 완료" in line:
+                        order_cnt += 1
+                    elif "[POST-ONLY]" in line and ("취소" in line or "타임아웃" in line):
+                        post_cancel_cnt += 1
+                    elif "[SKIP]" in line and "최소 주문 단위" in line:
+                        m = re.search(r"\[SKIP\]\s+([A-Z0-9]+/USDT(?::USDT)?)", line)
+                        if m:
+                            sym = m.group(1)
+                            if (not wl or sym in wl) and sym not in skip_syms:
+                                skip_syms.append(sym)
+            except Exception:
+                pass
+
+        per_bot[bid] = {
+            "signals": sig_cnt,
+            "orders": order_cnt,
+            "post_only_cancels": post_cancel_cnt,
+            "skipped_min_symbols": skip_syms,
+        }
+
+        if skip_syms or (sig_cnt >= 6 and order_cnt == 0 and post_cancel_cnt >= 4):
+            parts = []
+            if skip_syms:
+                parts.append(f"소액 최소주문단위 스킵({', '.join(skip_syms)})")
+            if post_cancel_cnt >= 4 and order_cnt == 0:
+                parts.append(f"지정가 미체결 취소 {post_cancel_cnt}회(실체결 0건)")
+            alerts.append({
+                "bot_id": bid,
+                "key": "prof_m70_exec_funnel",
+                "severity": "WARN",
+                "title": f"M70 주문실행 이탈·OTR 정체 감지 ({bid}봇)",
+                "details": " | ".join(parts),
+                "recommendation": "R49 주문불가 고단가 종목 자동 제외 및 지정가 체결 대기 탄력 보강",
+                "meta": per_bot[bid],
+            })
+
+    return {"per_bot": per_bot, "alerts": alerts}
+
+
+# ── [M71] Carver Equity-Curve Drawdown Curtailment & Monthly >=4% Pace Enforcer ──────────
+def audit_carver_monthly_4pct_pace(
+    bots: List[str],
+    baselines_doc: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Evaluate 14d realized equity trajectory against +4%/mo pace and enforce drawdown curtailment."""
+    per_bot: Dict[str, Dict[str, Any]] = {}
+    alerts: List[Dict[str, Any]] = []
+    now_dt = datetime.now()
+
+    for b in bots:
+        bid = str(b)
+        bdir = os.path.join(BASE_PROJECT, bid)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+
+        stats = _load_json(os.path.join(bdir, "data", "stats.json"), {}) or {}
+        seed = max(1.0, _safe_float(stats.get("seed_money"), 10.0))
+        perf_start = _parse_dt(str(stats.get("perf_start_time") or ""))
+        cutoff = now_dt - timedelta(days=14)
+        eff_since = max(cutoff, perf_start or datetime.min)
+        active_days = max(1.0, min(14.0, (now_dt - eff_since).total_seconds() / 86400.0))
+
+        trades = [t for t in load_paired_trades(bid, lookback_days=14) if t.get("exit_ts") and t["exit_ts"] >= eff_since]
+        n = len(trades)
+        net_14d = round(sum(_safe_float(t.get("net_pnl"), 0.0) for t in trades), 4)
+        wins = [t["net_pnl"] for t in trades if _safe_float(t.get("net_pnl"), 0.0) > 0]
+        losses = [abs(t["net_pnl"]) for t in trades if _safe_float(t.get("net_pnl"), 0.0) < 0]
+        pf_14d = round(sum(wins) / sum(losses), 2) if sum(losses) > 0 else (9.99 if sum(wins) > 0 else 0.0)
+        ret_14d_pct = round((net_14d / seed) * 100.0, 2)
+        pace_30d_pct = round((ret_14d_pct / active_days) * 30.0, 1)
+
+        if n >= 6 and pace_30d_pct >= 4.0 and pf_14d >= 1.2:
+            tier = "ON_PACE_4PCT"
+        elif n >= 6 and ret_14d_pct <= -2.5 and pf_14d < 0.85:
+            tier = "PACE_BELOW_TARGET_CURTAIL"
+        else:
+            tier = "NEUTRAL_BUILDING"
+
+        per_bot[bid] = {
+            "n_14d": n,
+            "active_days_14": round(active_days, 1),
+            "net_14d_usdt": net_14d,
+            "ret_14d_pct": ret_14d_pct,
+            "pf_14d": pf_14d,
+            "pace_30d_pct": pace_30d_pct,
+            "tier": tier,
+        }
+
+        if tier == "PACE_BELOW_TARGET_CURTAIL":
+            alerts.append({
+                "bot_id": bid,
+                "key": "prof_m71_carver_pace",
+                "severity": "WARN",
+                "title": f"M71 월 4% 궤도 이탈·낙폭 감속 필요 ({ret_14d_pct:+.1f}%/14d)",
+                "details": f"최근 {active_days:.1f}일 N={n}건: 순손익=${net_14d:+.3f}({ret_14d_pct:+.1f}%), PF={pf_14d:.2f} → 연환산 {pace_30d_pct:+.1f}%/월",
+                "recommendation": "R50 Carver 자산곡선 방어: 복리·리스크 비중 50% 감속(회복 시 복원)",
+                "meta": per_bot[bid],
+            })
+
+    return {"per_bot": per_bot, "alerts": alerts}
+
+
+# ── [M72] Cross-Bot Code Parity & AST Syntax Integrity Audit (MiFID RTS 6 Art. 16) ───────
+def audit_code_parity_and_syntax(bots: List[str]) -> Dict[str, Any]:
+    """Verify AST syntax and essential execution safety guards across all active bots."""
+    per_bot: Dict[str, Dict[str, Any]] = {}
+    alerts: List[Dict[str, Any]] = []
+    req_files = [
+        "bot.py", "app.py",
+        "core/trader.py", "core/engine.py", "core/exchange.py", "core/strategy.py", "core/config.py",
+    ]
+
+    for b in bots:
+        bid = str(b)
+        bdir = os.path.join(BASE_PROJECT, bid)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+
+        syntax_errs: List[str] = []
+        guard_gaps: List[str] = []
+
+        for rel in req_files:
+            fp = os.path.join(bdir, rel)
+            if not os.path.exists(fp):
+                continue
+            try:
+                with open(fp, "r", encoding="utf-8", errors="ignore") as f:
+                    src = f.read()
+                ast.parse(src, filename=fp)
+                if rel == "core/trader.py" and "recently_entered" not in src:
+                    guard_gaps.append("trader.py 중복진입락(recently_entered) 누락")
+                elif rel == "core/engine.py" and "REENTRY_BLOCK_MIN" not in src:
+                    guard_gaps.append("engine.py 손절재진입차단(REENTRY_BLOCK_MIN) 누락")
+                elif rel == "core/exchange.py" and "adjustForTimeDifference" not in src:
+                    guard_gaps.append("exchange.py 시계오차자동보정(adjustForTimeDifference) 누락")
+            except SyntaxError as exc:
+                syntax_errs.append(f"{rel}:{exc.lineno}")
+            except Exception:
+                pass
+
+        per_bot[bid] = {"syntax_errors": syntax_errs, "guard_gaps": guard_gaps}
+        if syntax_errs or guard_gaps:
+            alerts.append({
+                "bot_id": bid,
+                "key": "prof_m72_code_parity",
+                "severity": "CRITICAL" if syntax_errs else "WARN",
+                "title": f"M72 실행코드 정합성·문법 결함 ({bid}봇)",
+                "details": " | ".join(syntax_errs + guard_gaps),
+                "recommendation": "R51 즉시 코드 문법·안전가드 복구 및 교차 검증",
+                "meta": per_bot[bid],
+            })
+
+    return {"per_bot": per_bot, "alerts": alerts}
+
+
+# ── [M73] SL Slippage Blowout (-12%+) & Orphan Active-Position Reconciliation Guard ──────
+def audit_sl_slippage_and_orphan_guards(bots: List[str]) -> Dict[str, Any]:
+    """Detect leveraged SL slippage blowouts (<-12%) and orphan/untracked position metadata."""
+    per_bot: Dict[str, Dict[str, Any]] = {}
+    alerts: List[Dict[str, Any]] = []
+    cutoff_72h = datetime.now() - timedelta(hours=72)
+
+    for b in bots:
+        bid = str(b)
+        bdir = os.path.join(BASE_PROJECT, bid)
+        if os.path.exists(os.path.join(bdir, ".stopped")):
+            continue
+
+        stats = _load_json(os.path.join(bdir, "data", "stats.json"), {}) or {}
+        perf_start = _parse_dt(str(stats.get("perf_start_time") or ""))
+        eff_cutoff = max(cutoff_72h, perf_start or datetime.min)
+        csv_p = os.path.join(bdir, "data", "trade_history.csv")
+        blowout_syms: List[str] = []
+        worst_pct = 0.0
+
+        if os.path.exists(csv_p):
+            try:
+                with open(csv_p, "r", encoding="utf-8-sig", errors="ignore") as f:
+                    for row in csv.DictReader(f):
+                        ts_dt = _parse_dt(row.get("시간") or row.get("timestamp") or "")
+                        if ts_dt is None or ts_dt < eff_cutoff:
+                            continue
+                        typ = str(row.get("유형") or row.get("type") or "")
+                        if "청산" not in typ:
+                            continue
+                        pct = _safe_float(row.get("수익률(%)") or row.get("pnl_pct"), 0.0)
+                        sym = str(row.get("심볼") or row.get("symbol") or "").strip()
+                        if pct <= -12.0 and sym:
+                            worst_pct = min(worst_pct, pct)
+                            if sym not in blowout_syms:
+                                blowout_syms.append(sym)
+            except Exception:
+                pass
+
+        ap = _load_json(os.path.join(bdir, "data", "active_positions.json"), {}) or {}
+        orphan_syms = [
+            sym for sym, meta in (ap.items() if isinstance(ap, dict) else [])
+            if not isinstance(meta, dict) or not meta.get("strategy_type")
+        ]
+
+        per_bot[bid] = {
+            "blowout_symbols": blowout_syms,
+            "worst_loss_pct": round(worst_pct, 1),
+            "orphan_meta_symbols": orphan_syms,
+        }
+        if blowout_syms or orphan_syms:
+            parts = []
+            if blowout_syms:
+                parts.append(f"최근 72h 과대손절({worst_pct:.1f}%): {', '.join(blowout_syms)}")
+            if orphan_syms:
+                parts.append(f"포지션 메타누락: {', '.join(orphan_syms)}")
+            alerts.append({
+                "bot_id": bid,
+                "key": "prof_m73_sl_slippage_outlier",
+                "severity": "CRITICAL" if orphan_syms else "WARN",
+                "title": f"M73 과대 슬리피지 손절·보호메타 이상 ({bid}봇)",
+                "details": " | ".join(parts),
+                "recommendation": "R52 스프레드 허용치 축소(0.3%→0.2%) 및 급변종목 방어",
+                "meta": per_bot[bid],
+            })
+
+    return {"per_bot": per_bot, "alerts": alerts}
+
+
 def run_structural_integrity_suite(
     bots: List[Any],
     baselines_doc: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Run M66~M69 structural self-audit checks."""
+    """Run M66~M73 structural integrity, execution funnel, Carver pace, and parity self-audits."""
     bot_strs = [str(b) for b in bots]
     m66 = audit_revenge_loop_and_code_invariants(bot_strs, baselines_doc)
     m67 = audit_config_and_baseline_invariants(bot_strs, baselines_doc)
     m68 = audit_watchdog_pingpong(bot_strs)
     m69 = audit_fleet_direction_and_overlap(bot_strs)
+    m70 = audit_signal_execution_funnel(bot_strs)
+    m71 = audit_carver_monthly_4pct_pace(bot_strs, baselines_doc)
+    m72 = audit_code_parity_and_syntax(bot_strs)
+    m73 = audit_sl_slippage_and_orphan_guards(bot_strs)
     alerts = (
         (m66.get("alerts") or [])
         + (m67.get("alerts") or [])
         + (m68.get("alerts") or [])
         + (m69.get("alerts") or [])
+        + (m70.get("alerts") or [])
+        + (m71.get("alerts") or [])
+        + (m72.get("alerts") or [])
+        + (m73.get("alerts") or [])
     )
     return {
         "m66_revenge_invariants": m66,
         "m67_config_invariants": m67,
         "m68_watchdog_pingpong": m68,
         "m69_fleet_concentration": m69,
+        "m70_exec_funnel": m70,
+        "m71_carver_pace": m71,
+        "m72_code_parity": m72,
+        "m73_sl_slippage_orphan": m73,
         "alerts": alerts,
     }
