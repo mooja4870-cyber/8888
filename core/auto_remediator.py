@@ -2537,6 +2537,8 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_monthly_meta_rebalance(a, bots)
         elif key == "checkpoint_verdict" and bid in allowed_bots:
             res = remediate_checkpoint_verdict_and_transplant(bid, cwd, a, bots)
+        elif key.startswith(("prof_m66_", "prof_m67_", "prof_m68_", "prof_m69_")):
+            res = remediate_structural_integrity_alert(bid, cwd, a, suite_report=rep)
         elif key.startswith("prof_m5") or key.startswith("prof_m6"):
             res = remediate_quant_alpha_alert(bid, cwd, a, suite_report=rep)
 
@@ -3959,10 +3961,156 @@ def remediate_quant_alpha_alert(
     )
 
 
+# ── [Playbooks R45 ~ R48] Structural Integrity, Revenge-Loop & Ping-Pong Auto-Healing ───
+def remediate_structural_integrity_alert(
+    bot_id: str,
+    cwd: str,
+    alert: Dict[str, Any],
+    suite_report: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """[Playbooks R45~R48] Auto-patch cooldown bypass bugs, fix config inversions, and freeze ping-pong."""
+    key = str(alert.get("key") or "")
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    sev = str(alert.get("severity") or "WARN").upper()
 
+    if key == "prof_m68_watchdog_pingpong":
+        pb = "R47_m68_pingpong_freeze"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        osc_fields = meta.get("oscillating_fields") or []
+        freeze_until = time.time() + 48 * 3600
+        locked_items: List[str] = []
+        os.makedirs(os.path.dirname(HISTORY_FILE), exist_ok=True)
+        with open(HISTORY_LOCK, "w") as lf:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+            try:
+                doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
+                blocked = doc.setdefault("blocked_actions", {})
+                for item in osc_fields:
+                    fld = str(item.get("field") or "")
+                    for conflict_pb in (item.get("playbooks") or []):
+                        sig = f"{bot_id}:{conflict_pb}:{fld}"
+                        blocked[sig] = max(_safe_float(blocked.get(sig), 0.0), freeze_until)
+                        locked_items.append(f"{conflict_pb}:{fld}")
+                _atomic_write_json(HISTORY_FILE, doc)
+            finally:
+                fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+        _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=False)
+        acts = (
+            [f"핑퐁 진동 설정 48시간 상호 동결 완료: {', '.join(locked_items)}"]
+            if locked_items
+            else [f"2시간 내 과다 재기동({meta.get('restarts_2h', 0)}회) 경보 기록 및 진정"]
+        )
+        _append_history_event(bot_id, pb, "M68 워치독 자가충돌·핑퐁 자동 동결", acts, str(alert.get("details") or pb), severity="WARN", notify_discord=True, extra={"eval_status": "skipped_na"})
+        return {"applied": True, "actions": acts}
 
+    if key in ("prof_m67_twin_overlap", "prof_m69_fleet_concentration"):
+        pb = "R48_m69_fleet_concentration"
+        allowed, rem = _check_and_mark_cooldown("8888", pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        _check_and_mark_cooldown("8888", pb, cooldown_sec=43200, dry_run=False)
+        acts = [f"플릿 구조 점검 경보 기록: {alert.get('details', '')[:160]}"]
+        _append_history_event("8888", pb, str(alert.get("title") or pb), acts, str(alert.get("details") or pb), severity="WARN", notify_discord=True, extra={"eval_status": "skipped_na"})
+        return {"applied": True, "actions": acts}
 
+    if os.path.exists(os.path.join(cwd, ".stopped")) or not str(bot_id).isdigit():
+        return {"applied": False, "skipped": "bot_stopped_or_invalid"}
 
+    if key == "prof_m66_revenge_reentry":
+        pb = "R45_m66_revenge_guard"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
 
+        actions: List[str] = []
+        trader_p = os.path.join(cwd, "core", "trader.py")
+        if os.path.exists(trader_p):
+            try:
+                with open(trader_p, "r", encoding="utf-8", errors="ignore") as f:
+                    txt = f.read()
+                orig_txt = txt
+                if "QUARANTINE RELEASE" in txt and "self.symbol_cooldown_until.pop" in txt:
+                    bak = f"{trader_p}.auto_bak_r45_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                    shutil.copy2(trader_p, bak)
+                    txt = re.sub(
+                        r'if getattr\(self\.cfg,\s*"USE_DYNAMIC_QUARANTINE".*?return False,\s*f"\{sig\.symbol\} 종목별 쿨다운/격리 진행 중 \(남은 시간: \{remaining:\.1f\}초\)"',
+                        'remaining = (until - now).total_seconds()\n                return False, f"{sig.symbol} 종목별 쿨다운 진행 중 (남은 시간: {remaining:.1f}초)"',
+                        txt,
+                        flags=re.S,
+                    )
+                    if txt != orig_txt:
+                        py_compile.compile(trader_p, doraise=True)
+                        with open(trader_p, "w", encoding="utf-8") as f:
+                            f.write(txt)
+                        try:
+                            py_compile.compile(trader_p, doraise=True)
+                            actions.append("QUARANTINE_RELEASE 쿨다운 조기삭제 버그 자동 패치")
+                        except Exception:
+                            shutil.copy2(bak, trader_p)
+            except Exception:
+                pass
 
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        prev_values: Dict[str, Any] = {}
+        if cfg:
+            cur_rb = _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 60.0)
+            if cur_rb < 180.0 or meta.get("revenge_hits_count", 0) > 0:
+                new_rb = max(240.0, round(cur_rb * 2.0, 0)) if cur_rb < 240.0 else cur_rb
+                if new_rb > cur_rb + 1.0:
+                    prev_values["REENTRY_BLOCK_MIN"] = cur_rb
+                    cfg["REENTRY_BLOCK_MIN"] = new_rb
+                    actions.append(f"REENTRY_BLOCK_MIN: {cur_rb:.0f}→{new_rb:.0f}분 (손절 후 뇌동 재진입 차단 강화)")
+        if not actions:
+            return {"applied": False, "skipped": "no_safe_patch_needed"}
+        if prev_values and cfg:
+            return _apply_and_restart(
+                bot_id, cwd, pb, "M66 손절 후 재진입 쿨다운·코드 방어선 자율 복구", actions,
+                reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+                severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+            )
+        _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=False)
+        _append_history_event(bot_id, pb, "M66 손절 쿨다운 코드 버그 자동 복구", actions, str(alert.get("details") or pb), severity=sev, notify_discord=True, extra={"eval_status": "skipped_na"})
+        return {"applied": True, "actions": actions}
 
+    if key == "prof_m67_config_invariant":
+        pb = "R46_m67_config_invariant"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        if meta.get("ts_be_inverted"):
+            be_t = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
+            new_ts = max(0.018, round(be_t - 0.002, 4))
+            prev_values["TRAILING_ACTIVATE_PCT"] = orig_cfg.get("TRAILING_ACTIVATE_PCT")
+            cfg["TRAILING_ACTIVATE_PCT"] = new_ts
+            actions.append(f"TRAILING_ACTIVATE_PCT: {orig_cfg.get('TRAILING_ACTIVATE_PCT')}→{new_ts} (TS>BE 역전 자동 교정)")
+        if meta.get("don_sl_low"):
+            prev_values["DON_SL_ATR_MULT"] = orig_cfg.get("DON_SL_ATR_MULT")
+            cfg["DON_SL_ATR_MULT"] = 2.0
+            actions.append(f"DON_SL_ATR_MULT: {orig_cfg.get('DON_SL_ATR_MULT')}→2.0 (손절폭 과도축소 복원)")
+        if meta.get("stale_vol_baseline"):
+            fs_doc = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+            if isinstance(fs_doc.get("vol_baselines"), dict) and str(bot_id) in fs_doc["vol_baselines"]:
+                fs_doc["vol_baselines"].pop(str(bot_id), None)
+                _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_doc)
+                actions.append("구전략 vol_baselines 정화 완료")
+        if not actions:
+            return {"applied": False, "skipped": "already_clean"}
+        if prev_values:
+            return _apply_and_restart(
+                bot_id, cwd, pb, "M67 설정 불변식 위반 자율 교정", actions,
+                reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+                severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+            )
+        _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=False)
+        _append_history_event(bot_id, pb, "M67 구전략 기준선 정화 완료", actions, str(alert.get("details") or pb), severity=sev, notify_discord=True, extra={"eval_status": "skipped_na"})
+        return {"applied": True, "actions": actions}
+
+    return {"applied": False, "skipped": "unhandled_structural_key"}

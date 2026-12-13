@@ -1,5 +1,31 @@
 # Version History
 
+## v1.27.0
+
+Date: 2026-12-13
+
+### 변경 내용
+
+* **Aegis V13 워치독 구조 무결성·자가감사 엔진(`M66~M69` · `R45~R48`) 구축 ([structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py))**:
+  * **M66 / R45 (`audit_revenge_loop_and_code_invariants`)**: 10개 봇 실거래 내역(UTF-8 BOM 대응)에서 손절 후 동일 종목 조기 재진입 루프(Revenge Re-entry) 실시간 탐지 + `core/trader.py` 내 쿨다운 조기 해제 Anti-Pattern(`QUARANTINE RELEASE` 등) 및 `trigger_symbol_cooldown` 단기 덮어쓰기 결함 정적 스캔·자동 패치(`8401·8402·8409` 쿨다운 최댓값 가드, `8406` `REENTRY_BLOCK_MIN` `60→180분` 동시 보강)
+  * **M67 / R46 (`audit_config_and_baseline_invariants`)**: `TS > BE` 본절 역전, `DON_SL < 1.8` 과도 축소, 구전략 `vol_baselines` 잔재, 동일 거래소·동일 전략 쌍둥이 봇 중복 탐지 및 자동 복구
+  * **M68 / R47 (`audit_watchdog_pingpong`)**: 24시간 내 동일 봇·동일 설정의 상반 방향 핑퐁 변경(`R20↔R42`) 및 2시간 내 3회+ 과다 재기동 자동 탐지 + 진동 키 48시간 상호 동결(`blocked_actions`)
+  * **M69 / R48 (`audit_fleet_direction_and_overlap`)**: 전 플릿 7일 단일방향 쏠림(`100% SHORT`) 및 3개 이상 봇 동일 종목(`SUI`/`UNI`) 동시 보유 집중 실시간 감사
+* [core/alpha_profitability_suite.py](file:///Users/l/project/8888/core/alpha_profitability_suite.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py) 통합 및 쉬운 한국어 디스코드 알림 연동
+
+### 수정 파일
+
+* core/structural_integrity_auditor.py (신규)
+* core/alpha_profitability_suite.py
+* core/auto_remediator.py
+* watchdog_common.py
+* 8401, 8402, 8409 `core/trader.py`, 8406 `config.json`
+* ver.md (8888, 8401, 8402, 8406, 8409)
+
+### 비고
+
+* `run_structural_integrity_suite()` 실측 검증(`8404` R20↔R42 핑퐁 및 7d 100% 숏·종목중복 정확 탐지) 및 `verify_all.py` 100% PASS 완료
+
 ## v1.26.0
 
 Date: 2026-12-13

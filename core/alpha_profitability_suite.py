@@ -31,6 +31,7 @@ from core.profitability_phase3_auditor import (
 )
 from core.profitability_phase4_auditor import run_four_season_maintenance_audit
 from core.quant_alpha_auditor import run_quant_alpha_suite
+from core.structural_integrity_auditor import run_structural_integrity_suite
 from watchdog_common import BASE_8888
 
 ALPHA_REPORT_FILE = os.path.join(BASE_8888, "data", "alpha_profitability_report.json")
@@ -71,6 +72,7 @@ def run_alpha_profitability_suite(
     m44 = _safe_call("M44", audit_shadow_signals_and_post_exit_drift, bot_strs)
     p4 = _safe_call("M51_M54", run_four_season_maintenance_audit, bot_strs, m43_report=m43)
     qa = _safe_call("M57_M63", run_quant_alpha_suite, bot_strs, m37_report=m37)
+    si = _safe_call("M66_M69", run_structural_integrity_suite, bot_strs, baselines_doc=baselines_doc)
 
     per_bot_summary: Dict[str, Dict[str, Any]] = {}
     hrp_weights = m42.get("hrp_weights") or {}
@@ -107,6 +109,7 @@ def run_alpha_profitability_suite(
             "M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44",
             "M51", "M52", "M53", "M54", "M55", "M56",
             "M57", "M58", "M59", "M60", "M61", "M62", "M63",
+            "M66", "M67", "M68", "M69",
         ],
         "errors": errors,
         "m36_mae_mfe": m36,
@@ -120,6 +123,7 @@ def run_alpha_profitability_suite(
         "m44_shadow_drift": m44,
         "m51_m54_four_season": p4.get("state") or {},
         "m57_m63_quant_alpha": qa,
+        "m66_m69_structural_integrity": si,
         "per_bot_summary": per_bot_summary,
         "alerts": alerts,
     }
