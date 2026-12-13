@@ -3488,6 +3488,11 @@ def _reset_elapsed_baseline_on_transplant(bot_id: str, dst_dir: str, now_str: st
     if isinstance(peaks_doc, dict):
         peaks_doc[str(bot_id)] = {"peak_asset": round(live_bal, 2), "peak_ts": now_str}
         _atomic_write_json(peaks_p, peaks_doc)
+
+    fs_doc = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    if isinstance(fs_doc, dict) and isinstance(fs_doc.get("vol_baselines"), dict) and str(bot_id) in fs_doc["vol_baselines"]:
+        fs_doc["vol_baselines"].pop(str(bot_id), None)
+        _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_doc)
     return live_bal
 
 
@@ -3897,7 +3902,12 @@ def remediate_quant_alpha_alert(
             m61_bot = ((qa.get("m61_vol_kelly") or {}).get("per_bot") or {}).get(bot_id) or {}
             tgt = _safe_float(m61_bot.get("target_compound_pct"), cur_cmp)
             step = max(10.0, min(26.0, round(cur_cmp + max(-3.0, min(3.0, tgt - cur_cmp)), 1)))
-            if abs(step - cur_cmp) >= 1.5:
+            active_pa = load_proactive_alerts().get("active") or {}
+            has_decay = any(
+                f"{bot_id}:{ak}" in active_pa
+                for ak in ("alpha_decay_early", "prof_cusum_sprt_decay")
+            )
+            if abs(step - cur_cmp) >= 1.5 and not (has_decay and step > cur_cmp):
                 _set_field("AUTO_COMPOUND_PCT", step, "M61 1/σ² Fractional Kelly 비중 조정")
         else:
             meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
@@ -3913,8 +3923,8 @@ def remediate_quant_alpha_alert(
                     _set_field("MAX_POSITIONS", 1, "Bandit 부진 봇 최소 1슬롯 탐색 제한")
 
     elif key == "prof_m63_zero_trade_starvation":
-        if "REENTRY_BLOCK_MIN" in cfg and _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 0.0) > 240.0:
-            _set_field("REENTRY_BLOCK_MIN", 180.0, "장기 재진입 차단 완화(기회 기근 해소)")
+        if "REENTRY_BLOCK_MIN" in cfg and _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 0.0) > 360.0:
+            _set_field("REENTRY_BLOCK_MIN", 240.0, "과도한 장기 재진입 차단 완화(최소 4h 방어 유지)")
         elif "COOLDOWN_HOURS" in cfg and _safe_float(cfg.get("COOLDOWN_HOURS"), 0.0) > 6.0:
             # Never lower defensive COOLDOWN_HOURS while fee-deficit/decay protection is active (prevents R38<->R44 ping-pong)
             active_pa = load_proactive_alerts().get("active") or {}

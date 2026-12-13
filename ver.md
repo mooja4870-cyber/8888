@@ -1,5 +1,35 @@
 # Version History
 
+## v1.26.0
+
+Date: 2026-12-13
+
+### 변경 내용
+
+* **손절 후 즉시 재진입 버그(`QUARANTINE RELEASE`) 근절 및 쿨다운 방어 강화 (`8403, 8405, 8407, 8408, 8410`)**:
+  * [core/trader.py](file:///Users/l/project/8403/core/trader.py) (5개 봇 일괄): `ADX < 20` 및 `EMA200` 근접 시 활성 `symbol_cooldown_until`을 조기 삭제(`pop`)해 손절 직후 1~5분 만에 동일 종목으로 재진입하던 치명적 버그 제거
+  * `trigger_symbol_cooldown()`에 단기 가드가 장기 연패/손절 쿨다운을 덮어쓰지 못하도록 최댓값 유지 가드 추가
+* **워치독 설정 충돌·덮어쓰기 차단 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+  * `R35` 전략 이식 시 `four_season_state.json`의 구형 `vol_baselines`를 제거해 `R30`가 구전략 `SL/TP`로 덮어쓰던 문제 근절
+  * `R42(M61)`이 `R20(CUSUM)` 알파 감쇠 방어 중에 복리 비중을 역증액하던 핑퐁 차단 및 `R44` `REENTRY_BLOCK_MIN` 하한을 `240분`으로 상향
+* **손실 방어·중복 제거 최적화 (`8404, 8405, 8408, 8410`)**:
+  * `8404`: `TRAILING_ACTIVATE_PCT(0.026→0.023)` 본절 역전 교정, `BBTS_SL_ATR_MULT(2.1→2.5)`, `REENTRY_BLOCK_MIN(60→360)`
+  * `8408`: `BBTS_SL_ATR_MULT(2.1→2.5)`, `REENTRY_BLOCK_MIN(60→240)`
+  * `8405`: `REENTRY_BLOCK_MIN(180→480)`, `COOLDOWN_LOSS_COUNT(3→2)`
+  * `8410`: `R30` 덮어쓰기로 축소됐던 `DON_SL_ATR_MULT(1.5→2.0)` · `DON_TP_ATR_MULT(3.0→4.5)` 복원, `8407`과의 동시 손절 중복 피하기 위해 `DON_LEN(20→30)` 차별화, `AUTO_COMPOUND_PCT(35→25%)`, `REENTRY_BLOCK_MIN(180→720)`, `COOLDOWN_LOSS_COUNT(3→2)`
+
+### 수정 파일
+
+* core/auto_remediator.py
+* data/four_season_state.json
+* 8403, 8405, 8407, 8408, 8410 `core/trader.py`
+* 8404, 8405, 8408, 8410 `config.json`
+* ver.md (8888, 8403, 8404, 8405, 8407, 8408, 8410)
+
+### 비고
+
+* 전 대상 봇·워치독 재기동, 백엔드 로그 및 `verify_all.py` 100% PASS 검증 완료
+
 ## v1.25.6
 
 Date: 2026-12-11
