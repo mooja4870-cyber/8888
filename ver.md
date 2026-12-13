@@ -1,5 +1,31 @@
 # Version History
 
+## v1.29.0
+
+Date: 2026-12-13
+
+### 변경 내용
+
+* **문헌·기관 규격 기반 5대 심층 수익성·무결성 감시·자율조치 항목 추가 (`M74~M78` · `R53~R57`) ([monthly_alpha_edge_auditor.py](file:///Users/l/project/8888/core/monthly_alpha_edge_auditor.py))**:
+  * **M74 / R53 (Phillips-Wu-Yu / López de Prado Ch.17 — SADF 급등 숏스퀴즈 구조변화 감시)**: BTC/ETH 1시간봉 `log(price)` 기반 확장 윈도우 SADF 통계량(`sup t_b`)으로 급등 숏스퀴즈 파동 실시간 탐지 시 숏 편향 봇 `COOLDOWN_HOURS(→6.0h)`·`MIN_ATR_PCT` 방어막 자동 상향
+  * **M75 / R54 (López de Prado Meta-Labeling / Tharp Expectancy — 조기 익절 손익비 붕괴 방어)**: 30일 승률 ≥ 45%임에도 `AvgWin / AvgLoss < 0.85`로 순수익이 정체된 봇(`8405` 0.81:1, `8409` 0.58:1)을 자동 탐지해 `BE_GUARD_TRIGGER_PCT(+0.3%p)` 및 `TP_ATR_MULT/DON_TP_ATR_MULT(+0.3)` 자율 확대
+  * **M76 / R55 (Carver Risk Parity / Dynamic Capital Shifter — 월 4%+ 자본배분 최적화)**: 실계좌 스냅샷(`$120.12`, 월간 페이스 `+0.71%`)과 `PSR/PF` 검증을 결합해 검증 승자(`8404` +22.8%·PF 1.42, `8407` +10.2%·PF 1.26) 슬롯(`MAX_POSITIONS 1→2`)을 자율 상향하고, 고비중 저수익 대기자금(`8406 $30.01`) 병목을 진단
+  * **M77 / R56 (Crypto Perps Liquidation Cascade & Extreme Funding Shield)**: 플릿 유니버스 기준 OI 24h 급감(`≤ -12%`) 및 극단 펀딩 왜곡 동시 감지 시 호가·변동성 진입 방어막(`MAX_SPREAD_PCT ≤ 0.20%`, `MIN_ATR_PCT ≥ 0.0035`) 자동 강화
+  * **M78 / R57 (Shadow-to-Exchange Ledger Drift & R7/R6 Spike Audit)**: 봇별 `(시드 + 리셋후 CSV 실현순수익 - 금고출금)` 대 실잔고 괴리, 잔여 0수량 유령포지션, 48h `R7/R6` 보호실패·API 타임아웃 연쇄 발생 전수 감시·자동 정화
+* [core/alpha_profitability_suite.py](file:///Users/l/project/8888/core/alpha_profitability_suite.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py) 연동 완료
+
+### 수정 파일
+
+* core/monthly_alpha_edge_auditor.py
+* core/alpha_profitability_suite.py
+* core/auto_remediator.py
+* watchdog_common.py
+* ver.md
+
+### 비고
+
+* `watchdog_profitability.py` (`PID 38399`) `M36~M78` 무오류 구동, 라이브 첫 사이클(`23:15:13`)에서 `R54(8405·8409)`·`R55(8404·8407)`·`R17(8401)` 자율 최적화 실전 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.28.0
 
 Date: 2026-12-13

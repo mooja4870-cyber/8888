@@ -2539,6 +2539,8 @@ def dispatch_alpha_profitability_remediations(
             res = remediate_checkpoint_verdict_and_transplant(bid, cwd, a, bots)
         elif key.startswith(("prof_m66_", "prof_m67_", "prof_m68_", "prof_m69_", "prof_m70_", "prof_m71_", "prof_m72_", "prof_m73_")):
             res = remediate_structural_integrity_alert(bid, cwd, a, suite_report=rep)
+        elif key.startswith(("prof_m74_", "prof_m75_", "prof_m76_", "prof_m77_", "prof_m78_")):
+            res = remediate_monthly_alpha_edge_alert(bid, cwd, a, suite_report=rep)
         elif key.startswith("prof_m5") or key.startswith("prof_m6"):
             res = remediate_quant_alpha_alert(bid, cwd, a, suite_report=rep)
 
@@ -4202,3 +4204,211 @@ def remediate_structural_integrity_alert(
         )
 
     return {"applied": False, "skipped": "unhandled_structural_key"}
+
+
+# ── [Aegis V10.7 Playbooks R53 ~ R57: Monthly +4% & Structural Alpha Edge] ─────────────
+def remediate_monthly_alpha_edge_alert(
+    bot_id: str,
+    cwd: str,
+    alert: Dict[str, Any],
+    suite_report: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """[Playbooks R53~R57] Autonomous fixes for M74~M78 while preventing ping-pong conflicts."""
+    key = str(alert.get("key") or "")
+    sev = str(alert.get("severity") or "WARN").upper()
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+
+    if not str(bot_id).isdigit():
+        return {"applied": False, "skipped": "fleet_advisory_only"}
+    if os.path.exists(os.path.join(cwd, ".stopped")):
+        return {"applied": False, "skipped": "bot_stopped"}
+
+    if key == "prof_m74_sadf_squeeze":
+        pb = "R53_m74_squeeze_shield"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values: Dict[str, Any] = {}
+        actions: List[str] = []
+        if not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS") and not _is_action_blocked(bot_id, "R3_alpha_tune:COOLDOWN_HOURS"):
+            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 2.0)
+            if cur_cd < 6.0:
+                prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+                cfg["COOLDOWN_HOURS"] = 6.0
+                actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (SADF 급등 스퀴즈 방어)")
+        if "MIN_ATR_PCT" in cfg and not _is_action_blocked(bot_id, f"{pb}:MIN_ATR_PCT"):
+            cur_atr = _safe_float(cfg.get("MIN_ATR_PCT"), 0.0)
+            if cur_atr < 0.004:
+                prev_values["MIN_ATR_PCT"] = orig_cfg.get("MIN_ATR_PCT")
+                cfg["MIN_ATR_PCT"] = 0.004
+                actions.append(f"MIN_ATR_PCT: {cur_atr:.4f}→0.0040 (저변동 역추세 숏 억제)")
+        if not actions:
+            return {"applied": False, "skipped": "already_shielded_or_blocked"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M74 SADF 급등 스퀴즈 방어 상향", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+        )
+
+    if key == "prof_m75_payoff_clipping":
+        pb = "R54_m75_payoff_unclip"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        if (
+            "BE_GUARD_TRIGGER_PCT" in cfg
+            and not _is_action_blocked(bot_id, "R20_cusum_decay:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, "R3_alpha_tune:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
+        ):
+            cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
+            new_be = min(0.032, round(cur_be + 0.003, 4))
+            if new_be > cur_be + 0.0005:
+                prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
+                cfg["BE_GUARD_TRIGGER_PCT"] = new_be
+                _sync_meta_be(cfg, new_be)
+                actions.append(f"BE_GUARD_TRIGGER_PCT: {cur_be*100:.2f}%→{new_be*100:.2f}% (조기 본절 익절 잘림 완화)")
+        for tp_key, cap in (("TP_ATR_MULT", 3.8), ("DON_TP_ATR_MULT", 4.0)):
+            if tp_key in cfg and not _is_action_blocked(bot_id, f"{pb}:{tp_key}"):
+                cur_tp = _safe_float(cfg.get(tp_key), 0.0)
+                if 0 < cur_tp < cap - 0.1:
+                    new_tp = min(cap, round(cur_tp + 0.3, 2))
+                    prev_values[tp_key] = orig_cfg.get(tp_key)
+                    cfg[tp_key] = new_tp
+                    actions.append(f"{tp_key}: {cur_tp:.2f}→{new_tp:.2f} (손익비 확대)")
+                    break
+        if not actions:
+            return {"applied": False, "skipped": "already_unclipped_or_blocked"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M75 손익비 개선(조기 익절 잘림 완화)", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="pending",
+            baseline_metrics=_compute_window_metrics(cwd, since_ts=time.time() - 7 * 86400),
+        )
+
+    if key in ("prof_m76_winner_scale_up", "prof_m76_bleeder_throttle"):
+        pb = "R55_m76_capital_shifter"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=86400, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        stats = _load_json(os.path.join(cwd, "data", "stats.json"), {}) or {}
+        bal = _safe_float(meta.get("balance"), 0.0)
+        if bal <= 0:
+            seed_m = _safe_float(stats.get("seed_money") or stats.get("initial_balance"), 10.0)
+            bal = max(0.01, seed_m + _safe_float(stats.get("total_pnl_usdt"), 0.0) - _safe_float(stats.get("withdrawn_total_usdt"), 0.0))
+        cur_mp = int(float(cfg.get("MAX_POSITIONS", 1) or 1))
+        cur_margin = _safe_float(cfg.get("MARGIN_USDT"), 1.5)
+        mp_blocked = (
+            _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS")
+            or _is_action_blocked(bot_id, "R2_peak_mdd:MAX_POSITIONS")
+            or _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS")
+        )
+        if key == "prof_m76_winner_scale_up":
+            if not mp_blocked and cur_mp == 1 and bal >= 10.5 and (cur_margin * 2.0) <= (bal * 0.85):
+                prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
+                cfg["MAX_POSITIONS"] = 2
+                actions.append(f"MAX_POSITIONS: 1→2 (검증 에이스 승자 자본가동률 상향, 잔고 ${bal:.2f})")
+            elif not _is_action_blocked(bot_id, f"{pb}:MARGIN_USDT"):
+                target_margin = min(3.5, round(bal * 0.25, 2))
+                if target_margin >= round(cur_margin + 0.35, 2) and (target_margin * max(1, cur_mp)) <= (bal * 0.85):
+                    prev_values["MARGIN_USDT"] = orig_cfg.get("MARGIN_USDT")
+                    cfg["MARGIN_USDT"] = target_margin
+                    actions.append(f"MARGIN_USDT: ${cur_margin:.2f}→${target_margin:.2f} (검증 승자 자본 효율 상향)")
+        else:
+            if not mp_blocked and cur_mp > 1:
+                prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
+                cfg["MAX_POSITIONS"] = 1
+                actions.append(f"MAX_POSITIONS: {cur_mp}→1 (부진 봇 최소 탐색 슬롯 압축)")
+        if not actions:
+            return {"applied": False, "skipped": "already_allocated_or_blocked"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M76 월 4%+ 목표 승자/부진 봇 자본효율 재배치", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="pending",
+            baseline_metrics=_compute_window_metrics(cwd, since_ts=time.time() - 7 * 86400),
+        )
+
+    if key == "prof_m77_liq_cascade":
+        pb = "R56_m77_cascade_shield"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        if not cfg:
+            return {"applied": False, "skipped": "missing_config"}
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values = {}
+        actions = []
+        cur_sp = _safe_float(cfg.get("MAX_SPREAD_PCT"), 0.3)
+        if cur_sp > 0.22 and not _is_action_blocked(bot_id, f"{pb}:MAX_SPREAD_PCT"):
+            prev_values["MAX_SPREAD_PCT"] = orig_cfg.get("MAX_SPREAD_PCT")
+            cfg["MAX_SPREAD_PCT"] = 0.2
+            actions.append(f"MAX_SPREAD_PCT: {cur_sp:.2f}%→0.20% (연쇄청산 호가공백 방어)")
+        if "MIN_ATR_PCT" in cfg and not _is_action_blocked(bot_id, f"{pb}:MIN_ATR_PCT"):
+            cur_atr = _safe_float(cfg.get("MIN_ATR_PCT"), 0.0)
+            if cur_atr < 0.0035:
+                prev_values["MIN_ATR_PCT"] = orig_cfg.get("MIN_ATR_PCT")
+                cfg["MIN_ATR_PCT"] = 0.0035
+                actions.append(f"MIN_ATR_PCT: {cur_atr:.4f}→0.0035 (급변장 미세진입 차단)")
+        if not actions:
+            return {"applied": False, "skipped": "already_shielded"}
+        return _apply_and_restart(
+            bot_id, cwd, pb, "M77 연쇄청산·펀딩 왜곡장 방어막 강화", actions,
+            reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+            severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+        )
+
+    if key == "prof_m78_ledger_r7_integrity":
+        pb = "R57_m78_ledger_heal"
+        allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=True)
+        if not allowed:
+            return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        actions = []
+        ap_path = os.path.join(cwd, "data", "active_positions.json")
+        ap = _load_json(ap_path, {}) or {}
+        if isinstance(ap, dict) and ap:
+            cleaned = {
+                sym: m for sym, m in ap.items()
+                if isinstance(m, dict) and abs(_safe_float(m.get("qty") or m.get("amount"), 1.0)) > 1e-12
+            }
+            if len(cleaned) < len(ap):
+                _atomic_write_json(ap_path, cleaned)
+                actions.append(f"잔여 0수량 유령포지션 {len(ap) - len(cleaned)}건 자동 정화")
+        cfg_path, cfg = _load_bot_config_with_backup(cwd)
+        orig_cfg = copy.deepcopy(cfg) if cfg else {}
+        prev_values = {}
+        if cfg and (meta.get("r7_emergency_48h", 0) >= 2 or meta.get("timeout_24h", 0) >= 6):
+            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 2.0)
+            if cur_cd < 6.0 and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
+                prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+                cfg["COOLDOWN_HOURS"] = min(6.0, round(cur_cd + 1.0, 1))
+                actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{cfg['COOLDOWN_HOURS']:.1f}h (보호실패/지연 재진입 완충)")
+        if prev_values and cfg_path:
+            return _apply_and_restart(
+                bot_id, cwd, pb, "M78 실전장부·보호주문 안정성 자율 복구", actions,
+                reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,
+                severity=sev, force_restart_with_pos=False, prev_values=prev_values, eval_status="skipped_na",
+            )
+        if actions:
+            _check_and_mark_cooldown(bot_id, pb, cooldown_sec=21600, dry_run=False)
+            _append_history_event(bot_id, pb, "M78 유령포지션 장부 정화", actions, str(alert.get("details") or pb), severity=sev, notify_discord=True, extra={"eval_status": "skipped_na"})
+            return {"applied": True, "actions": actions}
+        return {"applied": False, "skipped": "no_safe_config_change"}
+
+    return {"applied": False, "skipped": "unhandled_monthly_alpha_key"}
