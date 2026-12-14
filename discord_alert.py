@@ -256,7 +256,7 @@ def build_message(data, prev_total, prev_bots, history, title_prefix="전체", s
 
     lines = [ts]
     lines.append("======================================")
-    if "일평균수익률" in title_prefix or "유형" in title_prefix:
+    if "일평균수익률" in title_prefix or "유형" in title_prefix or "순위" in title_prefix:
         head_title = title_prefix
     else:
         head_title = f"{title_prefix} 일평균수익률"
@@ -1012,7 +1012,19 @@ def tick(data, tick_count=0, include_bot_charts=False):
         type_results.append((f"T{t_num}", ok_t, info_t))
         time.sleep(1)
 
-    all_results = [("Total", ok_tot, info_tot)] + type_results
+    # [보스 지시 2026-12-14] 월 +4% 달성 가능성 순위별 집계 (기존 알림 직후 3순위 -> 2순위 -> 1순위)
+    ranks = [
+        (3, "3순위 장기보완·검증필요", ["8401", "8405", "8406", "8409", "8410"]),
+        (2, "2순위 조건부 유망", ["8402", "8403", "8408"]),
+        (1, "1순위 월4%+ 최유력 에이스", ["8404", "8407"]),
+    ]
+    rank_results = []
+    for r_num, r_title, r_bots in ranks:
+        ok_r, info_r = _process_subset(data, r_bots, f"_rank{r_num}.json", r_title, include_bot_charts=False)
+        rank_results.append((f"R{r_num}", ok_r, info_r))
+        time.sleep(1)
+
+    all_results = [("Total", ok_tot, info_tot)] + type_results + rank_results
     any_ok = any(ok for _, ok, _ in all_results)
     info_all = " / ".join([f"{name}:{inf}" for name, _, inf in all_results]) if all_results else "None"
     return any_ok, f"Changes:{info_changes} / {info_all}"
