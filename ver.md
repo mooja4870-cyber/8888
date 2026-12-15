@@ -1,5 +1,23 @@
 # Version History
 
+## v1.30.1
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 봇 카드 내 '일 평균 수익률' 수치 글자 크기 155% 확대 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 기존 `font-size:155%`(약 `19.38px`) 대비 정확히 `155%` 배율인 **`font-size:240.25%`**(약 `30.03px`)로 상향하고 `line-height:1.15;white-space:nowrap`을 적용해 카드 폭(`250px`) 내 줄바꿈·클리핑 없이 시인성 강화
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* `http://127.0.0.1:8888/` 실시간 HTTP HTML 응답(`font-size:240.25%`) 및 `verify_all.py` 10/10 100% PASS 확인
+
 ## v1.30.0
 
 Date: 2026-12-14
