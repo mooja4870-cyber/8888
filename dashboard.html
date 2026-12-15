@@ -232,18 +232,17 @@ Chart.Tooltip.positioners.topPoint = function(elements, eventPosition) {
 };
 Chart.register({
   id: "cursorTracker",
-  afterEvent: function(chart, args) {
+  beforeEvent: function(chart, args) {
     const e = args.event;
-    if (e.type === "mousemove") {
-      const tooltip = chart.tooltip;
-      if (tooltip) {
-        const active = tooltip.getActiveElements();
-        if (active.length > 0) {
-           tooltip.setActiveElements(active, e);
-           args.changed = true;
-        }
-      }
-    }
+    if (!e || !e.native || e.type === "mouseout" || !chart || !chart.canvas) return;
+    const n = e.native;
+    const pt = (n.touches && n.touches.length) ? n.touches[0] : n;
+    if (pt.clientX == null || pt.clientY == null) return;
+    const rect = chart.canvas.getBoundingClientRect();
+    if (!rect || rect.width <= 0 || rect.height <= 0 || !chart.width || !chart.height) return;
+    e.x = ((pt.clientX - rect.left) / rect.width) * chart.width;
+    e.y = ((pt.clientY - rect.top) / rect.height) * chart.height;
+    args.inChartArea = chart.isPointInArea(e);
   }
 });
 let chart=null;
@@ -2166,7 +2165,7 @@ function renderBotAssetSection(d, force = false) {
                 responsive: true,
                 maintainAspectRatio: false,
                 layout: { padding: { top: 35, bottom: 16 } },
-                interaction: { mode: 'index', intersect: false },
+                interaction: { mode: 'index', axis: 'x', intersect: false },
                 plugins: { 
                     legend: { display: true, labels: { color: '#8b93a5', boxWidth: 12, usePointStyle: true, padding: 16 } },
                     tooltip: {
@@ -2195,15 +2194,8 @@ function renderBotAssetSection(d, force = false) {
                                 if (!contexts || !contexts.length) return [];
                                 const idx = contexts[0].dataIndex;
                                 const pins = contexts[0].chart.$assetPins || {};
-                                const lines = [];
-                                for (let off of [0, -1, 1]) {
-                                    const arr = pins[idx + off];
-                                    if (arr && arr.length) {
-                                        arr.forEach(ev => lines.push(`📌 ${ev.ts.slice(5)} ${ev.label}`));
-                                        if (lines.length >= 3) break;
-                                    }
-                                }
-                                return lines;
+                                const arr = pins[idx] || [];
+                                return arr.slice(0, 3).map(ev => `📌 ${ev.ts.slice(5)} ${ev.label}`);
                             }
                         }
                     }

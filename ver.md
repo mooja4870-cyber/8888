@@ -1,5 +1,24 @@
 # Version History
 
+## v1.31.1
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 차트 마우스 커서 좌표 ↔ 툴팁 날짜 1:1 정합화 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * **원인**: `body { zoom: 1.2496 }` 환경에서 Chart.js가 `offsetX` 기반으로 마우스 X 좌표를 계산할 때 화면 배율(`1.2496배`)만큼 오른쪽(미래 시점)으로 밀리며 커서보다 늦은 날짜의 툴팁이 표시되던 현상 + 기존 `cursorTracker`의 구프레임 재고정 제거
+  * **수정**: `cursorTracker.beforeEvent`에서 `(clientX - rect.left) / rect.width * chart.width`로 zoom 배율을 100% 상쇄·보정하고 `args.inChartArea`를 재계산해 모든 차트(`#botAssetChartCanvas`, 모달 차트 포함)에서 커서 위치와 툴팁 날짜가 정확히 일치하도록 개선 (`afterBody` 핀 툴팁도 해당 인덱스 `pins[idx]`로 1:1 정합화)
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` 실시간 HTML 반영 및 `verify_all.py` 10/10 100% PASS 확인
+
 ## v1.31.0
 
 Date: 2026-12-16
