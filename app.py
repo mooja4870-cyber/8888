@@ -1919,6 +1919,7 @@ def collect_bots(bot_tuples):
         "stale_min": STALE_MIN,
         "watchdog": watchdog_logs,
         "four_season": _four_season_doc,
+        "chart_events": _load_chart_change_events(),
         "proactive_alerts": {
             "active": _active_alerts,
             "updated": _proactive_doc.get("updated"),
@@ -1931,6 +1932,161 @@ _COLLECT_CACHE = {"ts": 0.0, "data": None}
 _COLLECT_LOCK = threading.Lock()
 _COLLECT_SINGLEFLIGHT = threading.Lock()
 _COLLECT_REFRESHING = False
+
+
+_CHART_EVENTS_CACHE = {"ts": 0.0, "data": None}
+
+
+def _load_chart_change_events():
+    """각 봇의 주요 전략수정·이식·워치독 자율조치 타임라인 이벤트를 집계(30초 메모리 캐시)."""
+    import re
+    now = time.time()
+    if _CHART_EVENTS_CACHE["data"] is not None and (now - _CHART_EVENTS_CACHE["ts"]) < 30.0:
+        return _CHART_EVENTS_CACHE["data"]
+
+    base_8888 = os.path.dirname(os.path.abspath(__file__))
+    raw_by_bot = {str(b[0]): [] for b in BOTS}
+    raw_all = []
+
+    def _clean_txt(s):
+        s = re.sub(r"\*\*|\`|\[([^\]]+)\]\([^)]+\)", lambda m: m.group(1) if m.lastindex else "", str(s or ""))
+        s = re.sub(r"^\-\s*", "", s).strip()
+        return s[:90]
+
+    # 1) ver.md 마일스톤(수동 개편·전략이식) 및 자율조치 헤더
+    for b in BOTS:
+        bid = str(b[0])
+        vp = os.path.join(BASE, bid, "ver.md")
+        if not os.path.exists(vp):
+            continue
+        try:
+            with open(vp, "r", encoding="utf-8", errors="ignore") as f:
+                lines = f.read().splitlines()
+            for i, line in enumerate(lines):
+                m_ver = re.match(r"^##\s+(v[^\s(]+)\s*\((\d{4}-\d{2}-\d{2})\)", line)
+                if m_ver:
+                    ver, d_str = m_ver.group(1), m_ver.group(2)
+                    desc = ""
+                    for j in range(i + 1, min(i + 5, len(lines))):
+                        cand = lines[j].strip()
+                        if cand and not cand.startswith("#") and not cand.startswith("<!--"):
+                            desc = _clean_txt(cand)
+                            break
+                    raw_by_bot[bid].append({
+                        "ts": f"{d_str} 12:00",
+                        "tag": ver,
+                        "label": desc or f"{ver} 전략/설정 변경",
+                        "kind": "ver",
+                        "prio": 3,
+                    })
+                    continue
+                m_act = re.match(r"^<!--\s*Aegis.*?(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2})", line)
+                if m_act:
+                    ts_s = m_act.group(1)[:16]
+                    desc = ""
+                    for j in range(i + 1, min(i + 5, len(lines))):
+                        cand = lines[j].strip()
+                        if cand.startswith("- **[") or cand.startswith("- "):
+                            desc = _clean_txt(re.sub(r"\[자율 조치[^\]]*\]\s*", "", cand))
+                            break
+                    if desc and "유령" not in desc and "재기동" not in desc:
+                        raw_by_bot[bid].append({
+                            "ts": ts_s,
+                            "tag": "자율",
+                            "label": desc,
+                            "kind": "auto",
+                            "prio": 1,
+                        })
+        except Exception:
+            pass
+
+    # 2) M56 체크포인트 기준일(11/28 4h 개편, 11/30 BEAR 롱 차단 등)
+    try:
+        fs_p = os.path.join(base_8888, "data", "four_season_state.json")
+        if os.path.exists(fs_p):
+            fs_doc = json.load(open(fs_p, "r", encoding="utf-8"))
+            cps = fs_doc.get("m56_checkpoints") or {}
+            for bid, cp in cps.items():
+                bid = str(bid)
+                if bid in raw_by_bot and isinstance(cp, dict) and cp.get("since"):
+                    raw_by_bot[bid].append({
+                        "ts": str(cp["since"])[:16],
+                        "tag": "개편",
+                        "label": _clean_txt(cp.get("label") or "체크포인트 개편"),
+                        "kind": "ver",
+                        "prio": 3,
+                    })
+    except Exception:
+        pass
+
+    # 3) 최근 워치독 고신호 플레이북 (노이즈 재기동·유령청소 제외)
+    skip_pbs = {
+        "deferred_apply", "R24_ui_only_restart", "R29_8888_app_restart",
+        "R16_ai_self_heal", "R47_m68_pingpong_freeze", "R48_m69_fleet_concentration",
+    }
+    try:
+        hp = os.path.join(base_8888, "data", "auto_remediation_history.json")
+        if os.path.exists(hp):
+            hdoc = json.load(open(hp, "r", encoding="utf-8"))
+            for ev in (hdoc.get("events") or []):
+                if not isinstance(ev, dict):
+                    continue
+                pb = str(ev.get("playbook") or "")
+                bid = str(ev.get("bot_id") or "")
+                if pb in skip_pbs or bid not in raw_by_bot:
+                    continue
+                ts_val = ev.get("ts")
+                if not ts_val:
+                    continue
+                ts_s = time.strftime("%Y-%m-%d %H:%M", time.localtime(float(ts_val)))
+                acts = ev.get("actions") or []
+                detail = _clean_txt(acts[0]) if acts else _clean_txt(ev.get("title") or pb)
+                pb_short = pb.split("_")[0]
+                raw_by_bot[bid].append({
+                    "ts": ts_s,
+                    "tag": pb_short,
+                    "label": f"{pb_short}: {detail}",
+                    "kind": "ver" if pb_short in ("R00", "R35") else "auto",
+                    "prio": 3 if pb_short in ("R00", "R35") else 2,
+                })
+    except Exception:
+        pass
+
+    def _dedup_events(evs, min_gap_sec=43200, max_items=14):
+        parsed = []
+        for e in evs:
+            try:
+                ep = time.mktime(time.strptime(e["ts"], "%Y-%m-%d %H:%M"))
+                parsed.append((ep, e))
+            except Exception:
+                pass
+        parsed.sort(key=lambda x: (x[0], -x[1].get("prio", 1)))
+        kept = []
+        for ep, e in parsed:
+            if kept and abs(ep - kept[-1][0]) < min_gap_sec:
+                if e.get("prio", 1) > kept[-1][1].get("prio", 1):
+                    kept[-1] = (ep, e)
+            else:
+                kept.append((ep, e))
+        if len(kept) > max_items:
+            vers = [x for x in kept if x[1].get("kind") == "ver"]
+            autos = [x for x in kept if x[1].get("kind") != "ver"]
+            rem_slots = max(0, max_items - len(vers))
+            kept = sorted(vers[-max_items:] + (autos[-rem_slots:] if rem_slots else []), key=lambda x: x[0])
+        return [{"ts": e["ts"], "tag": e["tag"], "label": e["label"], "kind": e["kind"]} for _, e in kept]
+
+    out = {}
+    for bid, evs in raw_by_bot.items():
+        ded = _dedup_events(evs, min_gap_sec=43200, max_items=12)
+        out[bid] = ded
+        for e in ded:
+            if e["kind"] == "ver":
+                raw_all.append({**e, "label": f"[{bid}] {e['label']}"})
+
+    out["ALL"] = _dedup_events(raw_all, min_gap_sec=86400, max_items=12)
+    _CHART_EVENTS_CACHE["ts"] = now
+    _CHART_EVENTS_CACHE["data"] = out
+    return out
 
 
 def collect():

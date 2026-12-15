@@ -206,9 +206,14 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 <h2>봇별 총자산 추이</h2>
 <div id="botAssetTabs" role="tablist" aria-label="봇별 총자산 추이 선택" style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"></div>
 <div id="botAssetPanel" role="tabpanel" style="position:relative;background:linear-gradient(135deg,#1e2638,#141923);border:1px solid #3b475d;border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.5);margin-bottom:22px;">
- <div style="font-weight:700;font-size:16px;color:#2dbd85;margin-bottom:12px;padding-right:48px;" id="botAssetTitle">📊 [전체] 총자산 잔고($) 추이</div>
+ <div style="font-weight:700;font-size:16px;color:#2dbd85;margin-bottom:6px;padding-right:48px;" id="botAssetTitle">📊 [전체] 총자산 잔고($) 추이</div>
+ <div id="botAssetSubLegend" style="font-size:11.5px;color:#8b93a5;margin-bottom:8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+  <span><span style="color:#ff2a44">▼</span> 최고가</span>
+  <span><span style="color:#38bdf8">▲</span> 최저가</span>
+  <span><span style="color:#a78bfa">┆●</span> 주요 수정·개편 (<span style="color:#38bdf8">┆●</span> 워치독 자율조치 — 선 위에 마우스 올리면 내역 표시)</span>
+ </div>
  <div id="botAssetPopper" style="position:absolute;top:18px;right:22px;display:none;pointer-events:none;z-index:5;"></div>
- <div style="position:relative;height:300px;width:100%"><canvas id="botAssetChartCanvas"></canvas></div>
+ <div style="position:relative;height:310px;width:100%"><canvas id="botAssetChartCanvas"></canvas></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -1675,7 +1680,7 @@ function renderBotAssetSection(d, force = false) {
     const _assetPanelEl = document.getElementById('botAssetPanel');
     if (_assetPanelEl) _assetPanelEl.setAttribute('aria-labelledby', `bot-tab-${_selectedBotForAsset === '전체' ? 'Total' : _selectedBotForAsset}`);
 
-    let chartData = { labels: [], data: [], data_ret: [] };
+    let chartData = { labels: [], data: [], data_ret: [], seed: 10, start_ts: '' };
     let chartTitle = '';
     let isNearATH = false;
 
@@ -1716,6 +1721,7 @@ function renderBotAssetSection(d, force = false) {
             }
         });
         const elStr = min_perf_start ? ` (${elapsed(min_perf_start)})` : '';
+        chartData.start_ts = min_perf_start || '';
         const srvHist = (d.summary && d.summary.total_asset_history && Array.isArray(d.summary.total_asset_history.labels) && d.summary.total_asset_history.labels.length > 0)
             ? d.summary.total_asset_history
             : null;
@@ -1919,6 +1925,7 @@ function renderBotAssetSection(d, force = false) {
             chartData.data = b.metrics.asset_history ? [...b.metrics.asset_history] : [];
             chartData.data_ret = b.metrics.rolling_history ? [...b.metrics.rolling_history] : [];
             chartData.seed = b.seed || 10;
+            chartData.start_ts = b.perf_start || '';
 
             // [보스 특별 지침: ATH 최고점 차트 무결성 보장] maxAsset이 데이터의 최대값보다 크면 정확한 시간 위치에 삽입
             if (maxAsset > -Infinity && maxAssetTs && chartData.data.length > 0) {
@@ -1957,59 +1964,143 @@ function renderBotAssetSection(d, force = false) {
         return ts;
     });
 
-    const seedLine = chartData.labels.map(() => chartData.seed || (chartData.data.length ? chartData.data[0] : 10));
+    const seedVal = Number(chartData.seed || (chartData.data.length ? chartData.data[0] : 10));
+    const seedLine = chartData.labels.map(() => seedVal);
 
-    // [보스 특별 지침: 차트 최고가 빨강색-역삼각형(▼) 플러그인]
+    const _parseLocalTs = (ts) => {
+        if (!ts) return NaN;
+        const clean = String(ts).trim().replace(' ', 'T');
+        const t = new Date(clean.length === 16 ? clean + ':00' : clean).getTime();
+        return t;
+    };
+    const _labelMs = chartData.labels.map(_parseLocalTs);
+    const _baseStartMs = !isNaN(_parseLocalTs(chartData.start_ts))
+        ? _parseLocalTs(chartData.start_ts)
+        : (_labelMs.find(t => !isNaN(t)) || Date.now());
+    const target4Line = _labelMs.map((ms) => {
+        if (isNaN(ms)) return seedVal;
+        const daysElapsed = Math.max(0, (ms - _baseStartMs) / 86400000);
+        return Number((seedVal * Math.pow(1.04, daysElapsed / 30.0)).toFixed(4));
+    });
+
+    // ② 주요 수정/조치 세로선(핀) 매핑
+    const _evKey = (_selectedBotForAsset === 'Total' || _selectedBotForAsset === '전체') ? 'ALL' : _selectedBotForAsset;
+    const _rawPins = (d.chart_events && Array.isArray(d.chart_events[_evKey])) ? d.chart_events[_evKey] : [];
+    const _mappedPinsByIdx = {};
+    const _firstChartMs = _labelMs.find(t => !isNaN(t)) || 0;
+    const _lastChartMs = _labelMs.slice().reverse().find(t => !isNaN(t)) || Date.now();
+    if (_rawPins.length && _labelMs.length) {
+        _rawPins.forEach((ev) => {
+            const evMs = _parseLocalTs(ev.ts);
+            if (isNaN(evMs) || evMs < _firstChartMs - 43200000 || evMs > _lastChartMs + 43200000) return;
+            let bestIdx = 0;
+            let bestDiff = Infinity;
+            for (let i = 0; i < _labelMs.length; i++) {
+                if (isNaN(_labelMs[i])) continue;
+                const diff = Math.abs(_labelMs[i] - evMs);
+                if (diff < bestDiff) { bestDiff = diff; bestIdx = i; }
+            }
+            if (!_mappedPinsByIdx[bestIdx]) _mappedPinsByIdx[bestIdx] = [];
+            _mappedPinsByIdx[bestIdx].push(ev);
+        });
+    }
+
+    // [보스 특별 지침] ① 최고가 빨간(▼) + ② 최저가 파란(▲) + ③ 주요 수정/조치 세로선(핀) 플러그인
     const _athMarkerPlugin = {
         id: 'athMarkerPlugin',
         afterDatasetsDraw(chart) {
             if (!chart.canvas || chart.canvas.id !== 'botAssetChartCanvas') return;
             const meta = chart.getDatasetMeta(0);
             if (!meta || !meta.data || !meta.data.length) return;
-            const d = chart.data.datasets[0].data;
-            if (!d || !d.length) return;
+            const d0 = chart.data.datasets[0].data;
+            if (!d0 || !d0.length) return;
+            const ctx = chart.ctx;
+            const area = chart.chartArea;
 
-            let maxVal = -Infinity;
-            let maxIdx = -1;
-            d.forEach((v, i) => {
+            // 1) 주요 수정/조치 세로선(핀) 먼저 배경 레이어처럼 그리기
+            const pinsMap = chart.$assetPins || {};
+            Object.keys(pinsMap).forEach((k) => {
+                const idx = Number(k);
+                const pt = meta.data[idx];
+                const evs = pinsMap[k] || [];
+                if (!pt || pt.x == null || isNaN(pt.x) || !evs.length) return;
+                const isVer = evs.some(e => e.kind === 'ver');
+                const strokeCol = isVer ? 'rgba(167, 139, 250, 0.72)' : 'rgba(56, 189, 248, 0.52)';
+                const pinCol = isVer ? '#a78bfa' : '#38bdf8';
+                ctx.save();
+                ctx.strokeStyle = strokeCol;
+                ctx.lineWidth = isVer ? 1.5 : 1.1;
+                ctx.setLineDash([3, 3]);
+                ctx.beginPath();
+                ctx.moveTo(pt.x, area.top + 8);
+                ctx.lineTo(pt.x, area.bottom);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                // 상단 핀 헤드(원형)
+                ctx.fillStyle = pinCol;
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.arc(pt.x, area.top + 8, isVer ? 4.2 : 3.4, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            });
+
+            // 2) 최고가(▼) 및 최저가(▲) 마커 산출
+            let maxVal = -Infinity, maxIdx = -1;
+            let minVal = Infinity, minIdx = -1;
+            d0.forEach((v, i) => {
                 const num = Number(v);
-                if (!isNaN(num) && num > maxVal) {
-                    maxVal = num;
-                    maxIdx = i;
+                if (!isNaN(num)) {
+                    if (num > maxVal) { maxVal = num; maxIdx = i; }
+                    if (num > 0 && num < minVal) { minVal = num; minIdx = i; }
                 }
             });
-            if (maxIdx === -1 || !meta.data[maxIdx]) return;
 
-            const pt = meta.data[maxIdx];
-            if (!pt || pt.x == null || pt.y == null || isNaN(pt.x) || isNaN(pt.y)) return;
-            const x = pt.x;
-            const y = pt.y;
+            const halfW = 7;
+            const triH = 9.5;
 
-            const ctx = chart.ctx;
-            ctx.save();
-            
-            // 빨강색 역삼각형 (Pointing Down ▼)
-            const halfW = 7; // 밑변 반폭 (총 밑변 14px)
-            const height = 9.5; // 높이 9.5px
-            
-            ctx.fillStyle = '#ff2a44';
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 1.5;
-            ctx.shadowColor = 'rgba(255, 42, 68, 0.85)';
-            ctx.shadowBlur = 7;
+            if (maxIdx !== -1 && meta.data[maxIdx]) {
+                const pt = meta.data[maxIdx];
+                if (pt && pt.x != null && pt.y != null && !isNaN(pt.x) && !isNaN(pt.y)) {
+                    ctx.save();
+                    ctx.fillStyle = '#ff2a44';
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1.5;
+                    ctx.shadowColor = 'rgba(255, 42, 68, 0.85)';
+                    ctx.shadowBlur = 7;
+                    ctx.beginPath();
+                    ctx.moveTo(pt.x - halfW, pt.y - triH - 1.5);
+                    ctx.lineTo(pt.x + halfW, pt.y - triH - 1.5);
+                    ctx.lineTo(pt.x, pt.y - 0.5);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
 
-            ctx.beginPath();
-            // 상단 가로선: y - height - 1.5
-            ctx.moveTo(x - halfW, y - height - 1.5);
-            ctx.lineTo(x + halfW, y - height - 1.5);
-            // 하단 꼭짓점: y - 0.5 (최고가 차트 피크 바로 위를 콕 찌름)
-            ctx.lineTo(x, y - 0.5);
-            ctx.closePath();
-
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.restore();
+            if (minIdx !== -1 && minIdx !== maxIdx && meta.data[minIdx]) {
+                const pt = meta.data[minIdx];
+                if (pt && pt.x != null && pt.y != null && !isNaN(pt.x) && !isNaN(pt.y)) {
+                    const tipY = Math.min(pt.y + 0.5, area.bottom - triH - 2);
+                    ctx.save();
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 1.5;
+                    ctx.shadowColor = 'rgba(56, 189, 248, 0.85)';
+                    ctx.shadowBlur = 7;
+                    ctx.beginPath();
+                    ctx.moveTo(pt.x, tipY);
+                    ctx.lineTo(pt.x - halfW, tipY + triH + 1);
+                    ctx.lineTo(pt.x + halfW, tipY + triH + 1);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
         }
     };
     if (window.Chart && typeof Chart.register === 'function' && !window._athMarkerPluginRegistered) {
@@ -2021,6 +2112,10 @@ function renderBotAssetSection(d, force = false) {
         _botAssetChart.data.labels = fmtLabels;
         _botAssetChart.data.datasets[0].data = chartData.data;
         _botAssetChart.data.datasets[1].data = seedLine;
+        if (_botAssetChart.data.datasets[2]) {
+            _botAssetChart.data.datasets[2].data = target4Line;
+        }
+        _botAssetChart.$assetPins = _mappedPinsByIdx;
         _botAssetChart.update('none');
     } else {
         _botAssetChart = new Chart(ctx, {
@@ -2051,6 +2146,18 @@ function renderBotAssetSection(d, force = false) {
                         pointHoverRadius: 0,
                         fill: false,
                         tension: 0
+                    },
+                    {
+                        label: '월 +4% 목표선',
+                        data: target4Line,
+                        yAxisID: 'y',
+                        borderColor: '#2dbd85',
+                        borderDash: [4, 4],
+                        borderWidth: 1.8,
+                        pointRadius: 0,
+                        pointHoverRadius: 0,
+                        fill: false,
+                        tension: 0
                     }
                 ]
             },
@@ -2058,10 +2165,10 @@ function renderBotAssetSection(d, force = false) {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                layout: { padding: { top: 35 } },
+                layout: { padding: { top: 35, bottom: 16 } },
                 interaction: { mode: 'index', intersect: false },
                 plugins: { 
-                    legend: { display: true, labels: { color: '#8b93a5', boxWidth: 12, usePointStyle: true, padding: 20 } },
+                    legend: { display: true, labels: { color: '#8b93a5', boxWidth: 12, usePointStyle: true, padding: 16 } },
                     tooltip: {
                         position: 'topPoint',
                         yAlign: 'bottom',
@@ -2074,12 +2181,29 @@ function renderBotAssetSection(d, force = false) {
                                 let label = context.dataset.label || '';
                                 if (label) label += ': ';
                                 label += '$' + context.parsed.y.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
-                                const d = context.chart.data.datasets[0].data;
-                                const maxVal = Math.max(...d.map(Number));
-                                if (context.datasetIndex === 0 && Number(context.parsed.y) === maxVal) {
-                                    label += ' 🔻 최고가';
+                                const d0 = context.chart.data.datasets[0].data.map(Number).filter(v => !isNaN(v));
+                                const maxVal = d0.length ? Math.max(...d0) : NaN;
+                                const posVals = d0.filter(v => v > 0);
+                                const minVal = posVals.length ? Math.min(...posVals) : NaN;
+                                if (context.datasetIndex === 0) {
+                                    if (Number(context.parsed.y) === maxVal) label += ' 🔻 최고가';
+                                    else if (Number(context.parsed.y) === minVal) label += ' 🔹 최저가';
                                 }
                                 return label;
+                            },
+                            afterBody: function(contexts) {
+                                if (!contexts || !contexts.length) return [];
+                                const idx = contexts[0].dataIndex;
+                                const pins = contexts[0].chart.$assetPins || {};
+                                const lines = [];
+                                for (let off of [0, -1, 1]) {
+                                    const arr = pins[idx + off];
+                                    if (arr && arr.length) {
+                                        arr.forEach(ev => lines.push(`📌 ${ev.ts.slice(5)} ${ev.label}`));
+                                        if (lines.length >= 3) break;
+                                    }
+                                }
+                                return lines;
                             }
                         }
                     }
@@ -2093,10 +2217,10 @@ function renderBotAssetSection(d, force = false) {
                         grid: { color: 'rgba(255, 255, 255, 0.05)' }, 
                         ticks: { color: '#9fb0d8' } 
                     }
-                },
-                interaction: { mode: 'index', intersect: false }
+                }
             }
         });
+        _botAssetChart.$assetPins = _mappedPinsByIdx;
     }
 }
 window.selectBotAsset = function(botName) {

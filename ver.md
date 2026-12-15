@@ -1,5 +1,26 @@
 # Version History
 
+## v1.31.0
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 「봇별 총자산 추이」 차트 3대 핵심 분석 시각화 추가 ([app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  1. **월 +4% 목표선 (`#2dbd85` 점선)**: 초기화 시드 대비 경과일수 기준 `seed × 1.04^(일수/30)` 목표 궤적을 차트에 오버레이해 목표 페이스 상/하회 여부 즉시 판별
+  2. **주요 수정·자율조치 세로선(핀) & 툴팁**: [app.py](file:///Users/l/project/8888/app.py) `_load_chart_change_events()`로 각 봇 `ver.md` 릴리스/자율조치 + `M56` 개편(`11/28`, `11/30`) + 주요 플레이북 이벤트를 수집해 차트 X축에 보라(`ver`)/하늘(`auto`) 세로 점선·핀 렌더링 (`Total` 및 `8401~8410` 전부 지원, 마우스 호버 툴팁에 조치 내역 표시)
+  3. **최저가 파란 `▲` 마커 (`#38bdf8`)**: 기존 최고가 빨간 `▼`와 대칭으로 최저가 지점 파란 `▲` 마커·범례(`botAssetSubLegend`) 및 툴팁 `🔹 최저가` 표시 추가
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검증(`0 OK`), `http://127.0.0.1:8888/api/status` `chart_events` 10개 봇 + `ALL` 정상 적재 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.30.1
 
 Date: 2026-12-16
