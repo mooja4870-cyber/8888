@@ -1,5 +1,24 @@
 # Version History
 
+## v1.31.2
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 관제판 10개 봇 카드 클릭 → 개별 봇 대시보드 다이렉트 새 창 연결 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 카드 클릭 시 중간 정밀 분석 비교표 모달(`#botModal` · `showBotModal()`)을 거치지 않고 곧바로 `openBotDashboard(port)`(`http://localhost:<port>` 새 창/새 탭 열기)로 직행 연결
+  * 불필요해진 `#botModal` HTML 마크업, `showBotModal()`, `renderModernCanvasChart()`, `closeBotModal()` 및 관련 모달 이벤트 리스너 정리 (`#assetModal` · `#retModal` · 봇별 총자산 추이 차트는 그대로 유지)
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` 실시간 HTML 반영 및 `verify_all.py` 10/10 100% PASS 확인
+
 ## v1.31.1
 
 Date: 2026-12-16
