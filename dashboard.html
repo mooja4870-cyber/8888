@@ -207,6 +207,44 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .ox-pill.off{background:rgba(226,75,74,0.14);color:#f87171;border:1px solid rgba(248,113,113,0.32)}
 .comp-foot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s}
 .comp-foot-btn:hover{border-color:#38bdf8;color:#ffffff;background:rgba(56,189,248,0.18)}
+.am-backdrop{display:none;position:fixed;inset:0;background:rgba(6,9,15,0.76);backdrop-filter:blur(8px);z-index:999;align-items:center;justify-content:center;padding:16px}
+.am-dialog{background:linear-gradient(155deg,rgba(24,30,44,0.98) 0%,rgba(12,16,24,0.99) 100%);border:1px solid rgba(56,189,248,0.32);border-top:1px solid rgba(148,163,184,0.3);border-radius:18px;padding:18px 20px;width:76vw;max-width:1200px;max-height:84vh;overflow-y:auto;display:flex;flex-direction:column;gap:11px;box-shadow:0 24px 80px rgba(0,0,0,0.78),0 0 42px rgba(45,189,133,0.18),inset 0 1px 0 rgba(255,255,255,0.08)}
+.am-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.am-title-wrap{display:flex;flex-direction:column;gap:3px}
+.am-title{font-size:17px;font-weight:800;margin:0;color:#f8fafc;display:flex;align-items:center;gap:8px}
+.am-sub{font-size:11.5px;color:#94a3b8}
+.am-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-left:auto}
+.am-chip{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(30,41,59,0.8);border:1px solid rgba(148,163,184,0.24);color:#e2e8f0;white-space:nowrap}
+.am-chip.alpha-up{background:rgba(45,189,133,0.16);border-color:rgba(52,211,153,0.45);color:#34d399}
+.am-chip.alpha-dn{background:rgba(248,113,113,0.14);border-color:rgba(248,113,113,0.4);color:#fca5a5}
+.am-close{background:rgba(30,41,59,0.65);border:1px solid rgba(148,163,184,0.22);border-radius:9px;color:#cbd5e1;cursor:pointer;font-size:20px;line-height:1;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.am-close:hover{background:rgba(239,68,68,0.22);border-color:rgba(248,113,113,0.5);color:#fff}
+.am-kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.am-kpi{background:linear-gradient(155deg,rgba(30,38,54,0.85),rgba(18,23,34,0.92));border:1px solid rgba(148,163,184,0.16);border-top:1px solid rgba(255,255,255,0.1);border-radius:11px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.am-kpi-lbl{font-size:10.5px;color:#94a3b8;font-weight:600;white-space:nowrap}
+.am-kpi-val{font-size:14.5px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-kpi-sub{font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.am-ctrl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(15,20,30,0.68);border:1px solid rgba(148,163,184,0.14);border-radius:11px;padding:7px 10px}
+.am-btn-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.am-btn-lbl{font-size:11px;color:#94a3b8;font-weight:600;margin-right:3px;white-space:nowrap}
+.am-btn{background:rgba(30,41,59,0.85);color:#cbd5e1;border:1px solid rgba(148,163,184,0.2);border-radius:7px;font-size:11.5px;font-weight:700;padding:4px 10px;cursor:pointer;transition:all .12s;white-space:nowrap}
+.am-btn:hover{border-color:#38bdf8;color:#fff}
+.am-btn.active{background:linear-gradient(135deg,#2dbd85,#10b981);color:#042f26;border-color:#34d399;box-shadow:0 0 10px rgba(45,189,133,0.35)}
+.am-btn.mode-active{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border-color:#60a5fa;box-shadow:0 0 10px rgba(56,189,248,0.35)}
+.am-chart-box{position:relative;height:290px;min-height:250px;background:rgba(11,15,23,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:10px 12px}
+.am-bottom-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+.am-subpanel{background:rgba(15,20,30,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.am-subttl{font-size:12px;font-weight:700;color:#e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.am-contrib-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px}
+.am-contrib-row{display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 6px;border-radius:7px;background:rgba(255,255,255,0.03);cursor:pointer;transition:background .12s}
+.am-contrib-row:hover{background:rgba(56,189,248,0.12)}
+.am-contrib-bar-wrap{flex:1;height:6px;background:rgba(148,163,184,0.14);border-radius:999px;overflow:hidden}
+.am-contrib-bar{height:100%;border-radius:999px}
+.am-insight-box{font-size:11.5px;line-height:1.5;color:#cbd5e1;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.2);border-radius:8px;padding:7px 10px}
+.am-pos-wrap{display:flex;flex-wrap:wrap;gap:5px}
+.am-pos-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);cursor:pointer;white-space:nowrap}
+.am-pos-pill:hover{border-color:#38bdf8}
+@media(max-width:1100px){.am-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.am-bottom-grid{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -227,28 +265,45 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 
 <div class="cards" id="cards"></div>
 <div id="timeview" style="display:none;margin-bottom:22px"></div>
-<div id="assetModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;padding:20px">
- <div style="background:#1a1a1a;border:0.1mm solid #1a1a1a;border-radius:18px;padding:24px;width:64vw;aspect-ratio:16/9;max-width:64vw;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 100px rgba(45,189,133,0.5)">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
-   <h3 style="font-size:18px;font-weight:700;margin:0;color:var(--green)">📈 총자산 · BTC 가격 추이</h3>
-   <button onclick="closeAssetModal()" style="background:none;border:none;color:var(--text);cursor:pointer;font-size:28px;opacity:0.6">×</button>
+<div id="assetModal" class="am-backdrop">
+ <div class="am-dialog">
+  <div class="am-head">
+   <div class="am-title-wrap">
+    <h3 class="am-title">📈 총자산 · BTC 시장 대비 알파 &amp; 리스크 정밀 분석</h3>
+    <div class="am-sub" id="assetFrom">실시간 10개 봇 합산 자산 vs BTC 흐름 불러오는 중…</div>
+   </div>
+   <div class="am-chips" id="assetModalChips"></div>
+   <button onclick="closeAssetModal()" class="am-close" title="닫기 (Esc)">×</button>
   </div>
-  <div id="assetTfBar" style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap"></div>
-  <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:var(--muted)">총자산 축 범위(현재값 기준):</span><span id="assetBandBar" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
-  <div style="font-size:12px;color:var(--muted);margin-bottom:14px"><span style="display:inline-block;width:11px;height:11px;background:#4a6bc6;border-radius:2px;vertical-align:-1px"></span> 막대 = 총자산(USDT, 좌축) &nbsp;·&nbsp; <span style="display:inline-block;width:14px;height:3px;background:#e8eaf0;vertical-align:3px"></span> 꺾은선 = BTC 가격($, 우축) &nbsp;·&nbsp; <span id="assetFrom"></span></div>
-  <div style="position:relative;flex:1;min-height:0"><canvas id="assetChartCanvas"></canvas></div>
+  <div class="am-kpis" id="assetModalKpis"></div>
+  <div class="am-ctrl-row">
+   <div id="assetTfBar" class="am-btn-group"></div>
+   <div id="assetModeBar" class="am-btn-group"></div>
+  </div>
+  <div class="am-ctrl-row" style="padding:5px 10px">
+   <div class="am-btn-group"><span class="am-btn-lbl">Y축 범위:</span><span id="assetBandBar" class="am-btn-group"></span></div>
+   <div class="am-btn-group" id="assetOptBar"></div>
+  </div>
+  <div class="am-chart-box"><canvas id="assetChartCanvas"></canvas></div>
+  <div class="am-bottom-grid" id="assetModalBottom"></div>
  </div>
 </div>
-<div id="retModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;padding:20px">
- <div style="background:#1a1a1a;border:0.1mm solid #1a1a1a;border-radius:18px;padding:24px;width:64vw;aspect-ratio:16/9;max-width:64vw;max-height:90vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 100px rgba(45,189,133,0.5)">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
-   <h3 style="font-size:18px;font-weight:700;margin:0;color:var(--green)">📊 일평균수익률 · BTC 가격 추이</h3>
-   <button onclick="closeRetModal()" style="background:none;border:none;color:var(--text);cursor:pointer;font-size:28px;opacity:0.6">×</button>
+<div id="retModal" class="am-backdrop">
+ <div class="am-dialog" style="max-width:1140px">
+  <div class="am-head">
+   <div class="am-title-wrap">
+    <h3 class="am-title">📊 일평균수익률 · BTC 추이 &amp; 월 +4% 달성 속도 분석</h3>
+    <div class="am-sub" id="retFrom">데이터 불러오는 중…</div>
+   </div>
+   <div class="am-chips" id="retModalChips"></div>
+   <button onclick="closeRetModal()" class="am-close" title="닫기 (Esc)">×</button>
   </div>
-  <div id="retTfBar" style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap"></div>
-  <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;align-items:center"><span style="font-size:12px;color:var(--muted)">일평균수익률 축 범위(현재값 ±%p):</span><span id="retBandBar" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
-  <div style="font-size:12px;color:var(--muted);margin-bottom:14px"><span style="display:inline-block;width:11px;height:11px;background:var(--profit);border-radius:2px;vertical-align:-1px"></span> 막대 = 일평균수익률(%, 좌축) <span style="color:var(--profit)">이익</span>/<span style="color:var(--loss)">손실</span> &nbsp;·&nbsp; <span style="display:inline-block;width:14px;height:3px;background:#e8eaf0;vertical-align:3px"></span> 꺾은선 = BTC 가격($, 우축) &nbsp;·&nbsp; <span id="retFrom"></span></div>
-  <div style="position:relative;flex:1;min-height:0"><canvas id="retChartCanvas"></canvas></div>
+  <div class="am-kpis" id="retModalKpis" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+  <div class="am-ctrl-row">
+   <div id="retTfBar" class="am-btn-group"></div>
+   <div class="am-btn-group"><span class="am-btn-lbl">Y축 범위:</span><span id="retBandBar" class="am-btn-group"></span></div>
+  </div>
+  <div class="am-chart-box" style="height:320px"><canvas id="retChartCanvas"></canvas></div>
  </div>
 </div>
 <div style="display:none;">
@@ -530,13 +585,13 @@ function render(d,anim){
  const _r3 = d.bots.filter(b=>(b.rank_tier||3)===3).map(b=>b.name);
 
  document.getElementById('summary').innerHTML=`
-  <div class="metric" onclick="openAssetModal()" style="cursor:pointer" title="클릭 → 총자산·BTC 추이 그래프">
-   <div class="lbl">📈 총 자산 <span style="font-weight:400;color:var(--muted)">(합산)</span>${tip('Σ(각 봇 거래소 실시간 총잔고).<br>현재 합산: '+f2(s.assets)+' USDT<br><b>클릭하면 BTC 가격·총자산 추이 그래프</b>')}</div>
+  <div class="metric" onclick="openAssetModal()" style="cursor:pointer" title="클릭 → 총자산·BTC 정밀 퀀트 분석 그래프">
+   <div class="lbl">📈 총 자산 <span style="font-weight:400;color:var(--muted)">(합산)</span>${tip('Σ(각 봇 거래소 실시간 총잔고).<br>현재 합산: '+f2(s.assets)+' USDT<br><b>클릭하면 BTC 비교·알파·기여도 퀀트 분석</b>')}</div>
    <div class="val">${s.assets===null?'—':s.assets.toFixed(2)} <span style="font-size:12px;color:var(--muted)">USDT</span></div>
    <div style="display:flex;justify-content:center;margin-top:5px">${_totSpark}</div>
   </div>
-  <div class="metric">
-   <div class="lbl">누적수익률${tip('기준금(Σseed) '+f2(seedSum)+' → 현재 '+f2(s.assets)+'<br>증감 '+fmt(s.cum_delta,1)+' USDT')}</div>
+  <div class="metric" onclick="openAssetModal('all')" style="cursor:pointer" title="클릭 → 초기화 이후 전체 누적 자산 & 월 +4% 목표 분석">
+   <div class="lbl">누적수익률${tip('기준금(Σseed) '+f2(seedSum)+' → 현재 '+f2(s.assets)+'<br>증감 '+fmt(s.cum_delta,1)+' USDT<br><b>클릭하면 전체 누적 자산 분석 그래프</b>')}</div>
    <div class="val">${fmt(s.cum_ret,1)}<span style="font-size:12px;color:var(--muted)">%</span> <span style="font-size:12px;color:var(--muted);font-weight:600">(${fmt(s.cum_delta,1)}U)</span></div>
    <div class="kpi-bar-wrap">
     <div class="kpi-bar-lbl"><span>+4.0% 목표</span><span style="color:${_goalFill>=100?'#34d399':'#fca5a5'}">${_goalPctNum.toFixed(1)}%</span></div>
@@ -1280,13 +1335,64 @@ function openBotDashboard(port){
  if(!port) return;
  window.open('http://localhost:'+port,'_blank');
 }
-// ===== 총자산·BTC 추이 모달 =====
-let _assetChart=null, _assetTf='5m', _assetBand=0.01, _assetBaseline=null;
-const _assetTfs=[['1m','1분봉'],['5m','5분봉'],['15m','15분봉'],['1h','1시간봉'],['4h','4시간봉'],['1d','일봉'],['1M','월봉']];
-const _assetBands=[0.01,0.02,0.03,0.04,0.05,0.10,0.20,0.30];
-function openAssetModal(){
+// ===== 총자산·BTC 정밀 퀀트 분석 모달 =====
+let _assetChart=null, _assetTf='1h', _assetBand='auto', _assetMode='area', _assetShowGoal=true, _assetShowSeed=true, _assetBaseline=null, _assetCacheData=null;
+const _assetTfs=[['all','전체(누적)'],['1m','1분봉'],['5m','5분봉'],['15m','15분봉'],['1h','1시간봉'],['4h','4시간봉'],['1d','일봉'],['1M','월봉']];
+const _assetModes=[['area','📈 영역 곡선'],['bar','📊 막대 + 선'],['pct','⚖️ 0% 수익률 비교']];
+const _assetBands=['auto',0.01,0.02,0.03,0.04,0.05,0.10,0.20,0.30];
+
+const _amRefLinesPlugin = {
+ id: 'amRefLines',
+ afterDatasetsDraw(chart) {
+  const opts = chart.options._amRefs;
+  if (!opts || !chart.scales || !chart.scales.yA || !chart.chartArea) return;
+  const { ctx, chartArea: { left, right, top, bottom }, scales: { yA } } = chart;
+  const drawLine = (val, color, label, dash) => {
+   if (val == null || isNaN(val)) return;
+   const y = yA.getPixelForValue(val);
+   if (y < top - 2 || y > bottom + 2) return;
+   ctx.save();
+   ctx.beginPath();
+   ctx.setLineDash(dash);
+   ctx.strokeStyle = color;
+   ctx.lineWidth = 1.3;
+   ctx.moveTo(left, y);
+   ctx.lineTo(right, y);
+   ctx.stroke();
+   ctx.fillStyle = color;
+   ctx.font = 'bold 10px sans-serif';
+   const tw = ctx.measureText(label).width;
+   ctx.fillStyle = 'rgba(11,15,23,0.82)';
+   ctx.fillRect(left + 6, y - 14, tw + 8, 14);
+   ctx.fillStyle = color;
+   ctx.fillText(label, left + 10, y - 4);
+   ctx.restore();
+  };
+  if (opts.seedLine != null) drawLine(opts.seedLine, opts.seedColor || 'rgba(248,113,113,0.75)', opts.seedLabel || '기준', [4, 4]);
+  if (opts.goalLine != null) drawLine(opts.goalLine, opts.goalColor || 'rgba(52,211,153,0.82)', opts.goalLabel || '목표', [6, 3]);
+ }
+};
+
+function _calcPearson(xs, ys) {
+ const pairs = [];
+ for (let i = 1; i < xs.length; i++) {
+  if (xs[i] != null && xs[i-1] != null && ys[i] != null && ys[i-1] != null && xs[i-1] > 0 && ys[i-1] > 0) {
+   pairs.push([(xs[i] - xs[i-1]) / xs[i-1], (ys[i] - ys[i-1]) / ys[i-1]]);
+  }
+ }
+ if (pairs.length < 4) return null;
+ const mx = pairs.reduce((s, p) => s + p[0], 0) / pairs.length;
+ const my = pairs.reduce((s, p) => s + p[1], 0) / pairs.length;
+ let num = 0, dx = 0, dy = 0;
+ pairs.forEach(([x, y]) => { num += (x - mx) * (y - my); dx += (x - mx) ** 2; dy += (y - my) ** 2; });
+ const den = Math.sqrt(dx * dy);
+ return den > 1e-12 ? (num / den) : null;
+}
+
+function openAssetModal(initTf){
+ if(initTf)_assetTf=initTf;
  document.getElementById('assetModal').style.display='flex';
- _renderTfBar();_renderBandBar();
+ _renderTfBar();_renderAssetModeBar();_renderBandBar();_renderAssetOptBar();
  loadAssetChart(_assetTf);
 }
 function closeAssetModal(){
@@ -1294,77 +1400,302 @@ function closeAssetModal(){
  if(_assetChart){_assetChart.destroy();_assetChart=null;}
 }
 function _renderTfBar(){
- document.getElementById('assetTfBar').innerHTML=_assetTfs.map(([k,lbl])=>
-  '<button onclick="loadAssetChart(\''+k+'\')" style="background:'+(k===_assetTf?'var(--green)':'var(--card2)')+';color:'+(k===_assetTf?'#04342c':'var(--text)')+';border:1px solid var(--border);border-radius:7px;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer">'+lbl+'</button>'
+ document.getElementById('assetTfBar').innerHTML='<span class="am-btn-lbl">기간/봉:</span>'+_assetTfs.map(([k,lbl])=>
+  '<button class="am-btn'+(k===_assetTf?' active':'')+'" onclick="loadAssetChart(\''+k+'\')">'+lbl+'</button>'
+ ).join('');
+}
+function _renderAssetModeBar(){
+ document.getElementById('assetModeBar').innerHTML='<span class="am-btn-lbl">차트:</span>'+_assetModes.map(([k,lbl])=>
+  '<button class="am-btn'+(k===_assetMode?' mode-active':'')+'" onclick="setAssetMode(\''+k+'\')">'+lbl+'</button>'
  ).join('');
 }
 function _renderBandBar(){
  document.getElementById('assetBandBar').innerHTML=_assetBands.map(p=>
-  '<button onclick="setBand('+p+')" style="background:'+(p===_assetBand?'var(--green)':'var(--card2)')+';color:'+(p===_assetBand?'#04342c':'var(--text)')+';border:1px solid var(--border);border-radius:7px;font-size:12px;font-weight:600;padding:5px 11px;cursor:pointer">±'+Math.round(p*100)+'%</button>'
+  '<button class="am-btn'+(p===_assetBand?' active':'')+'" onclick="setBand('+(p==='auto'?'\'auto\'':p)+')">'+(p==='auto'?'자동(Auto)':'±'+Math.round(p*100)+'%')+'</button>'
  ).join('');
 }
-function _applyBand(){
- // 최신 총자산(baseline)을 기준 100으로 두고 ±_assetBand 범위로 yA 축 고정
- if(!_assetChart)return;
- if(_assetBaseline){
-  _assetChart.options.scales.yA.min=+(_assetBaseline*(1-_assetBand)).toFixed(2);
-  _assetChart.options.scales.yA.max=+(_assetBaseline*(1+_assetBand)).toFixed(2);
- }else{
-  _assetChart.options.scales.yA.min=undefined;
-  _assetChart.options.scales.yA.max=undefined;
- }
- _assetChart.update();
+function _renderAssetOptBar(){
+ document.getElementById('assetOptBar').innerHTML=
+  '<button class="am-btn'+(_assetShowGoal?' active':'')+'" onclick="_assetShowGoal=!_assetShowGoal;_renderAssetOptBar();if(_assetCacheData)_drawAssetChart(_assetCacheData);">🎯 월+4% 목표선</button>'+
+  '<button class="am-btn'+(_assetShowSeed?' active':'')+'" onclick="_assetShowSeed=!_assetShowSeed;_renderAssetOptBar();if(_assetCacheData)_drawAssetChart(_assetCacheData);">📌 기준선</button>';
+}
+function setAssetMode(m){
+ _assetMode=m;
+ if(_assetMode==='pct' && _assetTf==='all') _assetTf='1h';
+ _renderTfBar();_renderAssetModeBar();
+ if(_assetTf==='all' || !_assetCacheData || _assetCacheData.tf!==_assetTf) loadAssetChart(_assetTf);
+ else _drawAssetChart(_assetCacheData);
 }
 function setBand(p){
- _assetBand=p;_renderBandBar();_applyBand();
+ _assetBand=p;_renderBandBar();
+ if(_assetCacheData)_drawAssetChart(_assetCacheData);
 }
 function _fmtT(ms,tf){
  const d=new Date(ms);const p=n=>String(n).padStart(2,'0');
+ if(tf==='all')return p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':00';
  if(tf==='1M')return d.getFullYear()+'/'+p(d.getMonth()+1);
  if(tf==='1d')return p(d.getMonth()+1)+'/'+p(d.getDate());
- if(tf==='1h')return p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+'시';
+ if(tf==='1h'||tf==='4h')return p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+'시';
  return p(d.getHours())+':'+p(d.getMinutes());
 }
 async function loadAssetChart(tf){
  _assetTf=tf;_renderTfBar();
  try{
-  const r=await fetch('/api/assetchart?tf='+tf,{cache:'no-store'});
-  const d=await r.json();
-  const pts=d.points||[];
-  const labels=pts.map(p=>_fmtT(p.t,tf));
-  const btc=pts.map(p=>p.btc);
-  const asset=pts.map(p=>p.asset);
-  const _va=asset.filter(v=>v!=null);
-  _assetBaseline=_va.length?_va[_va.length-1]:null;   // 최신(현재) 총자산 = 기준 100
-  document.getElementById('assetFrom').textContent=d.asset_from?('총자산 기록 시작: '+d.asset_from):'총자산 기록 없음';
-  const ctx=document.getElementById('assetChartCanvas').getContext('2d');
-  if(_assetChart)_assetChart.destroy();
-  _assetChart=new Chart(ctx,{
-   data:{labels:labels,datasets:[
-    {type:'bar',label:'총자산(USDT)',data:asset,yAxisID:'yA',backgroundColor:'rgba(74,107,198,0.78)',order:2,borderWidth:0},
-    {type:'line',label:'BTC 가격($)',data:btc,yAxisID:'yB',borderColor:'#e8eaf0',borderWidth:2,pointRadius:0,tension:0.25,order:1,spanGaps:true}
-   ]},
-   options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-    scales:{
-     yA:{position:'left',min:_assetBaseline?+(_assetBaseline*(1-_assetBand)).toFixed(2):undefined,max:_assetBaseline?+(_assetBaseline*(1+_assetBand)).toFixed(2):undefined,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#9fb0d8'},title:{display:true,text:'총자산(USDT)',color:'#9fb0d8'}},
-     yB:{position:'right',grid:{display:false},ticks:{color:'#cfcfcf'},title:{display:true,text:'BTC($)',color:'#cfcfcf'}},
-     x:{grid:{display:false},ticks:{color:'#8b93a5',maxTicksLimit:14,autoSkip:true}}
-    },
-    plugins:{legend:{labels:{color:'#e8eaf0',font:{size:13}}},
-     tooltip:{position:"topPoint",yAlign:'bottom',xAlign:'center',caretPadding:8,backgroundColor:'rgba(0,0,0,0.85)',titleColor:'#2dbd85',bodyColor:'#fff',borderColor:'#2dbd85',borderWidth:1,padding:10,
-      callbacks:{label:c=>{const v=c.parsed.y;if(v==null)return c.dataset.label+': —';return c.dataset.label+': '+(c.dataset.yAxisID==='yB'?'$'+v.toLocaleString():v.toFixed(2)+' U')}}}}
-   }}
-  );
+  let dataObj;
+  if(tf==='all'){
+   const rootD=_lastData||window._FB_DATA||{};
+   const sm=rootD.summary||{};
+   const th=sm.total_asset_history||{};
+   const tsArr=th.timestamps||[], vArr=th.data||[];
+   const pts=tsArr.map((tStr,i)=>({
+    t: new Date(String(tStr).replace(' ','T')).getTime() || (Date.now()-(tsArr.length-i)*3600000),
+    tsStr: tStr,
+    btc: null,
+    asset: vArr[i]!=null?Number(vArr[i]):null
+   }));
+   dataObj={tf:'all',points:pts,asset_from:tsArr[0]||null};
+   if(_assetMode==='pct'){_assetMode='area';_renderAssetModeBar();}
+  }else{
+   const r=await fetch('/api/assetchart?tf='+tf,{cache:'no-store'});
+   dataObj=await r.json();
+  }
+  _assetCacheData=dataObj;
+  _drawAssetChart(dataObj);
  }catch(e){
   console.error('asset chart error',e);
   document.getElementById('assetFrom').textContent='그래프 로드 실패: '+e.message;
  }
 }
-window.addEventListener('keydown',e=>{if(e.key==='Escape')closeAssetModal();});
+
+function _drawAssetChart(d){
+ const tf=d.tf||_assetTf;
+ const pts=d.points||[];
+ const rootD=_lastData||window._FB_DATA||{};
+ const sm=rootD.summary||{};
+ const bots=rootD.bots||[];
+ const fs=rootD.four_season||{};
+ const seedSum=(sm.assets!=null&&sm.cum_delta!=null)?+(sm.assets-sm.cum_delta).toFixed(2):+(bots.reduce((s,b)=>s+(b.seed!=null?Number(b.seed):10),0).toFixed(2));
+ const goalAsset=+(seedSum*1.04).toFixed(2);
+ const labels=pts.map(p=>_fmtT(p.t,tf));
+ const btc=pts.map(p=>p.btc!=null?Number(p.btc):null);
+ const asset=pts.map(p=>p.asset!=null?Number(p.asset):null);
+ const _va=asset.map((v,i)=>({v,i})).filter(o=>o.v!=null);
+ const _vb=btc.map((v,i)=>({v,i})).filter(o=>o.v!=null);
+ const firstA=_va.length?_va[0].v:null, lastA=_va.length?_va[_va.length-1].v:sm.assets;
+ const firstB=_vb.length?_vb[0].v:null, lastB=_vb.length?_vb[_vb.length-1].v:null;
+ _assetBaseline=lastA;
+
+ const maxIdx=_va.length?_va.reduce((a,b)=>b.v>a.v?b:a,_va[0]).i:-1;
+ const minIdx=_va.length?_va.reduce((a,b)=>b.v<a.v?b:a,_va[0]).i:-1;
+ const maxA=maxIdx>=0?asset[maxIdx]:lastA, minA=minIdx>=0?asset[minIdx]:lastA;
+ const ddFromHi=(maxA&&lastA)?((lastA-maxA)/maxA*100):0;
+ const winDiff=(firstA&&lastA)?(lastA-firstA):0;
+ const winRetPct=(firstA&&firstA>0&&lastA)?((lastA-firstA)/firstA*100):0;
+ const btcRetPct=(firstB&&firstB>0&&lastB)?((lastB-firstB)/firstB*100):null;
+ const alphaPp=(btcRetPct!=null)?(winRetPct-btcRetPct):null;
+ const corr=(_va.length>=4&&_vb.length>=4)?_calcPearson(asset,btc):null;
+ const hasBtc=_vb.length>0;
+
+ // 보유 포지션 합계 & 기여도
+ let livePositions=[], totalUpnl=0, longCnt=0, shortCnt=0;
+ bots.forEach(b=>{
+  if(b.holding===true && Array.isArray(b.live_positions)){
+   b.live_positions.forEach(lp=>{
+    const u=Number(lp.upnl||0);totalUpnl+=u;
+    if(lp.side==='LONG')longCnt++; else shortCnt++;
+    livePositions.push({bot:b.name,port:b.port,side:lp.side,sym:lp.sym,upnl:u});
+   });
+  }
+ });
+
+ // 헤더 정보 & 칩 업데이트
+ const tfLabel=(_assetTfs.find(x=>x[0]===tf)||['',tf])[1];
+ const rangeSpan=pts.length>=2?(labels[0]+' ~ '+labels[labels.length-1]):'—';
+ document.getElementById('assetFrom').textContent=`[${tfLabel}] 구간: ${rangeSpan} · 실자산 누적 시작: ${d.asset_from||'—'} · 초기 기준금: $${seedSum.toFixed(2)}`;
+ const alphaChip=alphaPp!=null
+  ? `<span class="am-chip ${alphaPp>=0?'alpha-up':'alpha-dn'}">${alphaPp>=0?'🛡️ 시장 대비 초과수익':'📉 시장 대비'} ${alphaPp>=0?'+':''}${alphaPp.toFixed(2)}%p</span>`
+  : `<span class="am-chip">📊 ${bots.length}봇 합산 추적</span>`;
+ const regCode=fs.season_code||'NORMAL';
+ const goalPct=sm.monthly_goal_pct!=null?Number(sm.monthly_goal_pct):(sm.cum_ret!=null?Math.max(0,(Number(sm.cum_ret)/4.0)*100):0);
+ document.getElementById('assetModalChips').innerHTML=
+  `<span class="am-chip">🌦️ ${regCode}</span>${alphaChip}<span class="am-chip">🎯 월+4% 목표 ${goalPct.toFixed(1)}%</span>`;
+
+ // 상단 6개 KPI 카드
+ const corrTxt=corr==null?'— (BTC 미연동)':((corr>=0?'+':'')+corr.toFixed(2));
+ const corrSub=corr==null?'전체 누적 뷰':(corr<-0.25?'하락장 헤지·역상관':(corr>0.35?'시장 동조 추세':'시장 독립 알파'));
+ const remGoal=lastA!=null?(goalAsset-lastA):0;
+ document.getElementById('assetModalKpis').innerHTML=`
+  <div class="am-kpi">
+   <div class="am-kpi-lbl">💰 현재 합산 총자산</div>
+   <div class="am-kpi-val" style="color:${(lastA||0)>=seedSum?'#ff6b6b':'#60a5fa'}">$${lastA!=null?lastA.toFixed(2):'—'}</div>
+   <div class="am-kpi-sub">구간 ${winDiff>=0?'+':''}$${winDiff.toFixed(2)} (${winRetPct>=0?'+':''}${winRetPct.toFixed(2)}%)</div>
+  </div>
+  <div class="am-kpi">
+   <div class="am-kpi-lbl">🏔️ 구간 최고 · 최저</div>
+   <div class="am-kpi-val">$${maxA!=null?maxA.toFixed(2):'—'} <span style="font-size:11px;color:#94a3b8">/ $${minA!=null?minA.toFixed(2):'—'}</span></div>
+   <div class="am-kpi-sub" style="color:${ddFromHi<=-3?'#f87171':'#34d399'}">구간 고점 대비 ${ddFromHi.toFixed(2)}%</div>
+  </div>
+  <div class="am-kpi">
+   <div class="am-kpi-lbl">⚔️ BTC vs 봇 알파</div>
+   <div class="am-kpi-val" style="color:${alphaPp!=null?(alphaPp>=0?'#34d399':'#f87171'):'#e2e8f0'}">${alphaPp!=null?((alphaPp>=0?'+':'')+alphaPp.toFixed(2)+'%p'):'전체(31일)'}</div>
+   <div class="am-kpi-sub">${btcRetPct!=null?('BTC '+(btcRetPct>=0?'+':'')+btcRetPct.toFixed(2)+'% · 봇 '+(winRetPct>=0?'+':'')+winRetPct.toFixed(2)+'%'):'기준금 대비 '+(sm.cum_ret!=null?((sm.cum_ret>=0?'+':'')+Number(sm.cum_ret).toFixed(2)+'%'):'—')}</div>
+  </div>
+  <div class="am-kpi">
+   <div class="am-kpi-lbl">🔗 BTC 상관계수 (r)</div>
+   <div class="am-kpi-val" style="color:#38bdf8">${corrTxt}</div>
+   <div class="am-kpi-sub">${corrSub}</div>
+  </div>
+  <div class="am-kpi">
+   <div class="am-kpi-lbl">⚡ 실시간 포지션 · 미실현</div>
+   <div class="am-kpi-val" style="color:${totalUpnl>=0?'#ff6b6b':'#60a5fa'}">${livePositions.length}건 (${totalUpnl>=0?'+':''}$${totalUpnl.toFixed(2)})</div>
+   <div class="am-kpi-sub">🔴롱 ${longCnt}개 · 🔵숏 ${shortCnt}개 보유중</div>
+  </div>
+  <div class="am-kpi">
+   <div class="am-kpi-lbl">🎯 월 +4.0% 목표선</div>
+   <div class="am-kpi-val" style="color:#34d399">$${goalAsset.toFixed(2)}</div>
+   <div class="am-kpi-sub">${remGoal<=0?'목표 초과 달성 🎉':('잔여 $'+remGoal.toFixed(2)+' 남음')}</div>
+  </div>`;
+
+ // 차트 데이터셋 구성
+ const isPct=_assetMode==='pct' && hasBtc && firstA>0 && firstB>0;
+ const assetSeries=isPct?asset.map(v=>v!=null?+((v-firstA)/firstA*100).toFixed(3):null):asset;
+ const btcSeries=isPct?btc.map(v=>v!=null?+((v-firstB)/firstB*100).toFixed(3):null):btc;
+ const ctx=document.getElementById('assetChartCanvas').getContext('2d');
+ if(_assetChart)_assetChart.destroy();
+
+ const datasets=[];
+ const refOpts={};
+ if(isPct){
+  const gradP=ctx.createLinearGradient(0,0,0,280);
+  gradP.addColorStop(0,'rgba(255,90,90,0.34)');gradP.addColorStop(1,'rgba(255,90,90,0.02)');
+  datasets.push({type:'line',label:'내 총자산 수익률(%)',data:assetSeries,yAxisID:'yA',borderColor:'#ff6b6b',backgroundColor:gradP,fill:true,borderWidth:2.6,pointRadius:0,pointHoverRadius:5,tension:0.22,order:1,spanGaps:true});
+  datasets.push({type:'line',label:'BTC 가격 수익률(%)',data:btcSeries,yAxisID:'yA',borderColor:'#38bdf8',borderWidth:2,borderDash:[5,3],pointRadius:0,pointHoverRadius:4,tension:0.22,order:2,spanGaps:true});
+  if(_assetShowSeed){refOpts.seedLine=0;refOpts.seedColor='rgba(148,163,184,0.65)';refOpts.seedLabel='0.00% 출발선';}
+  if(_assetShowGoal){refOpts.goalLine=4.0;refOpts.goalColor='rgba(52,211,153,0.85)';refOpts.goalLabel='월 +4.0% 목표';}
+ }else{
+  const ptRadii=asset.map((_,i)=>(i===maxIdx||i===minIdx||i===pts.length-1)?5:0);
+  const ptColors=asset.map((_,i)=>i===maxIdx?'#ff3b3b':(i===minIdx?'#38bdf8':'#fbbf24'));
+  const grad=ctx.createLinearGradient(0,0,0,280);
+  const upOverall=(lastA||0)>=(firstA||seedSum);
+  grad.addColorStop(0,upOverall?'rgba(255,90,90,0.36)':'rgba(77,159,255,0.36)');
+  grad.addColorStop(1,'rgba(15,23,42,0.02)');
+  if(_assetMode==='bar'){
+   const barCols=asset.map(v=>v==null?'rgba(148,163,184,0.2)':(v>=seedSum?'rgba(255,90,90,0.75)':'rgba(77,159,255,0.75)'));
+   datasets.push({type:'bar',label:'총자산(USDT)',data:assetSeries,yAxisID:'yA',backgroundColor:barCols,borderRadius:3,order:2});
+  }else{
+   datasets.push({type:'line',label:'총자산(USDT)',data:assetSeries,yAxisID:'yA',borderColor:upOverall?'#ff6b6b':'#4d9fff',backgroundColor:grad,fill:true,borderWidth:2.6,pointRadius:ptRadii,pointBackgroundColor:ptColors,pointBorderColor:'#0f1115',pointBorderWidth:1.5,pointHoverRadius:6,tension:0.24,order:2,spanGaps:true});
+  }
+  if(hasBtc){
+   datasets.push({type:'line',label:'BTC 가격($)',data:btcSeries,yAxisID:'yB',borderColor:'#e2e8f0',borderWidth:1.8,pointRadius:0,pointHoverRadius:4,tension:0.25,order:1,spanGaps:true});
+  }
+  if(_assetShowSeed){refOpts.seedLine=seedSum;refOpts.seedColor='rgba(248,113,113,0.75)';refOpts.seedLabel='기준금 $'+seedSum.toFixed(2);}
+  if(_assetShowGoal){refOpts.goalLine=goalAsset;refOpts.goalColor='rgba(52,211,153,0.85)';refOpts.goalLabel='월 +4% 목표 $'+goalAsset.toFixed(2);}
+ }
+
+ let yMin=undefined, yMax=undefined;
+ if(!isPct && _assetBand!=='auto' && _assetBaseline){
+  yMin=+(_assetBaseline*(1-_assetBand)).toFixed(2);
+  yMax=+(_assetBaseline*(1+_assetBand)).toFixed(2);
+ }else if(!isPct && _assetBand==='auto' && _va.length){
+  const vals=_va.map(o=>o.v);
+  if(_assetShowSeed)vals.push(seedSum);
+  if(_assetShowGoal)vals.push(goalAsset);
+  const lo=Math.min(...vals), hi=Math.max(...vals), pad=Math.max((hi-lo)*0.14, 0.35);
+  yMin=+(lo-pad).toFixed(2); yMax=+(hi+pad).toFixed(2);
+ }
+
+ _assetChart=new Chart(ctx,{
+  plugins:[_amRefLinesPlugin],
+  data:{labels,datasets},
+  options:{
+   responsive:true,maintainAspectRatio:false,animation:false,
+   _amRefs:refOpts,
+   interaction:{mode:'index',intersect:false},
+   scales:{
+    yA:{position:'left',min:yMin,max:yMax,grid:{color:'rgba(148,163,184,0.08)'},ticks:{color:'#cbd5e1',callback:v=>isPct?((v>0?'+':'')+Number(v).toFixed(2)+'%'):('$'+Number(v).toFixed(2))},title:{display:true,text:isPct?'누적 변화율(%)':'총자산 (USDT)',color:'#93c5fd',font:{weight:'bold'}}},
+    yB:{display:(!isPct&&hasBtc),position:'right',grid:{display:false},ticks:{color:'#94a3b8',callback:v=>'$'+Number(v).toLocaleString()},title:{display:true,text:'BTC ($)',color:'#cbd5e1',font:{weight:'bold'}}},
+    x:{grid:{color:'rgba(148,163,184,0.04)'},ticks:{color:'#8b93a5',maxTicksLimit:12,autoSkip:true}}
+   },
+   plugins:{
+    legend:{labels:{color:'#e8eaf0',font:{size:12,weight:'600'},usePointStyle:true}},
+    tooltip:{
+     position:'cursor',backgroundColor:'rgba(11,15,24,0.95)',titleColor:'#38bdf8',bodyColor:'#f8fafc',borderColor:'#38bdf8',borderWidth:1,padding:11,
+     callbacks:{
+      title:(items)=>{const i=items[0]?.dataIndex;const p=pts[i];return p&&p.tsStr?p.tsStr:(items[0]?.label||'');},
+      label:(c)=>{
+       const i=c.dataIndex, v=c.parsed.y;
+       if(v==null)return c.dataset.label+': —';
+       if(isPct)return `${c.dataset.label}: ${v>0?'+':''}${v.toFixed(2)}%`;
+       if(c.dataset.yAxisID==='yB'){
+        const br=(firstB&&firstB>0)?((v-firstB)/firstB*100):null;
+        return `BTC 가격: $${Math.round(v).toLocaleString()}${br!=null?` (구간 ${br>=0?'+':''}${br.toFixed(2)}%)`:''}`;
+       }
+       const sd=v-seedSum, wd=firstA!=null?(v-firstA):0;
+       const tag=(i===maxIdx?' 🏆구간최고':(i===minIdx?' 💧구간최저':''));
+       return `총자산: $${v.toFixed(2)}${tag} (기준금 ${sd>=0?'+':''}$${sd.toFixed(2)} · 구간 ${wd>=0?'+':''}$${wd.toFixed(2)})`;
+      },
+      afterBody:(items)=>{
+       const i=items[0]?.dataIndex;if(i==null)return [];
+       const a=asset[i], b=btc[i];
+       if(a!=null&&b!=null&&firstA>0&&firstB>0){
+        const ap=((a-firstA)/firstA*100), bp=((b-firstB)/firstB*100), al=ap-bp;
+        return [`────────────────────`,`시장 대비 알파: ${al>=0?'+':''}${al.toFixed(2)}%p`];
+       }
+       return [];
+      }
+     }
+    }
+   }
+  }
+ });
+
+ // 하단 좌·우 2단 패널: 10개 봇 자산 기여도 + 시장 인사이트/오픈 포지션
+ const sortedByDelta=[...bots].sort((a,b)=>Number(b.cum_delta||0)-Number(a.cum_delta||0));
+ const maxAbsDelta=Math.max(0.5,...sortedByDelta.map(b=>Math.abs(Number(b.cum_delta||0))));
+ const contribHtml=sortedByDelta.map(b=>{
+  const dlt=Number(b.cum_delta||0), pct=Number(b.cum_ret||0);
+  const bw=Math.min(100,Math.max(4,Math.abs(dlt)/maxAbsDelta*100));
+  const col=dlt>=0?'#ff6b6b':'#60a5fa';
+  return `<div class="am-contrib-row" onclick="openBotDashboard(${b.port})" title="${b.name} 대시보드 열기">
+   <span style="font-weight:800;color:#fff;width:36px">${b.name}</span>
+   <div class="am-contrib-bar-wrap"><div class="am-contrib-bar" style="width:${bw.toFixed(1)}%;background:${col}"></div></div>
+   <span style="font-weight:700;color:${col};min-width:92px;text-align:right">${dlt>=0?'+':''}$${dlt.toFixed(2)} (${pct>=0?'+':''}${pct.toFixed(1)}%)</span>
+  </div>`;
+ }).join('');
+
+ let insightHtml='';
+ if(alphaPp!=null){
+  if(btcRetPct<0 && winRetPct>=0){
+   insightHtml=`🛡️ <b>완벽한 하락장 디커플링:</b> 선택 구간(${tfLabel})에서 BTC가 <b style="color:#60a5fa">${btcRetPct.toFixed(2)}%</b> 하락하는 동안 10개 봇 합산 자산은 오히려 <b style="color:#ff6b6b">+${winRetPct.toFixed(2)}%</b> 증가해 <b style="color:#34d399">+${alphaPp.toFixed(2)}%p 초과 알파</b>를 기록했습니다.`;
+  }else if(alphaPp>=0){
+   insightHtml=`🔥 <b>시장 대비 우위 지속:</b> BTC(${btcRetPct>=0?'+':''}${btcRetPct.toFixed(2)}%) 대비 봇 포트폴리오(${winRetPct>=0?'+':''}${winRetPct.toFixed(2)}%)가 <b style="color:#34d399">+${alphaPp.toFixed(2)}%p</b> 앞서고 있습니다.`;
+  }else{
+   insightHtml=`⚠️ <b>단기 조정 국면:</b> 선택 구간에서 BTC 대비 ${alphaPp.toFixed(2)}%p 차이를 보이고 있습니다. 하락/역추세 방어 가드와 봇별 PF 순위를 함께 점검하세요.`;
+  }
+ }else{
+  insightHtml=`📊 <b>31일 전체 자산 여정:</b> 초기 기준금 $${seedSum.toFixed(2)} 대비 현재 <b style="color:${(lastA||0)>=seedSum?'#ff6b6b':'#60a5fa'}">${sm.cum_ret!=null?((sm.cum_ret>=0?'+':'')+Number(sm.cum_ret).toFixed(2)+'%'):'—'}</b> · 구간 고점 대비 낙폭은 <b>${ddFromHi.toFixed(2)}%</b>로 안정적으로 관리 중입니다.`;
+ }
+
+ const posPillsHtml=livePositions.length
+  ? livePositions.map(p=>`<span class="am-pos-pill" onclick="openBotDashboard(${p.port})" style="color:${p.upnl>=0?'#fca5a5':'#93c5fd'}">${p.bot} ${p.side==='LONG'?'🔴':'🔵'} ${p.sym} ${p.upnl>=0?'+':''}${p.upnl.toFixed(2)}$</span>`).join('')
+  : '<span style="font-size:11px;color:#94a3b8">현재 전체 봇 무포지션 관망 중</span>';
+
+ document.getElementById('assetModalBottom').innerHTML=`
+  <div class="am-subpanel">
+   <div class="am-subttl"><span>🏆 10개 봇 수익 기여도 랭킹</span><span style="font-size:10.5px;color:#94a3b8;font-weight:500">클릭 → 개별 봇 이동</span></div>
+   <div class="am-contrib-list">${contribHtml}</div>
+  </div>
+  <div class="am-subpanel">
+   <div class="am-subttl"><span>🧠 퀀트 구간 진단 &amp; 실시간 포지션</span><span style="font-size:10.5px;color:#94a3b8">보유 ${livePositions.length}건</span></div>
+   <div class="am-insight-box">${insightHtml}</div>
+   <div class="am-pos-wrap">${posPillsHtml}</div>
+  </div>`;
+}
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAssetModal();closeRetModal();}});
 document.getElementById('assetModal').addEventListener('click',e=>{if(e.target.id==='assetModal')closeAssetModal();});
 // ===== 일평균수익률·BTC 추이 모달 =====
-let _retChart=null, _retTf='5m', _retBand=1, _retBaseline=null;
-const _retBands=[1,3,5,10,20,30];   // 현재 일평균값 ± N 퍼센트포인트
+let _retChart=null, _retTf='1h', _retBand='auto', _retBaseline=null;
+const _retBands=['auto',1,3,5,10,20,30];
 function openRetModal(){
  document.getElementById('retModal').style.display='flex';
  _renderRetTfBar();_renderRetBandBar();
@@ -1375,18 +1706,18 @@ function closeRetModal(){
  if(_retChart){_retChart.destroy();_retChart=null;}
 }
 function _renderRetTfBar(){
- document.getElementById('retTfBar').innerHTML=_assetTfs.map(([k,lbl])=>
-  '<button onclick="loadRetChart(\''+k+'\')" style="background:'+(k===_retTf?'var(--green)':'var(--card2)')+';color:'+(k===_retTf?'#04342c':'var(--text)')+';border:1px solid var(--border);border-radius:7px;font-size:13px;font-weight:600;padding:6px 14px;cursor:pointer">'+lbl+'</button>'
+ document.getElementById('retTfBar').innerHTML='<span class="am-btn-lbl">기간/봉:</span>'+_assetTfs.filter(x=>x[0]!=='all').map(([k,lbl])=>
+  '<button class="am-btn'+(k===_retTf?' active':'')+'" onclick="loadRetChart(\''+k+'\')">'+lbl+'</button>'
  ).join('');
 }
 function _renderRetBandBar(){
  document.getElementById('retBandBar').innerHTML=_retBands.map(p=>
-  '<button onclick="setRetBand('+p+')" style="background:'+(p===_retBand?'var(--green)':'var(--card2)')+';color:'+(p===_retBand?'#04342c':'var(--text)')+';border:1px solid var(--border);border-radius:7px;font-size:12px;font-weight:600;padding:5px 11px;cursor:pointer">±'+p+'%</button>'
+  '<button class="am-btn'+(p===_retBand?' active':'')+'" onclick="setRetBand('+(p==='auto'?'\'auto\'':p)+')">'+(p==='auto'?'자동(Auto)':'±'+p+'%')+'</button>'
  ).join('');
 }
 function _applyRetBand(){
  if(!_retChart)return;
- if(_retBaseline!=null){
+ if(_retBand!=='auto'&&_retBaseline!=null){
   _retChart.options.scales.yA.min=+(_retBaseline-_retBand).toFixed(2);
   _retChart.options.scales.yA.max=+(_retBaseline+_retBand).toFixed(2);
  }else{_retChart.options.scales.yA.min=undefined;_retChart.options.scales.yA.max=undefined;}
@@ -1399,34 +1730,44 @@ async function loadRetChart(tf){
   const r=await fetch('/api/assetchart?tf='+tf,{cache:'no-store'});
   const d=await r.json();
   const pts=d.points||[];
-  // 기준금·경과일은 현재 요약에서 (seed=assets-cum_delta, days)
   const sm=(_lastData&&_lastData.summary)||{};
   const seed=(sm.assets!=null&&sm.cum_delta!=null)?(sm.assets-sm.cum_delta):151;
   const days=sm.days||1;
-  const CUT=new Date(2026,5,17,22,0,0).getTime();   // 2026-06-17 22:00 입금 경계(+49 보정)
   const labels=pts.map(p=>_fmtT(p.t,tf));
   const btc=pts.map(p=>p.btc);
-  const ret=pts.map(p=>{if(p.asset==null)return null;const a=p.asset+(p.t<=CUT?49:0);return +(((a-seed)/seed*100)/days).toFixed(3);});
+  const ret=pts.map(p=>{if(p.asset==null)return null;return +(((p.asset-seed)/seed*100)/days).toFixed(3);});
   const cols=ret.map(v=>v==null?'rgba(136,136,136,0.4)':(v>0?'rgba(255,90,90,0.85)':(v<0?'rgba(77,159,255,0.85)':'rgba(136,136,136,0.6)')));
   const _vr=ret.filter(v=>v!=null);
-  _retBaseline=_vr.length?_vr[_vr.length-1]:null;   // 최신 일평균수익률 = 축 중앙
-  document.getElementById('retFrom').textContent=d.asset_from?('총자산 기록 시작: '+d.asset_from+'  (기준금 '+seed.toFixed(0)+' · 경과 '+days+'일)'):'';
+  _retBaseline=_vr.length?_vr[_vr.length-1]:null;
+  const maxR=_vr.length?Math.max(..._vr):0, minR=_vr.length?Math.min(..._vr):0;
+  const targetDaily=+(4.0/30.0).toFixed(3);
+  const currDaily=sm.daily_ret!=null?Number(sm.daily_ret):(_retBaseline||0);
+  const proj30=+(currDaily*30).toFixed(2);
+  document.getElementById('retFrom').textContent=`총자산 기록 시작: ${d.asset_from||'—'} · 기준금 $${seed.toFixed(2)} · 경과 ${days}일`;
+  document.getElementById('retModalChips').innerHTML=`<span class="am-chip ${currDaily>=targetDaily?'alpha-up':''}">🎯 목표 속도 0.133%/일 (현재 ${currDaily>=0?'+':''}${currDaily.toFixed(2)}%/일)</span>`;
+  document.getElementById('retModalKpis').innerHTML=`
+   <div class="am-kpi"><div class="am-kpi-lbl">📊 현재 일평균수익률</div><div class="am-kpi-val" style="color:${currDaily>=0?'#ff6b6b':'#60a5fa'}">${currDaily>=0?'+':''}${currDaily.toFixed(2)}%/일</div><div class="am-kpi-sub">경과 ${days}일 기준</div></div>
+   <div class="am-kpi"><div class="am-kpi-lbl">📈 월 환산 속도 (30일)</div><div class="am-kpi-val" style="color:${proj30>=4?'#34d399':'#fbbf24'}">${proj30>=0?'+':''}${proj30}%/월</div><div class="am-kpi-sub">목표 +4.00%/월</div></div>
+   <div class="am-kpi"><div class="am-kpi-lbl">🏔️ 구간 최고 / 최저</div><div class="am-kpi-val">${maxR>=0?'+':''}${maxR.toFixed(2)}% / ${minR>=0?'+':''}${minR.toFixed(2)}%</div><div class="am-kpi-sub">일평균 분포 폭</div></div>
+   <div class="am-kpi"><div class="am-kpi-lbl">💰 누적 수익 ($ / %)</div><div class="am-kpi-val" style="color:${(sm.cum_delta||0)>=0?'#ff6b6b':'#60a5fa'}">${sm.cum_ret!=null?((sm.cum_ret>=0?'+':'')+Number(sm.cum_ret).toFixed(2)+'%'):'—'}</div><div class="am-kpi-sub">${sm.cum_delta!=null?((sm.cum_delta>=0?'+':'')+'$'+Number(sm.cum_delta).toFixed(2)):''}</div></div>`;
   const ctx=document.getElementById('retChartCanvas').getContext('2d');
   if(_retChart)_retChart.destroy();
   _retChart=new Chart(ctx,{
+   plugins:[_amRefLinesPlugin],
    data:{labels:labels,datasets:[
-    {type:'bar',label:'일평균수익률(%)',data:ret,yAxisID:'yA',backgroundColor:cols,order:2,borderWidth:0},
+    {type:'bar',label:'일평균수익률(%)',data:ret,yAxisID:'yA',backgroundColor:cols,borderRadius:3,order:2,borderWidth:0},
     {type:'line',label:'BTC 가격($)',data:btc,yAxisID:'yB',borderColor:'#e8eaf0',borderWidth:2,pointRadius:0,tension:0.25,order:1,spanGaps:true}
    ]},
-   options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+   options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+    _amRefs:{seedLine:0,seedColor:'rgba(148,163,184,0.6)',seedLabel:'0% 본전',goalLine:targetDaily,goalColor:'rgba(52,211,153,0.85)',goalLabel:'월+4% 속도 (+0.133%/일)'},
     scales:{
-     yA:{position:'left',min:_retBaseline!=null?+(_retBaseline-_retBand).toFixed(2):undefined,max:_retBaseline!=null?+(_retBaseline+_retBand).toFixed(2):undefined,grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#9fb0d8'},title:{display:true,text:'일평균수익률(%)',color:'#9fb0d8'}},
-     yB:{position:'right',grid:{display:false},ticks:{color:'#cfcfcf'},title:{display:true,text:'BTC($)',color:'#cfcfcf'}},
+     yA:{position:'left',min:_retBand!=='auto'&&_retBaseline!=null?+(_retBaseline-_retBand).toFixed(2):undefined,max:_retBand!=='auto'&&_retBaseline!=null?+(_retBaseline+_retBand).toFixed(2):undefined,grid:{color:'rgba(255,255,255,0.06)'},ticks:{color:'#9fb0d8',callback:v=>(v>0?'+':'')+Number(v).toFixed(2)+'%'},title:{display:true,text:'일평균수익률(%)',color:'#9fb0d8'}},
+     yB:{position:'right',grid:{display:false},ticks:{color:'#cfcfcf',callback:v=>'$'+Number(v).toLocaleString()},title:{display:true,text:'BTC($)',color:'#cfcfcf'}},
      x:{grid:{display:false},ticks:{color:'#8b93a5',maxTicksLimit:14,autoSkip:true}}
     },
-    plugins:{legend:{labels:{color:'#e8eaf0',font:{size:13}}},
-     tooltip:{position:"topPoint",yAlign:'bottom',xAlign:'center',caretPadding:8,backgroundColor:'rgba(0,0,0,0.85)',titleColor:'#2dbd85',bodyColor:'#fff',borderColor:'#2dbd85',borderWidth:1,padding:10,
-      callbacks:{label:c=>{const v=c.parsed.y;if(v==null)return c.dataset.label+': —';return c.dataset.label+': '+(c.dataset.yAxisID==='yB'?'$'+v.toLocaleString():(v>0?'+':'')+v.toFixed(2)+'%');}}}}
+    plugins:{legend:{labels:{color:'#e8eaf0',font:{size:12}}},
+     tooltip:{position:'cursor',backgroundColor:'rgba(11,15,24,0.95)',titleColor:'#38bdf8',bodyColor:'#fff',borderColor:'#38bdf8',borderWidth:1,padding:10,
+      callbacks:{label:c=>{const v=c.parsed.y;if(v==null)return c.dataset.label+': —';return c.dataset.label+': '+(c.dataset.yAxisID==='yB'?'$'+Math.round(v).toLocaleString():(v>0?'+':'')+v.toFixed(3)+'%');}}}}
    }}
   );
  }catch(e){
