@@ -1,5 +1,23 @@
 # Version History
 
+## v1.34.2
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **8888 관제판 상단 KPI 「📊 일 평균수익률」 경과일수(`31.1`) 배지 강조 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * `${s.days}` 숫자에 **연두색 바탕(`#a3e635`)**, 짙은 초록 글씨(`#052e16`), **현재 크기 `122%` 굵은체(`font-weight: 800`)** 배지 스타일 적용
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` HTTP 200 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.34.1
 
 Date: 2026-12-17

@@ -675,7 +675,7 @@ function render(d,anim){
    </div>
   </div>
   <div class="metric" onclick="openRetModal()" style="cursor:pointer" title="클릭 → 일평균수익률·BTC 추이 그래프">
-   <div class="lbl">📊 일 평균수익률 <span style="font-weight:400">(${s.days}일)</span>${tip('누적수익률 ÷ 경과일수.<br><b>클릭하면 일평균수익률 추이 그래프</b>')}</div>
+   <div class="lbl">📊 일 평균수익률 <span style="font-weight:400">(<span style="display:inline-block;background:#a3e635;color:#052e16;font-size:122%;font-weight:800;padding:0 5px;border-radius:4px;line-height:1.15;margin-right:1px">${s.days}</span>일)</span>${tip('누적수익률 ÷ 경과일수.<br><b>클릭하면 일평균수익률 추이 그래프</b>')}</div>
    <div class="val"><span style="animation:cardblink .5s ease-in-out infinite">${fmt(s.daily_ret,1)}</span><span style="font-size:12px;color:var(--muted)">%/일</span></div>
    <div style="display:flex;justify-content:center;margin-top:5px">${_drSpark}</div>
   </div>
