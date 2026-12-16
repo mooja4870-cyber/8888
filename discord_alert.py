@@ -983,7 +983,7 @@ def tick(data, tick_count=0, include_bot_charts=False):
                         info_changes = f"Fail(status={res.status_code})"
                         if res.status_code == 404 and changes_mtime > 0:
                             try:
-                                json.dump({"mtime": changes_mtime, "until": time.time() + 3600}, open(_c404_path, "w", encoding="utf-8"))
+                                json.dump({"mtime": changes_mtime, "until": time.time() + 86400}, open(_c404_path, "w", encoding="utf-8"))
                             except Exception:
                                 pass
                     time.sleep(1)

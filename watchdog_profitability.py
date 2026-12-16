@@ -766,8 +766,37 @@ def main():
     lock_fd.flush()
 
     _log(f"🛡️ watchdog_profitability.py 가동 (PID {os.getpid()}, Aegis V10 알파수익감사 M36~M44 + R1~R23 완전자율, 주기 {CHECK_INTERVAL_SEC}s)")
+    _watch_mtimes = {}
+    _watch_files = [os.path.abspath(__file__), os.path.join(BASE_8888, "watchdog_common.py")]
+    _core_dir = os.path.join(BASE_8888, "core")
+    if os.path.isdir(_core_dir):
+        for _fn in sorted(os.listdir(_core_dir)):
+            if _fn.endswith(".py"):
+                _watch_files.append(os.path.join(_core_dir, _fn))
+    for _wf in _watch_files:
+        try:
+            _watch_mtimes[_wf] = os.path.getmtime(_wf)
+        except OSError:
+            pass
     cycle = 0
     while True:
+        # 소스 변경 시 스탈 바이트코드 덮어쓰기 방지를 위해 락 해제 후 깨끗하게 자가 재기동
+        _changed_src = None
+        for _wf, _prev_mt in _watch_mtimes.items():
+            try:
+                if os.path.getmtime(_wf) != _prev_mt:
+                    _changed_src = os.path.basename(_wf)
+                    break
+            except OSError:
+                pass
+        if _changed_src:
+            _log(f"🔄 [AUTO-RELOAD] {_changed_src} 소스 변경 감지 — 최신 모듈 반영을 위해 자가 재기동합니다.")
+            try:
+                fcntl.flock(lock_fd.fileno(), fcntl.LOCK_UN)
+                lock_fd.close()
+            except Exception:
+                pass
+            os.execv(sys.executable, [sys.executable] + sys.argv)
         cycle += 1
         try:
             run_once(run_alpha_suite=(cycle == 1 or cycle % 2 == 1))

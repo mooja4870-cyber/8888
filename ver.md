@@ -1,5 +1,31 @@
 # Version History
 
+## v1.36.2
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **2026-12-17 야간(01:00~08:15) 시스템 전수 감사 및 5대 결함 근본 조치**:
+  * **1. `watchdog_entry.py` 디스코드 자가치유 함수 미임포트(`NameError`) 해결 ([watchdog_entry.py](file:///Users/l/project/8888/watchdog_entry.py))**: 12월 8일부터 야간 1,609회 연속 예외를 내던 `check_and_heal_8888_discord_delivery` 임포트 누락 수정 및 데몬 재기동(`PID 59039`) 완료
+  * **2. FOMC 60분 거시 이벤트 창(`03:36`/`04:38 KST`) 전 봇 핑퐁 재기동 폭주 차단 ([profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py), [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**: `M51`이 단발성 60분 거시 지표 창을 `VOL_REGIME_MODE="MACRO_EVENT"`로 강제 전환해 10개 봇의 `SL/TP`를 1시간 간격으로 수정·재기동하고 `M68` 전 봇 동결을 유발하던 구조 제거 → 60분 이벤트는 `season_macro_window` 정보 경보로 분리하고 `R30_vol_spacing_adapt` 최소 쿨다운 6시간(`21,600s`) 보강 및 잔여 허위 대기 재기동(`8402/8405/8406/8409`)·`R30` 동결 정리
+  * **3. `R9_recovery_scale_up`·`R55_m76_capital_shifter` ↔ `R33` 겨울방어(`MAX_POSITIONS`) 상호 충돌 근본 제거 ([auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**: `WINTER_BEAR` 및 `winter_baselines` 활성 시 `R9`·`R55`가 `MAX_POSITIONS`를 `1→2`로 올려 `R33`과 핑퐁(`02:14`/`05:14`/`06:10`)하던 모순 차단(`MARGIN_USDT` 중심 확장으로 일원화)
+  * **4. `watchdog_profitability.py` 소스 변경 감지 자동 리로드 탑재 ([watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py))**: 구형 바이트코드를 메모리에 물고 있던 기존 프로세스(`PID 38399`)가 `v1.36.1` 패치를 덮어쓰던 현상 재발 방지를 위해 루프 내 `core/*.py`·`watchdog_common.py` `mtime` 감시 후 락 해제(`flock` unlock) `os.execv` 자동 리로드 추가 및 재기동(`PID 59040`)
+  * **5. 삭제된 변경이력 디스코드 웹훅(`404 Unknown Webhook`) 재시도 백오프 연장 ([discord_alert.py](file:///Users/l/project/8888/discord_alert.py))**: `discord_webhook_changes.txt` 만료(404)로 매시간 반복 실패하던 캐시 유예 주기를 24시간으로 상향(파일 수정 시 즉시 재개)
+
+### 수정 파일
+
+* core/auto_remediator.py
+* core/profitability_phase4_auditor.py
+* discord_alert.py
+* watchdog_entry.py
+* watchdog_profitability.py
+* ver.md
+
+### 비고
+
+* `py_compile` 전수 통과, `watchdog_entry`(`59039`)·`watchdog_profitability`(`59040`) 재기동 후 로그 무오류 및 `/api/alpha_report` 정상 수치(`M42 8406 11.71%`, `M78 8403 $0.0031`) 유지 확인, `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.36.1
 
 Date: 2026-12-17

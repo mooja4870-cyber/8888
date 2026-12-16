@@ -1057,7 +1057,14 @@ def remediate_recovery_scale_up(
     prev_values: Dict[str, Any] = {}
     actions: List[str] = []
 
-    if "AUTO_COMPOUND_PCT" in base:
+    fs_state_r9 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    winter_cash_cap = (
+        str(fs_state_r9.get("season_code") or "") == "WINTER_BEAR"
+        or str(bot_id) in (fs_state_r9.get("winter_baselines") or {})
+        or str(cfg.get("VOL_REGIME_MODE") or "NORMAL") in ("HIGH_EXPLOSION", "MACRO_EVENT")
+    )
+
+    if "AUTO_COMPOUND_PCT" in base and not _is_action_blocked(bot_id, "R9_recovery_scale_up:AUTO_COMPOUND_PCT"):
         base_cmp = float(base["AUTO_COMPOUND_PCT"])
         cur_cmp = float(cfg.get("AUTO_COMPOUND_PCT", base_cmp) or base_cmp)
         if cur_cmp < base_cmp - 0.5:
@@ -1067,7 +1074,7 @@ def remediate_recovery_scale_up(
             cfg["AUTO_COMPOUND_PCT"] = new_cmp
             actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (회복 단계 상향, 목표 {base_cmp:.1f}%)")
 
-    if "MAX_POSITIONS" in base:
+    if "MAX_POSITIONS" in base and not winter_cash_cap and not _is_action_blocked(bot_id, "R9_recovery_scale_up:MAX_POSITIONS"):
         base_mp = int(float(base["MAX_POSITIONS"]))
         cur_mp = int(float(cfg.get("MAX_POSITIONS", base_mp) or base_mp))
         if cur_mp < base_mp:
@@ -2850,8 +2857,10 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
 
     meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
     target_mode = str(meta.get("vol_regime") or "NORMAL")
+    if target_mode == "MACRO_EVENT" or "MACRO_EVENT" in str(alert.get("title") or ""):
+        return {"applied": False, "skipped": "transient_macro_window"}
     pb = "R30_vol_spacing_adapt"
-    cd_sec = 1800 if (target_mode == "MACRO_EVENT" or "MACRO_EVENT" in str(alert.get("title") or "")) else 21600
+    cd_sec = 21600
     allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=cd_sec, dry_run=True)
     if not allowed:
         return {"applied": False, "skipped": f"cooldown_{rem}s"}
@@ -4314,10 +4323,17 @@ def remediate_monthly_alpha_edge_alert(
             bal = max(0.01, seed_m + _safe_float(stats.get("total_pnl_usdt"), 0.0) - _safe_float(stats.get("withdrawn_total_usdt"), 0.0))
         cur_mp = int(float(cfg.get("MAX_POSITIONS", 1) or 1))
         cur_margin = _safe_float(cfg.get("MARGIN_USDT"), 1.5)
+        fs_state_r55 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+        winter_cap_r55 = (
+            str(fs_state_r55.get("season_code") or "") == "WINTER_BEAR"
+            or str(bot_id) in (fs_state_r55.get("winter_baselines") or {})
+        )
         mp_blocked = (
-            _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS")
+            winter_cap_r55
+            or _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS")
             or _is_action_blocked(bot_id, "R2_peak_mdd:MAX_POSITIONS")
             or _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS")
+            or _is_action_blocked(bot_id, "R33_four_season_mode:MAX_POSITIONS")
         )
         if key == "prof_m76_winner_scale_up":
             if not mp_blocked and cur_mp == 1 and bal >= 10.5 and (cur_margin * 2.0) <= (bal * 0.85):

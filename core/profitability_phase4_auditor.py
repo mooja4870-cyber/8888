@@ -298,13 +298,11 @@ def audit_volatility_and_hurst_regime(
 
     macro_active, macro_name = _check_macro_event_window()
     spread_shock, med_spread_bps = _check_live_spread_shock()
-    if not macro_active and spread_shock:
-        macro_active = True
-        macro_name = f"SPREAD_SHOCK({med_spread_bps:.1f}bps)"
 
     prev_vol_regime = str(state_doc.get("vol_regime") or "NORMAL")
-    if macro_active:
-        vol_regime = "MACRO_EVENT"
+    if spread_shock:
+        vol_regime = "HIGH_EXPLOSION"
+        macro_name = macro_name or f"SPREAD_SHOCK({med_spread_bps:.1f}bps)"
     elif prev_vol_regime == "HIGH_EXPLOSION":
         vol_regime = "HIGH_EXPLOSION" if (atr_pct_rank >= 72.0 or vol_of_vol >= 0.35) else "NORMAL"
     elif prev_vol_regime == "ULTRA_LOW":
@@ -318,6 +316,20 @@ def audit_volatility_and_hurst_regime(
             vol_regime = "NORMAL"
 
     state_doc["vol_regime"] = vol_regime
+
+    if macro_active and macro_name:
+        alerts.append({
+            "bot_id": "8888",
+            "key": "season_macro_window",
+            "severity": "INFO",
+            "title": f"M51 거시 이벤트 경계 구간 진입 ({macro_name})",
+            "details": (
+                f"주요 거시지표/옵션만기 전후 60분 휩쏘 주의 구간({macro_name}) · "
+                f"BTC 4h ATR백분위={atr_pct_rank:.1f}% · 스프레드={med_spread_bps:.1f}bps (설정 강제변경·재기동 유예)"
+            ),
+            "recommendation": "일시적 60분 이벤트 구간은 단발성 SL/TP 변경·재기동 없이 모니터링 유지",
+            "meta": {"macro_name": macro_name, "atr_pct_rank": atr_pct_rank},
+        })
 
     per_bot: Dict[str, Any] = {}
     for b in bots:

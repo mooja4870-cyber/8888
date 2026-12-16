@@ -12,6 +12,7 @@ if BASE_8888 not in sys.path:
     sys.path.insert(0, BASE_8888)
 from watchdog_common import (
     bot_restart_locked,
+    check_and_heal_8888_discord_delivery,
     clear_proactive_alert,
     is_external_network_down,
     is_maintenance_active,
