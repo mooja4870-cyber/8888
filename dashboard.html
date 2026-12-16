@@ -173,6 +173,40 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .row .b{font-weight:600}
 .row .pnl{margin-left:auto;white-space:nowrap}
 .offline{opacity:.55}
+.comp-panel{background:linear-gradient(155deg,rgba(26,32,46,0.95) 0%,rgba(14,18,27,0.98) 100%);border:1px solid rgba(99,115,148,0.34);border-top:1px solid rgba(148,163,184,0.28);border-radius:16px;box-shadow:0 14px 36px rgba(0,0,0,0.52),inset 0 1px 0 rgba(255,255,255,0.08);overflow:hidden;margin-bottom:24px}
+.comp-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:linear-gradient(90deg,rgba(30,41,59,0.9),rgba(15,23,42,0.95));border-bottom:1px solid rgba(148,163,184,0.18)}
+.comp-topbar-title{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:#f1f5f9}
+.comp-topbar-sub{font-size:11.5px;color:#94a3b8;font-weight:500}
+.comp-topbar-legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:#cbd5e1}
+.comp-leg-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.2);font-weight:600;white-space:nowrap}
+.comp-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3b475d transparent}
+.comp-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;table-layout:fixed;min-width:1180px}
+.comp-tbl th,.comp-tbl td{vertical-align:middle}
+.comp-th-corner{position:sticky;left:0;z-index:5;width:168px;min-width:168px;padding:12px 14px;text-align:left;font-size:12px;font-weight:700;color:#cbd5e1;background:linear-gradient(180deg,#1d2434,#161c28);border-bottom:1px solid rgba(148,163,184,0.22);border-right:1px solid rgba(148,163,184,0.2);box-shadow:6px 0 14px rgba(0,0,0,0.34)}
+.comp-th-bot{padding:10px 6px;text-align:center;background:linear-gradient(180deg,#1e2536,#171d2b);border-bottom:1px solid rgba(148,163,184,0.22);border-left:1px solid rgba(148,163,184,0.1);cursor:pointer;transition:background .15s}
+.comp-th-bot:hover{background:linear-gradient(180deg,#28334a,#1e273a)}
+.comp-th-bot.tier1{box-shadow:inset 0 2px 0 rgba(251,191,36,0.75)}
+.comp-th-bot.holding-col{box-shadow:inset 0 2px 0 rgba(255,59,59,0.9);background:linear-gradient(180deg,rgba(255,59,59,0.14),#171d2b)}
+.comp-th-top{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:4px}
+.comp-ex{font-size:10px;font-weight:700;padding:1px 5px;border-radius:5px;white-space:nowrap}
+.comp-ex.okx{background:#2e2a55;color:#c7d2fe}
+.comp-ex.bnc{background:#4a3a14;color:#fde68a}
+.comp-th-name{font-size:13.5px;font-weight:800;color:#ffffff;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.comp-th-meta{margin-top:3px;font-size:10.5px;font-weight:600;color:#94a3b8;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
+.comp-tf{padding:1px 5px;border-radius:4px;background:rgba(148,163,184,0.12);color:#cbd5e1;font-size:10px}
+.comp-cat-row th{padding:7px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:0.3px;color:#93c5fd;background:linear-gradient(90deg,rgba(56,189,248,0.12),rgba(15,23,42,0.58));border-top:1px solid rgba(56,189,248,0.22);border-bottom:1px solid rgba(56,189,248,0.15)}
+.comp-cat-sticky{position:sticky;left:14px;display:inline-flex;align-items:center;gap:6px}
+.comp-row th.comp-lbl{position:sticky;left:0;z-index:3;padding:8px 14px;text-align:left;font-weight:600;font-size:11.5px;color:#cbd5e1;white-space:nowrap;background:#161b26;border-top:1px solid rgba(148,163,184,0.08);border-right:1px solid rgba(148,163,184,0.18);box-shadow:6px 0 12px rgba(0,0,0,0.26);transition:background .12s}
+.comp-row.alt th.comp-lbl{background:#1b2130}
+.comp-row td.comp-td{padding:8px 6px;text-align:center;font-weight:700;line-height:1.38;background:rgba(17,22,32,0.55);border-top:1px solid rgba(148,163,184,0.08);border-left:1px solid rgba(148,163,184,0.07);transition:background .12s;word-break:keep-all}
+.comp-row.alt td.comp-td{background:rgba(28,35,50,0.52)}
+.comp-row:hover th.comp-lbl,.comp-row:hover td.comp-td{background:rgba(56,189,248,0.10) !important}
+.comp-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid rgba(148,163,184,0.25);background:rgba(15,23,42,0.65);white-space:nowrap}
+.ox-pill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:21px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:0.2px}
+.ox-pill.on{background:rgba(45,189,133,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.45);box-shadow:0 0 8px rgba(45,189,133,0.16)}
+.ox-pill.off{background:rgba(226,75,74,0.14);color:#f87171;border:1px solid rgba(248,113,113,0.32)}
+.comp-foot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s}
+.comp-foot-btn:hover{border-color:#38bdf8;color:#ffffff;background:rgba(56,189,248,0.18)}
 </style>
 
 </head>
@@ -230,8 +264,8 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 <div id="heatmapTable" style="overflow-x:auto;margin-bottom:22px"></div>
 
 </div>
-<h2>매매기법 비교</h2>
-<div id="comparisonTable" style="overflow-x:auto;margin-bottom:22px"></div>
+<h2>⚔️ 매매기법 비교 <span style="font-size:12px;color:var(--muted);font-weight:400">(10개 봇 전략 · 리스크 · 4계절 방어가드 · 장기 검증 비교)</span></h2>
+<div id="comparisonTable" style="margin-bottom:22px"></div>
 
 <h2>봇별 총자산 추이</h2>
 <div id="botAssetTabs" role="tablist" aria-label="봇별 총자산 추이 선택" style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"></div>
@@ -680,6 +714,8 @@ function render(d,anim){
  _cw.innerHTML=_rows.filter(([s,e])=>s<_cards.length).map(([s,e])=>'<div class="cardrow">'+_cards.slice(s,e).join('')+'</div>').join('');
  if(anim){void _cw.offsetWidth;_cw.classList.add('anim');}  // 드롭다운 조작 시에만: 리플로우 강제 후 휘리릭 재생
   const _cPal = ['#38bdf8', '#fbbf24', '#c084fc', '#34d399', '#fb923c', '#f472b6', '#22d3ee', '#a3e635'];
+  let _cRi = 0;
+  const _cCat = (label) => `<tr class="comp-cat-row"><th colspan="${d.bots.length + 1}"><span class="comp-cat-sticky">${label}</span></th></tr>`;
   const _cRow = (title, bg, valFn, opt={}) => {
     const items = d.bots.map(b => {
       const res = valFn(b);
@@ -714,15 +750,23 @@ function render(d,anim){
       });
     }
 
-    return `<tr style="border-top:1px solid var(--border);background:${bg}">
-      <td style="padding:8px;font-weight:600;text-align:center;white-space:nowrap;">${title}</td>
+    const rowCls = (_cRi++ % 2 === 1) ? 'comp-row alt' : 'comp-row';
+    return `<tr class="${rowCls}">
+      <th scope="row" class="comp-lbl">${title}</th>
       ${items.map(it => {
         const k = String(it.key).trim();
         const col = colorMap[k] || exp[k] || '#f8fafc';
-        const content = (typeof it.val === 'string' && it.val.includes('<span')) 
-          ? it.val 
-          : `<span style="color:${col}">${it.val}</span>`;
-        return `<td style="padding:8px;text-align:center;font-weight:700">${content}</td>`;
+        let content;
+        if (opt.isOx && (k === 'O' || k === 'X')) {
+          content = `<span class="ox-pill ${k === 'O' ? 'on' : 'off'}">${it.val}</span>`;
+        } else if (opt.isPill && !(typeof it.val === 'string' && it.val.includes('<span'))) {
+          content = `<span class="comp-chip" style="color:${col}">${it.val}</span>`;
+        } else {
+          content = (typeof it.val === 'string' && it.val.includes('<span'))
+            ? it.val
+            : `<span style="color:${col}">${it.val}</span>`;
+        }
+        return `<td class="comp-td">${content}</td>`;
       }).join('')}
     </tr>`;
   };
@@ -734,23 +778,59 @@ function render(d,anim){
     return (Math.pow(g, 1 / (Number(yrs) * 12)) - 1) * 100;
   };
 
-  const compTable=`<table style="width:100%;border-collapse:collapse;font-size:12px">
-    <thead><tr style="background:var(--card2);border-bottom:1px solid var(--border)">
-     <th style="padding:8px;text-align:center;font-weight:600;min-width:90px">구분</th>
-     ${d.bots.map(b=>{
-       const isbf=(b.config&&b.config.USE_BLUEFROG)||(b.is_bluefrog);
-       return '<th style="padding:8px;text-align:center;font-weight:700">'+(isbf?'<span style="color:#ff5a5a;font-weight:bold;margin-right:3px;">[역]</span>':'<span style="color:#4d9fff;font-weight:bold;margin-right:3px;">[순]</span>')+b.name+'</th>';
-     }).join("")}
+  const _compRankCnt = {1:0,2:0,3:0};
+  d.bots.forEach(b => { const rt = b.rank_tier || 3; _compRankCnt[rt] = (_compRankCnt[rt] || 0) + 1; });
+  const _compHeadCells = d.bots.map(b => {
+    const isbf = (b.config && b.config.USE_BLUEFROG) || b.is_bluefrog;
+    const rt = b.rank_tier || 3;
+    const rCls = rt === 1 ? 'r1' : (rt === 2 ? 'r2' : 'r3');
+    const rTxt = rt === 1 ? '🥇1순위' : (rt === 2 ? '🥈2순위' : '🥉3순위');
+    const ex = (b.ex || 'OKX').toUpperCase();
+    const tf = (b.config && b.config.timeframe) || '1h';
+    const cr = b.cum_ret != null ? ((Number(b.cum_ret) > 0 ? '+' : '') + Number(b.cum_ret).toFixed(1) + '%') : '—';
+    const crCol = b.cum_ret != null ? (Number(b.cum_ret) > 0 ? '#ff6b6b' : (Number(b.cum_ret) < 0 ? '#60a5fa' : '#94a3b8')) : '#94a3b8';
+    const holdDot = b.holding === true ? '<span class="dot" style="background:#ff3b3b;box-shadow:0 0 6px #ff3b3b;width:7px;height:7px" title="포지션 보유중"></span>' : '';
+    const colCls = (b.holding === true ? ' holding-col' : '') + (rt === 1 ? ' tier1' : '');
+    return `<th scope="col" class="comp-th-bot${colCls}" onclick="openBotDashboard(${b.port})" title="${b.name} 봇 대시보드 열기">
+      <div class="comp-th-top"><span class="rank-pill ${rCls}" style="font-size:9.5px;padding:1px 5px">${rTxt}</span><span class="comp-ex ${ex.toLowerCase()}">${ex}</span></div>
+      <div class="comp-th-name">${holdDot}${isbf?'<span style="color:#ff5a5a">[역]</span>':'<span style="color:#4d9fff">[순]</span>'}<span>${b.name}</span></div>
+      <div class="comp-th-meta"><span class="comp-tf">${tf}</span><span style="color:${crCol}">${cr}</span></div>
+    </th>`;
+  }).join('');
+  const _compFootCells = d.bots.map(b => {
+    const isbf = (b.config && b.config.USE_BLUEFROG) || b.is_bluefrog;
+    return `<td class="comp-td" style="padding:10px 4px;background:rgba(15,23,42,0.88)"><button type="button" class="comp-foot-btn" onclick="openBotDashboard(${b.port})">${isbf?'<span style="color:#ff5a5a">[역]</span>':'<span style="color:#4d9fff">[순]</span>'}${b.name} ↗</button></td>`;
+  }).join('');
+
+  const compTable=`<div class="comp-panel">
+   <div class="comp-topbar">
+    <div class="comp-topbar-title"><span>📐 전략 매트릭스 · 방어가드 통합 비교</span><span class="comp-topbar-sub">헤더/하단 버튼 클릭 시 해당 봇 대시보드로 이동</span></div>
+    <div class="comp-topbar-legend">
+     <span class="comp-leg-chip"><span style="color:#4d9fff;font-weight:800">[순]</span> 추세추종</span>
+     <span class="comp-leg-chip"><span style="color:#ff5a5a;font-weight:800">[역]</span> 역추세</span>
+     <span class="comp-leg-chip">🥇1순위 ${_compRankCnt[1]||0} · 🥈2순위 ${_compRankCnt[2]||0} · 🥉3순위 ${_compRankCnt[3]||0}</span>
+     <span class="comp-leg-chip"><span class="ox-pill on" style="height:16px;font-size:10px;padding:0 5px">O</span> 활성</span>
+     <span class="comp-leg-chip"><span class="ox-pill off" style="height:16px;font-size:10px;padding:0 5px">X</span> 비활성</span>
+    </div>
+   </div>
+   <div class="comp-scroll">
+   <table class="comp-tbl">
+    <thead><tr>
+     <th scope="col" class="comp-th-corner">구분 <span style="font-size:10px;color:#64748b;font-weight:500">(고정열)</span></th>
+     ${_compHeadCells}
     </tr></thead>
     <tbody>
+     ${_cCat('📋 기본 운용 · 자금 설정')}
      ${_cRow("초기화 잔고", "var(--card)", b => {
        const v = (b.seed === null || b.seed === undefined) ? "—" : "$" + (+b.seed).toFixed(2);
        return { val: v, key: v };
-     }, { explicitMap: { '$10.00': '#94a3b8', '$14.06': '#34d399' } })}
+     }, { isPill: true, explicitMap: { '$10.00': '#cbd5e1', '$14.06': '#34d399' } })}
      ${_cRow("거래소", "var(--card)", b => (b.ex || "OKX"), {
+       isPill: true,
        explicitMap: { 'OKX': '#38bdf8', 'BNC': '#fbbf24' }
      })}
      ${_cRow("레버리지", "var(--card2)", b => ((b.config && b.config.leverage != null) ? b.config.leverage : "10x"), {
+       isPill: true,
        explicitMap: { '3': '#38bdf8', '3x': '#38bdf8', '5': '#fb923c', '5x': '#fb923c' }
      })}
      ${_cRow("마진$", "var(--card2)", b => {
@@ -761,35 +841,14 @@ function render(d,anim){
        explicitMap: { '복리 25%': '#38bdf8', '복리 66%': '#c084fc' }
      })}
      ${_cRow("최대포지션", "var(--card)", b => ((b.config && b.config.max_positions != null) ? String(b.config.max_positions) : "3"), {
+       isPill: true,
        explicitMap: { '1': '#34d399', '2': '#38bdf8', '3': '#fb923c' }
      })}
-     ${_cRow("손절률", "var(--card)", b => ((b.config && b.config.stop_loss_pct != null) ? b.config.stop_loss_pct : "-2.0%"), {
-       explicitMap: { 'ATR×1.5': '#38bdf8', 'ATR×2.5': '#fb923c' }
-     })}
-     ${_cRow("수익목표", "var(--card2)", b => ((b.config && b.config.take_profit_pct != null) ? b.config.take_profit_pct : "+3.0%"), {
-       explicitMap: { 'ATR×3.0 (1:2)': '#38bdf8', 'SMA/BB Mid': '#c084fc', 'ATR×4.5 (1:3)': '#fbbf24' }
-     })}
-     ${_cRow("손익비 및 본절", "var(--card2)", b => {
-       if (b.config && b.config.rr_and_be) return b.config.rr_and_be;
-       const n = (b.name || '').trim();
-       if (['8401', '8402'].includes(n)) return '손익비 1:2.0 및 본절 2.0%';
-       if (['8403', '8405'].includes(n)) return '손익비 SMA(동적) 및 본절 1.5%';
-       if (['8407', '8409'].includes(n)) return '손익비 1:3.0 및 본절 2.0%';
-       return '손익비 1:3.0 및 본절 미사용';
-     }, {
-       explicitMap: {
-         '손익비 1:3.0 및 본절 2.0%': '#38bdf8',
-         '손익비 1:3.0 및 본절 미사용': '#fbbf24',
-         '손익비 1:2.0 및 본절 2.0%': '#34d399',
-         '손익비 SMA(동적) 및 본절 1.5%': '#c084fc'
-       }
-     })}
      ${_cRow("타임프레임", "var(--card)", b => ((b.config && b.config.timeframe) || '1h'), {
+       isPill: true,
        explicitMap: { '1h': '#38bdf8', '15m': '#c084fc', '4h': '#34d399' }
      })}
-     ${_cRow("1패 즉시전환", "var(--card)", b => (['8403', '8404'].includes((b.name || '').trim()) ? 'O' : 'X'), {
-       isOx: true
-     })}
+     ${_cCat('🎯 진입 스캐너 · 손익 규칙')}
      ${_cRow("전략 (스캐너)", "var(--card2)", b => {
        const s = ((b.config && b.config.strategy) || '스캐너');
        let k = s;
@@ -813,9 +872,36 @@ function render(d,anim){
        }
      })}
      ${_cRow("스캔 대상", "var(--card2)", b => ((b.config && b.config.scan_targets) || 'TOP20'), {
+       isPill: true,
        explicitMap: { '지정 33개': '#38bdf8', '지정 25개': '#34d399', '지정 26개': '#c084fc' }
      })}
-     ${_cRow("최대보유시간", "var(--card)", b => ((b.config && b.config.max_holding_hours) || '24h'))}
+     ${_cRow("손절률", "var(--card)", b => ((b.config && b.config.stop_loss_pct != null) ? b.config.stop_loss_pct : "-2.0%"), {
+       isPill: true,
+       explicitMap: { 'ATR×1.5': '#38bdf8', 'ATR×2.5': '#fb923c' }
+     })}
+     ${_cRow("수익목표", "var(--card2)", b => ((b.config && b.config.take_profit_pct != null) ? b.config.take_profit_pct : "+3.0%"), {
+       explicitMap: { 'ATR×3.0 (1:2)': '#38bdf8', 'SMA/BB Mid': '#c084fc', 'ATR×4.5 (1:3)': '#fbbf24' }
+     })}
+     ${_cRow("손익비 및 본절", "var(--card2)", b => {
+       if (b.config && b.config.rr_and_be) return b.config.rr_and_be;
+       const n = (b.name || '').trim();
+       if (['8401', '8402'].includes(n)) return '손익비 1:2.0 및 본절 2.0%';
+       if (['8403', '8405'].includes(n)) return '손익비 SMA(동적) 및 본절 1.5%';
+       if (['8407', '8409'].includes(n)) return '손익비 1:3.0 및 본절 2.0%';
+       return '손익비 1:3.0 및 본절 미사용';
+     }, {
+       explicitMap: {
+         '손익비 1:3.0 및 본절 2.0%': '#38bdf8',
+         '손익비 1:3.0 및 본절 미사용': '#fbbf24',
+         '손익비 1:2.0 및 본절 2.0%': '#34d399',
+         '손익비 SMA(동적) 및 본절 1.5%': '#c084fc'
+       }
+     })}
+     ${_cRow("최대보유시간", "var(--card)", b => ((b.config && b.config.max_holding_hours) || '24h'), { isPill: true })}
+     ${_cCat('🛡️ 자율 방어 · 리스크 가드')}
+     ${_cRow("1패 즉시전환", "var(--card)", b => (['8403', '8404'].includes((b.name || '').trim()) ? 'O' : 'X'), {
+       isOx: true
+     })}
      ${_cRow("자동반전", "var(--card)", b => ((b.config && b.config.use_auto_mode_switch) ? 'O' : 'X'), { isOx: true })}
      ${_cRow("다이렉트 즉각 익절", "var(--card2)", b => ((b.config && b.config.ui_direct_tp) ? 'O' : 'X'), { isOx: true })}
      ${_cRow("즉각 조기 손절", "var(--card2)", b => ((b.config && b.config.ui_early_sl) ? 'O' : 'X'), { isOx: true })}
@@ -868,6 +954,7 @@ function render(d,anim){
        }
        return { key: n, val: head + '<br><span style="font-size:10px;color:#8b93a5;font-weight:400">' + sub + '</span>' };
      })}
+     ${_cCat('📈 3~5년 장기 검증 · 4계절 운영 판정')}
      ${_cRow("기대 MDD · 최대연패 (3~5y)", "var(--card)", b => {
        const bl = b.baseline || {}, n = (b.name || '').trim();
        if (bl.expected_mdd_pct == null) return '—';
@@ -982,15 +1069,12 @@ function render(d,anim){
      ${_cRow("자율 조치 권한", "var(--card2)", b => {
        return { key: 'auto100', val: '<span style="color:#2dbd85;font-size:12.5px">100% 무승인 완전자율</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">Aegis V11 (4계절 · 사후보고)</span>' };
      })}
-     <tr style="border-top:1px solid var(--border);background:var(--card2)">
-       <td style="padding:8px;font-weight:600;text-align:center;white-space:nowrap;">구분</td>
-       ${d.bots.map(b=>{
-        const isbf=(b.config&&b.config.USE_BLUEFROG)||(b.is_bluefrog);
-        return '<td style="padding:8px;text-align:center;font-weight:700">'+(isbf?'<span style="color:#ff5a5a;font-weight:bold;margin-right:3px;">[역]</span>':'<span style="color:#4d9fff;font-weight:bold;margin-right:3px;">[순]</span>')+b.name+'</td>';
-       }).join("")}
-      </tr>
+     <tr class="comp-row" style="background:rgba(15,23,42,0.88)">
+       <th scope="row" class="comp-lbl" style="background:#161c28;border-top:1px solid rgba(148,163,184,0.2)">구분 (클릭 이동)</th>
+       ${_compFootCells}
+     </tr>
     </tbody>
-  </table>`;
+   </table></div></div>`;
   const _periods=[['1h','1시간 내'],['6h','6시간 내'],['12h','12시간 내'],['24h','24시간 내'],['48h','48시간 내'],['72h','72시간 내'],['1w','1주일간']];
  const entryTable=`<table style="width:100%;border-collapse:collapse;background:var(--card);font-size:14px;font-weight:600">
   <tr style="border-bottom:1px solid var(--border)"><td style="padding:12px 16px;color:var(--muted);text-align:center">봇</td>${d.bots.map(b=>'<td style="padding:12px 8px;text-align:center;border-left:1px solid var(--border)">'+(((b.config&&b.config.USE_BLUEFROG)||(b.is_bluefrog))?'<span style="color:#ff5a5a;font-weight:bold;margin-right:3px;">[역]</span> ':'<span style="color:#4d9fff;font-weight:bold;margin-right:3px;">[순]</span> ')+b.name+'</td>').join('')}</tr>
