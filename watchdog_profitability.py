@@ -41,6 +41,7 @@ from watchdog_common import (  # noqa: E402
     update_watchdog_heartbeat,
 )
 from core.auto_remediator import (  # noqa: E402
+    audit_and_remediate_sudden_drawdown,
     dispatch_alpha_profitability_remediations,
     evaluate_and_rollback_remediations,
     flush_pending_restarts,
@@ -677,6 +678,20 @@ def run_once(run_alpha_suite: bool = True):
         if res["active_alerts"]:
             titles = ", ".join(a["title"] for a in res["active_alerts"])
             all_alerts_summary.append(f"{bot_id}: {titles}")
+
+    # M79: Every 5-min cycle, detect rapid 6~8h sudden drawdown (-1.25%+ fleet / -2.5%+ bot) & auto-protect
+    try:
+        m79_res = audit_and_remediate_sudden_drawdown(
+            ACTIVE_BOTS, snapshots=snapshots if isinstance(snapshots, list) else None, live_ex_bots=live_ex_bots
+        )
+        if m79_res.get("triggered"):
+            _log(
+                f"🚨 [M79 단기 급락 자율방어] 8h 플릿={m79_res.get('fleet_drop_pct'):+.2f}% "
+                f"({m79_res.get('fleet_drop_usd'):+.2f}$) | 최악봇={m79_res.get('worst_bot_drop_pct'):+.2f}% | "
+                f"조치={len(m79_res.get('applied_bots') or [])}건"
+            )
+    except Exception as exc:
+        _log(f"⚠️ M79 단기 급락 감시 예외: {exc}")
 
     alpha_suite_summary = {}
     if run_alpha_suite:

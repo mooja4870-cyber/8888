@@ -1,5 +1,27 @@
 # Version History
 
+## v1.36.3
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **`M79 / Playbook R58` 8시간 단기 급락 자동 감지·원인규명·자율방어 시스템 신설 및 `R48` 쏠림 방어 실동화 ([auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py))**:
+  * **실시간 단기 급락 상시 감시(`audit_and_remediate_sudden_drawdown`, 5분 주기)**: `asset_history.json` 기준 8시간 내 플릿 `-1.25%+` 급락 또는 개별 봇 `-2.5%+` 급락 포착 시, 8시간 내 손절 청산(`NEAR`/`XRP`), 100% 단일 방향(SHORT) 및 중복 종목(`SUI`/`SOL`) 쏠림 원인을 자동 규명해 `proactive_alerts.json` + 디스코드(`discord_webhook_proactive.txt`) 선제 경보 발송
+  * **`Playbook R58_sudden_drawdown_guard` 자율 보호조치**: 단기 `-2.0%+` 급락 봇(`8410`·`8404`)의 복리 비중(`AUTO_COMPOUND_PCT` -3%p) 및 휩쏘 방어(`BE_GUARD_TRIGGER_PCT` -0.3%p) 자동 조임 + `85%+` 편향 시 재진입 쿨다운 완충(6h 쿨다운, M68 충돌 방지, 실보유 포지션 무중단 유예 반영)
+  * **`Playbook R48_m69_fleet_concentration` 실동작 전환**: 단순 텍스트 기록만 하던 기존 한계를 제거해 `3봇+` 동일종목 동시보유 또는 `90%+` 단일방향 과밀 시 하위 중복 봇 `COOLDOWN_HOURS` 선제 완충(+1.0h) 적용
+  * **실측 작동 확인**: 밤사이 `02:35 $124.87 → 08:30 $123.02(-1.48%)` 및 `8410 -3.97%`·`8404 -2.49%` 급락 구간을 자동 탐지해 5개 봇(`8410·8404·8408·8402·8409`) 보호조치 및 선제 경보 등록 완료 확인
+
+### 수정 파일
+
+* core/auto_remediator.py
+* watchdog_profitability.py
+* ver.md
+
+### 비고
+
+* `py_compile` 통과, `M79`·`R58` 라이브 실행 확인(`08:30:07`), `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.36.2
 
 Date: 2026-12-17

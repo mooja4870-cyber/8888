@@ -41,6 +41,8 @@ from watchdog_common import (
     BASE_8888,
     BASE_PROJECT,
     bot_restart_locked,
+    clear_proactive_alert,
+    record_proactive_alert,
     send_autonomous_action_report,
 )
 
@@ -4021,8 +4023,47 @@ def remediate_structural_integrity_alert(
         allowed, rem = _check_and_mark_cooldown("8888", pb, cooldown_sec=43200, dry_run=True)
         if not allowed:
             return {"applied": False, "skipped": f"cooldown_{rem}s"}
+        acts = [f"플릿 구조 점검: {alert.get('details', '')[:160]}"]
+        # Active protection when 3+ bots hold the exact same coin or >=90% single-direction bias
+        overlaps = meta.get("multi_bot_symbols") or []
+        short_pct = _safe_float(meta.get("short_pct_7d"), 0.0)
+        long_pct = _safe_float(meta.get("long_pct_7d"), 0.0)
+        if overlaps or short_pct >= 90.0 or long_pct >= 90.0:
+            target_bots_r48: List[str] = []
+            for ov in overlaps:
+                if isinstance(ov, dict):
+                    for ob in (ov.get("bots") or [])[-2:]:
+                        if str(ob).isdigit() and str(ob) not in target_bots_r48:
+                            target_bots_r48.append(str(ob))
+            if not target_bots_r48:
+                target_bots_r48 = ["8402", "8405", "8410"]
+            for tb in target_bots_r48[:3]:
+                tb_cwd = os.path.join(BASE_PROJECT, tb)
+                if os.path.exists(os.path.join(tb_cwd, ".stopped")):
+                    continue
+                tb_allowed, _ = _check_and_mark_cooldown(tb, pb, cooldown_sec=43200, dry_run=True)
+                if not tb_allowed:
+                    continue
+                tb_cfg_p, tb_cfg = _load_bot_config_with_backup(tb_cwd)
+                if not tb_cfg:
+                    continue
+                tb_orig = copy.deepcopy(tb_cfg)
+                tb_prev: Dict[str, Any] = {}
+                tb_acts: List[str] = []
+                cur_cd = _safe_float(tb_cfg.get("COOLDOWN_HOURS"), 4.0)
+                if cur_cd < 9.0 and not _is_action_blocked(tb, f"{pb}:COOLDOWN_HOURS"):
+                    new_cd = min(9.5, round(cur_cd + 1.0, 1))
+                    tb_prev["COOLDOWN_HOURS"] = tb_orig.get("COOLDOWN_HOURS")
+                    tb_cfg["COOLDOWN_HOURS"] = new_cd
+                    tb_acts.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h (M69 동일방향·동일종목 쏠림 완충)")
+                if tb_acts and tb_cfg_p:
+                    _apply_and_restart(
+                        tb, tb_cwd, pb, "M69 전 플릿 과밀·동일방향 쏠림 선제 완충", tb_acts,
+                        reason=str(alert.get("details") or pb), cfg_path=tb_cfg_p, cfg=tb_cfg,
+                        severity="WARN", force_restart_with_pos=False, prev_values=tb_prev, eval_status="skipped_na",
+                    )
+                    acts.append(f"{tb}: {', '.join(tb_acts)}")
         _check_and_mark_cooldown("8888", pb, cooldown_sec=43200, dry_run=False)
-        acts = [f"플릿 구조 점검 경보 기록: {alert.get('details', '')[:160]}"]
         _append_history_event("8888", pb, str(alert.get("title") or pb), acts, str(alert.get("details") or pb), severity="WARN", notify_discord=True, extra={"eval_status": "skipped_na"})
         return {"applied": True, "actions": acts}
 
@@ -4428,3 +4469,227 @@ def remediate_monthly_alpha_edge_alert(
         return {"applied": False, "skipped": "no_safe_config_change"}
 
     return {"applied": False, "skipped": "unhandled_monthly_alpha_key"}
+
+
+# ── [M79 / Playbook R58] 8-Hour Sudden Intra-Day / Overnight Drawdown Sentinel ───────────
+def audit_and_remediate_sudden_drawdown(
+    bots: List[Any],
+    snapshots: Optional[List[Dict[str, Any]]] = None,
+    live_ex_bots: Optional[Dict[str, Dict[str, Any]]] = None,
+    window_hours: float = 8.0,
+) -> Dict[str, Any]:
+    """
+    [M79 / Playbook R58] Detect rapid 6~8h fleet (>=1.25%) or single-bot (>=2.5%) equity drops,
+    attribute realized + open unrealized + directional crowding causes, apply safe throttling,
+    and alert Boss proactively via Discord before manual check is ever needed.
+    """
+    now_ts = time.time()
+    cutoff_dt = dt.datetime.now() - dt.timedelta(hours=window_hours)
+    cutoff_str = cutoff_dt.strftime("%Y-%m-%d %H:%M")
+
+    # 1) Measure fleet rolling 8h peak-to-latest drop from asset_history.json
+    ah_path = os.path.join(BASE_8888, "asset_history.json")
+    ah_rows = _load_json(ah_path, []) or []
+    recent_pts = [
+        (str(r.get("ts") or ""), _safe_float(r.get("v"), 0.0))
+        for r in ah_rows
+        if isinstance(r, dict) and str(r.get("ts") or "") >= cutoff_str and _safe_float(r.get("v"), 0.0) > 0
+    ]
+    fleet_drop_pct = 0.0
+    fleet_drop_usd = 0.0
+    fleet_peak_val = 0.0
+    fleet_cur_val = 0.0
+    fleet_peak_ts = ""
+    if recent_pts:
+        peak_pt = max(recent_pts, key=lambda x: x[1])
+        fleet_peak_ts, fleet_peak_val = peak_pt[0], peak_pt[1]
+        fleet_cur_val = recent_pts[-1][1]
+        if fleet_peak_val > 0:
+            fleet_drop_usd = fleet_cur_val - fleet_peak_val
+            fleet_drop_pct = (fleet_drop_usd / fleet_peak_val) * 100.0
+
+    # 2) Measure per-bot 8h peak-to-latest drop from snapshots.json + live_ex_bots
+    if snapshots is None:
+        snapshots = _load_json(os.path.join(BASE_8888, "snapshots.json"), []) or []
+    bot_strs = [str(b) for b in bots if not os.path.exists(os.path.join(BASE_PROJECT, str(b), ".stopped"))]
+    bot_peak: Dict[str, float] = {}
+    bot_cur: Dict[str, float] = {}
+    for sn in snapshots:
+        if not isinstance(sn, dict) or str(sn.get("ts") or "") < cutoff_str:
+            continue
+        bmap = sn.get("bots") or {}
+        for bid in bot_strs:
+            v = bmap.get(bid)
+            val = _safe_float(v.get("ex_balance") or v.get("asset") if isinstance(v, dict) else v, 0.0)
+            if val > 0:
+                if val > bot_peak.get(bid, 0.0):
+                    bot_peak[bid] = val
+                bot_cur[bid] = val
+    if isinstance(live_ex_bots, dict):
+        for bid in bot_strs:
+            _lraw = live_ex_bots.get(bid)
+            lv = _safe_float(
+                (_lraw.get("total") or _lraw.get("ex_balance") or _lraw.get("asset")) if isinstance(_lraw, dict) else _lraw,
+                0.0,
+            )
+            if lv > 0:
+                if lv > bot_peak.get(bid, 0.0):
+                    bot_peak[bid] = lv
+                bot_cur[bid] = lv
+
+    bot_drops: Dict[str, Dict[str, float]] = {}
+    worst_bot_drop_pct = 0.0
+    for bid in bot_strs:
+        pk = bot_peak.get(bid, 0.0)
+        cur = bot_cur.get(bid, 0.0)
+        if pk > 0 and cur > 0:
+            dp_pct = ((cur - pk) / pk) * 100.0
+            bot_drops[bid] = {"peak": round(pk, 2), "cur": round(cur, 2), "diff_usd": round(cur - pk, 2), "diff_pct": round(dp_pct, 2)}
+            if dp_pct < worst_bot_drop_pct:
+                worst_bot_drop_pct = dp_pct
+
+    # Clear alert automatically once recovered near 8h peak
+    if fleet_drop_pct > -0.75 and worst_bot_drop_pct > -1.8:
+        clear_proactive_alert("8888", "sudden_drawdown_8h")
+        return {"triggered": False, "fleet_drop_pct": round(fleet_drop_pct, 2), "worst_bot_drop_pct": round(worst_bot_drop_pct, 2)}
+
+    # Require substantive 8h drop to trigger remediation & alert
+    if fleet_drop_pct > -1.25 and worst_bot_drop_pct > -2.50:
+        return {"triggered": False, "fleet_drop_pct": round(fleet_drop_pct, 2), "worst_bot_drop_pct": round(worst_bot_drop_pct, 2)}
+
+    # 3) Root-cause attribution across realized trades (8h), open positions & directional crowding
+    realized_hits: List[Tuple[float, str]] = []
+    open_side_cnt = {"LONG": 0, "SHORT": 0}
+    open_sym_map: Dict[str, List[str]] = {}
+    open_upnl_hits: List[Tuple[float, str]] = []
+    for bid in bot_strs:
+        bdir = os.path.join(BASE_PROJECT, bid)
+        csv_p = os.path.join(bdir, "data", "trade_history.csv")
+        last_entry_side: Dict[str, str] = {}
+        if os.path.exists(csv_p):
+            try:
+                with open(csv_p, "r", encoding="utf-8-sig", errors="ignore") as f:
+                    for r in csv.DictReader(f):
+                        ts_s = str(r.get("시간") or r.get("timestamp") or "")
+                        typ = str(r.get("유형") or r.get("type") or "")
+                        sym_r = str(r.get("심볼") or r.get("symbol") or "")
+                        if "진입" in typ and sym_r:
+                            raw_sd = str(r.get("방향") or r.get("side") or "").lower()
+                            last_entry_side[sym_r] = "LONG" if raw_sd in ("buy", "long") else ("SHORT" if raw_sd in ("sell", "short") else "")
+                        if ts_s >= cutoff_str and "청산" in typ:
+                            pnl = _safe_float(r.get("수익(USDT)") or r.get("pnl"), 0.0)
+                            if pnl < -0.05:
+                                sym = sym_r.replace("/USDT:USDT", "")
+                                realized_hits.append((pnl, f"{bid}({sym} {pnl:+.2f}$)"))
+            except Exception:
+                pass
+        ap = _load_json(os.path.join(bdir, "data", "active_positions.json"), {}) or {}
+        if isinstance(ap, dict):
+            for sym, meta in ap.items():
+                if not isinstance(meta, dict):
+                    continue
+                sd = str(meta.get("side") or meta.get("direction") or last_entry_side.get(sym) or "").upper()
+                if "LONG" in sd or sd == "BUY":
+                    open_side_cnt["LONG"] += 1
+                elif "SHORT" in sd or sd == "SELL":
+                    open_side_cnt["SHORT"] += 1
+                s_short = sym.replace("/USDT:USDT", "")
+                open_sym_map.setdefault(s_short, []).append(bid)
+                upnl = _safe_float(meta.get("unrealized_pnl") or meta.get("upnl"), 0.0)
+                if upnl < -0.05:
+                    open_upnl_hits.append((upnl, f"{bid}({s_short} {upnl:+.2f}$)"))
+
+    realized_hits.sort(key=lambda x: x[0])
+    open_upnl_hits.sort(key=lambda x: x[0])
+    tot_open = open_side_cnt["LONG"] + open_side_cnt["SHORT"]
+    dom_side = "SHORT" if open_side_cnt["SHORT"] >= open_side_cnt["LONG"] else "LONG"
+    dom_pct = (max(open_side_cnt["LONG"], open_side_cnt["SHORT"]) / max(1, tot_open)) * 100.0 if tot_open else 0.0
+    dup_syms = [f"{s}({','.join(bs)})" for s, bs in open_sym_map.items() if len(bs) >= 2]
+
+    # 4) Safe autonomous protective adjustments (R58_sudden_drawdown_guard, 6h cooldown per bot)
+    pb = "R58_sudden_drawdown_guard"
+    applied_bots: List[str] = []
+    worst_ranked = sorted(bot_drops.items(), key=lambda kv: kv[1]["diff_pct"])
+    for bid, info in worst_ranked:
+        dp = info["diff_pct"]
+        if dp > -1.0:
+            continue
+        bdir = os.path.join(BASE_PROJECT, bid)
+        allowed, _ = _check_and_mark_cooldown(bid, pb, cooldown_sec=21600, dry_run=True)
+        if not allowed:
+            continue
+        cfg_path, cfg = _load_bot_config_with_backup(bdir)
+        if not cfg:
+            continue
+        orig_cfg = copy.deepcopy(cfg)
+        prev_values: Dict[str, Any] = {}
+        actions: List[str] = []
+
+        # Cap single-trade compounding on bots suffering >=2.0% intra-8h drop
+        if dp <= -2.0 and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
+            cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
+            if cur_cmp > 18.0:
+                new_cmp = max(16.0, round(cur_cmp - 3.0, 1))
+                prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
+                cfg["AUTO_COMPOUND_PCT"] = new_cmp
+                actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (단기 급락 1회 손실폭 억제)")
+
+        # Tighten BE guard slightly to lock partial rebounds during synchronous one-way squeeze
+        if not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+            cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
+            be_floor = 0.018 if bid in ("8403", "8404", "8408") else 0.020
+            if cur_be >= be_floor + 0.003:
+                new_be = max(be_floor, round(cur_be - 0.003, 4))
+                prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
+                cfg["BE_GUARD_TRIGGER_PCT"] = new_be
+                actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (반등 휩쏘 본절 방어)")
+
+        # Slow down re-entry crowding on lagging bots during 85%+ same-direction squeeze
+        if dom_pct >= 85.0 and not _is_action_blocked(bid, f"{pb}:COOLDOWN_HOURS"):
+            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+            if cur_cd < 9.0:
+                new_cd = min(9.5, round(cur_cd + 1.0, 1))
+                prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+                cfg["COOLDOWN_HOURS"] = new_cd
+                actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h ({dom_side} {dom_pct:.0f}% 동시쏠림 과열 완충)")
+
+        if actions and cfg_path:
+            res = _apply_and_restart(
+                bid, bdir, pb, "M79 야간·단기 급락(-1.5%+) 선제 방어 조치", actions,
+                reason=f"8h 플릿 {fleet_drop_pct:+.2f}% / {bid}봇 {dp:+.2f}% 하락 대응",
+                cfg_path=cfg_path, cfg=cfg, severity="WARN", force_restart_with_pos=False,
+                prev_values=prev_values, eval_status="pending",
+                baseline_metrics=_compute_window_metrics(bdir, since_ts=now_ts - 7 * 86400),
+            )
+            if res.get("applied"):
+                applied_bots.append(f"{bid}({', '.join(actions)})")
+
+    top_drop_str = ", ".join(f"{b}({d['diff_pct']:+.2f}%/${d['diff_usd']:+.2f})" for b, d in worst_ranked[:4] if d["diff_pct"] < -0.5)
+    realized_str = ", ".join(x[1] for x in realized_hits[:3]) or "없음"
+    dir_str = f"{dom_side} {dom_pct:.0f}% ({tot_open}포지션)" + (f" · 중복종목[{', '.join(dup_syms[:3])}]" if dup_syms else "")
+    act_summary = " | ".join(applied_bots) if applied_bots else "쿨다운/기강화 완료(감시 유지)"
+
+    sev = "CRITICAL" if fleet_drop_pct <= -2.5 or worst_bot_drop_pct <= -5.0 else "WARN"
+    title = f"M79 단기 {window_hours:.0f}h 자산 급락 감지 ({fleet_drop_pct:+.2f}%, {fleet_drop_usd:+.2f}$)"
+    details = (
+        f"고점(${fleet_peak_val:.2f}, {fleet_peak_ts[11:16]})→현재(${fleet_cur_val:.2f}) | "
+        f"하락 기여: {top_drop_str} | 손절청산: {realized_str} | 방향쏠림: {dir_str}"
+    )
+    record_proactive_alert(
+        "8888",
+        "sudden_drawdown_8h",
+        sev,
+        title,
+        details,
+        recommendation=f"R58 자율 방어 조치: {act_summary}",
+        cooldown_sec=21600,
+        escalation_sec=21600,
+        notify_discord=True,
+    )
+    return {
+        "triggered": True,
+        "fleet_drop_pct": round(fleet_drop_pct, 2),
+        "fleet_drop_usd": round(fleet_drop_usd, 2),
+        "worst_bot_drop_pct": round(worst_bot_drop_pct, 2),
+        "applied_bots": applied_bots,
+    }
