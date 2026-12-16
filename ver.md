@@ -1,5 +1,24 @@
 # Version History
 
+## v1.33.4
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 관제판 10개 봇 박스 크기 현재 대비 103%로 확대 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 전 배치 모드(`.card`, `.cards.three`, `.cards.four`, `.cards.five`)의 카드 비율 배율을 기존 대비 `103%`(`1.4111` / `1.3405` / `1.1994` / `1.0865`)로 동비율 확대
+  * `5개씩(2줄)` 배치 시 한 행 5카드 무리 없이 나란히 정렬되도록 `body` 컨테이너 폭을 `1510px`로 상향
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` HTTP 200 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.33.3
 
 Date: 2026-12-16
