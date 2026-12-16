@@ -207,6 +207,12 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .ox-pill.off{background:rgba(226,75,74,0.14);color:#f87171;border:1px solid rgba(248,113,113,0.32)}
 .comp-foot-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px;border-radius:8px;background:rgba(30,41,59,0.75);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;font-size:11.5px;font-weight:700;cursor:pointer;transition:all .15s}
 .comp-foot-btn:hover{border-color:#38bdf8;color:#ffffff;background:rgba(56,189,248,0.18)}
+.comp-sort-grp{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:10px;background:rgba(11,15,24,0.82);border:1px solid rgba(148,163,184,0.22)}
+.comp-radio{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;font-size:11.5px;font-weight:700;color:#94a3b8;cursor:pointer;transition:all .15s;user-select:none;white-space:nowrap}
+.comp-radio:hover{color:#e2e8f0;background:rgba(148,163,184,0.1)}
+.comp-radio.active{background:linear-gradient(135deg,rgba(45,189,133,0.24),rgba(56,189,248,0.22));color:#f8fafc;border:1px solid rgba(56,189,248,0.45);box-shadow:0 0 10px rgba(56,189,248,0.18)}
+.comp-radio input[type="radio"]{accent-color:#38bdf8;margin:0;width:13px;height:13px;cursor:pointer}
+.comp-tbl .tier-sep{border-left:2px solid rgba(251,191,36,0.34) !important}
 .am-backdrop{display:none;position:fixed;inset:0;background:rgba(6,9,15,0.76);backdrop-filter:blur(8px);z-index:999;align-items:center;justify-content:center;padding:16px}
 .am-dialog{background:linear-gradient(155deg,rgba(24,30,44,0.98) 0%,rgba(12,16,24,0.99) 100%);border:1px solid rgba(56,189,248,0.32);border-top:1px solid rgba(148,163,184,0.3);border-radius:18px;padding:18px 20px;width:76vw;max-width:1200px;max-height:84vh;overflow-y:auto;display:flex;flex-direction:column;gap:11px;box-shadow:0 24px 80px rgba(0,0,0,0.78),0 0 42px rgba(45,189,133,0.18),inset 0 1px 0 rgba(255,255,255,0.08)}
 .am-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
@@ -768,11 +774,21 @@ function render(d,anim){
  _cw.classList.remove('anim');  // 자동 새로고침은 조용히(모션 없음) — 먼저 제거 후 재구성
  _cw.innerHTML=_rows.filter(([s,e])=>s<_cards.length).map(([s,e])=>'<div class="cardrow">'+_cards.slice(s,e).join('')+'</div>').join('');
  if(anim){void _cw.offsetWidth;_cw.classList.add('anim');}  // 드롭다운 조작 시에만: 리플로우 강제 후 휘리릭 재생
+  const _compSortMode = localStorage.getItem('comp_sort_mode') || 'rank';
+  const _compBots = [...d.bots].sort((a, b) => {
+    if (_compSortMode === 'rank') {
+      const ra = Number(a.rank_tier || 3), rb = Number(b.rank_tier || 3);
+      if (ra !== rb) return ra - rb;
+    }
+    return (parseInt(a.name, 10) || 9999) - (parseInt(b.name, 10) || 9999);
+  });
+  const _compTierSep = _compBots.map((b, idx) => _compSortMode === 'rank' && idx > 0 && Number(b.rank_tier || 3) !== Number(_compBots[idx - 1].rank_tier || 3));
+
   const _cPal = ['#38bdf8', '#fbbf24', '#c084fc', '#34d399', '#fb923c', '#f472b6', '#22d3ee', '#a3e635'];
   let _cRi = 0;
-  const _cCat = (label) => `<tr class="comp-cat-row"><th colspan="${d.bots.length + 1}"><span class="comp-cat-sticky">${label}</span></th></tr>`;
+  const _cCat = (label) => `<tr class="comp-cat-row"><th colspan="${_compBots.length + 1}"><span class="comp-cat-sticky">${label}</span></th></tr>`;
   const _cRow = (title, bg, valFn, opt={}) => {
-    const items = d.bots.map(b => {
+    const items = _compBots.map(b => {
       const res = valFn(b);
       if (typeof res === 'object' && res !== null && 'val' in res) {
         return { val: res.val, key: (res.key != null ? res.key : res.val) };
@@ -808,7 +824,7 @@ function render(d,anim){
     const rowCls = (_cRi++ % 2 === 1) ? 'comp-row alt' : 'comp-row';
     return `<tr class="${rowCls}">
       <th scope="row" class="comp-lbl">${title}</th>
-      ${items.map(it => {
+      ${items.map((it, idx) => {
         const k = String(it.key).trim();
         const col = colorMap[k] || exp[k] || '#f8fafc';
         let content;
@@ -821,7 +837,7 @@ function render(d,anim){
             ? it.val
             : `<span style="color:${col}">${it.val}</span>`;
         }
-        return `<td class="comp-td">${content}</td>`;
+        return `<td class="comp-td${_compTierSep[idx] ? ' tier-sep' : ''}">${content}</td>`;
       }).join('')}
     </tr>`;
   };
@@ -834,8 +850,8 @@ function render(d,anim){
   };
 
   const _compRankCnt = {1:0,2:0,3:0};
-  d.bots.forEach(b => { const rt = b.rank_tier || 3; _compRankCnt[rt] = (_compRankCnt[rt] || 0) + 1; });
-  const _compHeadCells = d.bots.map(b => {
+  _compBots.forEach(b => { const rt = b.rank_tier || 3; _compRankCnt[rt] = (_compRankCnt[rt] || 0) + 1; });
+  const _compHeadCells = _compBots.map((b, idx) => {
     const isbf = (b.config && b.config.USE_BLUEFROG) || b.is_bluefrog;
     const rt = b.rank_tier || 3;
     const rCls = rt === 1 ? 'r1' : (rt === 2 ? 'r2' : 'r3');
@@ -845,27 +861,39 @@ function render(d,anim){
     const cr = b.cum_ret != null ? ((Number(b.cum_ret) > 0 ? '+' : '') + Number(b.cum_ret).toFixed(1) + '%') : '—';
     const crCol = b.cum_ret != null ? (Number(b.cum_ret) > 0 ? '#ff6b6b' : (Number(b.cum_ret) < 0 ? '#60a5fa' : '#94a3b8')) : '#94a3b8';
     const holdDot = b.holding === true ? '<span class="dot" style="background:#ff3b3b;box-shadow:0 0 6px #ff3b3b;width:7px;height:7px" title="포지션 보유중"></span>' : '';
-    const colCls = (b.holding === true ? ' holding-col' : '') + (rt === 1 ? ' tier1' : '');
+    const colCls = (b.holding === true ? ' holding-col' : '') + (rt === 1 ? ' tier1' : '') + (_compTierSep[idx] ? ' tier-sep' : '');
     return `<th scope="col" class="comp-th-bot${colCls}" onclick="openBotDashboard(${b.port})" title="${b.name} 봇 대시보드 열기">
       <div class="comp-th-top"><span class="rank-pill ${rCls}" style="font-size:9.5px;padding:1px 5px">${rTxt}</span><span class="comp-ex ${ex.toLowerCase()}">${ex}</span></div>
       <div class="comp-th-name">${holdDot}${isbf?'<span style="color:#ff5a5a">[역]</span>':'<span style="color:#4d9fff">[순]</span>'}<span>${b.name}</span></div>
       <div class="comp-th-meta"><span class="comp-tf">${tf}</span><span style="color:${crCol}">${cr}</span></div>
     </th>`;
   }).join('');
-  const _compFootCells = d.bots.map(b => {
+  const _compFootCells = _compBots.map((b, idx) => {
     const isbf = (b.config && b.config.USE_BLUEFROG) || b.is_bluefrog;
-    return `<td class="comp-td" style="padding:10px 4px;background:rgba(15,23,42,0.88)"><button type="button" class="comp-foot-btn" onclick="openBotDashboard(${b.port})">${isbf?'<span style="color:#ff5a5a">[역]</span>':'<span style="color:#4d9fff">[순]</span>'}${b.name} ↗</button></td>`;
+    return `<td class="comp-td${_compTierSep[idx] ? ' tier-sep' : ''}" style="padding:10px 4px;background:rgba(15,23,42,0.88)"><button type="button" class="comp-foot-btn" onclick="openBotDashboard(${b.port})">${isbf?'<span style="color:#ff5a5a">[역]</span>':'<span style="color:#4d9fff">[순]</span>'}${b.name} ↗</button></td>`;
   }).join('');
 
   const compTable=`<div class="comp-panel">
    <div class="comp-topbar">
     <div class="comp-topbar-title"><span>📐 전략 매트릭스 · 방어가드 통합 비교</span><span class="comp-topbar-sub">헤더/하단 버튼 클릭 시 해당 봇 대시보드로 이동</span></div>
-    <div class="comp-topbar-legend">
-     <span class="comp-leg-chip"><span style="color:#4d9fff;font-weight:800">[순]</span> 추세추종</span>
-     <span class="comp-leg-chip"><span style="color:#ff5a5a;font-weight:800">[역]</span> 역추세</span>
-     <span class="comp-leg-chip">🥇1순위 ${_compRankCnt[1]||0} · 🥈2순위 ${_compRankCnt[2]||0} · 🥉3순위 ${_compRankCnt[3]||0}</span>
-     <span class="comp-leg-chip"><span class="ox-pill on" style="height:16px;font-size:10px;padding:0 5px">O</span> 활성</span>
-     <span class="comp-leg-chip"><span class="ox-pill off" style="height:16px;font-size:10px;padding:0 5px">X</span> 비활성</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto">
+     <div class="comp-sort-grp" role="radiogroup" aria-label="매매기법 비교표 정렬 순서">
+      <label class="comp-radio${_compSortMode==='rank'?' active':''}" title="1순위 · 2순위 · 3순위 순으로 왼쪽부터 나열">
+       <input type="radio" name="compSortMode" value="rank" ${_compSortMode==='rank'?'checked':''} onchange="setCompSort('rank')">
+       <span>🥇 우선순위 순</span>
+      </label>
+      <label class="comp-radio${_compSortMode==='bot'?' active':''}" title="8401 ~ 8410 봇 번호 순으로 왼쪽부터 나열">
+       <input type="radio" name="compSortMode" value="bot" ${_compSortMode==='bot'?'checked':''} onchange="setCompSort('bot')">
+       <span>🔢 봇 번호 순</span>
+      </label>
+     </div>
+     <div class="comp-topbar-legend">
+      <span class="comp-leg-chip"><span style="color:#4d9fff;font-weight:800">[순]</span> 추세추종</span>
+      <span class="comp-leg-chip"><span style="color:#ff5a5a;font-weight:800">[역]</span> 역추세</span>
+      <span class="comp-leg-chip">🥇1순위 ${_compRankCnt[1]||0} · 🥈2순위 ${_compRankCnt[2]||0} · 🥉3순위 ${_compRankCnt[3]||0}</span>
+      <span class="comp-leg-chip"><span class="ox-pill on" style="height:16px;font-size:10px;padding:0 5px">O</span> 활성</span>
+      <span class="comp-leg-chip"><span class="ox-pill off" style="height:16px;font-size:10px;padding:0 5px">X</span> 비활성</span>
+     </div>
     </div>
    </div>
    <div class="comp-scroll">
@@ -1335,6 +1363,11 @@ function openBotDashboard(port){
  if(!port) return;
  window.open('http://localhost:'+port,'_blank');
 }
+window.setCompSort=function(mode){
+ localStorage.setItem('comp_sort_mode', mode==='bot'?'bot':'rank');
+ const d=_lastData||window._FB_DATA;
+ if(d)render(d,false);
+};
 // ===== 총자산·BTC 정밀 퀀트 분석 모달 =====
 let _assetChart=null, _assetTf='1h', _assetBand='auto', _assetMode='area', _assetShowGoal=true, _assetShowSeed=true, _assetBaseline=null, _assetCacheData=null;
 const _assetTfs=[['all','전체(누적)'],['1m','1분봉'],['5m','5분봉'],['15m','15분봉'],['1h','1시간봉'],['4h','4시간봉'],['1d','일봉'],['1M','월봉']];
