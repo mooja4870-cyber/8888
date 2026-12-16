@@ -1,5 +1,24 @@
 # Version History
 
+## v1.33.6
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 관제판 봇 카드 「가동일수」의 '일'(`N일`) 폰트 `199%` 확대 및 녹색 바탕 배지 적용 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * `.since-day-badge` 스타일 신설: `font-size: 199%`, `background: #16a34a`(녹색 바탕), 흰색 굵은 글씨(`#ffffff`), 둥근 입체 배지로 `N일` 시각 강조
+  * 큰 폰트 적용 시에도 숫자가 잘리지 않도록 `⏱ 가동` 행과 `⏸ 무진입` 행을 깔끔히 분리해 말줄임(`...`) 잘림 현상 완전 해소
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` HTTP 200 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.33.5
 
 Date: 2026-12-16

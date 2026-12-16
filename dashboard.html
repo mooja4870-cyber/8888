@@ -142,6 +142,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 .meta-row{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap}
 .meta-lbl{color:#8b93a5;flex:none}
 .meta-val{color:#e2e8f0;font-weight:600;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.since-day-badge{display:inline-block;font-size:199%;font-weight:800;line-height:1.05;background:#16a34a !important;color:#ffffff !important;border:1px solid #22c55e;padding:1px 6px;border-radius:5px;margin-right:3px;vertical-align:middle;box-shadow:0 2px 6px rgba(22,163,74,0.45)}
 .pos-strip{margin-top:auto;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pos-strip.live{background:linear-gradient(90deg, rgba(255,59,59,0.22), rgba(15,23,42,0.85));border:1px solid rgba(255,90,90,0.45);color:#fecaca}
 .pos-strip.flat{background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);color:#94a3b8}
@@ -733,6 +734,9 @@ function render(d,anim){
   }
   const _noEntryDur = b.last_entry ? elapsedShort(b.last_entry) : (b.perf_start ? elapsedShort(b.perf_start) : '—');
   const _sinceDur = elapsedShort(b.perf_start);
+  const _sinceDurHtml = /^(\d+일)/.test(_sinceDur)
+    ? String(_sinceDur).replace(/^(\d+일)/, '<span class="since-day-badge">$1</span>')
+    : (_sinceDur !== '—' ? `<span class="since-day-badge">0일</span> ${_sinceDur}` : '—');
   const _dbgDur = b.app_debug ? elapsedShort(b.app_debug) : '—';
 
   return `<div class="card${b.alive?'':' offline'}${_cdClass}${_isLoss ? ' loss-grey' : ''}" style="${hi}" title="${_cdTitle}" onclick="openBotDashboard(${b.port})">
@@ -764,7 +768,8 @@ function render(d,anim){
 
    <div class="meta-box">
     <div class="meta-row"><span class="meta-lbl">초기 ${usd(b.seed)} · 미실현</span><span class="meta-val">${ex?fmt(b.ex_upnl,1):'—'} <span style="color:#64748b">| 금일 ${fmt(b.today_pnl,1)}</span></span></div>
-    <div class="meta-row" title="초기화: ${b.perf_start||'—'}"><span class="meta-lbl">가동 · ⏸무진입</span><span class="meta-val">${_sinceDur} · <span style="color:#ffd633">${_noEntryDur}</span></span></div>
+    <div class="meta-row" title="초기화: ${b.perf_start||'—'}"><span class="meta-lbl">⏱ 가동</span><span class="meta-val">${_sinceDurHtml}</span></div>
+    <div class="meta-row" title="마지막 진입: ${b.last_entry||'—'}"><span class="meta-lbl">⏸ 무진입</span><span class="meta-val"><span style="color:#ffd633">${_noEntryDur}</span></span></div>
     <div class="meta-row" title="최종 디버깅: ${b.app_debug||'—'}"><span class="meta-lbl">🛠 최종 디버깅 · 당일</span><span class="meta-val">${_dbgDur} · ${b.orders_today}건</span></div>
    </div>
 
