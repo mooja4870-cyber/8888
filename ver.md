@@ -1,5 +1,24 @@
 # Version History
 
+## v1.34.1
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **8888 5대 퀀트 정밀 분석 허브 TDZ 런타임 초기화 순서 버그 핫픽스 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 초기 `render(window._FB_DATA)` 호출 시 스크립트 하단에 `let`으로 선언되어 있던 `_qaUwChart`·`_qaAlphaCache`·`_qaLastRenderTs` 등이 TDZ(`Cannot access before initialization`) 예외를 일으켜 언더워터 차트 캔버스와 2~5번 퀀트 패널이 비어 보이던 현상 해결
+  * 모든 `_qa*` 전역 상태 변수를 상단(`var _botAssetChart` 직후)으로 호이스팅(`var`)하고, `renderUnderwaterPanel`·`renderQuantAnalytics`에 안전 예외 보호(`try/catch`) 추가
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node V8 E2E 라이브 렌더링 시뮬레이션(`errs: []`, 5개 패널 전수 정상 생성) 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.34.0
 
 Date: 2026-12-16

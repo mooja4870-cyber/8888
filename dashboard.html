@@ -442,6 +442,8 @@ let _lastData=null;
 var _botAssetChart=null;
 var _selectedBotForAsset='8404';
 var _lastBotAssetRenderTime=0;
+var _qaAlphaCache=null, _qaAlphaLastFetch=0, _qaAlphaFetching=false;
+var _qaUwChart=null, _qaSimPreset=0, _qaLastRenderTs=0;
 // 좌측 아코디언: 기본화면 ↔ 시간별(수익율순/봇이름순). 시간별은 /api/snapshots(매시 :00·:30 누적) 표.
 function applyView(){
  const mode=(document.getElementById('viewmode')||{}).value||'base';
@@ -2503,8 +2505,6 @@ window.selectBotAsset = function(botName) {
 };
 
 // ===== 5대 퀀트 투자·포트폴리오 분석 허브 =====
-let _qaAlphaCache = null, _qaAlphaLastFetch = 0, _qaAlphaFetching = false;
-let _qaUwChart = null, _qaSimPreset = 0, _qaLastRenderTs = 0;
 
 function _loadAlphaReport(cb) {
     const now = Date.now();
@@ -2528,6 +2528,7 @@ function _loadAlphaReport(cb) {
 }
 
 function renderUnderwaterPanel(tabName, labels, dataVals) {
+    try {
     const canvas = document.getElementById('qaUnderwaterCanvas');
     if (!canvas || !Array.isArray(dataVals) || dataVals.length < 2) return;
     const lblText = (tabName === 'Total' || tabName === '전체') ? '[전체 포트폴리오 합산]' : `[${tabName} 봇]`;
@@ -2619,6 +2620,7 @@ function renderUnderwaterPanel(tabName, labels, dataVals) {
             }
         });
     }
+    } catch (e) { console.error('renderUnderwaterPanel err', e); }
 }
 
 window.setQaSimPreset = function(idx) {
@@ -2717,11 +2719,11 @@ function renderQuantAnalytics(d) {
     if (!d || !Array.isArray(d.bots)) return;
     const now = Date.now();
     _loadAlphaReport(rep => {
-        _renderQaBody(d, rep);
+        try { _renderQaBody(d, rep); } catch (e) { console.error('renderQaBody(rep) err', e); }
     });
     if ((now - _qaLastRenderTs) < 25000 && document.getElementById('qaScoreTableWrap').innerHTML.trim()) return;
     _qaLastRenderTs = now;
-    _renderQaBody(d, _qaAlphaCache || {});
+    try { _renderQaBody(d, _qaAlphaCache || {}); } catch (e) { console.error('renderQaBody err', e); }
 }
 
 function _renderQaBody(d, ar) {
