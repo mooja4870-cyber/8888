@@ -48,7 +48,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;
   background-attachment:fixed;
   animation:glowpulse 6s ease-in-out infinite}
 @keyframes glowpulse{0%,100%{opacity:1;filter:brightness(1) saturate(1) hue-rotate(0deg)}50%{opacity:.94;filter:brightness(1.22) saturate(1.3) hue-rotate(18deg)}}
-body{background:transparent;color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:18px;max-width:1510px;margin:0 auto;zoom:1.2496}
+body{background:transparent;color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:18px;max-width:1600px;margin:0 auto;zoom:1.2496}
 header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:6px;margin-bottom:16px;position:sticky;top:0;background:rgba(10,14,26,0.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:100;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
 h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 #updated{font-size:11.5px;color:var(--muted);margin-left:4px;white-space:nowrap}
@@ -84,11 +84,11 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
 .cards{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
 .cardrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.card{background:linear-gradient(155deg, rgba(28,34,47,0.94) 0%, rgba(15,19,27,0.97) 100%);border:1px solid var(--border);border-radius:14px;padding:11px 12px;cursor:pointer;transition:transform .15s,border-color .15s;width:254px;display:flex;flex-direction:column;zoom:1.4111}
+.card{background:linear-gradient(155deg, rgba(28,34,47,0.94) 0%, rgba(15,19,27,0.97) 100%);border:1px solid var(--border);border-radius:14px;padding:11px 12px;cursor:pointer;transition:transform .15s,border-color .15s;width:254px;display:flex;flex-direction:column;zoom:1.5099}
 .card:hover{transform:translateY(-2px)}
-.cards.three .card{zoom:1.3405}   /* 1.3015 × 1.03 */
-.cards.four .card{zoom:1.1994}    /* 1.1645 × 1.03 */
-.cards.five .card{zoom:1.0865}    /* 1.0549 × 1.03 (현재 크기의 103%) */
+.cards.three .card{zoom:1.4343}   /* 1.3405 × 1.07 */
+.cards.four .card{zoom:1.2834}    /* 1.1994 × 1.07 */
+.cards.five .card{zoom:1.1626}    /* 1.0865 × 1.07 (현재 크기의 107%) */
 /* 배치/정렬 드롭다운 변경 시 '휘리릭' 재배치 모션(좌→우 슬라이드+페이드, 행별 시차 cascade). 자동 새로고침엔 미적용 */
 @keyframes rowswoosh{0%{opacity:0;transform:translateX(-46px) scale(.97)}60%{opacity:1;transform:translateX(7px) scale(1.005)}100%{opacity:1;transform:translateX(0) scale(1)}}
 .cards.anim .cardrow{animation:rowswoosh .46s cubic-bezier(.22,1,.36,1) both}
