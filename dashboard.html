@@ -294,6 +294,16 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 @media(max-width:1100px){.qa-int-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .qa-int-pill{background:rgba(15,23,42,0.68);border:1px solid rgba(52,211,153,0.3);border-radius:8px;padding:6px 8px;font-size:11px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
 .qa-int-pill.warn{border-color:rgba(248,113,113,0.55);background:rgba(127,29,29,0.22)}
+.qa-dots{display:inline-flex;align-items:center;gap:2.5px}
+.qa-dot{width:6px;height:11px;border-radius:2px;display:inline-block}
+.qa-dot.w{background:#ff5a5a}
+.qa-dot.l{background:#4d9fff;opacity:0.85}
+.qa-dial-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px}
+@media(max-width:1100px){.qa-dial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa-dial-tile{background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:9px;padding:7px 9px}
+.qa-scroll-box{max-height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:3px}
+.qa-alert-item{background:rgba(15,23,42,0.72);border-left:3px solid #fbbf24;border-radius:7px;padding:6px 9px;font-size:11px;line-height:1.42}
+.qa-tape-row{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,0.025)}
 </style>
 
 </head>
@@ -432,6 +442,31 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
  </div>
 
  <div class="qa-card" id="qaMicroCard"></div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaCarverCard"></div>
+  <div class="qa-card" id="qaFunnelCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaFleetConcCard"></div>
+  <div class="qa-card" id="qaParitySlipCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaWeekdayHmCard"></div>
+  <div class="qa-card" id="qaSeqDnaCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaVaultCard"></div>
+  <div class="qa-card" id="qaCheckpointCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaMacroRadarCard"></div>
+  <div class="qa-card" id="qaAlertsTapeCard"></div>
+ </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -470,6 +505,7 @@ var _selectedBotForAsset='8404';
 var _lastBotAssetRenderTime=0;
 var _qaAlphaCache=null, _qaAlphaLastFetch=0, _qaAlphaFetching=false;
 var _qaUwChart=null, _qaSimPreset=0, _qaLastRenderTs=0;
+var _escH=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 // 좌측 아코디언: 기본화면 ↔ 시간별(수익율순/봇이름순). 시간별은 /api/snapshots(매시 :00·:30 누적) 표.
 function applyView(){
  const mode=(document.getElementById('viewmode')||{}).value||'base';
@@ -938,7 +974,6 @@ function render(d,anim){
     </tr>`;
   };
 
-  const _escH=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const _mCagr = (retPct, yrs) => {
     const g = 1 + Number(retPct) / 100;
     if (!isFinite(g) || g <= 0.001 || !yrs || Number(yrs) <= 0) return null;
@@ -3174,6 +3209,367 @@ function _renderQaBody(d, ar) {
      </div>
      ${oiHtml ? `<div class="qa-oi-grid">${oiHtml}</div>` : ''}
      <div class="qa-int-grid">${intHtml}</div>`;
+
+    // Panel 11: 최근 14일 Carver 모멘텀 페이스 & 월 +4% 도달 궤적 (M71)
+    const m66Root = ar.m66_m69_structural_integrity || {};
+    const m71Map = (m66Root.m71_carver_pace && m66Root.m71_carver_pace.per_bot) || {};
+    let onPaceCnt = 0;
+    const carverRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const p71 = m71Map[nm] || s.m71 || {};
+        const n14 = Number(p71.n_14d || 0);
+        const net14 = p71.net_14d_usdt != null ? Number(p71.net_14d_usdt) : null;
+        const pf14 = p71.pf_14d != null ? Number(p71.pf_14d) : null;
+        const pace30 = p71.pace_30d_pct != null ? Number(p71.pace_30d_pct) : null;
+        const okPace = p71.tier === 'ON_PACE_4PCT' || (pace30 != null && pace30 >= 4.0);
+        if (okPace) onPaceCnt++;
+        const barW = pace30 != null ? Math.max(0, Math.min(100, (pace30 / 12.0) * 100)) : 0;
+        const barCol = okPace ? '#34d399' : ((pace30 || 0) > 0 ? '#38bdf8' : '#60a5fa');
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b> <span style="font-size:10px;color:#64748b">(${n14}건)</span></td>
+         <td style="color:${(net14||0)>=0?'#ff6b6b':'#60a5fa'}">${net14!=null?((net14>=0?'+':'')+'$'+net14.toFixed(2)):'—'}</td>
+         <td style="color:${pf14!=null&&pf14>=1.5?'#34d399':'#cbd5e1'}">${pf14!=null?pf14.toFixed(2):'—'}</td>
+         <td style="min-width:96px"><div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${barW.toFixed(0)}%;background:${barCol}"></div></div></td>
+         <td style="color:${barCol};font-weight:800">${pace30!=null?((pace30>=0?'+':'')+pace30.toFixed(1)+'%/월'):'—'}</td>
+         <td><span class="qa-badge ${okPace?'ok':'warn'}">${okPace?'+4% 궤도':'보완'}</span></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaCarverCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🎯 최근 14일 Carver 모멘텀 페이스 <span class="qa-sub">(M71 · 단기 가속도)</span></div>
+       <div class="qa-sub">전체 평균이 아닌 최근 2주 실전 페이스를 30일 월율(%)로 환산해 +4% 돌파 가능성을 판별합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:#34d399">+4% 궤도 진입 ${onPaceCnt}/${bots.length}봇</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇 (14d)</th><th>14일 순익</th><th>14d PF</th><th>속도 게이지</th><th>월 환산페이스</th><th>판정</th></tr></thead>
+      <tbody>${carverRows}</tbody>
+     </table></div>`;
+
+    // Panel 12: 시그널→주문 실행 깔때기(Funnel) · 기회 기근 감시 (M70 · M63)
+    const m70Map = (m66Root.m70_exec_funnel && m66Root.m70_exec_funnel.per_bot) || {};
+    const funnelRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const f70 = m70Map[nm] || s.m70 || {};
+        const sigs = Number(f70.signals || 0);
+        const ords = Number(f70.orders || 0);
+        const cancels = Number(f70.post_only_cancels || 0);
+        const skips = Array.isArray(f70.skipped_min_symbols) ? f70.skipped_min_symbols : [];
+        const conv = sigs > 0 ? ((ords / sigs) * 100) : null;
+        const ep = b.entries_by_period || {};
+        const e24 = Number(ep['24h'] || 0), e7d = Number(ep['1w'] || 0);
+        const starved = sigs >= 20 && ords === 0 && e24 === 0;
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b>${starved?' <span class="qa-badge warn" title="원시 시그널 대비 실체결 저조(필터 과다 점검)">기회기근</span>':''}</td>
+         <td>${sigs}회</td>
+         <td style="color:#38bdf8">${ords}건 ${conv!=null?`<span style="font-size:10px;color:#64748b">(${conv.toFixed(1)}%)</span>`:''}</td>
+         <td style="color:${cancels>0?'#fbbf24':'#64748b'}">${cancels}건</td>
+         <td style="color:${skips.length>0?'#f87171':'#34d399'}">${skips.length>0?skips.map(x=>x.replace('/USDT:USDT','')).join(','):'없음'}</td>
+         <td>24h <b>${e24}</b> · 1주 <b>${e7d}</b></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaFunnelCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🔬 시그널→주문 실행 깔때기 &amp; 기회 기근 <span class="qa-sub">(M70 · M63)</span></div>
+       <div class="qa-sub">원시 신호 대비 실제 체결 전환율, Post-Only 취소, 최소금액 스킵 종목을 추적합니다.</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>원시신호</th><th>실체결(전환율)</th><th>Maker취소</th><th>최소액스킵</th><th>실진입빈도</th></tr></thead>
+      <tbody>${funnelRows}</tbody>
+     </table></div>`;
+
+    // Panel 13: 전 플릿 종목·방향 집중도 매트릭스 (M69 + live_positions)
+    const m69 = m66Root.m69_fleet_concentration || {};
+    const symAgg = {};
+    let liveTotal = 0, liveL = 0, liveS = 0;
+    bots.forEach(b => {
+        (b.live_positions || []).forEach(lp => {
+            liveTotal++;
+            if (lp.side === 'LONG') liveL++; else liveS++;
+            const sym = lp.sym || '?';
+            if (!symAgg[sym]) symAgg[sym] = { cnt: 0, bots: [], upnl: 0, l: 0, s: 0 };
+            symAgg[sym].cnt++;
+            symAgg[sym].bots.push(b.name);
+            symAgg[sym].upnl += Number(lp.upnl || 0);
+            if (lp.side === 'LONG') symAgg[sym].l++; else symAgg[sym].s++;
+        });
+    });
+    const symRows = Object.entries(symAgg).sort((a, b) => b[1].cnt - a[1].cnt);
+    const l7 = Number(m69.long_7d || 0), s7 = Number(m69.short_7d || 0), tot7 = Math.max(1, l7 + s7);
+    const l7Pct = (l7 / tot7) * 100, s7Pct = (s7 / tot7) * 100;
+    const concHtml = symRows.length
+        ? symRows.map(([sym, info]) => `<div class="qa-attrib-row">
+            <div class="qa-attrib-top">
+             <span><b>${sym}</b> <span class="qa-badge ${info.cnt>=3?'warn':'ok'}">${info.cnt}봇 동시보유</span> <span style="font-size:10.5px;color:#94a3b8">(🔴${info.l} / 🔵${info.s})</span></span>
+             <span style="color:${info.upnl>=0?'#ff6b6b':'#60a5fa'};font-weight:800">${info.upnl>=0?'+':''}$${info.upnl.toFixed(2)} <span style="color:#64748b;font-weight:500">(${info.bots.join(',')})</span></span>
+            </div>
+           </div>`).join('')
+        : '<div style="font-size:11.5px;color:#94a3b8;padding:10px">현재 동시 보유 중인 오픈 포지션이 없습니다.</div>';
+    document.getElementById('qaFleetConcCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🌐 전 플릿 종목·방향 집중도 매트릭스 <span class="qa-sub">(M69 · 쏠림 리스크)</span></div>
+       <div class="qa-sub">10개 봇 전체가 같은 코인·한 방향에 동시에 몰려 있는지 실시간 집계합니다.</div>
+      </div>
+      <span class="qa-pill">${liveTotal}포지션 (🔴${liveL} / 🔵${liveS})</span>
+     </div>
+     <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+       <span style="color:#ff6b6b">7일 LONG ${l7}건 (${l7Pct.toFixed(0)}%)</span>
+       <span style="color:#60a5fa">7일 SHORT ${s7}건 (${s7Pct.toFixed(0)}%)</span>
+      </div>
+      <div class="qa-skew-bar" style="height:8px"><div style="width:${l7Pct.toFixed(0)}%;background:#ff5a5a"></div><div style="width:${s7Pct.toFixed(0)}%;background:#4d9fff"></div></div>
+     </div>
+     <div class="qa-scroll-box" style="max-height:210px">${concHtml}</div>`;
+
+    // Panel 14: 손절 슬리피지 폭주 방어 & 코드·설정 패리티 감사 (M72 · M73)
+    const m73Map = (m66Root.m73_sl_slippage_orphan && m66Root.m73_sl_slippage_orphan.per_bot) || {};
+    const m72Map = (m66Root.m72_code_parity && m66Root.m72_code_parity.per_bot) || {};
+    const m67Map = (m66Root.m67_config_invariants && m66Root.m67_config_invariants.per_bot) || {};
+    const parityRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const p73 = m73Map[nm] || s.m73 || {};
+        const p72 = m72Map[nm] || s.m72 || {};
+        const p67 = m67Map[nm] || {};
+        const worst = p73.worst_loss_pct != null ? Number(p73.worst_loss_pct) : 0;
+        const blows = Array.isArray(p73.blowout_symbols) ? p73.blowout_symbols : [];
+        const synErr = (p72.syntax_errors || []).length;
+        const gGap = (p72.guard_gaps || []).length;
+        const cGap = (p67.issues || (b.lifecycle && b.lifecycle.config_gaps) || []).length;
+        const allOk = synErr === 0 && gGap === 0 && cGap === 0 && blows.length === 0;
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td style="color:${worst<=-10?'#f87171':(worst<=-5?'#fbbf24':'#34d399')}">${worst.toFixed(1)}%</td>
+         <td style="color:${blows.length?'#fbbf24':'#64748b'}">${blows.length?blows.map(x=>x.replace('/USDT:USDT','')).join(','):'없음'}</td>
+         <td style="color:${synErr+gGap===0?'#34d399':'#f87171'}">${synErr} / ${gGap}</td>
+         <td style="color:${cGap===0?'#34d399':'#fbbf24'}">${cGap}건</td>
+         <td><span class="qa-badge ${allOk?'ok':'warn'}">${allOk?'100% 일치':'점검'}</span></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaParitySlipCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🛡️ 손절 슬리피지 폭주 &amp; 코드·설정 패리티 감사 <span class="qa-sub">(M67 · M72 · M73)</span></div>
+       <div class="qa-sub">손절 시 예상보다 크게 미끄러진 코인과 구문오류·방어가드·설정 불일치 여부를 감시합니다.</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>최악손절</th><th>폭주심볼</th><th>구문/가드누락</th><th>설정불일치</th><th>상태</th></tr></thead>
+      <tbody>${parityRows}</tbody>
+     </table></div>`;
+
+    // Panel 15: 7일 × 8구간(3시간) 요일·시간대 전 플릿 알파 매트릭스 (hm_grid 합산)
+    const wdNames = ['월', '화', '수', '목', '금', '토', '일'];
+    const bkLbls = ['00–03', '03–06', '06–09', '09–12', '12–15', '15–18', '18–21', '21–24'];
+    const fleetHm = Array.from({ length: 7 }, () => Array(8).fill(0));
+    let hmPeakAbs = 0.05;
+    bots.forEach(b => {
+        const g = b.hm_grid || {};
+        for (let w = 0; w < 7; w++) {
+            for (let bi = 0; bi < 8; bi++) {
+                const v = Number(g[w + '_' + bi] || 0);
+                fleetHm[w][bi] += v;
+                if (Math.abs(fleetHm[w][bi]) > hmPeakAbs) hmPeakAbs = Math.abs(fleetHm[w][bi]);
+            }
+        }
+    });
+    let bestCell = { w: 0, bi: 0, v: -Infinity }, worstCell = { w: 0, bi: 0, v: Infinity };
+    const wdHmRows = fleetHm.map((rowArr, w) => {
+        const cells = rowArr.map((v, bi) => {
+            if (v > bestCell.v) bestCell = { w, bi, v };
+            if (v < worstCell.v) worstCell = { w, bi, v };
+            if (Math.abs(v) < 0.005) return `<td style="background:rgba(15,23,42,0.55);color:#64748b">0</td>`;
+            const alpha = (0.18 + Math.min(1, Math.abs(v) / hmPeakAbs) * 0.58).toFixed(2);
+            const bg = v > 0 ? `rgba(255,90,90,${alpha})` : `rgba(77,159,255,${alpha})`;
+            return `<td style="background:${bg};color:#fff" title="${wdNames[w]}요일 ${bkLbls[bi]} 합산 ${v>=0?'+':''}$${v.toFixed(2)}">${v>=0?'+':''}${v.toFixed(2)}</td>`;
+        }).join('');
+        return `<tr><th>${wdNames[w]}</th>${cells}</tr>`;
+    }).join('');
+    document.getElementById('qaWeekdayHmCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">📅 요일 × 3시간대 전 플릿 알파 매트릭스 <span class="qa-sub">(최근 7일 합산 $)</span></div>
+       <div class="qa-sub">10개 봇 전체의 최근 7일 실현손익을 요일(월~일)·시간대(3h) 교차표로 집계합니다.</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-hm-grid"><thead><tr><th>요일</th>${bkLbls.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${wdHmRows}</tbody></table></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11px">
+      <span class="qa-pill" style="color:#ff6b6b">🏆 황금 시간: ${wdNames[bestCell.w]}요일 ${bkLbls[bestCell.bi]} (+$${bestCell.v.toFixed(2)})</span>
+      <span class="qa-pill" style="color:#60a5fa">🧊 취약 시간: ${wdNames[worstCell.w]}요일 ${bkLbls[worstCell.bi]} (${worstCell.v>=0?'+':''}$${worstCell.v.toFixed(2)})</span>
+     </div>`;
+
+    // Panel 16: 최근 20연전 승패 바코드 DNA & 순/역 승률·연패 추적
+    const dnaRows = bots.map(b => {
+        const ev = Array.isArray(b.last20_events) ? b.last20_events : [];
+        const dots = ev.map(e => `<span class="qa-dot ${(Array.isArray(e)?e[1]:e)?'w':'l'}" title="${(Array.isArray(e)?e[1]:e)?'승(W)':'패(L)'}"></span>`).join('');
+        const sw = Number(b.sun20_w || 0), sl = Number(b.sun20_l || 0), yw = Number(b.yeok20_w || 0), yl = Number(b.yeok20_l || 0);
+        const sWr = (sw + sl) > 0 ? (sw / (sw + sl) * 100).toFixed(0) + '%' : '—';
+        const yWr = (yw + yl) > 0 ? (yw / (yw + yl) * 100).toFixed(0) + '%' : '—';
+        const lc = b.lifecycle || {};
+        const curS = lc.cur_loss_streak != null ? Number(lc.cur_loss_streak) : 0;
+        const maxS = lc.max_loss_streak != null ? Number(lc.max_loss_streak) : null;
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${b.name}</b></td>
+         <td style="text-align:left"><div class="qa-dots">${dots||'<span style="color:#64748b">없음</span>'}</div></td>
+         <td><span style="color:#4d9fff">순 ${sWr}</span> <span style="color:#64748b">/</span> <span style="color:#ff5a5a">역 ${yWr}</span></td>
+         <td style="color:${curS>=3?'#fbbf24':'#cbd5e1'}">${curS}연패 ${maxS!=null?`<span style="color:#64748b">(최대 ${maxS})</span>`:''}</td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaSeqDnaCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🎲 최근 20거래 승패 DNA &amp; 연패 스트릭 <span class="qa-sub">(<span style="color:#ff5a5a">■</span>승 / <span style="color:#4d9fff">■</span>패)</span></div>
+       <div class="qa-sub">최근 20건 연속 흐름, 순방향 vs 역방향 승률, 현재 연패 상태를 실시간 추적합니다.</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th style="text-align:left">최근 20거래 흐름</th><th>순/역 20승률</th><th>연패(최대)</th></tr></thead>
+      <tbody>${dnaRows}</tbody>
+     </table></div>`;
+
+    // Panel 17: 수익금고(Profit Vault) · 원금 회수율 & 하이워터마크 수확 현황 (four_season.vault_per_bot)
+    const fsData = d.four_season || {};
+    const vaultMap = fsData.vault_per_bot || {};
+    const harvestMap = fsData.harvest_state || {};
+    let totWithdrawn = 0, totReserved = 0;
+    const vaultRows = bots.map(b => {
+        const v = vaultMap[b.name] || {}, hs = harvestMap[b.name] || {};
+        const wm = hs.watermark != null ? Number(hs.watermark) : Number(b.seed || 10);
+        const res = Number(v.reserve_usdt || 0), wd = Number(v.withdrawn_usdt || 0), unharv = Number(v.unharvested_profit || 0);
+        totWithdrawn += wd; totReserved += res;
+        const recPct = Number(v.principal_recovered_pct || 0);
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${b.name}</b></td>
+         <td>$${wm.toFixed(2)}</td>
+         <td style="color:#fbbf24">$${res.toFixed(2)}</td>
+         <td style="color:#34d399">$${wd.toFixed(2)}</td>
+         <td style="color:#7dd3fc">+$${unharv.toFixed(2)}</td>
+         <td style="min-width:85px"><div style="display:flex;align-items:center;gap:5px"><div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${Math.min(100,recPct).toFixed(0)}%;background:#34d399"></div></div><span>${recPct.toFixed(1)}%</span></div></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaVaultCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🏔️ 수익금고(Vault) · 원금 회수율 &amp; 수확 현황 <span class="qa-sub">(하이워터마크 보호)</span></div>
+       <div class="qa-sub">실현 수익 중 안전 금고에 적립·실물 회수한 금액과 원금 회수 진도를 보여줍니다.</div>
+      </div>
+      <span class="qa-pill" style="color:#fbbf24">금고 $${totReserved.toFixed(2)} · 회수 $${totWithdrawn.toFixed(2)}</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>워터마크</th><th>안전금고</th><th>실물회수</th><th>미수확익</th><th>원금회수율</th></tr></thead>
+      <tbody>${vaultRows}</tbody>
+     </table></div>`;
+
+    // Panel 18: 전략 졸업 · 생존 체크포인트 카운트다운 (checkpoint)
+    let passCnt = 0;
+    const cpRows = bots.map(b => {
+        const cp = b.checkpoint || {};
+        const st = cp.status || 'OBSERVING';
+        const isPass = st === 'PASSED' || st === 'MONITORING_WINNER';
+        if (isPass) passCnt++;
+        const n = Number(cp.n || 0), minN = Math.max(1, Number(cp.min_trades || 15));
+        const pct = Math.min(100, (n / minN) * 100);
+        const pf = cp.pf != null ? Number(cp.pf) : null, tgtPf = Number(cp.pass_pf || 1.0);
+        const dl = cp.days_left != null ? Number(cp.days_left).toFixed(0) : '—';
+        const stLbl = st === 'PASSED' ? '합격 PASS' : (st === 'OBSERVING' ? '관측중' : st);
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${b.name}</b></td>
+         <td style="text-align:left;max-width:140px;overflow:hidden;text-overflow:ellipsis" title="${cp.label||''}">${cp.label||'—'}</td>
+         <td style="min-width:80px"><div style="display:flex;align-items:center;gap:5px"><div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${pct.toFixed(0)}%;background:${isPass?'#34d399':'#38bdf8'}"></div></div><span>${n}/${minN}</span></div></td>
+         <td style="color:${pf!=null&&pf>=tgtPf?'#34d399':'#fbbf24'}">${pf!=null?pf.toFixed(2):'—'} <span style="color:#64748b">/ ${tgtPf.toFixed(1)}</span></td>
+         <td>${dl!=='—'&&Number(dl)>0?`D-${dl}`:(cp.eval_date?String(cp.eval_date).slice(5):'—')}</td>
+         <td><span class="qa-badge ${isPass?'ok':'warn'}">${stLbl}</span></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaCheckpointCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🎓 전략 졸업 · 생존 체크포인트 카운트다운 <span class="qa-sub">(전진 검증)</span></div>
+       <div class="qa-sub">개편 이후 표본 달성도와 목표 PF 통과 여부를 D-Day와 함께 관리합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:#34d399">통과 ${passCnt}/${bots.length}봇</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th style="text-align:left">검증 과제</th><th>표본진도</th><th>실적/목표PF</th><th>D-Day</th><th>판정</th></tr></thead>
+      <tbody>${cpRows}</tbody>
+     </table></div>`;
+
+    // Panel 19: 시장 프랙탈 · 거시 체력 다이얼 (Hurst · Kaufman ER · Yang-Zhang Vol · 60d Range)
+    const hurst = fsData.hurst != null ? Number(fsData.hurst) : null;
+    const erMacro = fsData.er != null ? Number(fsData.er) : null;
+    const yzVol = fsData.yz_vol_pct != null ? Number(fsData.yz_vol_pct) : null;
+    const atrRk = fsData.atr_pct_rank != null ? Number(fsData.atr_pct_rank) : null;
+    const vov = fsData.vol_of_vol != null ? Number(fsData.vol_of_vol) : null;
+    const btcAdx = fsData.btc_adx != null ? Number(fsData.btc_adx) : null;
+    const avgFund = fsData.avg_funding_pct != null ? Number(fsData.avg_funding_pct) : null;
+    const rHi = Number(fsData.range_60d_high || 0), rLo = Number(fsData.range_60d_low || 0), rCur = Number(fsData.anchor_btc_price || 0);
+    const rngPos = (rHi > rLo && rCur > 0) ? Math.max(0, Math.min(100, ((rCur - rLo) / (rHi - rLo)) * 100)) : 50;
+    document.getElementById('qaMacroRadarCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🩺 시장 프랙탈 &amp; 거시 체력 다이얼 <span class="qa-sub">(Hurst · ER · Yang-Zhang · 60일 밴드)</span></div>
+       <div class="qa-sub">현재 암호화폐 시장이 추세 지속형인지 평균회귀형인지 물리 지표로 정량 진단합니다.</div>
+      </div>
+      <span class="qa-pill">${fsData.season_label||'NORMAL'}</span>
+     </div>
+     <div class="qa-dial-grid">
+      <div class="qa-dial-tile"><div class="am-kpi-lbl">Hurst 지수</div><div class="am-kpi-val" style="color:${hurst>0.55?'#34d399':'#fbbf24'}">${hurst!=null?hurst.toFixed(3):'—'}</div><div class="am-kpi-sub">${hurst>0.55?'추세 지속 우세':(hurst<0.45?'평균회귀 우세':'랜덤워크 중립')}</div></div>
+      <div class="qa-dial-tile"><div class="am-kpi-lbl">효율비율 (ER)</div><div class="am-kpi-val" style="color:#38bdf8">${erMacro!=null?erMacro.toFixed(3):'—'}</div><div class="am-kpi-sub">${erMacro>=0.4?'추세 직진성 높음':'횡보 노이즈 구간'}</div></div>
+      <div class="qa-dial-tile"><div class="am-kpi-lbl">YZ 변동성 / ATR순위</div><div class="am-kpi-val" style="color:#fbbf24">${yzVol!=null?yzVol.toFixed(2)+'%':'—'}</div><div class="am-kpi-sub">ATR 상위 ${atrRk!=null?atrRk.toFixed(0)+'%':'—'} · VoV ${vov!=null?vov.toFixed(2):'—'}</div></div>
+      <div class="qa-dial-tile"><div class="am-kpi-lbl">BTC ADX / 평균펀딩</div><div class="am-kpi-val" style="color:#ff6b6b">${btcAdx!=null?btcAdx.toFixed(1):'—'}</div><div class="am-kpi-sub">펀딩 ${avgFund!=null?((avgFund>=0?'+':'')+avgFund.toFixed(4)+'%'):'—'}</div></div>
+     </div>
+     <div style="background:rgba(15,23,42,0.7);border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:9px 11px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px">
+       <span style="color:#60a5fa">60일 저점 $${rLo?Math.round(rLo).toLocaleString():'—'}</span>
+       <span style="color:#f8fafc;font-weight:700">BTC 현재 $${rCur?Math.round(rCur).toLocaleString():'—'} (밴드 하위 ${rngPos.toFixed(1)}%)</span>
+       <span style="color:#ff6b6b">60일 고점 $${rHi?Math.round(rHi).toLocaleString():'—'}</span>
+      </div>
+      <div style="position:relative;height:8px;background:rgba(30,41,59,0.9);border-radius:999px">
+       <div style="position:absolute;left:0;top:0;height:100%;width:${rngPos.toFixed(1)}%;background:linear-gradient(90deg,#38bdf8,#fbbf24);border-radius:999px"></div>
+       <div style="position:absolute;left:calc(${rngPos.toFixed(1)}% - 5px);top:-2px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #38bdf8;box-shadow:0 0 6px #38bdf8"></div>
+      </div>
+     </div>`;
+
+    // Panel 20: 실시간 워치독 선제경보 피드 & 전 플릿 최근 청산 테이프
+    const alerts = Array.isArray(ar.alerts) ? ar.alerts.slice(0, 12) : [];
+    const alertsHtml = alerts.length
+        ? alerts.map(a => `<div class="qa-alert-item" style="border-left-color:${a.severity==='CRIT'?'#f87171':'#fbbf24'}">
+            <div style="font-weight:700;color:#f8fafc">[${_escH(a.bot_id)}] ${_escH(a.title)}</div>
+            <div style="color:#94a3b8;font-size:10.5px">${_escH(a.details||'')}</div>
+            ${a.recommendation?`<div style="color:#7dd3fc;font-size:10.5px;margin-top:2px">👉 ${_escH(a.recommendation)}</div>`:''}
+           </div>`).join('')
+        : '<div style="font-size:11.5px;color:#34d399;padding:8px">현재 활성 선제 경보가 없습니다 ✅</div>';
+
+    const tapeTrades = [];
+    bots.forEach(b => {
+        (b.trades || []).forEach(tr => {
+            tapeTrades.push({ bot: b.name, port: b.port, time: tr.time || '', sym: tr.symbol || '', side: tr.side || '', pnl: Number(tr.pnl || 0) });
+        });
+    });
+    tapeTrades.sort((a, b) => String(b.time).localeCompare(String(a.time)));
+    const tapeHtml = tapeTrades.slice(0, 15).map(t => {
+        const col = t.pnl > 0 ? '#ff6b6b' : (t.pnl < 0 ? '#60a5fa' : '#94a3b8');
+        return `<div class="qa-tape-row" style="cursor:pointer" onclick="openBotDashboard(${t.port})">
+         <span style="color:#64748b;font-family:ui-monospace,monospace;font-size:10.5px">${String(t.time).slice(5, 16)}</span>
+         <span><b>${t.bot}</b> ${t.sym}</span>
+         <span style="color:${col};font-weight:800">${t.pnl>0?'+':''}$${t.pnl.toFixed(4)}</span>
+        </div>`;
+    }).join('') || '<div style="font-size:11.5px;color:#94a3b8">최근 청산 내역 없음</div>';
+
+    document.getElementById('qaAlertsTapeCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🚨 워치독 실시간 선제경보 피드 &amp; 최근 청산 테이프 <span class="qa-sub">(${alerts.length}건 경보 · 실시간 체결)</span></div>
+       <div class="qa-sub">Aegis 워치독의 최신 진단 알림과 10개 봇의 직전 청산 결과를 한곳에서 모니터링합니다.</div>
+      </div>
+     </div>
+     <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:10px">
+      <div class="qa-scroll-box">${alertsHtml}</div>
+      <div class="qa-scroll-box">${tapeHtml}</div>
+     </div>`;
 }
 
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeRetModal();});
