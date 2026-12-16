@@ -49,19 +49,33 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;
   animation:glowpulse 6s ease-in-out infinite}
 @keyframes glowpulse{0%,100%{opacity:1;filter:brightness(1) saturate(1) hue-rotate(0deg)}50%{opacity:.94;filter:brightness(1.22) saturate(1.3) hue-rotate(18deg)}}
 body{background:transparent;color:var(--text);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:20px;max-width:1280px;margin:0 auto;zoom:1.2496}
-header{display:flex;align-items:baseline;gap:12px;margin-bottom:18px;position:sticky;top:0;background:rgba(10,14,26,0.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:100;padding:10px 0;border-bottom:1px solid var(--border)}
-h1{font-size:27px;font-weight:600}
-#updated{font-size:12px;color:var(--muted);margin-left:10px}
-#sortby,#layout,#viewmode,#botfilter{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:14.64px;padding:3px 6px;cursor:pointer}
-#viewmode,#botfilter{margin-left:10px;font-weight:600}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;row-gap:6px;margin-bottom:16px;position:sticky;top:0;background:rgba(10,14,26,0.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:100;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
+#updated{font-size:11.5px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.hdr-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:4px}
+.hdr-pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,0.12);background:rgba(24,30,44,0.85);box-shadow:0 3px 10px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.12);white-space:nowrap}
+.hdr-pill.ok{color:#34d399;border-color:rgba(52,211,153,0.4);background:rgba(16,65,48,0.45)}
+.hdr-pill.warn{color:#fbbf24;border-color:rgba(251,191,36,0.45);background:rgba(78,52,12,0.45)}
+.hdr-pill.bad{color:#ff5a5a;border-color:rgba(255,90,90,0.5);background:rgba(82,20,24,0.5)}
+.hdr-pill.regime{color:#7dd3fc;border-color:rgba(56,189,248,0.38);background:rgba(15,44,74,0.5)}
+.hdr-pill.goal{color:#fca5a5;border-color:rgba(255,90,90,0.4);background:rgba(68,20,28,0.48)}
+#sortby,#layout,#viewmode,#botfilter{background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-size:14px;padding:3px 6px;cursor:pointer}
+#viewmode,#botfilter{margin-left:4px;font-weight:600}
 #layout{margin-left:auto}
-#sortby{margin-left:6px}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px;position:sticky;top:49px;background:rgba(10,14,26,0.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:10px 0}
-.metric{background:rgba(24,27,34,0.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px 16px;position:relative;text-align:center;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
-.metric:hover{z-index:100}
+#sortby{margin-left:4px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px;position:sticky;top:52px;background:rgba(10,14,26,0.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:10px 0}
+.metric{background:linear-gradient(155deg, rgba(32,39,54,0.88) 0%, rgba(15,19,27,0.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:12px 14px;position:relative;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.10);display:flex;flex-direction:column;justify-content:space-between}
+.metric:hover{z-index:100;border-color:rgba(148,163,184,0.35)}
 .metric .tiptext{text-align:left}
-.metric .lbl{font-size:12px;color:var(--muted);margin-bottom:4px}
-.metric .val{font-size:22px;font-weight:600}
+.metric .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
+.metric .val{font-size:21px;font-weight:700;line-height:1.2}
+.kpi-bar-wrap{margin-top:7px;text-align:left}
+.kpi-bar-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:3px;font-weight:600}
+.kpi-bar-track{height:6px;width:100%;background:rgba(15,23,42,0.85);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
+.kpi-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
+.wl-bar{display:flex;height:6px;width:100%;border-radius:999px;overflow:hidden;background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.08);margin-top:6px}
+.rank-mini-pills{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:6px}
+.rank-mini-chip{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-weight:600}
 .tip{position:relative;display:inline-block;margin-left:4px;color:#6b7280;cursor:help;font-style:normal}
 .tip .tiptext{visibility:hidden;opacity:0;transition:opacity .15s;position:absolute;z-index:20;left:0;top:18px;width:240px;background:#0b0d11;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.55;color:var(--text);font-weight:400;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:normal}
 .tip:hover .tiptext{visibility:visible;opacity:1}
@@ -70,10 +84,11 @@ h1{font-size:27px;font-weight:600}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
 .cards{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
 .cardrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .15s;width:250px}
+.card{background:linear-gradient(155deg, rgba(28,34,47,0.94) 0%, rgba(15,19,27,0.97) 100%);border:1px solid var(--border);border-radius:14px;padding:11px 12px;cursor:pointer;transition:transform .15s,border-color .15s;width:254px;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-2px)}
 .cards.three .card{zoom:.95}
 .cards.four .card{zoom:.85}
-.cards.five .card{zoom:.78}   /* 한 줄 5장: 250px×5=1250px → 약 975px */
+.cards.five .card{zoom:.77}   /* 한 줄 5장 */
 /* 배치/정렬 드롭다운 변경 시 '휘리릭' 재배치 모션(좌→우 슬라이드+페이드, 행별 시차 cascade). 자동 새로고침엔 미적용 */
 @keyframes rowswoosh{0%{opacity:0;transform:translateX(-46px) scale(.97)}60%{opacity:1;transform:translateX(7px) scale(1.005)}100%{opacity:1;transform:translateX(0) scale(1)}}
 .cards.anim .cardrow{animation:rowswoosh .46s cubic-bezier(.22,1,.36,1) both}
@@ -106,6 +121,30 @@ h1{font-size:27px;font-weight:600}
 .card.loss-grey td:first-child{color:#cbd5e1 !important}
 .card.loss-grey td[style*="#cdd3e0"]{color:#f1f5f9 !important}
 .card.loss-grey td[style*="#ffd633"],.card.loss-grey span[style*="#ffd633"]{color:#fde047 !important}
+.card.loss-grey .hero-strip,.card.loss-grey .kpi-tile,.card.loss-grey .meta-box,.card.loss-grey .pos-strip.flat{background:rgba(15,23,42,.38) !important;border-color:rgba(203,213,225,.2) !important}
+.card.loss-grey .kpi-lbl,.card.loss-grey .meta-lbl{color:#cbd5e1 !important}
+.card.loss-grey .meta-val{color:#f8fafc !important}
+.rank-pill{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap;border:1px solid rgba(255,255,255,0.14)}
+.rank-pill.r1{background:rgba(251,191,36,0.18);color:#fde047;border-color:rgba(251,191,36,0.48)}
+.rank-pill.r2{background:rgba(148,163,184,0.18);color:#e2e8f0;border-color:rgba(203,213,225,0.4)}
+.rank-pill.r3{background:rgba(180,83,9,0.22);color:#fdba74;border-color:rgba(249,115,22,0.38)}
+.hero-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(11,15,24,0.72);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:7px 9px;margin:6px 0}
+.hero-val-col{display:flex;flex-direction:column;min-width:0}
+.hero-lbl{font-size:10px;color:#94a3b8;font-weight:600;letter-spacing:-0.2px}
+.hero-num{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-0.5px;white-space:nowrap}
+.hero-spark{flex:none;width:92px;height:34px;display:block}
+.kpi-grid-4{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
+.kpi-tile{background:rgba(15,20,30,0.76);border:1px solid rgba(255,255,255,0.06);border-top:1px solid rgba(255,255,255,0.11);border-radius:8px;padding:5px 7px;text-align:left;min-width:0}
+.kpi-lbl{font-size:10px;color:#8b93a5;font-weight:600;white-space:nowrap}
+.kpi-val{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.kpi-sub{font-size:10px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta-box{background:rgba(13,17,26,0.64);border:1px solid rgba(255,255,255,0.05);border-radius:8px;padding:5px 8px;display:flex;flex-direction:column;gap:3px;font-size:11px;margin-bottom:6px}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:6px;white-space:nowrap}
+.meta-lbl{color:#8b93a5;flex:none}
+.meta-val{color:#e2e8f0;font-weight:600;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.pos-strip{margin-top:auto;border-radius:8px;padding:5px 8px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pos-strip.live{background:linear-gradient(90deg, rgba(255,59,59,0.22), rgba(15,23,42,0.85));border:1px solid rgba(255,90,90,0.45);color:#fecaca}
+.pos-strip.flat{background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);color:#94a3b8}
 @keyframes diamond-sparkle{0%,100%{opacity:1;transform:scale(1.15);filter:drop-shadow(0 0 6px rgba(0,210,211,0.9))}50%{opacity:.35;transform:scale(.85);filter:drop-shadow(0 0 2px rgba(0,210,211,0.3))}}
 .diamond-sparkle{display:inline-block;animation:diamond-sparkle 1s ease-in-out infinite;margin-left:5px;vertical-align:middle;font-size:1.05em}
 @keyframes popper-burst{0%,100%{transform:scale(1) rotate(0deg);filter:drop-shadow(0 0 6px rgba(255,215,0,0.8))}25%{transform:scale(1.28) rotate(-14deg);filter:drop-shadow(0 0 14px rgba(255,87,87,0.9))}50%{transform:scale(1.38) rotate(14deg);filter:drop-shadow(0 0 18px rgba(255,215,0,1))}75%{transform:scale(1.15) rotate(-6deg);filter:drop-shadow(0 0 10px rgba(78,205,196,0.8))}}
@@ -138,7 +177,7 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 
 </head>
 <body>
-<header><h1>봇 통합 관제</h1><span style="font-size:12px;color:var(--muted)">수익 <span style="color:var(--profit)">빨강</span> · 손실 <span style="color:var(--loss)">파랑</span></span><select id="viewmode" onchange="applyView()" title="화면 모드"><option value="base" selected>기본화면</option><option value="name">시간별 봇 이름 순</option></select><select id="botfilter" onchange="if(_lastData)render(_lastData,true)" title="봇 필터 (전체/수익/손실)"><option value="all" selected>전체 봇 (9개)</option><option value="profit">수익 봇</option><option value="loss">손실 봇</option></select><select id="layout" onchange="if(_lastData)render(_lastData,true)" title="배치 형태"><option value="pyramid">피라미드(1·2·3·4)</option><option value="three">3개씩(2줄)</option><option value="four">4개씩(2줄)</option><option value="four_three">4개씩(3열)</option><option value="five" selected>5개씩(2줄)</option></select><select id="sortby" onchange="if(_lastData)render(_lastData,true)" title="정렬 기준(내림차순)"><option value="daily_ret">일평균 수익률</option><option value="cum_ret">누적 수익률</option><option value="ex_balance">총 잔고</option><option value="since_orders">누적 주문수</option><option value="orders_today">당일 주문수</option><option value="elapsed">초기화 후 경과</option><option value="name">봇 번호 순</option></select><span id="updated">불러오는 중…</span></header>
+<header><h1>봇 통합 관제</h1><span style="font-size:12px;color:var(--muted)">수익 <span style="color:var(--profit)">빨강</span> · 손실 <span style="color:var(--loss)">파랑</span></span><select id="viewmode" onchange="applyView()" title="화면 모드"><option value="base" selected>기본화면</option><option value="name">시간별 봇 이름 순</option></select><select id="botfilter" onchange="if(_lastData)render(_lastData,true)" title="봇 필터 (전체/수익/손실)"><option value="all" selected>전체 봇 (10개)</option><option value="profit">수익 봇</option><option value="loss">손실 봇</option></select><div id="headerStatusPills" class="hdr-pills"></div><select id="layout" onchange="if(_lastData)render(_lastData,true)" title="배치 형태"><option value="pyramid">피라미드(1·2·3·4)</option><option value="three">3개씩(2줄)</option><option value="four">4개씩(2줄)</option><option value="four_three">4개씩(3열)</option><option value="five" selected>5개씩(2줄)</option></select><select id="sortby" onchange="if(_lastData)render(_lastData,true)" title="정렬 기준(내림차순)"><option value="daily_ret">일평균 수익률</option><option value="cum_ret">누적 수익률</option><option value="ex_balance">총 잔고</option><option value="since_orders">누적 주문수</option><option value="orders_today">당일 주문수</option><option value="elapsed">초기화 후 경과</option><option value="name">봇 번호 순</option></select><span id="updated">불러오는 중…</span></header>
 <div class="summary" id="summary"></div>
 <div class="legend">
 <span><span class="dot" style="background:var(--green)"></span>정상</span>
@@ -317,6 +356,38 @@ async function renderTimeView(mode){
 const elapsed=ps=>{if(!ps)return'—';const t0=new Date(ps.replace(' ','T'));
  const m=Math.floor((Date.now()-t0.getTime())/60000);if(isNaN(m)||m<0)return'—';
  return Math.floor(m/1440)+'일 '+Math.floor(m%1440/60)+'시간 '+(m%60)+'분'};
+const elapsedShort=ps=>{if(!ps)return'—';const t0=new Date(ps.replace(' ','T'));
+ const m=Math.floor((Date.now()-t0.getTime())/60000);if(isNaN(m)||m<0)return'—';
+ const d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;
+ return (d>0?(d+'일 '):'')+String(h).padStart(2,'0')+'h '+String(mm).padStart(2,'0')+'m'};
+const buildSparkSvg=(rawVals,isProfit,seedVal,w=92,h=34)=>{
+ const clean=(Array.isArray(rawVals)?rawVals:[]).map(Number).filter(v=>!isNaN(v)&&v>0);
+ const col=isProfit?'#ff5a5a':'#4d9fff';
+ const uid='sp_'+Math.random().toString(36).slice(2,8);
+ if(clean.length<2){
+  const yMid=h/2;
+  return `<svg class="hero-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><line x1="2" y1="${yMid}" x2="${w-2}" y2="${yMid}" stroke="${col}" stroke-width="1.6" stroke-dasharray="3 2" opacity="0.6"/></svg>`;
+ }
+ const step=Math.max(1,Math.floor(clean.length/26));
+ const pts=clean.filter((_,i)=>i%step===0||i===clean.length-1);
+ const sVal=Number(seedVal);
+ const all=(!isNaN(sVal)&&sVal>0)?pts.concat([sVal]):pts;
+ const mn=Math.min(...all),mx=Math.max(...all),rng=(mx-mn)>1e-9?(mx-mn):Math.max(mx*0.02,0.1);
+ const pad=3,pw=w-pad*2,ph=h-pad*2;
+ const xy=pts.map((v,i)=>{
+  const x=pad+(pts.length>1?(i/(pts.length-1))*pw:pw/2);
+  const y=pad+((mx-v)/rng)*ph;
+  return [x.toFixed(1),y.toFixed(1)];
+ });
+ const linePts=xy.map(p=>p[0]+','+p[1]).join(' ');
+ const areaPts=`${xy[0][0]},${h-1} ${linePts} ${xy[xy.length-1][0]},${h-1}`;
+ let seedSvg='';
+ if(!isNaN(sVal)&&sVal>0){
+  const sy=Math.max(2,Math.min(h-2,pad+((mx-sVal)/rng)*ph)).toFixed(1);
+  seedSvg=`<line x1="2" y1="${sy}" x2="${w-2}" y2="${sy}" stroke="rgba(255,76,76,0.45)" stroke-width="1" stroke-dasharray="2.5 2"/>`;
+ }
+ return `<svg class="hero-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><defs><linearGradient id="${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.35"/><stop offset="100%" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>${seedSvg}<polygon points="${areaPts}" fill="url(#${uid})"/><polyline points="${linePts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${xy[xy.length-1][0]}" cy="${xy[xy.length-1][1]}" r="2.2" fill="${col}"/></svg>`;
+};
 const fmt=(v,sign)=>{if(v===null||v===undefined)return'<span class="flat">—</span>';
  const c=v>0?'profit':(v<0?'loss':'flat');const s=v>0&&sign?'+':'';
  return `<span class="${c}">${s}${(+v).toFixed(2)}</span>`};
@@ -396,13 +467,78 @@ function render(d,anim){
  const _agg=k=>d.bots.reduce((a,b)=>a+(b[k]||0),0);
  const _so=_agg('since_orders'),_sw=_agg('since_w'),_sl=_agg('since_l'),_oo=_agg('orders_today'),_tw=_agg('today_w'),_tl=_agg('today_l');
  const _wrM=(w,l)=>(w+l)>0?(w/(w+l)*100).toFixed(1):'0.0';
+
+ // ① 헤더 우측 실시간 관제 상태 배지 칩
+ const _pillsEl = document.getElementById('headerStatusPills');
+ if (_pillsEl) {
+   const wh = s.watchdog_health || {ok:true, alive:4, total:4};
+   const whCls = wh.ok ? 'ok' : (wh.alive > 0 ? 'warn' : 'bad');
+   const whTxt = wh.ok ? `🛡️ 워치독 정상 (${wh.alive}/${wh.total})` : `🛡️ 워치독 점검 (${wh.alive}/${wh.total})`;
+   const fs = d.four_season || {};
+   const regCode = fs.season_code || 'NORMAL';
+   const volReg = fs.vol_regime ? `·${fs.vol_regime}` : '';
+   const goalPct = s.monthly_goal_pct != null ? Number(s.monthly_goal_pct) : (s.cum_ret != null ? Math.max(0, (Number(s.cum_ret) / 4.0) * 100) : 0);
+   _pillsEl.innerHTML = `<span class="hdr-pill ${whCls}" title="Aegis 워치독(진입·청산·포지션·수익성) 가동 상태">${whTxt}</span><span class="hdr-pill regime" title="M54 4계절 시장 레짐 · 변동성 국면">🌦️ 레짐: ${regCode}${volReg}</span><span class="hdr-pill goal" title="월 +4.0% 목표 대비 현재 달성률 (누적 ${fmt(s.cum_ret,1)}%)">🎯 월 +4% 달성률 ${goalPct.toFixed(1)}%</span>`;
+ }
+
+ // 상단 6개 KPI 카드 하단 시각화 요소
+ const _totCurve = (s.total_asset_history && Array.isArray(s.total_asset_history.data)) ? s.total_asset_history.data : [];
+ const _totSeed = (s.total_asset_history && s.total_asset_history.seed) ? s.total_asset_history.seed : seedSum;
+ const _totSpark = buildSparkSvg(_totCurve, (s.cum_delta||0)>=0, _totSeed, 132, 24);
+ const _drCurve = _totCurve.length >= 2 && _totSeed > 0 ? _totCurve.map((v,idx)=>((v-_totSeed)/_totSeed*100)/Math.max(1, (s.days||1)*(idx+1)/_totCurve.length)) : [];
+ const _drSpark = buildSparkSvg(_totCurve, (s.daily_ret||0)>=0, _totSeed, 132, 24);
+ const _goalFill = Math.max(0, Math.min(100, ((Number(s.cum_ret||0))/4.0)*100));
+ const _goalPctNum = Math.max(0, ((Number(s.cum_ret||0))/4.0)*100);
+ const _swPct = (_sw+_sl)>0 ? (_sw/(_sw+_sl)*100) : 50;
+ const _twPct = (_tw+_tl)>0 ? (_tw/(_tw+_tl)*100) : 50;
+ const _r1 = d.bots.filter(b=>(b.rank_tier||3)===1).map(b=>b.name);
+ const _r2 = d.bots.filter(b=>(b.rank_tier||3)===2).map(b=>b.name);
+ const _r3 = d.bots.filter(b=>(b.rank_tier||3)===3).map(b=>b.name);
+
  document.getElementById('summary').innerHTML=`
-  <div class="metric" onclick="openAssetModal()" style="cursor:pointer" title="클릭 → 총자산·BTC 추이 그래프"><div class="lbl">📈 총 자산 <span style="font-weight:400;color:var(--muted)">(현재 총잔고 합산)</span>${tip('Σ(각 봇 거래소 실시간 총잔고). 거래소 조회 실패 봇은 초기화잔고+실현손익으로 추정.<br>현재 합산: '+f2(s.assets)+' USDT<br><b>클릭하면 BTC 가격·총자산 추이 그래프</b>')}</div><div class="val">${s.assets===null?'—':s.assets.toFixed(2)} <span style="font-size:13px;color:var(--muted)">USDT</span></div></div>
-  <div class="metric"><div class="lbl">누적수익률${tip('(Σ현재 총잔고 − Σ초기화 잔고) ÷ Σ초기화 잔고.<br>기준금(Σseed) '+f2(seedSum)+' → 현재 '+f2(s.assets)+'<br>증감 '+fmt(s.cum_delta,1)+' USDT')}</div><div class="val">${fmt(s.cum_ret,1)}<span style="font-size:13px;color:var(--muted)">%</span></div><div style="font-size:12px;color:var(--muted);margin-top:2px">기준금 대비 <span style="font-size:133%;animation:cardblink 1s ease-in-out infinite;font-weight:600">${fmt(s.cum_delta,1)}</span> USDT</div></div>
-  <div class="metric" onclick="openRetModal()" style="cursor:pointer" title="클릭 → 일평균수익률·BTC 추이 그래프"><div class="lbl">📊 일 평균수익률 <span style="font-weight:400">(${s.days}일)</span>${tip('누적수익률 ÷ 경과일수.<br>경과: '+s.days+'일 (가장 이른 perf_start 기준, 최소 1일)<br><b>클릭하면 일평균수익률 추이 그래프</b>')}</div><div class="val"><span style="animation:cardblink .5s ease-in-out infinite">${fmt(s.daily_ret,1)}</span><span style="font-size:13px;color:var(--muted)">%/일</span></div></div>
-  <div class="metric"><div class="lbl">가동 중${tip('포트 응답 봇 수 / 전체.<br>🟢 정상 · 🟡 데이터 갱신 지연(60분+) · 🔴 다운<br>'+staleTxt)}</div><div class="val" style="color:${s.alive===s.count?'var(--green)':'var(--red-dot)'}">${s.alive}/${s.count} <span style="color:#ff3b3b">(${s.with_positions}/${s.count})</span><br><span>${s.no_positions.length > 0 ? '<span style="font-size:0.77em;color:#6b7280">[' + s.no_positions.join(', ') + ']</span>' : ''}${(s.unknown_positions&&s.unknown_positions.length>0) ? ' <span style="font-size:0.77em;color:#888">?[' + s.unknown_positions.join(',') + ']</span>' : ''}</span></div></div>
-  <div class="metric"><div class="lbl">🧾 누적 주문·승률${tip('전 봇 합산 누적 주문수 · 승률(전체 W/L)')}</div><div class="val" style="color:#5cc8ff">${_so}건 · ${_wrM(_sw,_sl)}<span style="font-size:13px;color:#8cd7ff">%</span><br><span style="font-size:12px;font-weight:600"><span style="color:var(--profit)">${_sw}W</span> <span style="color:var(--muted)">/</span> <span style="color:var(--loss)">${_sl}L</span></span></div></div>
-  <div class="metric"><div class="lbl">🧾 당일 주문·승률${tip('전 봇 합산 당일 주문수 · 승률(당일 W/L)')}</div><div class="val" style="color:var(--amber)">${_oo}건 · ${_wrM(_tw,_tl)}<span style="font-size:13px;color:#fcd162">%</span><br><span style="font-size:12px;font-weight:600"><span style="color:var(--profit)">${_tw}W</span> <span style="color:var(--muted)">/</span> <span style="color:var(--loss)">${_tl}L</span></span></div></div>`;
+  <div class="metric" onclick="openAssetModal()" style="cursor:pointer" title="클릭 → 총자산·BTC 추이 그래프">
+   <div class="lbl">📈 총 자산 <span style="font-weight:400;color:var(--muted)">(합산)</span>${tip('Σ(각 봇 거래소 실시간 총잔고).<br>현재 합산: '+f2(s.assets)+' USDT<br><b>클릭하면 BTC 가격·총자산 추이 그래프</b>')}</div>
+   <div class="val">${s.assets===null?'—':s.assets.toFixed(2)} <span style="font-size:12px;color:var(--muted)">USDT</span></div>
+   <div style="display:flex;justify-content:center;margin-top:5px">${_totSpark}</div>
+  </div>
+  <div class="metric">
+   <div class="lbl">누적수익률${tip('기준금(Σseed) '+f2(seedSum)+' → 현재 '+f2(s.assets)+'<br>증감 '+fmt(s.cum_delta,1)+' USDT')}</div>
+   <div class="val">${fmt(s.cum_ret,1)}<span style="font-size:12px;color:var(--muted)">%</span> <span style="font-size:12px;color:var(--muted);font-weight:600">(${fmt(s.cum_delta,1)}U)</span></div>
+   <div class="kpi-bar-wrap">
+    <div class="kpi-bar-lbl"><span>+4.0% 목표</span><span style="color:${_goalFill>=100?'#34d399':'#fca5a5'}">${_goalPctNum.toFixed(1)}%</span></div>
+    <div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:${_goalFill.toFixed(1)}%;background:linear-gradient(90deg,#ff5a5a,#fbbf24 70%,#34d399)"></div></div>
+   </div>
+  </div>
+  <div class="metric" onclick="openRetModal()" style="cursor:pointer" title="클릭 → 일평균수익률·BTC 추이 그래프">
+   <div class="lbl">📊 일 평균수익률 <span style="font-weight:400">(${s.days}일)</span>${tip('누적수익률 ÷ 경과일수.<br><b>클릭하면 일평균수익률 추이 그래프</b>')}</div>
+   <div class="val"><span style="animation:cardblink .5s ease-in-out infinite">${fmt(s.daily_ret,1)}</span><span style="font-size:12px;color:var(--muted)">%/일</span></div>
+   <div style="display:flex;justify-content:center;margin-top:5px">${_drSpark}</div>
+  </div>
+  <div class="metric">
+   <div class="lbl">가동 중 · 등급분류${tip('포트 응답 봇 수 / 전체 · (보유중).<br>🥇1순위: '+_r1.join(',')+'<br>🥈2순위: '+_r2.join(',')+'<br>🥉3순위: '+_r3.join(',')+'<br>'+staleTxt)}</div>
+   <div class="val" style="color:${s.alive===s.count?'var(--green)':'var(--red-dot)'}">${s.alive}/${s.count} <span style="color:#ff3b3b;font-size:16px">(${s.with_positions}/${s.count})</span></div>
+   <div class="rank-mini-pills">
+    <span class="rank-mini-chip" style="border-color:rgba(251,191,36,0.4);color:#fde047" title="1순위: ${_r1.join(', ')}">🥇 ${_r1.join('·')}</span>
+    <span class="rank-mini-chip" style="border-color:rgba(203,213,225,0.35);color:#e2e8f0" title="2순위: ${_r2.join(', ')}">🥈 ${_r2.join('·')}</span>
+    <span class="rank-mini-chip" style="border-color:rgba(249,115,22,0.35);color:#fdba74" title="3순위: ${_r3.join(', ')}">🥉 ${_r3.length}봇</span>
+   </div>
+  </div>
+  <div class="metric">
+   <div class="lbl">🧾 누적 주문·승률${tip('전 봇 합산 누적 주문수 · 승률(전체 W/L)')}</div>
+   <div class="val" style="color:#5cc8ff">${_so}건 · ${_wrM(_sw,_sl)}<span style="font-size:12px;color:#8cd7ff">%</span></div>
+   <div class="kpi-bar-wrap">
+    <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_sw}W</span><span style="color:var(--loss)">${_sl}L</span></div>
+    <div class="wl-bar"><div style="width:${_swPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_swPct).toFixed(1)}%;background:#4d9fff"></div></div>
+   </div>
+  </div>
+  <div class="metric">
+   <div class="lbl">🧾 당일 주문·승률${tip('전 봇 합산 당일 주문수 · 승률(당일 W/L)')}</div>
+   <div class="val" style="color:var(--amber)">${_oo}건 · ${_wrM(_tw,_tl)}<span style="font-size:12px;color:#fcd162">%</span></div>
+   <div class="kpi-bar-wrap">
+    <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_tw}W</span><span style="color:var(--loss)">${_tl}L</span></div>
+    <div class="wl-bar"><div style="width:${_twPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_twPct).toFixed(1)}%;background:#4d9fff"></div></div>
+   </div>
+  </div>`;
  // '초기화 후 경과' 최장 봇 = perf_start가 가장 이른(작은) 봇 → 연두 테두리 200%(0.4mm) 강조
  let _longestBot=null,_minPs=Infinity;
  d.bots.forEach(b=>{if(b.perf_start){const t=new Date(b.perf_start.replace(' ','T')).getTime();if(!isNaN(t)&&t<_minPs){_minPs=t;_longestBot=b.name;}}});
@@ -465,30 +601,77 @@ function render(d,anim){
       }
   }
   
+  const _rt = b.rank_tier || 3;
+  const _rankBadge = _rt===1 ? '<span class="rank-pill r1" title="월 4%+ 1순위 에이스">🥇1순위</span>'
+    : (_rt===2 ? '<span class="rank-pill r2" title="조건부 유망 2순위">🥈2순위</span>'
+      : '<span class="rank-pill r3" title="장기 보완·검증중 3순위">🥉3순위</span>');
+  const _sparkVals = (b.metrics && Array.isArray(b.metrics.asset_history) && b.metrics.asset_history.length) ? b.metrics.asset_history : [];
+  const _isProf = (b.daily_ret!=null ? Number(b.daily_ret)>=0 : ((b.ex_balance||0)>=(b.seed||0)));
+  const _cardSpark = buildSparkSvg(_sparkVals, _isProf, b.seed, 92, 34);
+  const _pfVal = (b.profit_factor!=null && !isNaN(Number(b.profit_factor))) ? Number(b.profit_factor).toFixed(2) : '—';
+  const _pfCol = _pfVal==='—' ? 'var(--muted)' : (Number(_pfVal)>=1.2 ? '#ff5a5a' : (Number(_pfVal)>=1.0 ? '#fbbf24' : '#4d9fff'));
+  const _wrPctVal = (b.since_w + b.since_l) > 0 ? ((b.since_w / (b.since_w + b.since_l)) * 100).toFixed(1) + '%' : '0.0%';
+  const _balCol = (b.seed!=null && b.ex_balance!=null) ? (Number(b.ex_balance)>Number(b.seed)?'var(--profit)':(Number(b.ex_balance)<Number(b.seed)?'var(--loss)':'#e8eaf0')) : '#e8eaf0';
+  const _cumCol = (b.cum_ret!=null) ? (Number(b.cum_ret)>0?'var(--profit)':(Number(b.cum_ret)<0?'var(--loss)':'var(--muted)')) : 'var(--muted)';
+  const _livePos = Array.isArray(b.live_positions) ? b.live_positions : [];
+  let _posFooterHtml = '';
+  if (_holding) {
+    if (_livePos.length > 0) {
+      const _p0 = _livePos[0];
+      const _pIcon = _p0.side === 'LONG' ? '🔴' : '🔵';
+      const _pUpnl = Number(_p0.upnl || 0);
+      const _pUpnlStr = (_pUpnl >= 0 ? '+' : '') + _pUpnl.toFixed(2) + '$';
+      const _pUpnlCol = _pUpnl >= 0 ? '#ff6b6b' : '#60a5fa';
+      const _more = _livePos.length > 1 ? ` +${_livePos.length - 1}` : '';
+      _posFooterHtml = `<div class="pos-strip live"><span>보유: ${_pIcon} ${_p0.side} ${_p0.sym}${_more}</span><span style="color:${_pUpnlCol}">${_pUpnlStr}</span></div>`;
+    } else {
+      const _upVal = ex && b.ex_upnl!=null ? Number(b.ex_upnl) : 0;
+      const _upStr = (_upVal >= 0 ? '+' : '') + _upVal.toFixed(2) + '$';
+      _posFooterHtml = `<div class="pos-strip live"><span>보유: 🔴${b.ex_poslong||0} + 🔵${b.ex_posshort||0}</span><span>${_upStr}</span></div>`;
+    }
+  } else {
+    const _flatDur = b.holding===null ? '거래소 미확인' : ('무포지션 ' + (b.last_flat ? elapsedShort(b.last_flat) : (b.perf_start ? elapsedShort(b.perf_start) : '—')));
+    _posFooterHtml = `<div class="pos-strip flat"><span>⏸ 대기중</span><span>${_flatDur}</span></div>`;
+  }
+  const _noEntryDur = b.last_entry ? elapsedShort(b.last_entry) : (b.perf_start ? elapsedShort(b.perf_start) : '—');
+  const _sinceDur = elapsedShort(b.perf_start);
+  const _dbgDur = b.app_debug ? elapsedShort(b.app_debug) : '—';
+
   return `<div class="card${b.alive?'':' offline'}${_cdClass}${_isLoss ? ' loss-grey' : ''}" style="${hi}" title="${_cdTitle}" onclick="openBotDashboard(${b.port})">
-   <div class="head" style="align-items:flex-start;"><span class="dot" style="background:${dot};margin-top:6px;"></span>
-    <div style="display:flex;flex-direction:column;line-height:1.2;">
-     <div><span class="name" style="color:#ffffff; animation:cardblink 1s ease-in-out infinite">${((b.config&&b.config.USE_BLUEFROG)||(b.is_bluefrog)?"<span style=\"color:#ff5a5a;font-weight:bold;margin-right:4px;\">[역]</span>":"<span style=\"color:#4d9fff;font-weight:bold;margin-right:4px;\">[순]</span>")+b.name}</span>${_cdBadge}${b.config&&b.config.timeframe?' <span style="font-size:17px;font-weight:600;color:var(--muted);vertical-align:bottom;">['+b.config.timeframe+']</span>':''}</div>
-     ${b.config&&b.config.strategy?`<div style="font-size:11.5px;color:#94a3b8;margin-top:3px;font-weight:600;letter-spacing:-0.2px;">🎯 ${b.config.strategy}</div>`:''}
+   <div class="head" style="align-items:flex-start;margin-bottom:4px;"><span class="dot" style="background:${dot};margin-top:6px;flex:none"></span>
+    <div style="display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1">
+     <div style="display:flex;align-items:center;gap:4px;flex-wrap:nowrap;overflow:hidden"><span class="name" style="color:#ffffff;font-size:19.5px;white-space:nowrap;animation:cardblink 1s ease-in-out infinite">${((b.config&&b.config.USE_BLUEFROG)||(b.is_bluefrog)?"<span style=\"color:#ff5a5a;font-weight:bold;margin-right:2px;\">[역]</span>":"<span style=\"color:#4d9fff;font-weight:bold;margin-right:2px;\">[순]</span>")+b.name}</span>${b.config&&b.config.timeframe?'<span style="font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap">['+b.config.timeframe+']</span>':''}${_cdBadge}</div>
+     ${b.config&&b.config.strategy?`<div style="font-size:10.8px;color:#94a3b8;margin-top:2px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🎯 ${b.config.strategy}</div>`:''}
     </div>
-    <span class="badge ${b.ex.toLowerCase()}" style="margin-top:3px;">${b.ex}</span>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none;margin-left:4px">
+     <span class="badge ${b.ex.toLowerCase()}" style="margin-left:0;font-size:13px;padding:1px 7px">${b.ex}</span>
+     ${_rankBadge}
+    </div>
    </div>
-   
-   <table>
-    <tr style="background:#11151c;border-bottom:1px solid #2a2f3a;" title="거래당 평균 손익(누적, USDT). 미래수익 최강 예측지표 — 양수=엣지 있음"><td style="color:#cdd3e0;font-weight:600">⭐ Expectancy</td><td><span style="font-size:115.5%;font-weight:bold;color:${_exCol}">${_exTxt}</span></td></tr>
-    <tr style="background:#181b22;"><td>초기 자본</td><td><span style="font-size:177%;font-weight:bold">${usd(b.seed)}</span></td></tr>
-     <tr style="background:#181b22;"><td>총 잔고${exwarn}</td><td><span style="${_balStyle}">${usd(b.ex_balance)}</span></td></tr>
-    <tr style="background:#181b22;"><td>미실현 손익</td><td><span style="${b.holding===false?'color:var(--green);animation:miblink 1s ease-in-out infinite;display:inline-block':'font-size:166%'}">${ex?fmt(b.ex_upnl,1):'—'}</span></td></tr>
-    <tr style="background:#252b36;" title="trade_history 청산 합산, 경계 max(오늘 00:00, ${b.perf_start||'—'})"><td>금일 실현 손익</td><td>${fmt(b.today_pnl,1)}</td></tr>
-    <tr style="background:#181b22;" title="${cumtip}"><td>누적 수익률${b.cum_basis==='pnl'?' <span class="warn">~</span>':''}</td><td><span style="font-size:119%;font-weight:bold">${fmt(b.cum_ret,1)}%</span> <span style="color:var(--muted)">(${fmt(b.cum_delta,1)} U)</span></td></tr>
-    <tr style="background:#252b36;" title="누적 수익률 ÷ 경과일수 ${b.days}일"><td>일 평균 수익률</td><td><span style="font-size:240.25%;line-height:1.15;white-space:nowrap;animation:cardblink 1s ease-in-out infinite">${fmt(b.daily_ret,1)}%</span></td></tr>
-    <tr style="background:#252b36;" title="order_id 그룹, SINCE ${b.perf_start||'—'}"><td>누적 주문·승률</td><td><span style="${_bchk(b.name,'so',b.since_orders)?_BLK:''}">${b.since_orders}건</span> · <span style="${_wsty(b.name,'sw',b.since_w,b.since_l)}">${wr(b.since_w,b.since_l)}</span></td></tr>
-    <tr style="background:#181b22;"><td>당일 주문·승률</td><td><span style="${_bchk(b.name,'oo',b.orders_today)?_BLK:''}">${b.orders_today}건</span> · <span style="${_wsty(b.name,'ow',b.today_w,b.today_l)}">${wr(b.today_w,b.today_l)}</span></td></tr>
-    <tr style="background:#181b22;" title="초기화(perf_start): ${b.perf_start||'—'}"><td>초기화 후 경과</td><td><span style="font-size:155%">${elapsed(b.perf_start)}</span></td></tr>
-    <tr style="background:#252b36;" title="마지막 진입 이후 경과(초기화 후 진입 없으면 초기화 시점부터). 마지막 진입: ${b.last_entry||'초기화 후 없음'}"><td style="color:#ffd633">⏸무진입</td><td style="color:#ffd633">${b.last_entry?elapsed(b.last_entry):(b.perf_start?elapsed(b.perf_start):'—')}</td></tr>
-    <tr style="background:#181b22;" title="현재 무포지션 지속(거래소 증거금 기준, 초기화 후 보유 없으면 초기화 시점부터). 마지막 청산: ${b.last_flat||'초기화 후 없음'}"><td style="color:#ffd633">⏸무포지션</td><td style="color:#ffd633">${b.holding===null?'<span style="color:#888">거래소 미확인</span>':(b.holding?('🔴'+(b.ex_poslong!=null?b.ex_poslong:0)+'+🔵'+(b.ex_posshort!=null?b.ex_posshort:0)):(b.last_flat?elapsed(b.last_flat):(b.perf_start?elapsed(b.perf_start):'—')))}</td></tr>
-    <tr style="background:#252b36;" title="app.py+core/*.py 최신 수정시각: ${b.app_debug||'—'}"><td>🛠앱 최종 디버깅</td><td>${b.app_debug?elapsed(b.app_debug):'—'}</td></tr>
-   </table></div>`});
+
+   <div class="hero-strip" title="누적 수익률 ÷ 경과일수 ${b.days}일 · 우측은 실자산 추이 스파크라인">
+    <div class="hero-val-col">
+     <span class="hero-lbl">일 평균 수익률</span>
+     <span class="hero-num" style="animation:cardblink 1s ease-in-out infinite">${fmt(b.daily_ret,1)}<span style="font-size:12px;color:var(--muted)">%/일</span></span>
+    </div>
+    ${_cardSpark}
+   </div>
+
+   <div class="kpi-grid-4">
+    <div class="kpi-tile" title="초기 ${usd(b.seed)} 대비 실시간 총잔고"><div class="kpi-lbl">총잔고${exwarn}</div><div class="kpi-val" style="color:${_balCol}">${usd(b.ex_balance)}</div></div>
+    <div class="kpi-tile" title="${cumtip}"><div class="kpi-lbl">누적수익${b.cum_basis==='pnl'?' ~':''}</div><div class="kpi-val" style="color:${_cumCol}">${fmt(b.cum_ret,1)}% <span class="kpi-sub">(${fmt(b.cum_delta,1)}U)</span></div></div>
+    <div class="kpi-tile" title="수익비율 (총이익 ÷ 총손실) · 기대값 ${_exTxt}"><div class="kpi-lbl">PF · 기대값</div><div class="kpi-val" style="color:${_pfCol}">${_pfVal} <span class="kpi-sub" style="color:${_exCol}">(${_exTxt})</span></div></div>
+    <div class="kpi-tile" title="order_id 그룹 기준 SINCE ${b.perf_start||'—'}"><div class="kpi-lbl">승률 (${b.since_orders}건)</div><div class="kpi-val">${_wrPctVal} <span class="kpi-sub"><span style="color:var(--profit)">${b.since_w}W</span>/<span style="color:var(--loss)">${b.since_l}L</span></span></div></div>
+   </div>
+
+   <div class="meta-box">
+    <div class="meta-row"><span class="meta-lbl">초기 ${usd(b.seed)} · 미실현</span><span class="meta-val">${ex?fmt(b.ex_upnl,1):'—'} <span style="color:#64748b">| 금일 ${fmt(b.today_pnl,1)}</span></span></div>
+    <div class="meta-row" title="초기화: ${b.perf_start||'—'}"><span class="meta-lbl">가동 · ⏸무진입</span><span class="meta-val">${_sinceDur} · <span style="color:#ffd633">${_noEntryDur}</span></span></div>
+    <div class="meta-row" title="최종 디버깅: ${b.app_debug||'—'}"><span class="meta-lbl">🛠 최종 디버깅 · 당일</span><span class="meta-val">${_dbgDur} · ${b.orders_today}건</span></div>
+   </div>
+
+   ${_posFooterHtml}
+  </div>`});
  // 피라미드 배치: 1행 1개(1등) / 2행 2개(2·3등) / 3행 3개(4·5·6등) / 4행 4개(나머지)
  const _lay=(document.getElementById('layout')||{}).value||'five';  // 디폴트 '5개씩(2줄)'
  const _rows = _lay==='five' ? [[0,5],[5,Math.max(10,_cards.length)]] : (_lay==='four_three' ? [[0,4],[4,8],[8,Math.max(12,_cards.length)]] : (_lay==='four' ? [[0,4],[4,8]] : (_lay==='three' ? [[0,3],[3,6],[6,9]] : [[0,1],[1,3],[3,6],[6,10]])));

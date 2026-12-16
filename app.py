@@ -1794,9 +1794,32 @@ def collect_bots(bot_tuples):
     _proactive_doc = safe_load_json(os.path.join(_dir_8888, "data", "proactive_alerts.json"), {}) or {}
     _four_season_doc = safe_load_json(os.path.join(_dir_8888, "data", "four_season_state.json"), {}) or {}
     _peaks_map = load_peak_assets() or {}
+    _sentinel_doc = safe_load_json(os.path.join(_dir_8888, "data", "sentinel_live_cache.json"), {}) or {}
+    _sentinel_bots = _sentinel_doc.get("bots") if isinstance(_sentinel_doc, dict) else {}
+    _wb_doc = safe_load_json(os.path.join(_dir_8888, "data", "watchdog_heartbeat.json"), {}) or {}
+    _wb_map = _wb_doc.get("heartbeats") if isinstance(_wb_doc, dict) else {}
+    _now_ep = time.time()
+    _wb_total = max(4, len(_wb_map or {}))
+    _wb_alive = sum(1 for v in (_wb_map or {}).values() if isinstance(v, dict) and (_now_ep - float(v.get("ts") or 0)) < 900)
 
     for b in bots:
         bid = str(b.get("name") or "")
+        b["rank_tier"] = 1 if bid in ("8404", "8407") else (2 if bid in ("8402", "8403", "8408") else 3)
+        _sl_rec = (_sentinel_bots or {}).get(bid) if isinstance(_sentinel_bots, dict) else {}
+        _sl_pos = (_sl_rec or {}).get("positions") or []
+        _live_pos = []
+        for _p in _sl_pos:
+            if not isinstance(_p, dict):
+                continue
+            _sym = str(_p.get("symbol") or "").split("/")[0]
+            _side = str(_p.get("side") or "").upper()
+            try:
+                _upnl = round(float(_p.get("unrealized_pnl") or 0.0), 2)
+            except (TypeError, ValueError):
+                _upnl = 0.0
+            if _sym:
+                _live_pos.append({"sym": _sym, "side": _side, "upnl": _upnl})
+        b["live_positions"] = _live_pos
         _bl = _baselines.get(bid) or {}
         _bl_bt = _bl.get("backtest") or {}
         _bl_th = _bl.get("thresholds") or {}
@@ -1904,6 +1927,8 @@ def collect_bots(bot_tuples):
         "heatmap": heatmap,
         "dd_danger": dd_danger,
         "dd_warn": dd_warn,
+        "watchdog_health": {"ok": _wb_alive >= _wb_total, "alive": _wb_alive, "total": _wb_total},
+        "monthly_goal_pct": round(max(0.0, (float(cum_ret) / 4.0) * 100.0), 1) if cum_ret is not None else 0.0,
         "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     

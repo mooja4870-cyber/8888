@@ -1,5 +1,28 @@
 # Version History
 
+## v1.32.0
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 관제판 입체 3D 글래스모피즘 · 실전 퀀트 UI 5대 고도화 전면 구현 ([app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  1. **상단 관제 상태 배지 & 3D KPI 요약 바**: 헤더 우측에 `🛡️ 워치독 정상 (4/4)` · `🌦️ 레짐: WINTER_BEAR` · `🎯 월 +4% 달성률` 라이브 배지 칩 배치 (`watchdog_heartbeat.json` 연동). 6개 KPI 카드 하단에 총자산/일평균 SVG 미니 곡선, `+4.0%` 목표 게이지 바, 승/패(`W/L`) 비율 바, `🥇·🥈·🥉` 순위 분류 칩 추가 (`전체 봇 (10개)` 표기 정합화)
+  2. **카드 내 히어로 영역 (`일평균수익률 + 미니 자산 스파크라인`)**: 굵은 `25px` 일평균수익률 수치 우측에 해당 봇 실자산 곡선 SVG 스파크라인(흑자 빨강·적자 파랑, 시드 기준선 포함) 배치
+  3. **4칸 입체 지표 배지 박스 (`총잔고 · 누적수익 · PF·기대값 · 승률`)**: 기존 11줄 평면 표를 4칸 3D 타일 + 정돈된 3행 메타 영역으로 재설계
+  4. **`🥇1순위 / 🥈2순위 / 🥉3순위` 메달 배지 & 1줄 시간 포맷 (`elapsedShort`)**: 카드 헤더 우측 메달 배지 추가 및 `30일 09h 33m` 1줄 표기로 두 줄 꺾임 현상 제거
+  5. **보유 포지션 라이브 바 (하단 상태 스트립)**: `sentinel_live_cache.json` 실보유 종목·방향·미실현손익(`live_positions`)을 `app.py`에서 적재해 카드 최하단에 `보유: 🔴 LONG/🔵 SHORT 종목 +$손익` (무포지션 시 `⏸ 대기중 · 무포지션 경과`) 실시간 표출
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+* ver.md
+
+### 비고
+
+* `8888/app.py` (`PID 7270`) 무오류 기동, `/api/status` 실시간 필드(`watchdog_health`, `monthly_goal_pct`, `rank_tier`, `live_positions`) 검증, Node JS 구문 검사(`0 OK`) 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.31.2
 
 Date: 2026-12-16
