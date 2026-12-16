@@ -1,5 +1,27 @@
 # Version History
 
+## v1.35.0
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **8888 관제판 「🧠 10개 봇 퀀트 정밀 분석 · 포트폴리오 관리 허브」 문헌 기반 5대 심화 분석 패널 추가 구현 (총 10대 퀀트 허브 완성, [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * ⑥ **🔔 CUSUM · SPRT 알파 감쇠 조기경보 레이더 (`#qaCusumCard`)**: *Marcos López de Prado CUSUM 변화점 통계(`M38`)* 기반 10개 봇 최근 40거래 R-배수 평균·`CUSUM(≤5.0)`·`SPRT(≤2.89)`·실전/기대 `PF` 비교 게이지
+  * ⑦ **⚡ 실행 품질 · 페이퍼 트윈 누수(IS) & 청산 효율 (`#qaExecCard`)**: *Implementation Shortfall(`M59`·`M37`)* 이론(지연 0) vs 실전 손익 괴리(`$`), 호가 스프레드(`bps`), *MFE Exit Efficiency(`M36`)* 수익 포착률, 차단신호 4시간 가상 PF(`M44`), 이익 조기절단(`M75 Winner Clipping`) 진단
+  * ⑧ **⚖️ HRP 계층 리스크 패리티 최적 배분 vs 실전 배분 (`#qaHrpCard`)**: *Hierarchical Risk Parity(`M42`)* 기반 연환산 변동성·권장 회당 리스크(%)·수학적 최적 비중과 현재 실전 자본 비중의 이중 막대 비교
+  * ⑨ **📉 꼬리위험(VaR 95% · CVaR 95%) & 분포 왜도·첨도·Calmar (`#qaTailCard`)**: 실자산 시계열 기반 하위 5% 최악 구간 경계(`VaR`)·평균 꼬리손실(`CVaR Expected Shortfall`)과 수익 분포 왜도(`Skew`)·첨도(`Kurtosis`)·`Calmar` 계산
+  * ⑩ **🌊 시장 미시구조 OI 과열 스캐너 · 3중 구조 무결성 감사 (`#qaMicroCard`)**: 실시간 코인별 `OI z-score`·베이시스 과열 경보(`M41`), BTC `SADF` 스퀴즈(`M74`), 연쇄 강제청산 경보(`M77`), 전 봇 장부·R6/R7·타임아웃·유령포지션·리벤지 차단 무결성 배지(`M66`·`M78`) 표시
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node V8 라이브 API 데이터 E2E 렌더링 검증(`errs: []`, 10개 패널 전수 정상 생성), HTTP 200 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.34.2
 
 Date: 2026-12-17

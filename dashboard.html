@@ -280,6 +280,20 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .qa-sim-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
 .qa-sim-kpi{background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:9px 10px;text-align:center}
 .qa-sim-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,0.025)}
+.qa-meter-bg{height:6px;width:100%;background:rgba(15,23,42,0.88);border-radius:999px;overflow:hidden;border:1px solid rgba(148,163,184,0.16)}
+.qa-meter-fill{height:100%;border-radius:999px;transition:width .25s}
+.qa-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.qa-badge.ok{background:rgba(45,189,133,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.4)}
+.qa-badge.warn{background:rgba(245,158,11,0.2);color:#fcd34d;border:1px solid rgba(251,191,36,0.45)}
+.qa-badge.bad{background:rgba(239,68,68,0.22);color:#fca5a5;border:1px solid rgba(248,113,113,0.5)}
+.qa-oi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:1100px){.qa-oi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa-oi-tile{background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:9px;padding:7px 9px;display:flex;flex-direction:column;gap:2px}
+.qa-oi-tile.crowded{border-color:rgba(245,158,11,0.55);background:rgba(120,53,15,0.22)}
+.qa-int-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+@media(max-width:1100px){.qa-int-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa-int-pill{background:rgba(15,23,42,0.68);border:1px solid rgba(52,211,153,0.3);border-radius:8px;padding:6px 8px;font-size:11px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.qa-int-pill.warn{border-color:rgba(248,113,113,0.55);background:rgba(127,29,29,0.22)}
 </style>
 
 </head>
@@ -406,6 +420,18 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
   <div class="qa-card" id="qaSessionCard"></div>
   <div class="qa-card" id="qaSimCard"></div>
  </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaCusumCard"></div>
+  <div class="qa-card" id="qaExecCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaHrpCard"></div>
+  <div class="qa-card" id="qaTailCard"></div>
+ </div>
+
+ <div class="qa-card" id="qaMicroCard"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -2924,6 +2950,230 @@ function _renderQaBody(d, ar) {
 
     // Panel 5 Right: 자본배분 시뮬레이터
     _renderQaSimPanel(d, ar);
+
+    // Panel 6: CUSUM · SPRT 알파 감쇠 & 조기경보 (López de Prado M38)
+    const m38Map = (ar.m38_cusum_sprt && ar.m38_cusum_sprt.per_bot) || {};
+    let decayWarnCnt = 0;
+    const cusumRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const cObj = m38Map[nm] || s.m38 || {};
+        const n38 = Number(cObj.n || 0);
+        const cus = cObj.cusum != null ? Number(cObj.cusum) : null;
+        const sprt = cObj.sprt != null ? Number(cObj.sprt) : null;
+        const avgR = cObj.avg_r != null ? Number(cObj.avg_r) : null;
+        const pf38 = cObj.pf != null ? Number(cObj.pf) : (b.profit_factor != null ? Number(b.profit_factor) : null);
+        const basePf = cObj.baseline_pf != null ? Number(cObj.baseline_pf) : null;
+        const pctCus = cus != null ? Math.min(100, Math.max(2, (cus / 5.0) * 100)) : 0;
+        const isHigh = cus != null && cus >= 5.0;
+        const isWarn = cus != null && cus >= 3.5 && cus < 5.0;
+        if (isHigh || isWarn) decayWarnCnt++;
+        const stBadge = cObj.status === 'collecting' || n38 < 15
+            ? '<span class="qa-badge warn">수집중</span>'
+            : (isHigh ? '<span class="qa-badge bad">감쇠경보</span>' : (isWarn ? '<span class="qa-badge warn">주의</span>' : '<span class="qa-badge ok">안정</span>'));
+        const fillCol = isHigh ? '#f87171' : (isWarn ? '#fbbf24' : '#34d399');
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b> <span style="font-size:10px;color:#64748b">(${n38})</span></td>
+         <td style="min-width:92px"><div style="display:flex;align-items:center;gap:6px"><div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${pctCus.toFixed(0)}%;background:${fillCol}"></div></div><span style="min-width:34px;color:${fillCol}">${cus!=null?cus.toFixed(2):'—'}</span></div></td>
+         <td style="color:${sprt!=null&&sprt>=2.0?'#fbbf24':'#cbd5e1'}">${sprt!=null?sprt.toFixed(2):'—'}</td>
+         <td style="color:${avgR!=null?(avgR>=0?'#34d399':'#60a5fa'):'#94a3b8'}">${avgR!=null?((avgR>=0?'+':'')+avgR.toFixed(2)+'R'):'—'}</td>
+         <td>${pf38!=null?pf38.toFixed(2):'—'} <span style="color:#64748b">/</span> <span style="color:#94a3b8">${basePf!=null?basePf.toFixed(2):'—'}</span></td>
+         <td>${stBadge}</td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaCusumCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🔔 CUSUM · SPRT 알파 감쇠 조기경보 <span class="qa-sub">(M38 · 경계 5.0 / 2.89)</span></div>
+       <div class="qa-sub">최근 40거래의 구조적 성과 하락을 변화점 통계로 감시해 전략 노후화를 선제 포착합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:${decayWarnCnt>0?'#fbbf24':'#34d399'}">${decayWarnCnt>0?`감쇠 주의 ${decayWarnCnt}봇`:'전 봇 알파 안정 ✅'}</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇 (표본)</th><th>CUSUM (≤5.0)</th><th>SPRT</th><th>평균 R배수</th><th>실전/기대PF</th><th>판정</th></tr></thead>
+      <tbody>${cusumRows}</tbody>
+     </table></div>`;
+
+    // Panel 7: 실행 품질 · 페이퍼 트윈 누수 & MFE 청산 효율 (IS · M36 · M44 · M59 · M75)
+    const m59Map = (m57.m59_shadow_exec_leakage && m57.m59_shadow_exec_leakage.per_bot) || {};
+    const m37Map = (ar.m37_slippage_spread && ar.m37_slippage_spread.per_bot) || {};
+    const m44Map = (ar.m44_shadow_drift && ar.m44_shadow_drift.per_bot) || {};
+    const m75Map = (ar.m74_m78_monthly_alpha_edge && ar.m74_m78_monthly_alpha_edge.m75_payoff_clipping && ar.m74_m78_monthly_alpha_edge.m75_payoff_clipping.per_bot) || {};
+    let totalLeak = 0;
+    const execRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const p59 = m59Map[nm] || s.m59 || {};
+        const p37 = m37Map[nm] || s.m37 || {};
+        const p44 = m44Map[nm] || s.m44 || {};
+        const p36 = m36Map[nm] || s.m36 || {};
+        const p75 = m75Map[nm] || s.m75 || {};
+        const paper = p59.paper_twin_pnl != null ? Number(p59.paper_twin_pnl) : null;
+        const real = p59.realized_net_pnl != null ? Number(p59.realized_net_pnl) : null;
+        const leak = p59.leakage_usdt != null ? Number(p59.leakage_usdt) : null;
+        if (leak != null) totalLeak += leak;
+        const spr = p37.avg_spread_bps != null ? Number(p37.avg_spread_bps) : null;
+        const eff = p36.avg_exit_efficiency != null ? Number(p36.avg_exit_efficiency) * 100 : null;
+        const shPf = p44.shadow_pf_4h != null && Number(p44.shadow_eval_n || 0) > 0 ? Number(p44.shadow_pf_4h) : null;
+        const clip = !!p75.winner_clipping;
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b>${clip?' <span class="qa-badge warn" title="M75 이익 조기절단(Winner Clipping) 감지">조기절단</span>':''}</td>
+         <td style="color:${(paper||0)>=0?'#cbd5e1':'#60a5fa'}">${paper!=null?((paper>=0?'+':'')+'$'+paper.toFixed(2)):'—'}</td>
+         <td style="color:${(real||0)>=0?'#ff6b6b':'#60a5fa'}">${real!=null?((real>=0?'+':'')+'$'+real.toFixed(2)):'—'}</td>
+         <td style="color:${leak!=null&&leak>0.25?'#fbbf24':'#94a3b8'}">${leak!=null?('$'+leak.toFixed(2)):'—'}</td>
+         <td>${spr!=null?spr.toFixed(1)+'bps':'—'}</td>
+         <td style="color:${eff==null?'#94a3b8':(eff>=45?'#34d399':(eff>=10?'#7dd3fc':'#f87171'))}">${eff!=null?eff.toFixed(0)+'%':'—'}</td>
+         <td style="color:${shPf!=null&&shPf>=1.8?'#fbbf24':'#94a3b8'}" title="${p44.dominant_filter||'필터'} 차단후 4h 가상 PF">${shPf!=null?('PF '+shPf.toFixed(2)):'—'}</td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaExecCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">⚡ 실행 품질 · 페이퍼 트윈 누수 &amp; 청산 효율 <span class="qa-sub">(IS · M36 · M44 · M59)</span></div>
+       <div class="qa-sub">이론(지연0) vs 실전 괴리, 호가 스프레드, MFE 수익포착률, 차단신호 가상성과를 추적합니다.</div>
+      </div>
+      <span class="qa-pill">총 체결·비용 괴리 $${totalLeak.toFixed(2)}</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>이론PnL</th><th>실전PnL</th><th>괴리(IS)</th><th>스프레드</th><th>MFE포착</th><th>차단4h가상</th></tr></thead>
+      <tbody>${execRows}</tbody>
+     </table></div>`;
+
+    // Panel 8: HRP 계층 리스크 패리티 배분 vs 실전 배분 (López de Prado M42)
+    const totBalSum = bots.reduce((acc, b) => acc + Number(b.ex_balance != null ? b.ex_balance : (b.seed || 10)), 0) || 1;
+    const hrpW = m42.hrp_weights || {};
+    const annVol = m42.ann_vol_pct || {};
+    const recRisk = m42.recommended_risk_pct || {};
+    const hrpRows = bots.map(b => {
+        const nm = b.name;
+        const bal = Number(b.ex_balance != null ? b.ex_balance : (b.seed || 10));
+        const actPct = (bal / totBalSum) * 100;
+        const optPct = hrpW[nm] != null ? Number(hrpW[nm]) * 100 : null;
+        const vol = annVol[nm] != null ? Number(annVol[nm]) : null;
+        const rr = recRisk[nm] != null ? Number(recRisk[nm]) * 100 : null;
+        const diff = optPct != null ? (actPct - optPct) : 0;
+        const stPill = optPct == null ? '<span class="qa-badge">—</span>'
+            : (vol != null && vol > 100 ? '<span class="qa-badge bad">고변동 주의</span>'
+                : (diff > 5 ? '<span class="qa-badge warn">비중과다</span>'
+                    : (diff < -5 ? '<span class="qa-badge ok">안전여력</span>' : '<span class="qa-badge ok">균형</span>')));
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td>${actPct.toFixed(1)}% <span style="font-size:10px;color:#64748b">($${bal.toFixed(1)})</span></td>
+         <td style="color:#38bdf8">${optPct!=null?optPct.toFixed(1)+'%':'—'}</td>
+         <td style="min-width:96px">
+          <div style="display:flex;flex-direction:column;gap:2px">
+           <div class="qa-meter-bg" style="height:4px"><div class="qa-meter-fill" style="width:${Math.min(100,actPct*2.5).toFixed(0)}%;background:#fbbf24" title="실전 ${actPct.toFixed(1)}%"></div></div>
+           <div class="qa-meter-bg" style="height:4px"><div class="qa-meter-fill" style="width:${Math.min(100,(optPct||0)*2.5).toFixed(0)}%;background:#38bdf8" title="HRP ${optPct!=null?optPct.toFixed(1):0}%"></div></div>
+          </div>
+         </td>
+         <td style="color:${vol!=null&&vol>=50?'#f87171':(vol!=null&&vol>=25?'#fbbf24':'#34d399')}">${vol!=null?vol.toFixed(1)+'%':'—'}</td>
+         <td style="color:#a7f3d0">${rr!=null?rr.toFixed(2)+'%':'—'}</td>
+         <td>${stPill}</td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaHrpCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">⚖️ HRP 계층 리스크 패리티 배분 <span class="qa-sub">(M42 · <span style="color:#fbbf24">■</span>실전 vs <span style="color:#38bdf8">■</span>HRP최적)</span></div>
+       <div class="qa-sub">변동성 역가중·군집분산 기반 수학적 안전 비중과 현재 실제 자본 비중을 비교합니다.</div>
+      </div>
+      <span class="qa-pill">공통기간 ${m42.common_days||'—'}일 · 평균상관 ${m42.avg_corr!=null?Number(m42.avg_corr).toFixed(2):'—'}</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>실전비중</th><th>HRP권장</th><th>비중 비교막대</th><th>연변동성</th><th>권장리스크</th><th>진단</th></tr></thead>
+      <tbody>${hrpRows}</tbody>
+     </table></div>`;
+
+    // Panel 9: 꼬리위험(VaR 95% · CVaR 95%) & 왜도·첨도·Calmar
+    const tailRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const p60 = m60Map[nm] || s.m60 || {};
+        const ah = ((b.metrics || {}).asset_history || []).map(Number).filter(v => isFinite(v) && v > 0);
+        const pRets = [];
+        for (let i = 1; i < ah.length; i++) pRets.push(((ah[i] - ah[i - 1]) / ah[i - 1]) * 100);
+        pRets.sort((x, y) => x - y);
+        let var95 = null, cvar95 = null;
+        if (pRets.length >= 10) {
+            const cutIdx = Math.max(0, Math.floor(pRets.length * 0.05));
+            var95 = pRets[cutIdx];
+            const tail = pRets.slice(0, cutIdx + 1);
+            cvar95 = tail.reduce((a, c) => a + c, 0) / tail.length;
+        }
+        const skew = p60.skew != null ? Number(p60.skew) : null;
+        const kurt = p60.kurtosis != null ? Number(p60.kurtosis) : null;
+        const mddVal = b.peak_dd_pct != null ? Math.abs(Number(b.peak_dd_pct)) : (b.max_dd != null ? Math.abs(Number(b.max_dd)) : null);
+        const calmar = (b.cum_ret != null && mddVal != null) ? (Number(b.cum_ret) / Math.max(1.0, mddVal)) : null;
+        const fatTail = kurt != null && kurt >= 6.0;
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td style="color:${var95!=null&&var95<=-2.5?'#fbbf24':'#7dd3fc'}">${var95!=null?var95.toFixed(2)+'%':'—'}</td>
+         <td style="color:${cvar95!=null&&cvar95<=-4.0?'#f87171':'#93c5fd'}">${cvar95!=null?cvar95.toFixed(2)+'%':'—'}</td>
+         <td style="color:${skew==null?'#94a3b8':(skew>=0.5?'#34d399':(skew<=-0.5?'#f87171':'#cbd5e1'))}">${skew!=null?((skew>=0?'+':'')+skew.toFixed(2)):'—'}</td>
+         <td style="color:${fatTail?'#fbbf24':'#cbd5e1'}">${kurt!=null?kurt.toFixed(1):'—'}${fatTail?' ⚠️':''}</td>
+         <td style="color:${calmar==null?'#94a3b8':(calmar>=2.0?'#34d399':(calmar>0?'#7dd3fc':'#60a5fa'))}">${calmar!=null?calmar.toFixed(2):'—'}</td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaTailCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">📉 꼬리위험(VaR·CVaR 95%) &amp; 분포 왜도·첨도 <span class="qa-sub">(Tail Risk · Calmar)</span></div>
+       <div class="qa-sub">하위 5% 최악 구간 평균 손실(CVaR)과 비대칭 왜도(+우측수익꼬리 좋음)·첨도(뚱뚱한 꼬리) 측정</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>VaR (95%)</th><th>CVaR (꼬리평균)</th><th>왜도 (Skew)</th><th>첨도 (Kurt)</th><th>Calmar</th></tr></thead>
+      <tbody>${tailRows}</tbody>
+     </table></div>`;
+
+    // Panel 10: 시장 미시구조 OI 과열 스캐너 · 3중 구조 무결성 감사 (M41 · M58 · M74 · M77 · M78)
+    const oiSyms = Object.entries((ar.m41_oi_crowding && ar.m41_oi_crowding.symbols) || {})
+        .sort((a, b) => Math.abs(Number(b[1].oi_zscore || 0)) - Math.abs(Number(a[1].oi_zscore || 0)))
+        .slice(0, 10);
+    const oiHtml = oiSyms.map(([sym, info]) => {
+        const sName = sym.replace('/USDT:USDT', '');
+        const z = Number(info.oi_zscore || 0), chg = Number(info.oi_24h_chg_pct || 0), bps = Number(info.basis_bps || 0);
+        const cr = !!info.crowded;
+        return `<div class="qa-oi-tile${cr?' crowded':''}">
+         <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:12px;color:#fff">${sName}</b>${cr?'<span class="qa-badge warn">OI과열</span>':`<span style="font-size:10px;color:#94a3b8">${bps.toFixed(1)}bps</span>`}</div>
+         <div style="font-size:11px;color:${z>=3?'#fcd34d':(z>=2?'#7dd3fc':'#cbd5e1')}">OI z=${z.toFixed(2)} · 24h ${chg>=0?'+':''}${chg.toFixed(1)}%</div>
+        </div>`;
+    }).join('');
+
+    const m74 = ar.m74_m78_monthly_alpha_edge || {};
+    const sadf = m74.m74_sadf_squeeze || {};
+    const liq = m74.m77_liq_cascade || {};
+    const m78Map = (m74.m78_ledger_r7_integrity && m74.m78_ledger_r7_integrity.per_bot) || {};
+    const m66Map = (ar.m66_m69_structural_integrity && ar.m66_m69_structural_integrity.m66_revenge_invariants && ar.m66_m69_structural_integrity.m66_revenge_invariants.per_bot) || {};
+    let cleanIntCnt = 0;
+    const intHtml = bots.map(b => {
+        const nm = b.name;
+        const i78 = m78Map[nm] || {}, i66 = m66Map[nm] || {};
+        const issues = [];
+        if (Math.abs(Number(i78.flat_ledger_drift || 0)) > 0.05) issues.push('장부괴리');
+        if (Number(i78.r7_emergency_48h || 0) > 0) issues.push(`R7=${i78.r7_emergency_48h}`);
+        if (Number(i78.timeout_24h || 0) > 0) issues.push(`TO=${i78.timeout_24h}`);
+        if (Array.isArray(i78.ghost_zero_qty_syms) && i78.ghost_zero_qty_syms.length) issues.push('유령포지션');
+        if (Number(i66.revenge_hits_count || 0) > 0) issues.push('리벤지진입');
+        const ok = issues.length === 0;
+        if (ok) cleanIntCnt++;
+        return `<div class="qa-int-pill${ok?'':' warn'}" onclick="openBotDashboard(${b.port})" title="R6 재무장 ${i78.r6_rearm_48h||0}건 · 타임스탬프오류 ${i78.timestamp_err_24h||0}건">
+         <span><b>${nm}</b> <span style="color:#94a3b8;font-size:10px">R6:${i78.r6_rearm_48h||0}</span></span>
+         <span class="qa-badge ${ok?'ok':'bad'}">${ok?'무결성 PASS':issues.join(',')}</span>
+        </div>`;
+    }).join('');
+
+    document.getElementById('qaMicroCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🌊 시장 미시구조 OI 과열 스캐너 · 3중 구조 무결성 감사 <span class="qa-sub">(M41 · M58 · M74 · M77 · M78)</span></div>
+       <div class="qa-sub">선물 미결제약정 쏠림(강제청산 위험 코인), BTC/ETH 스퀴즈 지수, 10개 봇 장부·유령주문·R7/리벤지 방어 무결성을 실시간 감시합니다.</div>
+      </div>
+      <div class="qa-pills">
+       <span class="qa-pill" style="color:${sadf.squeeze_active?'#f87171':'#7dd3fc'}">BTC SADF ${sadf.btc_sadf!=null?Number(sadf.btc_sadf).toFixed(2):'—'} (${sadf.squeeze_active?'스퀴즈 활성':'정상'})</span>
+       <span class="qa-pill" style="color:${liq.cascade_active?'#f87171':'#34d399'}">${liq.cascade_active?'⚠️ 연쇄청산 경보':'청산 캐스케이드 안정'}</span>
+       <span class="qa-pill" style="color:${cleanIntCnt===bots.length?'#34d399':'#fbbf24'}">구조 무결성 ${cleanIntCnt}/${bots.length}</span>
+      </div>
+     </div>
+     ${oiHtml ? `<div class="qa-oi-grid">${oiHtml}</div>` : ''}
+     <div class="qa-int-grid">${intHtml}</div>`;
 }
 
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeRetModal();});
