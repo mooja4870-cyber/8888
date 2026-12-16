@@ -485,14 +485,15 @@ def _csv_realized_net_since(bot_id: str, perf_start: Optional[datetime]) -> floa
         with open(csv_p, "r", encoding="utf-8-sig", errors="ignore") as f:
             for row in csv.DictReader(f):
                 typ = str(row.get("유형") or row.get("type") or "")
-                if "청산" not in typ:
-                    continue
                 ts_dt = _parse_dt(row.get("시간") or row.get("timestamp") or "")
                 if perf_start and ts_dt and ts_dt < perf_start:
                     continue
-                pnl = _safe_float(row.get("수익(USDT)") or row.get("pnl"), 0.0)
                 fee = abs(_safe_float(row.get("수수료(USDT)") or row.get("fee"), 0.0))
-                total += (pnl - fee)
+                if "청산" in typ:
+                    pnl = _safe_float(row.get("수익(USDT)") or row.get("pnl"), 0.0)
+                    total += (pnl - fee)
+                elif "진입" in typ:
+                    total -= fee
     except Exception:
         pass
     return round(total, 4)

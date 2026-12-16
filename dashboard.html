@@ -2832,7 +2832,7 @@ function _renderQaBody(d, ar) {
          <td style="text-align:left;padding-left:10px">${medal} <b>${nm}</b></td>
          <td style="color:${sqn==null?'#94a3b8':(sqn>=1.6?'#34d399':(sqn>=0.8?'#7dd3fc':'#f87171'))}">${sqn!=null?sqn.toFixed(2):'—'}</td>
          <td style="color:${srt==null?'#94a3b8':(srt>=0.5?'#34d399':(srt>0?'#7dd3fc':'#60a5fa'))}">${srt!=null?srt.toFixed(2):'—'}</td>
-         <td><span style="color:${isVA?'#34d399':(psr0>=65?'#fbbf24':'#94a3b8')}">${psr0!=null?psr0.toFixed(1)+'%':'—'}</span>${isVA?' <span style="font-size:9.5px;background:rgba(45,189,133,0.18);color:#34d399;padding:1px 4px;border-radius:4px">입증</span>':''}${psr4!=null?`<br><span style="font-size:10px;color:#64748b">+4%달성 ${psr4.toFixed(0)}%</span>`:''}</td>
+         <td><span style="color:${isVA?'#34d399':(psr0>=65?'#fbbf24':'#94a3b8')}">${psr0!=null?psr0.toFixed(1)+'%':'—'}</span>${isVA?' <span style="font-size:9.5px;background:rgba(45,189,133,0.18);color:#34d399;padding:1px 4px;border-radius:4px">입증</span>':''}${psr4!=null?`<br><span style="font-size:10px;color:#64748b">목표확률 ${psr4.toFixed(0)}%</span>`:''}</td>
          <td style="color:${bProb>=60?'#34d399':'#cbd5e1'}">${bProb!=null?bProb.toFixed(1)+'%':'—'}</td>
          <td>${curComp!=null?curComp.toFixed(0)+'%':'—'} <span style="color:#64748b">→</span> <span style="color:#38bdf8">${kellyRec!=null?kellyRec.toFixed(0)+'%':'—'}</span></td>
          <td style="color:${er==null?'#94a3b8':(er>=1.5?'#34d399':'#fbbf24')}">${er!=null?er.toFixed(2)+'x':'—'}</td>
@@ -3181,16 +3181,17 @@ function _renderQaBody(d, ar) {
     const intHtml = bots.map(b => {
         const nm = b.name;
         const i78 = m78Map[nm] || {}, i66 = m66Map[nm] || {};
+        const r7Cnt = Number(i78.r7_emergency_48h || 0), r6Cnt = Number(i78.r6_rearm_48h || 0);
         const issues = [];
         if (Math.abs(Number(i78.flat_ledger_drift || 0)) > 0.05) issues.push('장부괴리');
-        if (Number(i78.r7_emergency_48h || 0) > 0) issues.push(`R7=${i78.r7_emergency_48h}`);
+        if (r7Cnt >= 2 || (r7Cnt >= 1 && r6Cnt >= 2)) issues.push(`R7=${r7Cnt}`);
         if (Number(i78.timeout_24h || 0) > 0) issues.push(`TO=${i78.timeout_24h}`);
         if (Array.isArray(i78.ghost_zero_qty_syms) && i78.ghost_zero_qty_syms.length) issues.push('유령포지션');
         if (Number(i66.revenge_hits_count || 0) > 0) issues.push('리벤지진입');
         const ok = issues.length === 0;
         if (ok) cleanIntCnt++;
-        return `<div class="qa-int-pill${ok?'':' warn'}" onclick="openBotDashboard(${b.port})" title="R6 재무장 ${i78.r6_rearm_48h||0}건 · 타임스탬프오류 ${i78.timestamp_err_24h||0}건">
-         <span><b>${nm}</b> <span style="color:#94a3b8;font-size:10px">R6:${i78.r6_rearm_48h||0}</span></span>
+        return `<div class="qa-int-pill${ok?'':' warn'}" onclick="openBotDashboard(${b.port})" title="R6 재무장 ${r6Cnt}건 · 48h R7 긴급청산 ${r7Cnt}건 · 타임스탬프오류 ${i78.timestamp_err_24h||0}건">
+         <span><b>${nm}</b> <span style="color:#94a3b8;font-size:10px">R6:${r6Cnt}${r7Cnt>0?' · R7:'+r7Cnt:''}</span></span>
          <span class="qa-badge ${ok?'ok':'bad'}">${ok?'무결성 PASS':issues.join(',')}</span>
         </div>`;
     }).join('');
@@ -3221,17 +3222,20 @@ function _renderQaBody(d, ar) {
         const net14 = p71.net_14d_usdt != null ? Number(p71.net_14d_usdt) : null;
         const pf14 = p71.pf_14d != null ? Number(p71.pf_14d) : null;
         const pace30 = p71.pace_30d_pct != null ? Number(p71.pace_30d_pct) : null;
-        const okPace = p71.tier === 'ON_PACE_4PCT' || (pace30 != null && pace30 >= 4.0);
+        const okPace = p71.tier === 'ON_PACE_4PCT';
+        const buildingPace = !okPace && pace30 != null && pace30 >= 4.0;
         if (okPace) onPaceCnt++;
         const barW = pace30 != null ? Math.max(0, Math.min(100, (pace30 / 12.0) * 100)) : 0;
-        const barCol = okPace ? '#34d399' : ((pace30 || 0) > 0 ? '#38bdf8' : '#60a5fa');
+        const barCol = okPace ? '#34d399' : (buildingPace ? '#38bdf8' : ((pace30 || 0) > 0 ? '#7dd3fc' : '#60a5fa'));
+        const badgeCls = okPace ? 'ok' : 'warn';
+        const badgeTxt = okPace ? '+4% 궤도' : (buildingPace ? `구축중(${n14}건)` : '보완');
         return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
          <td style="text-align:left;padding-left:8px"><b>${nm}</b> <span style="font-size:10px;color:#64748b">(${n14}건)</span></td>
          <td style="color:${(net14||0)>=0?'#ff6b6b':'#60a5fa'}">${net14!=null?((net14>=0?'+':'')+'$'+net14.toFixed(2)):'—'}</td>
          <td style="color:${pf14!=null&&pf14>=1.5?'#34d399':'#cbd5e1'}">${pf14!=null?pf14.toFixed(2):'—'}</td>
          <td style="min-width:96px"><div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${barW.toFixed(0)}%;background:${barCol}"></div></div></td>
          <td style="color:${barCol};font-weight:800">${pace30!=null?((pace30>=0?'+':'')+pace30.toFixed(1)+'%/월'):'—'}</td>
-         <td><span class="qa-badge ${okPace?'ok':'warn'}">${okPace?'+4% 궤도':'보완'}</span></td>
+         <td><span class="qa-badge ${badgeCls}">${badgeTxt}</span></td>
         </tr>`;
     }).join('');
     document.getElementById('qaCarverCard').innerHTML = `
@@ -3446,7 +3450,7 @@ function _renderQaBody(d, ar) {
          <td>$${wm.toFixed(2)}</td>
          <td style="color:#fbbf24">$${res.toFixed(2)}</td>
          <td style="color:#34d399">$${wd.toFixed(2)}</td>
-         <td style="color:#7dd3fc">+$${unharv.toFixed(2)}</td>
+         <td style="color:${unharv>=0?'#7dd3fc':'#60a5fa'}">${unharv>=0?'+':'-'}$${Math.abs(unharv).toFixed(2)}</td>
          <td style="min-width:85px"><div style="display:flex;align-items:center;gap:5px"><div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${Math.min(100,recPct).toFixed(0)}%;background:#34d399"></div></div><span>${recPct.toFixed(1)}%</span></div></td>
         </tr>`;
     }).join('');
@@ -3505,7 +3509,7 @@ function _renderQaBody(d, ar) {
     const vov = fsData.vol_of_vol != null ? Number(fsData.vol_of_vol) : null;
     const btcAdx = fsData.btc_adx != null ? Number(fsData.btc_adx) : null;
     const avgFund = fsData.avg_funding_pct != null ? Number(fsData.avg_funding_pct) : null;
-    const rHi = Number(fsData.range_60d_high || 0), rLo = Number(fsData.range_60d_low || 0), rCur = Number(fsData.anchor_btc_price || 0);
+    const rHi = Number(fsData.range_60d_high || 0), rLo = Number(fsData.range_60d_low || 0), rCur = Number(fsData.btc_price || fsData.anchor_btc_price || 0);
     const rngPos = (rHi > rLo && rCur > 0) ? Math.max(0, Math.min(100, ((rCur - rLo) / (rHi - rLo)) * 100)) : 50;
     document.getElementById('qaMacroRadarCard').innerHTML = `
      <div class="qa-head">
@@ -3546,16 +3550,20 @@ function _renderQaBody(d, ar) {
     const tapeTrades = [];
     bots.forEach(b => {
         (b.trades || []).forEach(tr => {
-            tapeTrades.push({ bot: b.name, port: b.port, time: tr.time || '', sym: tr.symbol || '', side: tr.side || '', pnl: Number(tr.pnl || 0) });
+            const typ = String(tr.type || '');
+            const pnlVal = Number(tr.pnl || 0);
+            if (!typ.includes('청산') && (typ.includes('진입') || pnlVal === 0)) return;
+            tapeTrades.push({ bot: b.name, port: b.port, time: tr.time || '', sym: tr.symbol || '', side: tr.side || '', pnl: pnlVal });
         });
     });
     tapeTrades.sort((a, b) => String(b.time).localeCompare(String(a.time)));
     const tapeHtml = tapeTrades.slice(0, 15).map(t => {
         const col = t.pnl > 0 ? '#ff6b6b' : (t.pnl < 0 ? '#60a5fa' : '#94a3b8');
+        const pnlStr = (t.pnl > 0 ? '+' : (t.pnl < 0 ? '-' : '')) + '$' + Math.abs(t.pnl).toFixed(4);
         return `<div class="qa-tape-row" style="cursor:pointer" onclick="openBotDashboard(${t.port})">
          <span style="color:#64748b;font-family:ui-monospace,monospace;font-size:10.5px">${String(t.time).slice(5, 16)}</span>
          <span><b>${t.bot}</b> ${t.sym}</span>
-         <span style="color:${col};font-weight:800">${t.pnl>0?'+':''}$${t.pnl.toFixed(4)}</span>
+         <span style="color:${col};font-weight:800">${pnlStr}</span>
         </div>`;
     }).join('') || '<div style="font-size:11.5px;color:#94a3b8">최근 청산 내역 없음</div>';
 

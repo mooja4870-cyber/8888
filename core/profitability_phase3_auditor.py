@@ -261,11 +261,17 @@ def _pure_hrp_weights(cov: np.ndarray, corr: np.ndarray) -> np.ndarray:
 
 
 def _load_bot_daily_returns(bot_id: str) -> Dict[str, float]:
-    """Build {YYYY-MM-DD: daily_ret} from snapshots.json, equity_curve.json, or trade_history.csv."""
+    """Build {YYYY-MM-DD: daily_ret} strictly after perf_start_time (prevent stale/reset spikes)."""
     bdir = os.path.join(BASE_PROJECT, bot_id)
+    stats = _load_json(os.path.join(bdir, "data", "stats.json"), {}) or {}
+    seed = max(_safe_float(stats.get("seed_money"), 10.0), 1.0)
+    perf_dt = _parse_dt(stats.get("perf_start_time"))
+    cutoff_30d = datetime.now() - timedelta(days=30)
+    eff_start = max(perf_dt, cutoff_30d) if perf_dt else cutoff_30d
+
     daily_bal: Dict[str, float] = {}
 
-    # 1) Equity curve JSON
+    # 1) Equity curve JSON (only entries on/after eff_start)
     eq_path = os.path.join(bdir, "data", "equity_curve.json")
     eq_rows = _load_json(eq_path, [])
     if isinstance(eq_rows, list):
@@ -274,10 +280,11 @@ def _load_bot_daily_returns(bot_id: str) -> Dict[str, float]:
                 ts = _safe_float(pt.get("ts"))
                 bal = _safe_float(pt.get("balance"))
                 if ts > 0 and bal > 0:
-                    dstr = datetime.fromtimestamp(ts).strftime("%Y-%m-%d")
-                    daily_bal[dstr] = bal
+                    dt = datetime.fromtimestamp(ts)
+                    if dt >= eff_start:
+                        daily_bal[dt.strftime("%Y-%m-%d")] = bal
 
-    # 2) Augment from 8888 snapshots.json (which covers up to current day)
+    # 2) Augment from 8888 snapshots.json (strictly on/after eff_start)
     snaps = _load_json(SNAPSHOTS_PATH, [])
     if isinstance(snaps, list):
         for sn in snaps[-360:]:
@@ -286,28 +293,39 @@ def _load_bot_daily_returns(bot_id: str) -> Dict[str, float]:
             dt = _parse_dt(sn.get("ts"))
             bmap = sn.get("bots") or {}
             ent = bmap.get(bot_id)
-            if dt and isinstance(ent, dict):
+            if dt and dt >= eff_start and isinstance(ent, dict):
                 bal = _safe_float(ent.get("ex_balance") or ent.get("asset") or 0.0)
                 if bal > 0:
                     daily_bal[dt.strftime("%Y-%m-%d")] = bal
 
-    if len(daily_bal) >= 4:
+    # Use equity snapshots ONLY if fresh (covers within 3 days) and continuous (>=5 days)
+    recent_floor = (datetime.now() - timedelta(days=3)).strftime("%Y-%m-%d")
+    if len(daily_bal) >= 5 and max(daily_bal.keys()) >= recent_floor:
         days = sorted(daily_bal.keys())
         rets: Dict[str, float] = {}
         for d0, d1 in zip(days[:-1], days[1:]):
             b0, b1 = daily_bal[d0], daily_bal[d1]
             if b0 > 0:
-                rets[d1] = (b1 - b0) / b0
-        return rets
+                r = (b1 - b0) / b0
+                if abs(r) <= 0.45:
+                    rets[d1] = r
+        if len(rets) >= 4:
+            return rets
 
-    # 3) Fallback: daily CSV PnL / initial seed
-    stats = _load_json(os.path.join(bdir, "data", "stats.json"), {}) or {}
-    seed = max(_safe_float(stats.get("seed_money"), 10.0), 1.0)
-    by_day: Dict[str, float] = {}
+    # 3) Accurate post-reset realized daily returns from paired trades (normalized on running equity)
+    by_day_pnl: Dict[str, float] = {}
     for tr in load_paired_trades(bot_id, lookback_days=30):
-        dstr = tr["exit_ts"].strftime("%Y-%m-%d")
-        by_day[dstr] = by_day.get(dstr, 0.0) + tr["net_pnl"]
-    return {d: pnl / seed for d, pnl in by_day.items()}
+        ex_ts = tr.get("exit_ts")
+        if ex_ts and ex_ts >= eff_start:
+            dstr = ex_ts.strftime("%Y-%m-%d")
+            by_day_pnl[dstr] = by_day_pnl.get(dstr, 0.0) + _safe_float(tr.get("net_pnl"), 0.0)
+    run_eq = seed
+    rets_out: Dict[str, float] = {}
+    for dstr in sorted(by_day_pnl.keys()):
+        pnl = by_day_pnl[dstr]
+        rets_out[dstr] = pnl / max(run_eq, seed * 0.5, 1.0)
+        run_eq = max(seed * 0.5, run_eq + pnl)
+    return rets_out
 
 
 def audit_live_correlation_and_hrp_budget(bots: List[str]) -> Dict[str, Any]:

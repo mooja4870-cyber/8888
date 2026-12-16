@@ -1123,6 +1123,8 @@ def run_four_season_maintenance_audit(
     state_doc["avg_funding_pct"] = m54.get("avg_funding_pct")
     state_doc["total_reserved_usdt"] = m53.get("total_reserved_usdt", 0.0)
     state_doc["total_withdrawn_usdt"] = m53.get("total_withdrawn_usdt", 0.0)
+    if m52.get("btc_price"):
+        state_doc["btc_price"] = m52.get("btc_price")
     state_doc["range_60d_high"] = m52.get("range_60d_high")
     state_doc["range_60d_low"] = m52.get("range_60d_low")
     state_doc["vault_per_bot"] = m53.get("per_bot") or {}

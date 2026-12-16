@@ -1,5 +1,31 @@
 # Version History
 
+## v1.36.1
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **8888 관제판 20대 퀀트 정밀 분석 허브(Panels ①~⑳) 전수 데이터 정합성 감사 및 6대 실측 보정 완료**:
+  * **`M78` 무포지션 장부-잔고 괴리 진입 수수료 누락 수정 ([monthly_alpha_edge_auditor.py](file:///Users/l/project/8888/core/monthly_alpha_edge_auditor.py))**: `_csv_realized_net_since()`가 `청산` 행만 집계해 `진입` 수수료(`$0.148` 등)가 누락되던 버그를 보정해 `8403` 허위 장부괴리(`-$0.145` → `+$0.003` 정상) 해소 및 10/10 전 봇 구조 무결성 PASS 정합화
+  * **`M42 HRP` 구형 리셋 전(`2026-09`·`11`) 일일 수익률 오염 차단 ([profitability_phase3_auditor.py](file:///Users/l/project/8888/core/profitability_phase3_auditor.py))**: `_load_bot_daily_returns()`가 `perf_start_time` 이전의 구형 `equity_curve.json`과 48h 스냅샷 단차를 합산해 `8406` 연변동성 `312.7%`·`HRP 0.1%`로 왜곡되던 문제를 리셋 이후 유효 시계열·실현 수익 기반 정규화로 교정(`8406` 연변동성 `11.71%`·`HRP 60.3%`)
+  * **시장 프랙탈 거시 다이얼 BTC 실시간 종가 반영 ([profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**: `four_season_state.json`에 `m52.btc_price`를 영속 저장하고 ⑲번 패널 `BTC 현재`가 구형 앵커(`anchor_btc_price` `$45,474`) 대신 실제 BTC 일봉 종가(`$44,281`, 밴드 하위 `7.9%`)를 표시하도록 수정
+  * **`M70` 실행 깔때기 로그 스캔 범위 확장 ([structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py))**: 최근 1,200줄에서 5,000줄로 확대해 `8401`·`8409` 실체결 건수(`0건` → `1건`) 누락 해소
+  * **퀀트 허브 UI 5개 정합성·표기 보완 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**: ⑳번 최근 청산 테이프에서 `진입($0.0000)` 행 제외 및 부호 표기(`-$0.1140`) 정규화, ⑪번 Carver 페이스 `ON_PACE_4PCT` 미달 표본(`8410` 5건)은 `구축중(5건)` 분리(`9/10봇`), ⑩번 `R7=1` 단일 자가복구 이력 M78 기준 통일(`R6:0 · R7:1 PASS`), ⑰번 미수확익 부호 안전 처리, ②번 `목표확률` 표기 명확화
+
+### 수정 파일
+
+* core/monthly_alpha_edge_auditor.py
+* core/profitability_phase3_auditor.py
+* core/profitability_phase4_auditor.py
+* core/structural_integrity_auditor.py
+* dashboard.html
+* ver.md
+
+### 비고
+
+* `py_compile`, `node --check`, Live API 재생성 및 Node V8 22개 DOM 컨테이너 E2E 검증(`bad=OK`, `구조 무결성 10/10`), HTTP 200 확인 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.36.0
 
 Date: 2026-12-17

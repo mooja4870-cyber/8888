@@ -424,7 +424,7 @@ def audit_signal_execution_funnel(bots: List[str]) -> Dict[str, Any]:
         if os.path.exists(log_p):
             try:
                 with open(log_p, "r", encoding="utf-8", errors="ignore") as f:
-                    tail = f.readlines()[-1200:]
+                    tail = f.readlines()[-5000:]
                 # Only analyze events after the latest engine boot banner so fixed skips don't linger
                 start_idx = 0
                 for idx, line in enumerate(tail):
