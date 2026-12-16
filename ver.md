@@ -1,5 +1,24 @@
 # Version History
 
+## v1.33.3
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 관제판 「봇별 총자산 추이」 탭 정렬 라디오 버튼 옵션 추가 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 섹션 제목 우측에 **`🥇 우선 순위로 보기`**(1·2·3순위 순, 기본값) / **`🔢 봇 순으로 보기`**(8401~8410 순) 라디오 토글(`#botAssetSortGrp`) 배치 (`localStorage` 저장 지원)
+  * 선택에 따라 상단 봇 탭 나열 순서, 메달 아이콘 표시, 그룹 구분선이 실시간 전환
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` HTTP 200 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.33.2
 
 Date: 2026-12-16

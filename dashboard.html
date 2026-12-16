@@ -328,7 +328,10 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 <h2>⚔️ 매매기법 비교 <span style="font-size:12px;color:var(--muted);font-weight:400">(10개 봇 전략 · 리스크 · 4계절 방어가드 · 장기 검증 비교)</span></h2>
 <div id="comparisonTable" style="margin-bottom:22px"></div>
 
-<h2>봇별 총자산 추이</h2>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px">
+ <h2 style="margin:0">봇별 총자산 추이</h2>
+ <div id="botAssetSortGrp" class="comp-sort-grp" role="radiogroup" aria-label="봇별 총자산 추이 정렬 순서"></div>
+</div>
 <div id="botAssetTabs" role="tablist" aria-label="봇별 총자산 추이 선택" style="display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"></div>
 <div id="botAssetPanel" role="tabpanel" style="position:relative;background:linear-gradient(135deg,#1e2638,#141923);border:1px solid #3b475d;border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.5);margin-bottom:22px;">
  <div style="font-weight:700;font-size:16px;color:#2dbd85;margin-bottom:6px;padding-right:48px;" id="botAssetTitle">📊 [전체] 총자산 잔고($) 추이</div>
@@ -1368,6 +1371,11 @@ window.setCompSort=function(mode){
  const d=_lastData||window._FB_DATA;
  if(d)render(d,false);
 };
+window.setBotAssetTabSort=function(mode){
+ localStorage.setItem('bot_asset_tab_sort', mode==='bot'?'bot':'rank');
+ const d=_lastData||window._FB_DATA;
+ if(d)renderBotAssetSection(d,true);
+};
 // ===== 총자산·BTC 정밀 퀀트 분석 모달 =====
 let _assetChart=null, _assetTf='1h', _assetBand='auto', _assetMode='area', _assetShowGoal=true, _assetShowSeed=true, _assetBaseline=null, _assetCacheData=null;
 const _assetTfs=[['all','전체(누적)'],['1m','1분봉'],['5m','5분봉'],['15m','15분봉'],['1h','1시간봉'],['4h','4시간봉'],['1d','일봉'],['1M','월봉']];
@@ -1823,13 +1831,22 @@ function renderBotAssetSection(d, force = false) {
     const allBots = Array.from(new Map(_rawBots.map(b => [b.name, b])).values());
     // [보스 특별 지침: 미기동 봇 집계/탭 제외] 현재 기동/관제 중인 봇만 탭으로 동적 구성
     const activeBots = allBots.filter(b => b.alive !== false);
+    const _tabSortMode = localStorage.getItem('bot_asset_tab_sort') || 'rank';
+    const _tabSortEl = document.getElementById('botAssetSortGrp');
+    if (_tabSortEl) {
+        _tabSortEl.innerHTML =
+            `<label class="comp-radio${_tabSortMode==='rank'?' active':''}" title="1순위 · 2순위 · 3순위 순으로 왼쪽부터 나열"><input type="radio" name="botAssetSortMode" value="rank" ${_tabSortMode==='rank'?'checked':''} onchange="setBotAssetTabSort('rank')"><span>🥇 우선 순위로 보기</span></label>` +
+            `<label class="comp-radio${_tabSortMode==='bot'?' active':''}" title="8401 ~ 8410 봇 번호 순으로 왼쪽부터 나열"><input type="radio" name="botAssetSortMode" value="bot" ${_tabSortMode==='bot'?'checked':''} onchange="setBotAssetTabSort('bot')"><span>🔢 봇 순으로 보기</span></label>`;
+    }
     const fallbackOrder = ['8404', '8407', '8402', '8403', '8408', '8401', '8405', '8406', '8409', '8410'];
     const botByName = new Map(activeBots.map(b => [b.name, b]));
     const rankedBots = [...activeBots].sort((a, b) => {
-        const ra = Number(a.rank_tier || 3), rb = Number(b.rank_tier || 3);
-        if (ra !== rb) return ra - rb;
-        const ia = fallbackOrder.indexOf(a.name), ib = fallbackOrder.indexOf(b.name);
-        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (_tabSortMode === 'rank') {
+            const ra = Number(a.rank_tier || 3), rb = Number(b.rank_tier || 3);
+            if (ra !== rb) return ra - rb;
+            const ia = fallbackOrder.indexOf(a.name), ib = fallbackOrder.indexOf(b.name);
+            if (ia !== -1 && ib !== -1) return ia - ib;
+        }
         return (parseInt(a.name, 10) || 9999) - (parseInt(b.name, 10) || 9999);
     });
     const tabs = rankedBots.map(b => b.name);
@@ -1838,7 +1855,7 @@ function renderBotAssetSection(d, force = false) {
     }
 
     if (!tabs.includes(_selectedBotForAsset) && _selectedBotForAsset !== '전체') {
-        _selectedBotForAsset = tabs[0] || '8404';
+        _selectedBotForAsset = tabs[0] || (_tabSortMode === 'bot' ? '8401' : '8404');
     }
     
     // 매매전략 유형별 폰트 색상 (유형1-노랑, 유형2-빨강, 유형3-파랑, 적응형올인원-보라, Total-에메랄드)
@@ -1865,8 +1882,8 @@ function renderBotAssetSection(d, force = false) {
         const underline = isSel ? `border-bottom:3px solid ${col};` : '';
         const botObj = botByName.get(t);
         const rt = botObj ? Number(botObj.rank_tier || 3) : null;
-        const medal = rt === 1 ? '🥇' : (rt === 2 ? '🥈' : (rt === 3 ? '🥉' : ''));
-        const grpDiv = (prevTier !== null && rt !== prevTier) ? '<span style="width:1px;height:20px;background:rgba(148,163,184,0.28);align-self:center;margin:0 2px;flex:none"></span>' : '';
+        const medal = (_tabSortMode === 'rank') ? (rt === 1 ? '🥇' : (rt === 2 ? '🥈' : (rt === 3 ? '🥉' : ''))) : '';
+        const grpDiv = ((_tabSortMode === 'rank' && prevTier !== null && rt !== prevTier) || (_tabSortMode === 'bot' && t === 'Total')) ? '<span style="width:1px;height:20px;background:rgba(148,163,184,0.28);align-self:center;margin:0 2px;flex:none"></span>' : '';
         prevTier = rt;
         return `${grpDiv}<button type="button" id="bot-tab-${t}" role="tab" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectBotAsset('${t}')" style="flex:none;background:${bg};color:${col};border:${border};${underline}border-radius:7px;font-size:13.5px;font-weight:700;padding:8px 13px;cursor:pointer;transition:background-color 0.15s;white-space:nowrap">${medal ? `<span style="font-size:12px;margin-right:3px">${medal}</span>` : ''}${t}</button>`;
     }).join('');
