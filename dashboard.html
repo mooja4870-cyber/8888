@@ -251,6 +251,35 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .am-pos-pill{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.2);cursor:pointer;white-space:nowrap}
 .am-pos-pill:hover{border-color:#38bdf8}
 @media(max-width:1100px){.am-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.am-bottom-grid{grid-template-columns:1fr}}
+.qa-wrap{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+.qa-card{background:linear-gradient(155deg,rgba(24,30,44,0.95) 0%,rgba(13,17,26,0.98) 100%);border:1px solid rgba(99,115,148,0.32);border-top:1px solid rgba(148,163,184,0.26);border-radius:16px;padding:16px 18px;box-shadow:0 12px 32px rgba(0,0,0,0.48),inset 0 1px 0 rgba(255,255,255,0.07)}
+.qa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qa-ttl{font-size:14.5px;font-weight:800;color:#f1f5f9;display:flex;align-items:center;gap:7px}
+.qa-sub{font-size:11.5px;color:#94a3b8;font-weight:500}
+.qa-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qa-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;white-space:nowrap}
+.qa-2col{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
+@media(max-width:1150px){.qa-2col{grid-template-columns:1fr}}
+.qa-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:11.8px}
+.qa-tbl th{padding:8px 8px;text-align:center;font-weight:700;color:#cbd5e1;background:rgba(15,23,42,0.85);border-bottom:1px solid rgba(148,163,184,0.2);white-space:nowrap}
+.qa-tbl td{padding:7px 8px;text-align:center;border-top:1px solid rgba(148,163,184,0.09);font-weight:600;white-space:nowrap}
+.qa-tbl tbody tr:hover td{background:rgba(56,189,248,0.08)}
+.qa-grade{display:inline-flex;align-items:center;justify-content:center;width:24px;height:21px;border-radius:6px;font-size:11.5px;font-weight:900}
+.qa-grade.S{background:rgba(251,191,36,0.22);color:#fde047;border:1px solid rgba(251,191,36,0.5)}
+.qa-grade.A{background:rgba(45,189,133,0.2);color:#34d399;border:1px solid rgba(52,211,153,0.45)}
+.qa-grade.B{background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.4)}
+.qa-grade.C{background:rgba(148,163,184,0.14);color:#cbd5e1;border:1px solid rgba(148,163,184,0.25)}
+.qa-hm-grid{width:100%;border-collapse:separate;border-spacing:3px;font-size:10.5px}
+.qa-hm-grid th{padding:4px 3px;color:#cbd5e1;font-weight:700;text-align:center;white-space:nowrap}
+.qa-hm-grid td{padding:5px 3px;text-align:center;border-radius:5px;font-weight:700;min-width:34px;color:#f8fafc}
+.qa-attrib-list{display:flex;flex-direction:column;gap:7px}
+.qa-attrib-row{background:rgba(15,23,42,0.62);border:1px solid rgba(148,163,184,0.12);border-radius:9px;padding:7px 10px;display:flex;flex-direction:column;gap:4px;cursor:pointer;transition:border-color .14s}
+.qa-attrib-row:hover{border-color:rgba(56,189,248,0.45)}
+.qa-attrib-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;flex-wrap:wrap}
+.qa-skew-bar{display:flex;height:6px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,0.15)}
+.qa-sim-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.qa-sim-kpi{background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:9px 10px;text-align:center}
+.qa-sim-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,0.025)}
 </style>
 
 </head>
@@ -342,6 +371,41 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
  </div>
  <div id="botAssetPopper" style="position:absolute;top:18px;right:22px;display:none;pointer-events:none;z-index:5;"></div>
  <div style="position:relative;height:310px;width:100%"><canvas id="botAssetChartCanvas"></canvas></div>
+</div>
+
+<h2 style="margin-top:8px">🧠 10개 봇 퀀트 정밀 분석 · 포트폴리오 관리 허브 <span style="font-size:12px;color:var(--muted);font-weight:400">(Markowitz 분산 · QuantStats 침수 · Van Tharp 품질 · 무기한선물 누수 귀속 · 세션/자본 시뮬레이터)</span></h2>
+<div id="quantAnalyticsSection" class="qa-wrap">
+ <div class="qa-card" id="qaUnderwaterCard">
+  <div class="qa-head">
+   <div>
+    <div class="qa-ttl">🌊 언더워터 낙폭(Underwater Drawdown) &amp; 고점 회복 탄력성 <span id="qaUwBotTag" style="color:#38bdf8"></span></div>
+    <div class="qa-sub">위 「봇별 총자산 추이」에서 선택한 봇의 최고점 대비 침수 깊이(%) 및 회복 상태를 실시간 추적합니다.</div>
+   </div>
+   <div class="qa-pills" id="qaUwPills"></div>
+  </div>
+  <div style="position:relative;height:190px;width:100%"><canvas id="qaUnderwaterCanvas"></canvas></div>
+ </div>
+
+ <div class="qa-card" id="qaScoreboardCard">
+  <div class="qa-head">
+   <div>
+    <div class="qa-ttl">🏆 퀀트 시스템 품질 스코어보드 <span class="qa-sub">(SQN · Sortino · 통계적 우위 PSR · Kelly 복리 · MFE/MAE E-Ratio)</span></div>
+    <div class="qa-sub">단순 승률이 아닌 변동성·꼬리위험·표본 신뢰도를 반영해 진짜 월 +4% 지속 가능 실력 봇을 가려냅니다.</div>
+   </div>
+   <div class="qa-pills" id="qaScorePills"></div>
+  </div>
+  <div style="overflow-x:auto" id="qaScoreTableWrap"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaCorrCard"></div>
+  <div class="qa-card" id="qaAttribCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaSessionCard"></div>
+  <div class="qa-card" id="qaSimCard"></div>
+ </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -1333,6 +1397,7 @@ function render(d,anim){
   document.getElementById('comparisonTable').innerHTML=compTable;
 
   renderBotAssetSection(d);
+  if (typeof renderQuantAnalytics === 'function') renderQuantAnalytics(d);
 
  applyView();  // 시간별 모드면 표 갱신, 기본화면이면 카드 표시 유지
  // (v0.8.0에서 손익차트 섹션 제거됨 — 관련 차트 JS도 삭제. 잔존 시 new Chart(null) 예외로 render 크래시→오'끊김')
@@ -2427,12 +2492,437 @@ function renderBotAssetSection(d, force = false) {
         });
         _botAssetChart.$assetPins = _mappedPinsByIdx;
     }
+    if (typeof renderUnderwaterPanel === 'function') {
+        renderUnderwaterPanel(_selectedBotForAsset, fmtLabels, chartData.data);
+    }
 }
 window.selectBotAsset = function(botName) {
     _selectedBotForAsset = botName;
     const dataToUse = _lastData || window._FB_DATA;
     if (dataToUse) renderBotAssetSection(dataToUse, true);
 };
+
+// ===== 5대 퀀트 투자·포트폴리오 분석 허브 =====
+let _qaAlphaCache = null, _qaAlphaLastFetch = 0, _qaAlphaFetching = false;
+let _qaUwChart = null, _qaSimPreset = 0, _qaLastRenderTs = 0;
+
+function _loadAlphaReport(cb) {
+    const now = Date.now();
+    if (_qaAlphaCache && (now - _qaAlphaLastFetch) < 30000) {
+        if (cb) cb(_qaAlphaCache);
+        return;
+    }
+    if (_qaAlphaFetching) return;
+    _qaAlphaFetching = true;
+    fetch('/api/alpha_report', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(rep => {
+            if (rep) {
+                _qaAlphaCache = rep;
+                _qaAlphaLastFetch = Date.now();
+                if (cb) cb(rep);
+            }
+        })
+        .catch(() => {})
+        .finally(() => { _qaAlphaFetching = false; });
+}
+
+function renderUnderwaterPanel(tabName, labels, dataVals) {
+    const canvas = document.getElementById('qaUnderwaterCanvas');
+    if (!canvas || !Array.isArray(dataVals) || dataVals.length < 2) return;
+    const lblText = (tabName === 'Total' || tabName === '전체') ? '[전체 포트폴리오 합산]' : `[${tabName} 봇]`;
+    const tagEl = document.getElementById('qaUwBotTag');
+    if (tagEl) tagEl.textContent = lblText;
+
+    let runPeak = -Infinity;
+    const ddSeries = [];
+    let mdd = 0, underwaterBars = 0, curStreak = 0, maxStreak = 0;
+    dataVals.forEach(raw => {
+        const v = Number(raw);
+        if (!isFinite(v) || v <= 0) { ddSeries.push(null); return; }
+        if (v > runPeak) {
+            runPeak = v;
+            curStreak = 0;
+        } else if (v < runPeak) {
+            underwaterBars++;
+            curStreak++;
+            if (curStreak > maxStreak) maxStreak = curStreak;
+        }
+        const dd = runPeak > 0 ? ((v - runPeak) / runPeak) * 100 : 0;
+        if (dd < mdd) mdd = dd;
+        ddSeries.push(Number(dd.toFixed(2)));
+    });
+    const curDd = ddSeries.filter(v => v != null).slice(-1)[0] || 0;
+    const pctRecovery = mdd < -0.01 ? Math.max(0, Math.min(100, (1 - (curDd / mdd)) * 100)) : 100;
+    const validCnt = ddSeries.filter(v => v != null).length || 1;
+    const uwTimePct = (underwaterBars / validCnt) * 100;
+
+    const pillsEl = document.getElementById('qaUwPills');
+    if (pillsEl) {
+        pillsEl.innerHTML =
+            `<span class="qa-pill" style="color:${mdd<=-10?'#f87171':'#7dd3fc'}">최대 침수(MDD): ${mdd.toFixed(2)}%</span>` +
+            `<span class="qa-pill" style="color:${curDd<-0.2?'#fbbf24':'#34d399'}">현재 고점대비: ${curDd.toFixed(2)}%</span>` +
+            `<span class="qa-pill">최장 연속 침수: ${maxStreak}구간 (${uwTimePct.toFixed(0)}% 체류)</span>` +
+            `<span class="qa-pill" style="color:#34d399">회복 진도: ${pctRecovery.toFixed(1)}%</span>`;
+    }
+
+    const ctx = canvas.getContext('2d');
+    if (_qaUwChart) {
+        _qaUwChart.data.labels = labels;
+        _qaUwChart.data.datasets[0].data = ddSeries;
+        _qaUwChart.update('none');
+    } else {
+        const grad = ctx.createLinearGradient(0, 0, 0, 180);
+        grad.addColorStop(0, 'rgba(77,159,255,0.06)');
+        grad.addColorStop(1, 'rgba(77,159,255,0.42)');
+        _qaUwChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: '전고점 대비 낙폭(%)',
+                    data: ddSeries,
+                    borderColor: '#4d9fff',
+                    backgroundColor: grad,
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    fill: 'start',
+                    tension: 0.25,
+                    spanGaps: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        position: 'cursor',
+                        backgroundColor: 'rgba(11,15,24,0.94)',
+                        titleColor: '#38bdf8',
+                        bodyColor: '#f8fafc',
+                        borderColor: '#38bdf8',
+                        borderWidth: 1,
+                        padding: 9,
+                        callbacks: {
+                            label: c => `전고점 대비 낙폭: ${Number(c.parsed.y || 0).toFixed(2)}%`
+                        }
+                    }
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#8b93a5', maxTicksLimit: 12, autoSkip: true } },
+                    y: { max: 0.2, grid: { color: 'rgba(148,163,184,0.08)' }, ticks: { color: '#93c5fd', callback: v => Number(v).toFixed(1) + '%' } }
+                }
+            }
+        });
+    }
+}
+
+window.setQaSimPreset = function(idx) {
+    _qaSimPreset = idx;
+    const d = _lastData || window._FB_DATA;
+    if (d) _renderQaSimPanel(d, _qaAlphaCache || {});
+};
+
+function _renderQaSimPanel(d, ar) {
+    const el = document.getElementById('qaSimCard');
+    if (!el) return;
+    const bots = (d.bots || []).filter(b => b.alive !== false);
+    const m76 = (ar.m74_m78_monthly_alpha_edge && ar.m74_m78_monthly_alpha_edge.m76_monthly_4pct_shifter) || {};
+    const m76Bots = m76.per_bot || {};
+
+    const presets = [
+        { name: '현행 유지 (1.0x)', mult: { 1: 1.0, 2: 1.0, 3: 1.0 }, desc: '현재 설정 그대로 운용' },
+        { name: '1·2순위 강화 (1.5x/0.7x)', mult: { 1: 1.5, 2: 1.2, 3: 0.7 }, desc: '에이스·유망 봇 비중 50% 상향' },
+        { name: '에이스 집중 (2.2x/0.4x)', mult: { 1: 2.2, 2: 1.3, 3: 0.4 }, desc: '1순위 8404·8407에 자본 집중' }
+    ];
+    const pres = presets[_qaSimPreset] || presets[0];
+
+    let curAssetSum = 0, baseMonthlyWeighted = 0, simMonthlyWeighted = 0, totalSimWeight = 0;
+    const rows = [];
+    bots.forEach(b => {
+        const bal = Number(b.ex_balance != null ? b.ex_balance : (b.seed || 10));
+        const rt = Number(b.rank_tier || 3);
+        const pInfo = m76Bots[b.name] || {};
+        const pace30 = (pInfo.pace_30d_pct != null) ? Number(pInfo.pace_30d_pct) : ((b.daily_ret != null) ? Number(b.daily_ret) * 30.0 : 0.0);
+        const wCur = bal;
+        const wSim = bal * (pres.mult[rt] || 1.0);
+        curAssetSum += wCur;
+        baseMonthlyWeighted += wCur * pace30;
+        simMonthlyWeighted += wSim * pace30;
+        totalSimWeight += wSim;
+        rows.push({ name: b.name, rt, bal, pace30, wSim });
+    });
+
+    const curProjPct = m76.fleet_projected_monthly_pct != null && _qaSimPreset === 0
+        ? Number(m76.fleet_projected_monthly_pct)
+        : (curAssetSum > 0 ? (baseMonthlyWeighted / curAssetSum) : 0);
+    const basePctCalc = curAssetSum > 0 ? (baseMonthlyWeighted / curAssetSum) : 0;
+    const simProjPct = totalSimWeight > 0 ? (simMonthlyWeighted / totalSimWeight) : 0;
+    const simUsd = curAssetSum * (simProjPct / 100);
+    const diffPp = simProjPct - basePctCalc;
+    const vs4Pp = simProjPct - 4.0;
+    const gaugePct = Math.max(0, Math.min(100, (simProjPct / 8.0) * 100));
+
+    const rankedRows = [...rows].sort((a, b) => a.rt - b.rt || b.pace30 - a.pace30).slice(0, 6);
+    el.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🎯 월 +4% 자본배분 시뮬레이터 <span style="font-size:11px;color:#34d399">(M76 실시간 페이스 기반)</span></div>
+       <div class="qa-sub">${pres.desc} · 총자본 $${curAssetSum.toFixed(2)} 동일 유지 기준 가상 배분</div>
+      </div>
+     </div>
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+      ${presets.map((p, idx) => `<button type="button" class="am-btn${idx===_qaSimPreset?' active':''}" onclick="setQaSimPreset(${idx})">${p.name}</button>`).join('')}
+     </div>
+     <div class="qa-sim-kpis">
+      <div class="qa-sim-kpi">
+       <div class="am-kpi-lbl">현행 예상 월수익률</div>
+       <div class="am-kpi-val" style="color:${basePctCalc>=4?'#34d399':'#fbbf24'}">${basePctCalc>=0?'+':''}${basePctCalc.toFixed(2)}%/월</div>
+       <div class="am-kpi-sub">M76 기준 ${(m76.fleet_projected_monthly_pct!=null?Number(m76.fleet_projected_monthly_pct).toFixed(2):basePctCalc.toFixed(2))}%</div>
+      </div>
+      <div class="qa-sim-kpi" style="border-color:rgba(52,211,153,0.4)">
+       <div class="am-kpi-lbl">시뮬레이션 예상 월수익</div>
+       <div class="am-kpi-val" style="color:${simProjPct>=4?'#34d399':'#ff6b6b'}">${simProjPct>=0?'+':''}${simProjPct.toFixed(2)}%/월</div>
+       <div class="am-kpi-sub">${simUsd>=0?'+':''}$${simUsd.toFixed(2)}/월 (${diffPp>=0?'+':''}${diffPp.toFixed(2)}%p)</div>
+      </div>
+      <div class="qa-sim-kpi">
+       <div class="am-kpi-lbl">목표(+4.0%) 대비</div>
+       <div class="am-kpi-val" style="color:${vs4Pp>=0?'#34d399':'#f87171'}">${vs4Pp>=0?'+':''}${vs4Pp.toFixed(2)}%p</div>
+       <div class="am-kpi-sub">${vs4Pp>=0?'월 +4% 목표 초과 ✅':'개선 필요'}</div>
+      </div>
+     </div>
+     <div style="margin:6px 0 10px">
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:4px">
+       <span>0%</span><span style="color:#34d399;font-weight:700">▲ 목표 +4.0%/월</span><span>+8.0%+</span>
+      </div>
+      <div style="position:relative;height:8px;background:rgba(15,23,42,0.9);border-radius:999px;overflow:hidden;border:1px solid rgba(148,163,184,0.2)">
+       <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;background:#34d399;z-index:2"></div>
+       <div style="height:100%;width:${gaugePct.toFixed(1)}%;background:linear-gradient(90deg,#38bdf8,#34d399 50%,#fbbf24);border-radius:999px;transition:width .25s"></div>
+      </div>
+     </div>
+     <div style="display:flex;flex-direction:column;gap:4px">
+      ${rankedRows.map(r => {
+          const share = totalSimWeight > 0 ? (r.wSim / totalSimWeight * 100) : 0;
+          const mCol = r.pace30 >= 4 ? '#34d399' : (r.pace30 >= 0 ? '#7dd3fc' : '#60a5fa');
+          return `<div class="qa-sim-row"><span>${r.rt===1?'🥇':(r.rt===2?'🥈':'🥉')} <b>${r.name}</b></span><span style="color:#94a3b8">배분비중 <b>${share.toFixed(1)}%</b></span><span style="color:${mCol};font-weight:700">페이스 ${r.pace30>=0?'+':''}${r.pace30.toFixed(1)}%/월</span></div>`;
+      }).join('')}
+     </div>`;
+}
+
+function renderQuantAnalytics(d) {
+    if (!d || !Array.isArray(d.bots)) return;
+    const now = Date.now();
+    _loadAlphaReport(rep => {
+        _renderQaBody(d, rep);
+    });
+    if ((now - _qaLastRenderTs) < 25000 && document.getElementById('qaScoreTableWrap').innerHTML.trim()) return;
+    _qaLastRenderTs = now;
+    _renderQaBody(d, _qaAlphaCache || {});
+}
+
+function _renderQaBody(d, ar) {
+    const bots = [...(d.bots || [])].filter(b => b.alive !== false).sort((a, b) => Number(a.rank_tier || 3) - Number(b.rank_tier || 3) || (parseInt(a.name, 10) - parseInt(b.name, 10)));
+    const pbs = ar.per_bot_summary || {};
+    const m57 = ar.m57_m63_quant_alpha || {};
+    const m60Map = (m57.m60_dsr_psr && m57.m60_dsr_psr.per_bot) || {};
+    const m61Map = (m57.m61_vol_kelly && m57.m61_vol_kelly.per_bot) || {};
+    const m62Map = (m57.m62_bandit_allocation && m57.m62_bandit_allocation.per_bot) || {};
+    const m36Map = (ar.m36_mae_mfe && ar.m36_mae_mfe.per_bot) || {};
+    const m39Map = (ar.m39_funding_carry && ar.m39_funding_carry.per_bot) || {};
+    const m40Map = (ar.m40_seasonality && ar.m40_seasonality.per_bot) || {};
+    const m43Map = (ar.m43_dir_skew && ar.m43_dir_skew.per_bot) || {};
+    const m42 = ar.m42_corr_hrp || {};
+
+    // Panel 2: 퀀트 품질 스코어보드
+    let verAlphaCnt = 0;
+    const scoreRows = bots.map(b => {
+        const nm = b.name;
+        const s = pbs[nm] || {};
+        const p60 = m60Map[nm] || s.m60 || {};
+        const p61 = m61Map[nm] || s.m61 || {};
+        const p62 = m62Map[nm] || s.m62 || {};
+        const p36 = m36Map[nm] || s.m36 || {};
+        const sqn = b.sqn != null ? Number(b.sqn) : null;
+        const srt = b.sortino != null ? Number(b.sortino) : null;
+        const psr0 = p60.psr_0 != null ? Number(p60.psr_0) * 100 : null;
+        const psr4 = p60.psr_4pct != null ? Number(p60.psr_4pct) * 100 : null;
+        const isVA = p60.stat_tier === 'VERIFIED_ALPHA' || (psr0 != null && psr0 >= 90);
+        if (isVA) verAlphaCnt++;
+        const bProb = p62.bandit_win_prob != null ? Number(p62.bandit_win_prob) * 100 : null;
+        const curComp = p61.cur_compound_pct != null ? Number(p61.cur_compound_pct) : null;
+        const kellyRec = p61.target_compound_pct != null ? Number(p61.target_compound_pct) : (p61.frac_kelly_025_pct != null ? Number(p61.frac_kelly_025_pct) : null);
+        const er = p36.e_ratio != null ? Number(p36.e_ratio) : null;
+        const pf = b.profit_factor != null ? Number(b.profit_factor) : null;
+        const rt = Number(b.rank_tier || 3);
+        const medal = rt === 1 ? '🥇' : (rt === 2 ? '🥈' : '🥉');
+
+        let grade = 'C';
+        if ((psr0 || 0) >= 90 && (pf || 0) >= 1.3 && (sqn || 0) >= 1.3) grade = 'S';
+        else if ((psr0 || 0) >= 70 && (pf || 0) >= 1.15) grade = 'A';
+        else if ((pf || 0) >= 1.0) grade = 'B';
+
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})" title="${nm} 대시보드 열기">
+         <td style="text-align:left;padding-left:10px">${medal} <b>${nm}</b></td>
+         <td style="color:${sqn==null?'#94a3b8':(sqn>=1.6?'#34d399':(sqn>=0.8?'#7dd3fc':'#f87171'))}">${sqn!=null?sqn.toFixed(2):'—'}</td>
+         <td style="color:${srt==null?'#94a3b8':(srt>=0.5?'#34d399':(srt>0?'#7dd3fc':'#60a5fa'))}">${srt!=null?srt.toFixed(2):'—'}</td>
+         <td><span style="color:${isVA?'#34d399':(psr0>=65?'#fbbf24':'#94a3b8')}">${psr0!=null?psr0.toFixed(1)+'%':'—'}</span>${isVA?' <span style="font-size:9.5px;background:rgba(45,189,133,0.18);color:#34d399;padding:1px 4px;border-radius:4px">입증</span>':''}${psr4!=null?`<br><span style="font-size:10px;color:#64748b">+4%달성 ${psr4.toFixed(0)}%</span>`:''}</td>
+         <td style="color:${bProb>=60?'#34d399':'#cbd5e1'}">${bProb!=null?bProb.toFixed(1)+'%':'—'}</td>
+         <td>${curComp!=null?curComp.toFixed(0)+'%':'—'} <span style="color:#64748b">→</span> <span style="color:#38bdf8">${kellyRec!=null?kellyRec.toFixed(0)+'%':'—'}</span></td>
+         <td style="color:${er==null?'#94a3b8':(er>=1.5?'#34d399':'#fbbf24')}">${er!=null?er.toFixed(2)+'x':'—'}</td>
+         <td style="color:${b.expectancy>0?'#ff6b6b':'#60a5fa'}">${b.expectancy!=null?((b.expectancy>0?'+':'')+Number(b.expectancy).toFixed(3)+'$'):'—'}</td>
+         <td><span class="qa-grade ${grade}">${grade}</span></td>
+        </tr>`;
+    }).join('');
+    document.getElementById('qaScorePills').innerHTML = `<span class="qa-pill" style="color:#34d399">통계적 알파 입증(PSR≥90%): ${verAlphaCnt}/${bots.length}봇</span>`;
+    document.getElementById('qaScoreTableWrap').innerHTML = `
+     <table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:10px">봇 (클릭이동)</th><th>SQN 품질</th><th>Sortino</th><th>우위확률 PSR (M60)</th><th>Bandit 승확률</th><th>복리 현재→Kelly</th><th>MFE/MAE E-Ratio</th><th>거래당 기대값</th><th>등급</th></tr></thead>
+      <tbody>${scoreRows}</tbody>
+     </table>`;
+
+    // Panel 3: 10×10 봇 수익 상관계수 히트맵
+    const hourlyReturns = {};
+    bots.forEach(b => {
+        const m = b.metrics || {};
+        const tsArr = m.history_ts || [], ah = m.asset_history || [];
+        const byHr = {};
+        tsArr.forEach((ts, i) => {
+            const v = Number(ah[i]);
+            if (ts && isFinite(v) && v > 0) byHr[String(ts).slice(0, 13)] = v;
+        });
+        const hrs = Object.keys(byHr).sort();
+        const rets = {};
+        for (let i = 1; i < hrs.length; i++) {
+            const prev = byHr[hrs[i - 1]], cur = byHr[hrs[i]];
+            if (prev > 0) rets[hrs[i]] = (cur - prev) / prev;
+        }
+        hourlyReturns[b.name] = rets;
+    });
+    const pairPearson = (n1, n2) => {
+        if (n1 === n2) return 1.0;
+        const r1 = hourlyReturns[n1] || {}, r2 = hourlyReturns[n2] || {};
+        const common = Object.keys(r1).filter(k => k in r2);
+        if (common.length < 6) return null;
+        const xs = common.map(k => r1[k]), ys = common.map(k => r2[k]);
+        const mx = xs.reduce((a, c) => a + c, 0) / xs.length, my = ys.reduce((a, c) => a + c, 0) / ys.length;
+        let num = 0, dx = 0, dy = 0;
+        for (let i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); dx += (xs[i] - mx) ** 2; dy += (ys[i] - my) ** 2; }
+        const den = Math.sqrt(dx * dy);
+        return den > 1e-12 ? (num / den) : 0;
+    };
+    let corrSum = 0, corrCnt = 0, bestPair = null, worstPair = null;
+    const hmRows = bots.map(b1 => {
+        const cells = bots.map(b2 => {
+            const r = pairPearson(b1.name, b2.name);
+            if (b1.name < b2.name && r != null) {
+                corrSum += r; corrCnt++;
+                if (!bestPair || r < bestPair.r) bestPair = { a: b1.name, b: b2.name, r };
+                if (!worstPair || r > worstPair.r) worstPair = { a: b1.name, b: b2.name, r };
+            }
+            if (b1.name === b2.name) return `<td style="background:rgba(148,163,184,0.22);color:#94a3b8">1.0</td>`;
+            if (r == null) return `<td style="background:rgba(15,23,42,0.6);color:#64748b">—</td>`;
+            let bg = 'rgba(30,41,59,0.75)', fg = '#cbd5e1';
+            if (r >= 0.65) { bg = 'rgba(239,68,68,0.42)'; fg = '#fecaca'; }
+            else if (r >= 0.35) { bg = 'rgba(245,158,11,0.3)'; fg = '#fde68a'; }
+            else if (r <= 0.05) { bg = 'rgba(45,189,133,0.32)'; fg = '#a7f3d0'; }
+            else { bg = 'rgba(56,189,248,0.22)'; fg = '#bae6fd'; }
+            return `<td style="background:${bg};color:${fg}" title="${b1.name}↔${b2.name} 상관계수 ${r.toFixed(2)}">${r.toFixed(2)}</td>`;
+        }).join('');
+        return `<tr><th style="text-align:left;padding-right:6px">${b1.name}</th>${cells}</tr>`;
+    }).join('');
+    const avgC = (m42.avg_corr != null) ? Number(m42.avg_corr) : (corrCnt > 0 ? corrSum / corrCnt : 0);
+    const divScore = Math.max(0, Math.min(100, Math.round((1 - Math.max(0, avgC)) * 100)));
+    document.getElementById('qaCorrCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🔗 10×10 봇 수익 상관계수 히트맵 <span style="color:#34d399">(분산점수 ${divScore}점)</span></div>
+       <div class="qa-sub">평균 상관 <b>${avgC.toFixed(3)}</b> · 초록/파랑일수록 서로 보완, 빨강일수록 같은 날 동시 움직임</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-hm-grid"><thead><tr><th></th>${bots.map(b=>`<th>${b.name}</th>`).join('')}</tr></thead><tbody>${hmRows}</tbody></table></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#cbd5e1">
+      ${bestPair?`<span class="qa-pill" style="color:#34d399">✅ 최고 분산 조합: ${bestPair.a}↔${bestPair.b} (r=${bestPair.r.toFixed(2)})</span>`:''}
+      ${worstPair?`<span class="qa-pill" style="color:#fbbf24">⚠️ 최대 동조 조합: ${worstPair.a}↔${worstPair.b} (r=${worstPair.r.toFixed(2)})</span>`:''}
+     </div>`;
+
+    // Panel 4: 3대 수익 누수 분해 · 롱/숏 비대칭
+    const attribRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const f39 = m39Map[nm] || s.m39 || {};
+        const d43 = m43Map[nm] || s.m43 || {};
+        const f57 = (m57.m57_fee_edge_gate && m57.m57_fee_edge_gate.per_bot && m57.m57_fee_edge_gate.per_bot[nm]) || s.m57 || {};
+        const grossP = f39.gross_price_pnl != null ? Number(f39.gross_price_pnl) : null;
+        const fundP = f39.est_funding_pnl != null ? Number(f39.est_funding_pnl) : null;
+        const feeU = b.fee_total != null ? Number(b.fee_total) : 0;
+        const lObj = d43.long || {}, sObj = d43.short || {};
+        const lPf = lObj.pf != null ? Number(lObj.pf) : null, sPf = sObj.pf != null ? Number(sObj.pf) : null;
+        const lNet = lObj.net_pnl != null ? Number(lObj.net_pnl) : 0, sNet = sObj.net_pnl != null ? Number(sObj.net_pnl) : 0;
+        const totAbs = Math.max(0.05, Math.abs(lNet) + Math.abs(sNet));
+        const sRatio = Math.min(100, Math.max(0, (Math.abs(sNet) / totAbs) * 100));
+        const bps = f57.avg_roundtrip_fee_bps != null ? Number(f57.avg_roundtrip_fee_bps).toFixed(1) + 'bps' : '';
+        return `<div class="qa-attrib-row" onclick="openBotDashboard(${b.port})">
+         <div class="qa-attrib-top">
+          <span><b>${nm}</b> <span style="color:#94a3b8;font-size:10.5px">${bps}</span></span>
+          <span>가격PnL <b style="color:${(grossP||0)>=0?'#ff6b6b':'#60a5fa'}">${grossP!=null?((grossP>=0?'+':'')+'$'+grossP.toFixed(2)):'—'}</b> · 수수료 <b style="color:#fbbf24">-$${feeU.toFixed(2)}</b> · 펀딩 <b style="color:${(fundP||0)>=0?'#34d399':'#f87171'}">${fundP!=null?((fundP>=0?'+':'')+'$'+fundP.toFixed(2)):'—'}</b></span>
+         </div>
+         <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#cbd5e1">
+          <span>🔴롱 PF <b>${lPf!=null?lPf.toFixed(2):'—'}</b> (${lNet>=0?'+':''}$${lNet.toFixed(2)})</span>
+          <span>🔵숏 PF <b>${sPf!=null?sPf.toFixed(2):'—'}</b> (${sNet>=0?'+':''}$${sNet.toFixed(2)})</span>
+         </div>
+         <div class="qa-skew-bar"><div style="width:${(100-sRatio).toFixed(0)}%;background:#ff5a5a"></div><div style="width:${sRatio.toFixed(0)}%;background:#4d9fff"></div></div>
+        </div>`;
+    }).join('');
+    document.getElementById('qaAttribCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">💸 3대 수익 누수 분해 · 롱/숏 비대칭 <span class="qa-sub">(M39·M43·M57)</span></div>
+       <div class="qa-sub">최근 30일 가격매매 손익, 거래 수수료, 펀딩비 유출입 및 롱 vs 숏 PF 격차</div>
+      </div>
+     </div>
+     <div class="qa-attrib-list" style="max-height:340px;overflow-y:auto;padding-right:2px">${attribRows}</div>`;
+
+    // Panel 5 Left: 글로벌 4대 세션 + 주말 성과 히트맵
+    const sessKeys = [['ASIA_00_08','아시아(00~08)'],['EUROPE_08_13','유럽(08~13)'],['US_OPEN_13_20','미국오픈(13~20)'],['LATE_US_20_24','미국후반(20~24)'],['WEEKEND','주말']];
+    const sessTotals = { ASIA_00_08: 0, EUROPE_08_13: 0, US_OPEN_13_20: 0, LATE_US_20_24: 0, WEEKEND: 0 };
+    const sessRows = bots.map(b => {
+        const sObj = m40Map[b.name] || (pbs[b.name] && pbs[b.name].m40) || {};
+        const ses = sObj.sessions || {}, dts = sObj.day_types || {};
+        const cells = sessKeys.map(([sk]) => {
+            const cell = sk === 'WEEKEND' ? dts.WEEKEND : ses[sk];
+            if (!cell || !cell.n) return `<td style="background:rgba(15,23,42,0.55);color:#64748b">—</td>`;
+            const net = Number(cell.net_pnl || 0), pf = Number(cell.pf || 0);
+            sessTotals[sk] += net;
+            let bg = 'rgba(30,41,59,0.75)', fg = '#e2e8f0';
+            if (net > 0 && pf >= 1.5) { bg = 'rgba(255,90,90,0.34)'; fg = '#fecaca'; }
+            else if (net > 0) { bg = 'rgba(45,189,133,0.24)'; fg = '#a7f3d0'; }
+            else if (net < 0) { bg = 'rgba(77,159,255,0.28)'; fg = '#bfdbfe'; }
+            return `<td style="background:${bg};color:${fg}" title="N=${cell.n} · 승률 ${Number(cell.wr_pct||0).toFixed(0)}% · PF ${pf.toFixed(2)}">${net>=0?'+':''}${net.toFixed(2)}$<br><span style="font-size:9px;opacity:0.8">PF ${pf.toFixed(1)}</span></td>`;
+        }).join('');
+        return `<tr><th style="text-align:left;padding-right:6px">${b.name}</th>${cells}</tr>`;
+    }).join('');
+    const bestSess = Object.entries(sessTotals).sort((a, b) => b[1] - a[1])[0];
+    const worstSess = Object.entries(sessTotals).sort((a, b) => a[1] - b[1])[0];
+    const sessLblMap = Object.fromEntries(sessKeys);
+    document.getElementById('qaSessionCard').innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🕒 글로벌 세션별 성과 히트맵 <span class="qa-sub">(M40 · 30일 순손익 &amp; PF)</span></div>
+       <div class="qa-sub">시간대별(한국시간 기준)·주말 구간에서 어느 봇이 강하고 약한지 한눈에 비교합니다.</div>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-hm-grid"><thead><tr><th>봇</th>${sessKeys.map(([,lbl])=>`<th>${lbl}</th>`).join('')}</tr></thead><tbody>${sessRows}</tbody></table></div>
+     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:11px">
+      ${bestSess?`<span class="qa-pill" style="color:#ff6b6b">🔥 최강 세션: ${sessLblMap[bestSess[0]]} (${bestSess[1]>=0?'+':''}$${bestSess[1].toFixed(2)})</span>`:''}
+      ${worstSess?`<span class="qa-pill" style="color:#60a5fa">❄️ 주의 세션: ${sessLblMap[worstSess[0]]} (${worstSess[1]>=0?'+':''}$${worstSess[1].toFixed(2)})</span>`:''}
+     </div>`;
+
+    // Panel 5 Right: 자본배분 시뮬레이터
+    _renderQaSimPanel(d, ar);
+}
 
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeRetModal();});
 document.getElementById('retModal').addEventListener('click',e=>{if(e.target.id==='retModal')closeRetModal();});

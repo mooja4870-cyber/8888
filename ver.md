@@ -1,5 +1,28 @@
 # Version History
 
+## v1.34.0
+
+Date: 2026-12-16
+
+### 변경 내용
+
+* **8888 관제판 「봇별 총자산 추이」 하단 「🧠 10개 봇 퀀트 정밀 분석 · 포트폴리오 관리 허브」 5대 패널 신설 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  1. **🌊 언더워터 낙폭(Underwater Drawdown) & 고점 회복 탄력성 (`#qaUnderwaterCard`)**: 상단 봇 선택 탭(`8404`~`8410`·`Total`)과 실시간 1:1 연동되어 전고점 대비 침수 깊이(%) 곡선·MDD·최장 침수 체류구간·회복 진도(%) 추적
+  2. **🏆 퀀트 시스템 품질 스코어보드 (`#qaScoreboardCard`)**: 10개 봇별 `SQN`(Van Tharp)·`Sortino`·통계적 우위확률(`M60 PSR`)·`Bandit 승확률(M62)`·`Kelly 권장 복리(M61)`·`MFE/MAE E-Ratio(M36)`·기대값·종합 등급(`S/A/B/C`) 비교
+  3. **🔗 10×10 봇 수익 상관계수 히트맵 & 분산 점수 (`#qaCorrCard`)**: 시간 단위 정렬 실자산 수익률로 10×10 피어슨 상관계수 행렬, 포트폴리오 분산점수, 최고 분산 조합/최대 동조 조합 자동 식별 (`Markowitz / M42`)
+  4. **💸 3대 수익 누수 분해 · 롱/숏 방향성 비대칭 (`#qaAttribCard`)**: `M39`·`M43`·`M57` 연동 30일 가격 매매 PnL vs 거래 수수료 vs 펀딩비 유출입 및 롱/숏 `PF` 격차 시각화
+  5. **🕒 글로벌 세션별 성과 히트맵 & 🎯 월 +4% 자본배분 시뮬레이터 (`#qaSessionCard`, `#qaSimCard`)**: `M40` 4대 세션(아시아/유럽/미국오픈/미국후반/주말) 순손익·PF 히트맵 및 `M76` 페이스 기반 1·2순위 비중 조절 시 월간 예상 수익률·달성 게이지 시뮬레이터 구현
+
+### 수정 파일
+
+* dashboard.html
+* ver.md
+
+### 비고
+
+* `/api/alpha_report` 및 `/api/status` 기존 계산 데이터 100% 재활용 (백엔드 무중단)
+* Node JS 구문 검사(`0 OK`), `http://127.0.0.1:8888/` HTTP 200 반영 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.33.7
 
 Date: 2026-12-16
