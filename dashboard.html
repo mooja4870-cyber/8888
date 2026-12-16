@@ -367,7 +367,7 @@ Chart.register({
 let chart=null;
 let _lastData=null;
 var _botAssetChart=null;
-var _selectedBotForAsset='8401';
+var _selectedBotForAsset='8404';
 var _lastBotAssetRenderTime=0;
 // 좌측 아코디언: 기본화면 ↔ 시간별(수익율순/봇이름순). 시간별은 /api/snapshots(매시 :00·:30 누적) 표.
 function applyView(){
@@ -1790,18 +1790,22 @@ function renderBotAssetSection(d, force = false) {
     const allBots = Array.from(new Map(_rawBots.map(b => [b.name, b])).values());
     // [보스 특별 지침: 미기동 봇 집계/탭 제외] 현재 기동/관제 중인 봇만 탭으로 동적 구성
     const activeBots = allBots.filter(b => b.alive !== false);
-    const preferredOrder = ['8401', '8402', '8403', '8404', '8405', '8406', '8407', '8408', '8409', '8410'];
-    const activeNames = new Set(activeBots.map(b => b.name));
-    const tabs = preferredOrder.filter(t => activeNames.has(t));
-    activeBots.forEach(b => {
-        if (!tabs.includes(b.name)) tabs.push(b.name);
+    const fallbackOrder = ['8404', '8407', '8402', '8403', '8408', '8401', '8405', '8406', '8409', '8410'];
+    const botByName = new Map(activeBots.map(b => [b.name, b]));
+    const rankedBots = [...activeBots].sort((a, b) => {
+        const ra = Number(a.rank_tier || 3), rb = Number(b.rank_tier || 3);
+        if (ra !== rb) return ra - rb;
+        const ia = fallbackOrder.indexOf(a.name), ib = fallbackOrder.indexOf(b.name);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        return (parseInt(a.name, 10) || 9999) - (parseInt(b.name, 10) || 9999);
     });
+    const tabs = rankedBots.map(b => b.name);
     if (tabs.length > 0 && !tabs.includes('Total')) {
         tabs.push('Total');
     }
 
     if (!tabs.includes(_selectedBotForAsset) && _selectedBotForAsset !== '전체') {
-        _selectedBotForAsset = tabs[0] || '8401';
+        _selectedBotForAsset = tabs[0] || '8404';
     }
     
     // 매매전략 유형별 폰트 색상 (유형1-노랑, 유형2-빨강, 유형3-파랑, 적응형올인원-보라, Total-에메랄드)
@@ -1819,13 +1823,19 @@ function renderBotAssetSection(d, force = false) {
         'Total': '#2dbd85' // 전체 봇 합산 (에메랄드)
     };
 
+    let prevTier = null;
     let tabsHtml = tabs.map(t => {
         const isSel = (t === _selectedBotForAsset) || (t === 'Total' && _selectedBotForAsset === '전체');
         const col = typeColors[t] || 'var(--text)';
         const bg = isSel ? 'rgba(255,255,255,0.14)' : 'var(--card2)';
         const border = isSel ? `2px solid ${col}` : '1px solid var(--border)';
         const underline = isSel ? `border-bottom:3px solid ${col};` : '';
-        return `<button type="button" id="bot-tab-${t}" role="tab" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectBotAsset('${t}')" style="flex:none;background:${bg};color:${col};border:${border};${underline}border-radius:7px;font-size:14px;font-weight:700;padding:8px 16px;cursor:pointer;transition:background-color 0.15s">${t}</button>`;
+        const botObj = botByName.get(t);
+        const rt = botObj ? Number(botObj.rank_tier || 3) : null;
+        const medal = rt === 1 ? '🥇' : (rt === 2 ? '🥈' : (rt === 3 ? '🥉' : ''));
+        const grpDiv = (prevTier !== null && rt !== prevTier) ? '<span style="width:1px;height:20px;background:rgba(148,163,184,0.28);align-self:center;margin:0 2px;flex:none"></span>' : '';
+        prevTier = rt;
+        return `${grpDiv}<button type="button" id="bot-tab-${t}" role="tab" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectBotAsset('${t}')" style="flex:none;background:${bg};color:${col};border:${border};${underline}border-radius:7px;font-size:13.5px;font-weight:700;padding:8px 13px;cursor:pointer;transition:background-color 0.15s;white-space:nowrap">${medal ? `<span style="font-size:12px;margin-right:3px">${medal}</span>` : ''}${t}</button>`;
     }).join('');
     document.getElementById('botAssetTabs').innerHTML = tabsHtml;
     const _assetPanelEl = document.getElementById('botAssetPanel');
