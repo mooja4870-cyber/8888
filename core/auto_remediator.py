@@ -42,6 +42,7 @@ from watchdog_common import (
     BASE_PROJECT,
     bot_restart_locked,
     clear_proactive_alert,
+    load_proactive_alerts,
     record_proactive_alert,
     send_autonomous_action_report,
 )
@@ -3953,7 +3954,7 @@ def remediate_quant_alpha_alert(
         elif key == "prof_m59_shadow_exec_leakage":
             cur_ts = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0)
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.0)
-            if cur_ts > 0 and cur_be > 0 and cur_ts > cur_be:
+            if bool(cfg.get("USE_BE_GUARD", True)) and cur_ts > 0 and cur_be > 0 and cur_ts > cur_be:
                 _set_field("TRAILING_ACTIVATE_PCT", max(0.018, round(cur_be - 0.002, 4)), "본절보다 먼저 트레일링이 돌도록 역전 교정")
             if "TP_ATR_MULT" in cfg and "SL_ATR_MULT" in cfg:
                 cur_sl = _safe_float(cfg.get("SL_ATR_MULT"), 2.0)
@@ -4220,7 +4221,7 @@ def remediate_structural_integrity_alert(
         orig_cfg = copy.deepcopy(cfg)
         prev_values = {}
         actions = []
-        if meta.get("ts_be_inverted"):
+        if meta.get("ts_be_inverted") and bool(cfg.get("USE_BE_GUARD", True)):
             be_t = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
             new_ts = max(0.018, round(be_t - 0.002, 4))
             prev_values["TRAILING_ACTIVATE_PCT"] = orig_cfg.get("TRAILING_ACTIVATE_PCT")

@@ -1,5 +1,23 @@
 # Version History
 
+## v1.38.1
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **최근 1개월 코드 전수 점검 중 발견된 잠재 결함 2건 즉시 수정 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+  * `load_proactive_alerts`가 `watchdog_common` 임포트에서 누락되어 `R9_recovery_scale_up`, `R42_m61_vol_kelly`, `R43_m62_bandit_alloc`, `R44_m63_zero_trade_starvation` 발동 시 `NameError`가 발생하던 결함 수정
+  * `R40_m59_exec_leak` 및 `R46_m67_config_invariant`가 `USE_BE_GUARD=False`인 봇(`8402`, `8405`)에서도 `TRAILING_ACTIVATE_PCT > BE_GUARD_TRIGGER_PCT` 조건으로 트레일링 활성선을 본절 아래로 강제 축소하던 보호 누락 수정
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* AST 미정의 심볼 전수 스캔 317개 파일 0건 확인, `py_compile` 및 `verify_all.py` 10/10 100% PASS 검증 완료
+
 ## v1.38.0
 
 Date: 2026-12-17
