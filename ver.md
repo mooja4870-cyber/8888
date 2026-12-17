@@ -1,5 +1,28 @@
 # Version History
 
+## v1.38.0
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **나머지 9개 봇(`8401~8403, 8405~8410`) 전수 감사 · 워크포워드 전략 개편 · 쿨다운 영속화 · 워치독 과잉개입/핑퐁 근절**:
+  * **그룹 A 안정·우승 봇 보존 + 쿨다운 영속화 (`8401 v11.6.3`, `8406 v2.1.1`, `8407 v13.2.3`, `8409 v12.5.3`, `8410 v11.7.3`)**: 기존 전략·파라미터 유지, 전 봇 `core/trader.py`에 `[PERSIST-CSV]` 최근 손절 쿨다운 백스톱 탑재 및 `8401/8402/8406/8409` `register_trade_result` 종료 시 `save_cooldowns()` 누락 보완 (`8401`/`8406`은 보유 포지션 청산 후 안전 자동 재기동 `pending_restarts` 예약)
+  * **그룹 B (`8408 v12.5.0`, `8404` 쌍둥이 개편)**: `ADX_TREND_THRESH` `25→22`, `MR_SQUEEZE_GUARD_PCT=0.02`, `BTC_SQUEEZE_SHORT_BLOCK_PCT=0.02` 탑재, `scanner.py` BTC 4h 수익률 연동, 하위 독성 2종목(`XLM`, `ARB`) 제외(`16→14`), UI/메타 동기화
+  * **그룹 C (`8402 v11.7.0`, `8405 v12.2.0`, 4h 추세봇 조기 본절 컷 해소)**: 3년 워크포워드 실증(`USE_BE_GUARD=False` 시 `8402` PF `0.37~0.51 → 1.48~1.86`, `8405` PF `0.36~0.48 → 1.25~1.72`)에 따라 `USE_BE_GUARD=False`·`DYNAMIC_SL_CAP_PCT=0.035` 적용, `8402` `MAX_SL_PCT=0.035`·`TS 4.5%/1.5%`, `8405` `TS 4.8%/1.5%`·`DON_ADX_MIN=22.0`·독성 2종목(`ARB`, `XPL`) 제외(`18→16`), 양 봇 `BTC 4h +2.5%` 급등 숏 방어 탑재 및 7대 영역 UI/메타 동기화
+  * **그룹 D (`8403 v11.7.0`, 1h BB MR)**: `MR_MAX_ADX 26→24`, `MR_SQUEEZE_GUARD_PCT=0.025`, `BTC_SQUEEZE_SHORT_BLOCK_PCT=0.02` 탑재, 최하위 2종목(`SOL`, `PENGU`) 제외(`16→14`), UI/메타 동기화
+  * **워치독 핑퐁·키오인 근절 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**: `_cfg_strategy_label` 기반 `Donchian`/`FUSION`/`BB MR`/`일반` 전략군별 `SL/TP` 키 정밀 분리(`8405/8407`에 `BBTS_*` 오조작 차단), `USE_BE_GUARD=False`인 `4h` 추세봇(`8402/8405`)에 `R3/R17/R30/R44/R54/R58` 본절 가드 재활성화·수정 전면 차단, `R30` 차단키 respect 추가 및 오동결 26건 정리
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`
+* `/Users/l/project/8401..8410/core/trader.py` (8404 제외 9개 봇)
+* `/Users/l/project/8402,8403,8405,8408/{core/config.py,core/strategy.py,config.json,app.py}` 및 `8403,8408/core/scanner.py`
+
+### 비고
+
+* `py_compile` 25개 파일 전량 통과, `TradingConfig` asdict 라운드트립 및 `8402/8403/8405/8408` 단위 테스트 통과, `verify_all.py` 10/10 100% PASS 검증 완료
+
 ## v1.37.2
 
 Date: 2026-12-17

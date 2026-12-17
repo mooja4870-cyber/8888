@@ -726,6 +726,7 @@ def remediate_fee_or_alpha_decay(
             block_sigs.append("USE_AUTO_MODE_SWITCH")
     elif (
         "BE_GUARD_TRIGGER_PCT" in cfg
+        and bool(cfg.get("USE_BE_GUARD", True))
         and cur_be < safe_be_cap - 1e-4
         and not _is_action_blocked(bot_id, "R3_alpha_tune:BE_GUARD_TRIGGER_PCT")
     ):
@@ -2018,7 +2019,11 @@ def sync_peer_be_guard(bots: List[Any], baselines_doc: Optional[Dict[str, Any]] 
     for (sid, tf), members in groups.items():
         if len(members) < 2:
             continue
-        be_vals = [float(c.get("BE_GUARD_TRIGGER_PCT", 0.0) or 0.0) for _, _, c in members if "BE_GUARD_TRIGGER_PCT" in c]
+        be_vals = [
+            float(c.get("BE_GUARD_TRIGGER_PCT", 0.0) or 0.0)
+            for _, _, c in members
+            if "BE_GUARD_TRIGGER_PCT" in c and bool(c.get("USE_BE_GUARD", True))
+        ]
         if len(be_vals) < 2:
             continue
         max_be = max(be_vals)
@@ -2027,7 +2032,9 @@ def sync_peer_be_guard(bots: List[Any], baselines_doc: Optional[Dict[str, Any]] 
             continue
 
         for bid, cwd, cfg in members:
-            if "BE_GUARD_TRIGGER_PCT" not in cfg:
+            if "BE_GUARD_TRIGGER_PCT" not in cfg or not bool(cfg.get("USE_BE_GUARD", True)):
+                continue
+            if _is_action_blocked(bid, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT"):
                 continue
             cur_be = float(cfg.get("BE_GUARD_TRIGGER_PCT", 0.0) or 0.0)
             ts_act = float(cfg.get("TRAILING_ACTIVATE_PCT", 0.03) or 0.03)
@@ -2462,7 +2469,11 @@ def remediate_oi_crowding_or_shadow_filter(
                 block_sigs.append("COOLDOWN_HOURS")
                 actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h (M44 탈락 알파 회수)")
                 eval_st = "pending"
-        elif meta.get("drift_hit") and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+        elif (
+            bool(cfg.get("USE_BE_GUARD", True))
+            and meta.get("drift_hit")
+            and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
+        ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
             if 0.005 <= cur_be < 0.025:
                 new_be = min(0.026, round(cur_be + 0.002, 4))
@@ -2835,24 +2846,45 @@ def dispatch_historical_incident_remediations(
 _FOUR_SEASON_STATE_FILE = os.path.join(BASE_8888, "data", "four_season_state.json")
 
 
+def _cfg_strategy_label(cfg: Dict[str, Any]) -> str:
+    dm = cfg.get("DASHBOARD_META") if isinstance(cfg.get("DASHBOARD_META"), dict) else {}
+    return str(dm.get("strategy") or cfg.get("STRATEGY_NAME") or "").upper()
+
+
 def _sl_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
-    uses_router = bool(cfg.get("USE_REGIME_ROUTER", False))
-    candidates = ("SL_ATR_MULT", "BBTS_SL_ATR_MULT", "DON_SL_ATR_MULT") if uses_router else ("SL_ATR_MULT", "BBTS_SL_ATR_MULT")
-    keys: List[str] = []
+    strat = _cfg_strategy_label(cfg)
+    if "DONCHIAN" in strat:
+        candidates = ("DON_SL_ATR_MULT", "SL_ATR_MULT")
+    elif "FUSION" in strat or "BBTS" in strat or "유형" in strat:
+        candidates = ("BBTS_SL_ATR_MULT", "SL_ATR_MULT")
+    elif "BB MR" in strat or "평균회귀" in strat:
+        candidates = ("MR_SL_ATR_MULT", "SL_ATR_MULT")
+    elif bool(cfg.get("USE_REGIME_ROUTER", False)):
+        candidates = ("SL_ATR_MULT", "BBTS_SL_ATR_MULT", "DON_SL_ATR_MULT")
+    else:
+        candidates = ("SL_ATR_MULT",)
     for k in candidates:
         if k in cfg and cfg.get(k) is not None:
-            keys.append(k)
-    return keys or (["SL_ATR_MULT"] if "SL_ATR_MULT" in cfg else ["BBTS_SL_ATR_MULT"])
+            return [k]
+    return ["SL_ATR_MULT"] if "SL_ATR_MULT" in cfg else []
 
 
 def _tp_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
-    uses_router = bool(cfg.get("USE_REGIME_ROUTER", False))
-    candidates = ("TP_ATR_MULT", "BBTS_TP_ATR_MULT", "DON_TP_ATR_MULT") if uses_router else ("TP_ATR_MULT", "BBTS_TP_ATR_MULT")
-    keys: List[str] = []
+    strat = _cfg_strategy_label(cfg)
+    if "DONCHIAN" in strat:
+        candidates = ("DON_TP_ATR_MULT", "TP_ATR_MULT")
+    elif "FUSION" in strat or "BBTS" in strat or "유형" in strat:
+        candidates = ("BBTS_TP_ATR_MULT", "TP_ATR_MULT")
+    elif "BB MR" in strat or "평균회귀" in strat:
+        return []
+    elif bool(cfg.get("USE_REGIME_ROUTER", False)):
+        candidates = ("TP_ATR_MULT", "BBTS_TP_ATR_MULT", "DON_TP_ATR_MULT")
+    else:
+        candidates = ("TP_ATR_MULT",)
     for k in candidates:
         if k in cfg and cfg.get(k) is not None:
-            keys.append(k)
-    return keys or (["TP_ATR_MULT"] if "TP_ATR_MULT" in cfg else ["BBTS_TP_ATR_MULT"])
+            return [k]
+    return ["TP_ATR_MULT"] if "TP_ATR_MULT" in cfg else []
 
 
 def _bb_std_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
@@ -2903,6 +2935,8 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     if target_mode == "ULTRA_LOW":
         if str(bot_id) in ("8403", "8404", "8408") and bb_keys:
             for bk in bb_keys:
+                if _is_action_blocked(bot_id, f"{pb}:{bk}"):
+                    continue
                 cur_std = _safe_float(cfg.get(bk), 2.0)
                 if cur_std > 2.0:
                     new_std = max(2.0, round(cur_std - 0.3, 2))
@@ -2911,8 +2945,10 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                         cfg[bk] = new_std
                         actions.append(f"{bk}: {cur_std:.2f}→{new_std:.2f} (저변동 촘촘 보정)")
         else:
-            # Trend 6 bots: tighten ATR take-profit multiplier slightly for low-vol chop turnover
+            # Trend bots: tighten ATR take-profit multiplier slightly for low-vol chop turnover
             for tk in tp_keys:
+                if _is_action_blocked(bot_id, f"{pb}:{tk}"):
+                    continue
                 cur_tp = _safe_float(cfg.get(tk), 4.5)
                 if cur_tp >= 4.2:
                     new_tp = max(3.6, round(cur_tp - 0.7, 2))
@@ -2920,15 +2956,16 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                     cfg[tk] = new_tp
                     actions.append(f"{tk}: {cur_tp:.2f}→{new_tp:.2f} (저변동 추세봇 TP 현실화)")
                     break
-        cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.02)
-        be_floor = 0.014 if str(bot_id) in ("8403", "8404", "8408") else 0.018
-        if cur_be > be_floor + 0.001:
-            new_be = max(be_floor, round(cur_be - 0.002, 4))
-            prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
-            cfg["BE_GUARD_TRIGGER_PCT"] = new_be
-            actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (저변동 조기보호)")
+        if bool(cfg.get("USE_BE_GUARD", True)) and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+            cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.02)
+            be_floor = 0.014 if str(bot_id) in ("8403", "8404", "8408") else 0.018
+            if cur_be > be_floor + 0.001:
+                new_be = max(be_floor, round(cur_be - 0.002, 4))
+                prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
+                cfg["BE_GUARD_TRIGGER_PCT"] = new_be
+                actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (저변동 조기보호)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-        if cur_cd > 3.5:
+        if cur_cd > 3.5 and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
             new_cd = max(3.0, round(cur_cd - 1.0, 1))
             if new_cd < cur_cd - 0.1:
                 prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
@@ -2937,6 +2974,8 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
 
     elif target_mode in ("HIGH_EXPLOSION", "MACRO_EVENT"):
         for sk in sl_keys:
+            if _is_action_blocked(bot_id, f"{pb}:{sk}"):
+                continue
             cur_sl = _safe_float(cfg.get(sk), 2.0)
             new_sl = min(2.5, round(cur_sl + 0.2, 2))
             if new_sl > cur_sl + 0.05:
@@ -2946,6 +2985,8 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                 break
         # Asymmetric scaling: contract TP mult slightly to harvest before sharp high-vol reversal
         for tk in tp_keys:
+            if _is_action_blocked(bot_id, f"{pb}:{tk}"):
+                continue
             cur_tp = _safe_float(cfg.get(tk), 4.5)
             if cur_tp > 3.4:
                 new_tp = max(3.2, round(cur_tp - 0.4, 2))
@@ -2954,12 +2995,12 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                 actions.append(f"{tk}: {cur_tp:.2f}→{new_tp:.2f} (고변동 비대칭 TP 조기수확)")
                 break
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-        if cur_cd < 6.0:
+        if cur_cd < 6.0 and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
             cfg["COOLDOWN_HOURS"] = 6.0
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (과변동 뇌동체결 차단)")
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
-        if cur_mp > 1:
+        if cur_mp > 1 and not _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS"):
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
             cfg["MAX_POSITIONS"] = 1
             actions.append(f"MAX_POSITIONS: {cur_mp}→1 (고변동 노출 압축)")
@@ -4359,6 +4400,7 @@ def remediate_monthly_alpha_edge_alert(
         actions = []
         if (
             "BE_GUARD_TRIGGER_PCT" in cfg
+            and bool(cfg.get("USE_BE_GUARD", True))
             and not _is_action_blocked(bot_id, "R20_cusum_decay:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bot_id, "R3_alpha_tune:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
@@ -4688,7 +4730,8 @@ def audit_and_remediate_sudden_drawdown(
 
         # Tighten BE guard slightly only when R54 payoff-unclip is NOT actively defending BE_GUARD_TRIGGER_PCT
         if (
-            not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT")
+            bool(cfg.get("USE_BE_GUARD", True))
+            and not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bid, "R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT")
             and not _has_recent_playbook_field(bid, ("R54_m75_payoff_unclip",), "BE_GUARD_TRIGGER_PCT", hours=48.0)
         ):
