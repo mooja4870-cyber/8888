@@ -1,5 +1,27 @@
 # Version History
 
+## v1.37.2
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **`8404` 특별 정밀 개편 (3년 1h 워크포워드 실증 + 7대 영역 전수 동기화 + 워치독 핑퐁·유령수정 근절) ([8404/](file:///Users/l/project/8404/core/strategy.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [app.py](file:///Users/l/project/8888/app.py))**:
+  * **`8404` 전략·필터·화이트리스트 업그레이드 (`8404 v11.7.0`)**: `ADX_TREND_THRESH` `25→22` 조정, `MR 4h 스퀴즈 가드(±2.0%)` 및 `BTC 4h 급등 스퀴즈 숏 보류(+2.0%)` 탑재(3년 시뮬 `+161%→+1,291%`·MDD `-48.8%→-20.4%`·전 연도 흑자 검증), 실전 최하위 독성 3종목(`PENGU·XLM·XPL`, 합산 `1W/8L -$0.713`) 화이트리스트 제외(`18→15`)
+  * **워치독 `8404` 과잉 개입·핑퐁 근절 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**: 비라우터 FUSION/BBTS 봇(`USE_REGIME_ROUTER=false`)에서 미사용 키인 `DON_SL_ATR_MULT`·`DON_TP_ATR_MULT`를 건드려 불필요한 재기동을 유발하던 `_sl_mult_keys_for_bot`·`_tp_mult_keys_for_bot` 결함 수정, `R9_recovery_scale_up`이 `WINTER_BEAR`/`R33`/`R58` 방어 중 `MAX_POSITIONS`를 되올리던 핑퐁 차단 및 `8404` 잔존 오동결 해제
+  * **중앙 관제소 UI 동기화 ([app.py](file:///Users/l/project/8888/app.py#L819-L824))**: `8404`/`8408` 손익비 표시 동적화
+
+### 수정 파일
+
+* core/auto_remediator.py
+* app.py
+* ver.md
+* /Users/l/project/8404/ (core/strategy.py, core/scanner.py, core/config.py, config.json, app.py, ver.md)
+
+### 비고
+
+* `py_compile`, 단위테스트 2건, `8404` 안전 재기동 및 `verify_all.py` 10/10 100% PASS 검증 완료
+
 ## v1.37.1
 
 Date: 2026-12-17

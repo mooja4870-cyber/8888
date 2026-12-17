@@ -817,7 +817,11 @@ def read_bot_config(folder):
             _rr_ratio = round(_don_tp / _don_sl, 2) if _don_sl > 0 else 2.25
             rr_str = f"1:{_rr_ratio:g} (ATR×{_don_tp:g})"
         elif folder in ["8404", "8408"]:
-            rr_str = "MR 1.5R+ / BBTS 1:3"
+            _bbsl = float(cfg.get("BBTS_SL_ATR_MULT", 1.5) or 1.5)
+            _bbtp = float(cfg.get("BBTS_TP_ATR_MULT", 4.5) or 4.5)
+            _bb_rr = round(_bbtp / _bbsl, 2) if _bbsl > 0 else 3.0
+            _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.5) or 1.5)
+            rr_str = f"MR {_mr_rr_v:g}R+ / BBTS 1:{_bb_rr:g}"
         elif folder in ["8401", "8402", "8406", "8409", "8410"]:
             _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
             _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)

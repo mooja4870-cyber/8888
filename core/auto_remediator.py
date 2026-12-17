@@ -1060,10 +1060,13 @@ def remediate_recovery_scale_up(
     actions: List[str] = []
 
     fs_state_r9 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    r9_pa = load_proactive_alerts().get("active") or {}
     winter_cash_cap = (
         str(fs_state_r9.get("season_code") or "") == "WINTER_BEAR"
         or str(bot_id) in (fs_state_r9.get("winter_baselines") or {})
         or str(cfg.get("VOL_REGIME_MODE") or "NORMAL") in ("HIGH_EXPLOSION", "MACRO_EVENT")
+        or "8888:sudden_drawdown_8h" in r9_pa
+        or _has_recent_playbook_field(bot_id, ("R33_four_season_mode", "R58_sudden_drawdown_guard"), "MAX_POSITIONS", hours=48.0)
     )
 
     if "AUTO_COMPOUND_PCT" in base and not _is_action_blocked(bot_id, "R9_recovery_scale_up:AUTO_COMPOUND_PCT"):
@@ -2833,19 +2836,23 @@ _FOUR_SEASON_STATE_FILE = os.path.join(BASE_8888, "data", "four_season_state.jso
 
 
 def _sl_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
+    uses_router = bool(cfg.get("USE_REGIME_ROUTER", False))
+    candidates = ("SL_ATR_MULT", "BBTS_SL_ATR_MULT", "DON_SL_ATR_MULT") if uses_router else ("SL_ATR_MULT", "BBTS_SL_ATR_MULT")
     keys: List[str] = []
-    for k in ("SL_ATR_MULT", "BBTS_SL_ATR_MULT", "DON_SL_ATR_MULT"):
+    for k in candidates:
         if k in cfg and cfg.get(k) is not None:
             keys.append(k)
-    return keys or ["SL_ATR_MULT"]
+    return keys or (["SL_ATR_MULT"] if "SL_ATR_MULT" in cfg else ["BBTS_SL_ATR_MULT"])
 
 
 def _tp_mult_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
+    uses_router = bool(cfg.get("USE_REGIME_ROUTER", False))
+    candidates = ("TP_ATR_MULT", "BBTS_TP_ATR_MULT", "DON_TP_ATR_MULT") if uses_router else ("TP_ATR_MULT", "BBTS_TP_ATR_MULT")
     keys: List[str] = []
-    for k in ("TP_ATR_MULT", "BBTS_TP_ATR_MULT", "DON_TP_ATR_MULT"):
+    for k in candidates:
         if k in cfg and cfg.get(k) is not None:
             keys.append(k)
-    return keys or ["TP_ATR_MULT"]
+    return keys or (["TP_ATR_MULT"] if "TP_ATR_MULT" in cfg else ["BBTS_TP_ATR_MULT"])
 
 
 def _bb_std_keys_for_bot(cfg: Dict[str, Any]) -> List[str]:
