@@ -822,7 +822,7 @@ def read_bot_config(folder):
             _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
             _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
             _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.25
-            rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})" if folder != "8406" else "추세1:2.25 / 횡보1.6R"
+            rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})" if folder != "8406" else "추세1:2.05 / 급등1:1.88 / 횡보1.6R"
         elif "SMA" in tp_str or "BB Mid" in tp_str:
             rr_str = "SMA(동적)"
         elif "(1:3)" in tp_str or "(1:3.0)" in tp_str:

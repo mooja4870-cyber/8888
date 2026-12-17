@@ -1,5 +1,25 @@
 # Version History
 
+## v1.37.0
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **`8406` 봇에「디커플링 단기 급등 롱 스퀴즈 라이더 (`Decoupled_Surge_Long` · 1h Engine 4)」전격 탑재 및 7대 영역 완전 동기화 ([8406/core/strategy.py](file:///Users/l/project/8406/core/strategy.py), [app.py](file:///Users/l/project/8888/app.py))**:
+  * **도입 근거 (3년 1h 실증 백테스트 + 100% 숏 편중 헤지)**: 10개 봇 중 1h 실행 루프+`Adaptive_AllWeather_Ensemble` 구조를 갖춘 `8406`에 하락장(`BTC < EMA200`) 독립 급등 초입 포착 엔진(`Vol≥3.0x`, `RS4h≥+2.5%`, `1h Don20 돌파`, 추격상한 `4h≤8%/12h≤14%`, `SL 1.6ATR / TP 3.0ATR`)을 결합 시 3년 백테스트 기준 `BEAR` 순익 `+16.7% → +53.0%`·총 MDD `-8.65%p` 개선(16bps 스트레스 `SURGE_LONG PF 1.73`) 실증 (`4h` 전용 8402는 4h 급등 `PF 0.95`로 제외해 8406 단독 특화)
+  * **전 영역 원자적 동기화**: `8406`(`core/config.py`, `core/strategy.py`, `core/trader.py`, `config.json`, `app.py`, `ver.md`) 및 중앙 관제소([8888/app.py](file:///Users/l/project/8888/app.py#L825)) 손익비·메타데이터·사이드바 UI 동시 업데이트
+
+### 수정 파일
+
+* app.py
+* ver.md
+* /Users/l/project/8406/ (core/config.py, core/strategy.py, core/trader.py, config.json, app.py, ver.md)
+
+### 비고
+
+* `py_compile`, `StrategyEngine.generate_signal` 실시간 1h 스퀴즈 단위테스트(`Decoupled_Surge_Long` strength=83 PASS), `8406` 공유 락 안전 재기동 및 HTTP 200·`verify_all.py` 10/10 100% PASS 완료
+
 ## v1.36.3
 
 Date: 2026-12-17
