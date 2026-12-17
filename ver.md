@@ -1,5 +1,27 @@
 # Version History
 
+## v1.37.1
+
+Date: 2026-12-17
+
+### 변경 내용
+
+* **오후 반등장 단기 급락(09:27→17:39, -1.41%) 원인 3대 결함 동시 근본 해결 ([bot_sentinel.py](file:///Users/l/project/8888/bot_sentinel.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [8404/core/trader.py](file:///Users/l/project/8404/core/trader.py))**:
+  * **센티넬↔봇 쿨다운 경합 차단 (`bot_sentinel.py` Step 6 & `8404/core/trader.py`)**: 센티넬(`bot_sentinel`)이 봇 스캔 루프보다 먼저 거래소 손절 체결을 `trade_history.csv`에 복원하거나 `R7` 강제청산 후 재기동될 때 봇 엔진이 쿨다운 등록을 건너뛰어 `8404`가 `ENA SHORT`를 3회 연달아 재진입하던 경합 결함을 근본 수정(최신 거래가 손절 청산인 비보유 심볼은 `REENTRY_BLOCK_MIN`·연패 `COOLDOWN_HOURS` 기반 차단을 `stats.json`에 단조 보강 + `8404` `load_cooldowns` CSV 백스톱 추가)
+  * **`R42/R43 ↔ R20/R3/R58` 및 `R58 ↔ R54` 핑퐁 상호 충돌 제거**: 방어 플레이북(`R20·R3·R58·R50·R2`)이 24시간 내 `AUTO_COMPOUND_PCT`를 축소했거나 `M79` 급락 경보가 활성인 동안 `R42/R43`의 비중 상향 차단, `R54`(`BE_GUARD_TRIGGER_PCT` 상향)와 충돌하던 `R58`의 `BE_GUARD_TRIGGER_PCT` 하향 상호배제 및 `8402·8405·8406` 오작동 동결 해제
+  * **`M79 / R58` 단기 급락 심화 재경보 & 다중손절 심볼 4h 방어**: `/Users/l/project/8888/data/sudden_drawdown_state.json` 추적을 도입해 기존 경보 후 낙폭 `-0.5%p` 이상 심화·`-2.0%` 돌파·신규 손절 2건+ 누적 시 6시간 경보 잠금을 우회해 즉시 재알림, 편향장(`75%+`) 다중 손절 심볼(ENA·SUI·APT·PUMP 등) 하위 봇 4시간 자동 차단
+
+### 수정 파일
+
+* bot_sentinel.py
+* core/auto_remediator.py
+* ver.md
+* /Users/l/project/8404/ (core/trader.py, ver.md)
+
+### 비고
+
+* `py_compile`, `M79` 실측 점검(`shielded_syms=['SUI', 'PUMP', 'ENA', 'APT']`), `8404` 안전 재기동 및 `verify_all.py` 10/10 100% PASS 검증 완료
+
 ## v1.37.0
 
 Date: 2026-12-17

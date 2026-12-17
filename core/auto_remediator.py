@@ -3826,6 +3826,31 @@ _QUANT_ALPHA_PB_MAP = {
 }
 
 
+def _has_recent_playbook_field(
+    bot_id: str, playbooks: Tuple[str, ...], field_name: str, hours: float = 24.0
+) -> bool:
+    """Return True if any listed playbook changed `field_name` for `bot_id` within `hours`."""
+    cutoff = time.time() - hours * 3600.0
+    try:
+        doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
+        for ev in reversed(doc.get("events") or []):
+            if not isinstance(ev, dict):
+                continue
+            ev_ts = _safe_float(ev.get("ts"), 0.0)
+            if ev_ts < cutoff:
+                break
+            if str(ev.get("bot_id")) != str(bot_id):
+                continue
+            if str(ev.get("playbook") or "") not in playbooks:
+                continue
+            acts = ev.get("actions") or []
+            if any(field_name in str(a) for a in acts):
+                return True
+    except Exception:
+        pass
+    return False
+
+
 def remediate_quant_alpha_alert(
     bot_id: str,
     cwd: str,
@@ -3913,24 +3938,34 @@ def remediate_quant_alpha_alert(
 
     elif key in ("prof_m61_vol_kelly", "prof_m62_bandit_allocation"):
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 18.0)
+        active_pa = load_proactive_alerts().get("active") or {}
+        has_decay = any(
+            f"{bot_id}:{ak}" in active_pa
+            for ak in ("alpha_decay_early", "prof_cusum_sprt_decay")
+        )
+        has_def_cut = (
+            "8888:sudden_drawdown_8h" in active_pa
+            or _has_recent_playbook_field(
+                bot_id,
+                ("R20_cusum_decay", "R3_alpha_tune", "R58_sudden_drawdown_guard", "R50_m71_carver_pace", "R2_safety_guard"),
+                "AUTO_COMPOUND_PCT",
+                hours=24.0,
+            )
+        )
         if key == "prof_m61_vol_kelly":
             m61_bot = ((qa.get("m61_vol_kelly") or {}).get("per_bot") or {}).get(bot_id) or {}
             tgt = _safe_float(m61_bot.get("target_compound_pct"), cur_cmp)
             step = max(10.0, min(26.0, round(cur_cmp + max(-3.0, min(3.0, tgt - cur_cmp)), 1)))
-            active_pa = load_proactive_alerts().get("active") or {}
-            has_decay = any(
-                f"{bot_id}:{ak}" in active_pa
-                for ak in ("alpha_decay_early", "prof_cusum_sprt_decay")
-            )
-            if abs(step - cur_cmp) >= 1.5 and not (has_decay and step > cur_cmp):
+            if abs(step - cur_cmp) >= 1.5 and not ((has_decay or has_def_cut) and step > cur_cmp):
                 _set_field("AUTO_COMPOUND_PCT", step, "M61 1/σ² Fractional Kelly 비중 조정")
         else:
             meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
             if bot_id in (meta.get("top_bots") or []):
-                if not cfg.get("USE_AUTO_COMPOUND", False):
-                    _set_field("USE_AUTO_COMPOUND", True, "Bandit 최상위 승자 복리 가동")
-                if cur_cmp < 22.0:
-                    _set_field("AUTO_COMPOUND_PCT", min(24.0, round(cur_cmp + 2.0, 1)), "Bandit 승자 기본 예산 집중")
+                if not has_decay and not has_def_cut:
+                    if not cfg.get("USE_AUTO_COMPOUND", False):
+                        _set_field("USE_AUTO_COMPOUND", True, "Bandit 최상위 승자 복리 가동")
+                    if cur_cmp < 22.0:
+                        _set_field("AUTO_COMPOUND_PCT", min(24.0, round(cur_cmp + 2.0, 1)), "Bandit 승자 기본 예산 집중")
             elif bot_id in (meta.get("weak_bots") or []):
                 if cfg.get("USE_AUTO_COMPOUND", False):
                     _set_field("USE_AUTO_COMPOUND", False, "Bandit 부진 봇 복리 해제(탐색 슬롯)")
@@ -4548,9 +4583,16 @@ def audit_and_remediate_sudden_drawdown(
             if dp_pct < worst_bot_drop_pct:
                 worst_bot_drop_pct = dp_pct
 
+    dd_state_path = os.path.join(BASE_8888, "data", "sudden_drawdown_state.json")
+
     # Clear alert automatically once recovered near 8h peak
     if fleet_drop_pct > -0.75 and worst_bot_drop_pct > -1.8:
         clear_proactive_alert("8888", "sudden_drawdown_8h")
+        if os.path.exists(dd_state_path):
+            try:
+                os.remove(dd_state_path)
+            except Exception:
+                pass
         return {"triggered": False, "fleet_drop_pct": round(fleet_drop_pct, 2), "worst_bot_drop_pct": round(worst_bot_drop_pct, 2)}
 
     # Require substantive 8h drop to trigger remediation & alert
@@ -4559,6 +4601,7 @@ def audit_and_remediate_sudden_drawdown(
 
     # 3) Root-cause attribution across realized trades (8h), open positions & directional crowding
     realized_hits: List[Tuple[float, str]] = []
+    sym_loss_hits: Dict[str, List[Tuple[str, float]]] = {}
     open_side_cnt = {"LONG": 0, "SHORT": 0}
     open_sym_map: Dict[str, List[str]] = {}
     open_upnl_hits: List[Tuple[float, str]] = []
@@ -4581,6 +4624,8 @@ def audit_and_remediate_sudden_drawdown(
                             if pnl < -0.05:
                                 sym = sym_r.replace("/USDT:USDT", "")
                                 realized_hits.append((pnl, f"{bid}({sym} {pnl:+.2f}$)"))
+                            if pnl < -1e-6 and sym_r:
+                                sym_loss_hits.setdefault(sym_r, []).append((bid, pnl))
             except Exception:
                 pass
         ap = _load_json(os.path.join(bdir, "data", "active_positions.json"), {}) or {}
@@ -4634,14 +4679,19 @@ def audit_and_remediate_sudden_drawdown(
                 cfg["AUTO_COMPOUND_PCT"] = new_cmp
                 actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (단기 급락 1회 손실폭 억제)")
 
-        # Tighten BE guard slightly to lock partial rebounds during synchronous one-way squeeze
-        if not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+        # Tighten BE guard slightly only when R54 payoff-unclip is NOT actively defending BE_GUARD_TRIGGER_PCT
+        if (
+            not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bid, "R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT")
+            and not _has_recent_playbook_field(bid, ("R54_m75_payoff_unclip",), "BE_GUARD_TRIGGER_PCT", hours=48.0)
+        ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
             be_floor = 0.018 if bid in ("8403", "8404", "8408") else 0.020
             if cur_be >= be_floor + 0.003:
                 new_be = max(be_floor, round(cur_be - 0.003, 4))
                 prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
                 cfg["BE_GUARD_TRIGGER_PCT"] = new_be
+                _sync_meta_be(cfg, new_be)
                 actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (반등 휩쏘 본절 방어)")
 
         # Slow down re-entry crowding on lagging bots during 85%+ same-direction squeeze
@@ -4664,13 +4714,73 @@ def audit_and_remediate_sudden_drawdown(
             if res.get("applied"):
                 applied_bots.append(f"{bid}({', '.join(actions)})")
 
+    # 4.5) Fleet-wide repeat stop-out symbol shield during one-way crowding / squeeze
+    repeat_losers = [
+        s for s, hits in sym_loss_hits.items()
+        if len(hits) >= 2 and sum(p for _, p in hits) <= -0.10
+    ]
+    shielded_syms: List[str] = []
+    if repeat_losers and (dom_pct >= 75.0 or fleet_drop_pct <= -1.25):
+        cd_until_dt = dt.datetime.now() + dt.timedelta(hours=4)
+        for bid, info in worst_ranked:
+            if info["diff_pct"] > -0.5:
+                continue
+            bdir = os.path.join(BASE_PROJECT, bid)
+            st_p = os.path.join(bdir, "data", "stats.json")
+            ap_p = os.path.join(bdir, "data", "active_positions.json")
+            if not os.path.exists(st_p):
+                continue
+            held_syms = set((_load_json(ap_p, {}) or {}).keys()) if os.path.exists(ap_p) else set()
+            st_obj = _load_json(st_p, {}) or {}
+            cd_map = st_obj.get("symbol_cooldown_until")
+            if not isinstance(cd_map, dict):
+                cd_map = {}
+            changed_cd = False
+            for rsym in repeat_losers:
+                if rsym in held_syms:
+                    continue
+                cur_iso = cd_map.get(rsym)
+                cur_dt = None
+                if cur_iso:
+                    try:
+                        cur_dt = dt.datetime.fromisoformat(str(cur_iso).split("+")[0])
+                    except Exception:
+                        cur_dt = None
+                if cur_dt is None or (cd_until_dt - cur_dt).total_seconds() > 1800:
+                    cd_map[rsym] = cd_until_dt.isoformat()
+                    changed_cd = True
+                    short_sym = rsym.split("/")[0]
+                    if short_sym not in shielded_syms:
+                        shielded_syms.append(short_sym)
+            if changed_cd:
+                st_obj["symbol_cooldown_until"] = cd_map
+                _atomic_write_json(st_p, st_obj)
+        if shielded_syms:
+            applied_bots.append(f"다중손절심볼 4h차단({','.join(shielded_syms)})")
+
     top_drop_str = ", ".join(f"{b}({d['diff_pct']:+.2f}%/${d['diff_usd']:+.2f})" for b, d in worst_ranked[:4] if d["diff_pct"] < -0.5)
     realized_str = ", ".join(x[1] for x in realized_hits[:3]) or "없음"
     dir_str = f"{dom_side} {dom_pct:.0f}% ({tot_open}포지션)" + (f" · 중복종목[{', '.join(dup_syms[:3])}]" if dup_syms else "")
     act_summary = " | ".join(applied_bots) if applied_bots else "쿨다운/기강화 완료(감시 유지)"
 
+    # Re-escalate immediately when drawdown worsens >= 0.5%p, crosses -2.0%, or >=2 new stop-outs arrive
+    dd_prev = _load_json(dd_state_path, {}) or {}
+    prev_alert_ts = _safe_float(dd_prev.get("last_alert_ts"), 0.0)
+    prev_drop_pct = _safe_float(dd_prev.get("last_drop_pct"), 0.0)
+    prev_loss_cnt = int(_safe_float(dd_prev.get("realized_loss_count"), 0))
+    worsened = bool(
+        prev_alert_ts > 0
+        and (now_ts - prev_alert_ts) >= 900
+        and (
+            fleet_drop_pct <= prev_drop_pct - 0.50
+            or (prev_drop_pct > -2.0 >= fleet_drop_pct)
+            or len(realized_hits) >= prev_loss_cnt + 2
+        )
+    )
+    alert_cd = 0 if worsened else 21600
     sev = "CRITICAL" if fleet_drop_pct <= -2.5 or worst_bot_drop_pct <= -5.0 else "WARN"
-    title = f"M79 단기 {window_hours:.0f}h 자산 급락 감지 ({fleet_drop_pct:+.2f}%, {fleet_drop_usd:+.2f}$)"
+    tag = "심화" if worsened else "감지"
+    title = f"M79 단기 {window_hours:.0f}h 자산 급락 {tag} ({fleet_drop_pct:+.2f}%, {fleet_drop_usd:+.2f}$)"
     details = (
         f"고점(${fleet_peak_val:.2f}, {fleet_peak_ts[11:16]})→현재(${fleet_cur_val:.2f}) | "
         f"하락 기여: {top_drop_str} | 손절청산: {realized_str} | 방향쏠림: {dir_str}"
@@ -4682,14 +4792,27 @@ def audit_and_remediate_sudden_drawdown(
         title,
         details,
         recommendation=f"R58 자율 방어 조치: {act_summary}",
-        cooldown_sec=21600,
-        escalation_sec=21600,
+        cooldown_sec=alert_cd,
+        escalation_sec=10800,
         notify_discord=True,
     )
+    if prev_alert_ts == 0.0 or worsened or (now_ts - prev_alert_ts) >= 21600:
+        _atomic_write_json(
+            dd_state_path,
+            {
+                "last_alert_ts": now_ts,
+                "last_drop_pct": round(fleet_drop_pct, 2),
+                "last_worst_bot_pct": round(worst_bot_drop_pct, 2),
+                "realized_loss_count": len(realized_hits),
+                "updated": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            },
+        )
     return {
         "triggered": True,
+        "worsened": worsened,
         "fleet_drop_pct": round(fleet_drop_pct, 2),
         "fleet_drop_usd": round(fleet_drop_usd, 2),
         "worst_bot_drop_pct": round(worst_bot_drop_pct, 2),
+        "shielded_syms": shielded_syms,
         "applied_bots": applied_bots,
     }

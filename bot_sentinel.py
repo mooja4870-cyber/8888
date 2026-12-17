@@ -17,7 +17,7 @@ import os
 import sys
 import tempfile
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 
 SENTINEL_LIVE_CACHE = "/Users/l/project/8888/data/sentinel_live_cache.json"
 SENTINEL_LIVE_LOCK = "/tmp/watchdog_sentinel_live_cache.lock"
@@ -165,6 +165,7 @@ async def audit_bot(b: int):
     cfg_file = os.path.join(cwd, "config.json")
     ex_id = "binance"
     expected_margin_mode = "isolated"
+    cfg_json = {}
     if os.path.exists(cfg_file):
         try:
             with open(cfg_file, "r", encoding="utf-8") as f:
@@ -878,6 +879,87 @@ async def audit_bot(b: int):
                     st_data["total_pnl_usdt"] = round(sum(order_pnls.values()), 4)
                     atomic_write_json(stats_file, st_data)
                     report["actions"].append(f"전적 거래수 동기화({cur_trades}→{real_trades + open_cnt})")
+
+                # 6. [재발방지] 센티넬 선복원·R7 강제청산·재기동 경합 시 손절 후 재진입 쿨다운 누락 보강
+                reentry_min = _safe_float(cfg_json.get("REENTRY_BLOCK_MIN"), 60.0)
+                streak_n = int(_safe_float(cfg_json.get("COOLDOWN_LOSS_COUNT"), 2))
+                streak_hrs = _safe_float(cfg_json.get("COOLDOWN_HOURS"), 8.0)
+                sym_timeline: dict = {}
+                for r in all_rows:
+                    t_s = str(r.get("시간") or r.get("timestamp", "")).strip()[:19].replace("T", " ")
+                    sym_r = str(r.get("심볼") or r.get("symbol") or "").strip()
+                    cat_r = str(r.get("유형") or r.get("category") or "").strip()
+                    if not t_s or not sym_r or t_s < st_perf:
+                        continue
+                    pnl_r = _safe_float(r.get("수익(USDT)") or r.get("pnl"), 0.0)
+                    sym_timeline.setdefault(sym_r, []).append((t_s, cat_r, pnl_r))
+
+                now_local = datetime.now()
+                cd_map = st_data.get("symbol_cooldown_until")
+                if not isinstance(cd_map, dict):
+                    cd_map = {}
+                cd_changed = False
+                cd_added_syms = []
+
+                for sym_r, evs in sym_timeline.items():
+                    if sym_r in ex_map:
+                        continue
+                    evs.sort(key=lambda x: x[0])
+                    last_ts, last_cat, last_pnl = evs[-1]
+                    if not (("청산" in last_cat or str(last_cat).lower() == "exit") and last_pnl < -1e-6):
+                        continue
+                    try:
+                        ex_dt = datetime.strptime(last_ts, "%Y-%m-%d %H:%M:%S")
+                    except Exception:
+                        continue
+                    block_sec = max(int(reentry_min * 60), 60) if reentry_min > 0 else 0
+                    # Count trailing consecutive loss exits on this symbol
+                    tail_losses = 0
+                    for _, c_i, p_i in reversed(evs):
+                        if "청산" in c_i or str(c_i).lower() == "exit":
+                            if p_i < -1e-6:
+                                tail_losses += 1
+                            else:
+                                break
+                    if streak_n > 0 and tail_losses >= streak_n and streak_hrs > 0:
+                        block_sec = max(block_sec, int(streak_hrs * 3600))
+                    if block_sec <= 0:
+                        continue
+                    until_dt = ex_dt + timedelta(seconds=block_sec)
+                    if until_dt <= now_local:
+                        continue
+                    cur_dt = None
+                    if sym_r in cd_map:
+                        try:
+                            cur_dt = datetime.fromisoformat(str(cd_map[sym_r]).split("+")[0])
+                        except Exception:
+                            cur_dt = None
+                    if cur_dt is None or (until_dt - cur_dt).total_seconds() > 60.0:
+                        cd_map[sym_r] = until_dt.isoformat()
+                        cd_changed = True
+                        cd_added_syms.append(f"{sym_r.split('/')[0]}→{until_dt.strftime('%H:%M')}")
+
+                for em_str in (report.get("emergency_closed") or []):
+                    esym = str(em_str).split("(", 1)[0].strip()
+                    if not esym or esym in ex_map:
+                        continue
+                    em_sec = max(int(reentry_min * 60), 1800) if reentry_min > 0 else 1800
+                    until_dt = now_local + timedelta(seconds=em_sec)
+                    cur_dt = None
+                    if esym in cd_map:
+                        try:
+                            cur_dt = datetime.fromisoformat(str(cd_map[esym]).split("+")[0])
+                        except Exception:
+                            cur_dt = None
+                    if cur_dt is None or (until_dt - cur_dt).total_seconds() > 60.0:
+                        cd_map[esym] = until_dt.isoformat()
+                        cd_changed = True
+                        cd_added_syms.append(f"{esym.split('/')[0]}(R7)→{until_dt.strftime('%H:%M')}")
+
+                if cd_changed:
+                    st_data["symbol_cooldown_until"] = cd_map
+                    atomic_write_json(stats_file, st_data)
+                    report["actions"].append(f"손절/R7 재진입 쿨다운 보존({', '.join(cd_added_syms)})")
             except Exception:
                 pass
 
