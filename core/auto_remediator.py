@@ -756,6 +756,7 @@ def remediate_fee_or_alpha_decay(
             changed = True
         if (
             not changed
+            and bool(cfg.get("USE_AUTO_COMPOUND", False))
             and cfg.get("AUTO_COMPOUND_PCT")
             and not _is_action_blocked(bot_id, "R3_alpha_tune:AUTO_COMPOUND_PCT")
         ):
@@ -1071,7 +1072,7 @@ def remediate_recovery_scale_up(
         or _has_recent_playbook_field(bot_id, ("R33_four_season_mode", "R58_sudden_drawdown_guard"), "MAX_POSITIONS", hours=48.0)
     )
 
-    if "AUTO_COMPOUND_PCT" in base and not _is_action_blocked(bot_id, "R9_recovery_scale_up:AUTO_COMPOUND_PCT"):
+    if "AUTO_COMPOUND_PCT" in base and bool(cfg.get("USE_AUTO_COMPOUND", False)) and not _is_action_blocked(bot_id, "R9_recovery_scale_up:AUTO_COMPOUND_PCT"):
         base_cmp = float(base["AUTO_COMPOUND_PCT"])
         cur_cmp = float(cfg.get("AUTO_COMPOUND_PCT", base_cmp) or base_cmp)
         if cur_cmp < base_cmp - 0.5:
@@ -2221,11 +2222,14 @@ def remediate_cusum_sprt_edge_decay(
         actions.append("USE_DYNAMIC_REGIME: False→True (연패 시드 방어 활성)")
 
     if cfg.get("USE_AUTO_COMPOUND"):
+        _fs20 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+        _sc20 = (((_fs20.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+        _ace_30d = (_safe_float(_sc20.get("pf_30d"), 0.0) >= 1.30 and _safe_float(_sc20.get("net_30d_usdt"), 0.0) >= 1.0)
         ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
         min_cmp = 22.0 if ex_id == "binance" else 18.0
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
         new_cmp = max(min_cmp, round(cur_cmp * 0.80, 1))
-        if new_cmp < cur_cmp - 0.5:
+        if (sev == "CRITICAL" or not _ace_30d) and new_cmp < cur_cmp - 0.5:
             prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
             cfg["AUTO_COMPOUND_PCT"] = new_cmp
             actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (CUSUM/SPRT 감쇠 방어)")
@@ -3224,12 +3228,18 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
 
     if meta.get("winter_cash_defense"):
         snap_w: Dict[str, Any] = dict(winter_baselines.get(str(bot_id)) or {})
+        _sc33 = (((fs_state.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+        _is_proven_winner = (
+            str(_sc33.get("tier") or "") == "WINNER"
+            or (_safe_float(_sc33.get("pf_30d"), 0.0) >= 1.25 and _safe_float(_sc33.get("net_30d_usdt"), 0.0) > 0.50)
+        )
+        _max_winter_mp = 2 if (_is_proven_winner and _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) <= 28.0) else 1
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
-        if cur_mp > 1:
+        if cur_mp > _max_winter_mp:
             snap_w.setdefault("MAX_POSITIONS", cur_mp)
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-            cfg["MAX_POSITIONS"] = 1
-            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (겨울 하락장 현금비중 확대)")
+            cfg["MAX_POSITIONS"] = _max_winter_mp
+            actions.append(f"MAX_POSITIONS: {cur_mp}→{_max_winter_mp} (겨울 하락장 현금비중 확대)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         if cur_cd < 6.0:
             snap_w.setdefault("COOLDOWN_HOURS", cur_cd)
@@ -4293,7 +4303,7 @@ def remediate_structural_integrity_alert(
         orig_cfg = copy.deepcopy(cfg)
         prev_values = {}
         actions = []
-        if not _is_action_blocked(bot_id, "R20_cusum_decay:AUTO_COMPOUND_PCT") and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
+        if bool(cfg.get("USE_AUTO_COMPOUND", False)) and not _is_action_blocked(bot_id, "R20_cusum_decay:AUTO_COMPOUND_PCT") and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
             cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
             if cur_cmp > 18.0:
                 new_cmp = max(18.0, round(cur_cmp - 5.0, 1))
@@ -4455,25 +4465,32 @@ def remediate_monthly_alpha_edge_alert(
             or str(bot_id) in (fs_state_r55.get("winter_baselines") or {})
         )
         mp_blocked = (
-            winter_cap_r55
-            or _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS")
+            _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS")
             or _is_action_blocked(bot_id, "R2_peak_mdd:MAX_POSITIONS")
             or _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS")
             or _is_action_blocked(bot_id, "R33_four_season_mode:MAX_POSITIONS")
         )
         if key == "prof_m76_winner_scale_up":
-            if not mp_blocked and cur_mp == 1 and bal >= 10.5 and (cur_margin * 2.0) <= (bal * 0.85):
+            _use_cmp = bool(cfg.get("USE_AUTO_COMPOUND", False))
+            _cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
+            _safe_2slot = (_cur_cmp <= 28.0) if _use_cmp else ((cur_margin * 2.0) <= (bal * 0.85))
+            if not mp_blocked and cur_mp == 1 and bal >= 10.0 and _safe_2slot:
                 prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
                 cfg["MAX_POSITIONS"] = 2
                 actions.append(f"MAX_POSITIONS: 1→2 (검증 에이스 승자 자본가동률 상향, 잔고 ${bal:.2f})")
-            elif not _is_action_blocked(bot_id, f"{pb}:MARGIN_USDT"):
+            elif _use_cmp and _cur_cmp < 25.0 and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
+                new_cmp = min(26.0, round(_cur_cmp + 2.5, 1))
+                prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
+                cfg["AUTO_COMPOUND_PCT"] = new_cmp
+                actions.append(f"AUTO_COMPOUND_PCT: {_cur_cmp:.1f}%→{new_cmp:.1f}% (검증 승자 복리 효율 상향)")
+            elif (not _use_cmp) and not _is_action_blocked(bot_id, f"{pb}:MARGIN_USDT"):
                 target_margin = min(3.5, round(bal * 0.25, 2))
                 if target_margin >= round(cur_margin + 0.35, 2) and (target_margin * max(1, cur_mp)) <= (bal * 0.85):
                     prev_values["MARGIN_USDT"] = orig_cfg.get("MARGIN_USDT")
                     cfg["MARGIN_USDT"] = target_margin
                     actions.append(f"MARGIN_USDT: ${cur_margin:.2f}→${target_margin:.2f} (검증 승자 자본 효율 상향)")
         else:
-            if not mp_blocked and cur_mp > 1:
+            if (not mp_blocked) and (not winter_cap_r55) and cur_mp > 1:
                 prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
                 cfg["MAX_POSITIONS"] = 1
                 actions.append(f"MAX_POSITIONS: {cur_mp}→1 (부진 봇 최소 탐색 슬롯 압축)")
@@ -4721,7 +4738,7 @@ def audit_and_remediate_sudden_drawdown(
         actions: List[str] = []
 
         # Cap single-trade compounding on bots suffering >=2.0% intra-8h drop
-        if dp <= -2.0 and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
+        if dp <= -2.0 and bool(cfg.get("USE_AUTO_COMPOUND", False)) and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
             cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
             if cur_cmp > 18.0:
                 new_cmp = max(16.0, round(cur_cmp - 3.0, 1))

@@ -1,5 +1,27 @@
 # Version History
 
+## v1.38.2
+
+Date: 2026-12-19
+
+### 변경 내용
+
+* **수익성 저해 구조 점검 & 자율 개선(승자 족쇄 해제·`8410 DON16` 업그레이드·워치독 공회전/과잉감축 차단)**:
+  * **검증 승자 4봇 동시슬롯·쿨다운 정상화**: `8404`(`AUTO_COMPOUND 20.3%→25.0%`, `MAX_POSITIONS 1→2`, `COOLDOWN 10h→6h`, `REENTRY 360→180m`), `8406`(`$30.85` 시드 가동률 개선 `20%→24%`, `MAX_POSITIONS 1→2`, `COOLDOWN 10h→6h`, `REENTRY 360→180m`), `8407`(`MAX_POSITIONS 1→2`, `AUTO_COMPOUND 35%→26%`, `COOLDOWN 8h→6h`), `8408`(`USE_AUTO_COMPOUND False→True` `25.0%`, `MAX_POSITIONS 1→2`, `COOLDOWN 8h→6h`)
+  * **`8410 v11.8.0` 3년 워크포워드 적자 구간(`DON30`) 탈피 업그레이드**: 3년 `-91.3% (PF 0.98)`였던 `DON_LEN 30`을 `16`(`3Y +248.6%, PF 1.03 / 180D +147.7% / 90D +202.0%`)으로 전환하고 `BE_GUARD_TRIGGER_PCT 2.0%→2.5%`, `TRAILING_ACTIVATE_PCT 3.9%→4.0%`, `RISK_PER_TRADE_PCT 1.0%→0.6%` 정합화 (`8410/app.py`·`DASHBOARD_META` 동시 동기화)
+  * **워치독 과잉 방어·공회전 차단 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `USE_AUTO_COMPOUND=False` 고정 마진 봇(`8401`·`8405`·`8409` 등)에서 `R3`·`R9`·`R50`·`R58`이 무효 키인 `AUTO_COMPOUND_PCT`만 바꿔 불필요한 재기동·`R47` 오동결을 유발하던 버그 차단
+    * `R33` 겨울 방어·`R55` 승자 증액·`R20` 알파감쇠 감축 규칙이 검증 승자(`PF >= 1.25~1.30`, 잔고 `>= $10.0~10.5`, 안전 비중 `<= 28%`)까지 `MAX_POSITIONS=1` 및 `20%`로 억누르지 않도록 보호
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`
+* `/Users/l/project/8404/config.json`, `/Users/l/project/8406/config.json`, `/Users/l/project/8407/config.json`, `/Users/l/project/8408/config.json`, `/Users/l/project/8410/{config.json,app.py}` 및 각 `ver.md`
+
+### 비고
+
+* 3년 백테스트 실증(`DON16` vs `DON30`), `py_compile`, `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.1
 
 Date: 2026-12-17
