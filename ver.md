@@ -1,5 +1,24 @@
 # Version History
 
+## v1.38.4
+
+Date: 2026-12-19
+
+### 변경 내용
+
+* **전 봇(`8401~8410`) 장기 무포지션 정밀 감사 및 `8406` BB MR 숏 Dead-Code 버그 수정**:
+  * 전 봇 48h 로그·실시간 호가/지표·가드 작동 전수 점검 완료 (6개 추세/돌파 봇은 BTC 4h `< EMA200` 숏 전용 대기 중 24h `+5.2%~+13.1%` 반등장 자연 관망, `8404`·`8408` `BEAR_LONG_BLK` 정상 방어, `8403` `MR_SQUEEZE_GUARD`·고ADX 정상 관망)
+  * 전 봇 `core/strategy.py` 분기 정합성 전수 감사에서 `8406` [엔진 3] `BB MR` `SHORT` 분기(`elif allow_s and cv > bb_up and rsi_v > rsi_ob:`)가 `allow_l` 블록 내부에 잘못 들여쓰기(20칸)되어 Dead Code였던 결함 적발·즉시 복구 (`/Users/l/project/8406/core/strategy.py`)
+
+### 수정 파일
+
+* `/Users/l/project/8406/core/strategy.py`, `/Users/l/project/8406/ver.md`
+* `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, `8406` `BB MR` 숏 합성 단위 테스트, `8406` 재기동 백엔드 로그 검증 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.3
 
 Date: 2026-12-19
