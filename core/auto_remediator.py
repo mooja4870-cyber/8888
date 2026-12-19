@@ -748,7 +748,11 @@ def remediate_fee_or_alpha_decay(
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (연패 재진입 억제)")
             changed = True
         cur_mp = int(float(cfg.get("MAX_POSITIONS", 2) or 2))
-        if cur_mp > 1 and not _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS"):
+        if (
+            cur_mp > 1
+            and (float(base_metrics.get("pf", 1.0) or 1.0) < 1.1 or float(base_metrics.get("net_pnl", 0.0) or 0.0) < 0)
+            and not _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS")
+        ):
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
             cfg["MAX_POSITIONS"] = cur_mp - 1
             block_sigs.append("MAX_POSITIONS")
@@ -3229,11 +3233,23 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
     if meta.get("winter_cash_defense"):
         snap_w: Dict[str, Any] = dict(winter_baselines.get(str(bot_id)) or {})
         _sc33 = (((fs_state.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+        live_bal = _safe_float(meta.get("live_bal") or ((fs_state.get("vault_per_bot") or {}).get(str(bot_id)) or {}).get("live_bal"), 10.0)
+        _pf30 = _safe_float(_sc33.get("pf_30d"), 0.0)
+        _net30 = _safe_float(_sc33.get("net_30d_usdt"), 0.0)
+        _use_cmp33 = bool(cfg.get("USE_AUTO_COMPOUND", False))
+        _eff_cmp33 = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) * _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
+        _mgn33 = _safe_float(cfg.get("MARGIN_USDT"), 2.5)
         _is_proven_winner = (
             str(_sc33.get("tier") or "") == "WINNER"
-            or (_safe_float(_sc33.get("pf_30d"), 0.0) >= 1.25 and _safe_float(_sc33.get("net_30d_usdt"), 0.0) > 0.50)
+            or (_pf30 >= 1.25 and _net30 > 0.15)
         )
-        _max_winter_mp = 2 if (_is_proven_winner and _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) <= 28.0) else 1
+        _safe_2slot = (_eff_cmp33 <= 28.0) if _use_cmp33 else ((_mgn33 * 2.0) <= (live_bal * 0.65))
+        if live_bal >= 25.0 and _pf30 >= 1.0 and _eff_cmp33 <= 21.0:
+            _max_winter_mp = 3
+        elif _is_proven_winner and _safe_2slot:
+            _max_winter_mp = 2
+        else:
+            _max_winter_mp = 1
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
         if cur_mp > _max_winter_mp:
             snap_w.setdefault("MAX_POSITIONS", cur_mp)
@@ -3246,7 +3262,6 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
             cfg["COOLDOWN_HOURS"] = 6.0
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (하락장 신중 진입)")
-        live_bal = _safe_float(meta.get("live_bal"), 10.0)
         cur_eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
         if live_bal >= 20.0 and cur_eq_scale > 0.85:
             snap_w.setdefault("EQUITY_SCALE_FACTOR", cur_eq_scale)

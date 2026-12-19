@@ -1,5 +1,24 @@
 # Version History
 
+## v1.38.3
+
+Date: 2026-12-19
+
+### 변경 내용
+
+* **`8406`(`MAX_POSITIONS 1→3`) · `8401`(`MAX_POSITIONS 1→2`) 슬롯 승격 & 워치독 겨울 복원 예외 정교화**:
+  * `8406`(`$30.85` 고시드, 유효 `19.2%`/슬롯 × 3슬롯 = `57.6%`) `MAX_POSITIONS 3` 상향 및 `8401`(`PF 1.34`, `$2.60` × 2슬롯 = `51.2%`) `MAX_POSITIONS 2` 상향
+  * `R33_four_season_mode`가 `$25+` 고시드(`PF >= 1.0`, 유효 `<= 21%`)는 3슬롯까지, 검증 우량 봇(`PF >= 1.25`, `net > $0.15`, 안전 노출)은 2슬롯까지 허용하고 `R3_alpha_tune`이 `PF >= 1.1`·순익 플러스 봇의 `MAX_POSITIONS`를 깎지 않도록 보강 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`
+* `/Users/l/project/8401/{config.json,ver.md}`, `/Users/l/project/8406/{config.json,ver.md}`
+
+### 비고
+
+* `py_compile`, R33/R3 예외 보호 점검, `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.2
 
 Date: 2026-12-19
