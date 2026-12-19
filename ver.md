@@ -1,5 +1,21 @@
 # Version History
 
+## v1.38.5
+
+Date: 2026-12-19
+
+### 변경 내용
+
+* `verify_all.py` 로컬 웹 UI HTTP 체크(`http://localhost:{port}`) 시 `HTTP_PROXY` 환경변수 경유로 인한 `8401` 403 오탐을 방지하도록 `--noproxy 127.0.0.1,localhost` 명시
+
+### 수정 파일
+
+* `/Users/l/project/8888/verify_all.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `python3 /Users/l/project/8888/verify_all.py` 단독 실행 10/10 100% PASS 확인 완료
+
 ## v1.38.4
 
 Date: 2026-12-19

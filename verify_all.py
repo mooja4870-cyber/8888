@@ -62,7 +62,7 @@ def verify_all():
         if bot_id.isdigit():
             port = int(bot_id)
             try:
-                res = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', f'http://localhost:{port}'], capture_output=True, text=True, timeout=3)
+                res = subprocess.run(['curl', '--noproxy', '127.0.0.1,localhost', '-s', '-o', '/dev/null', '-w', '%{http_code}', f'http://localhost:{port}'], capture_output=True, text=True, timeout=3)
                 code = res.stdout.strip()
                 if code != "200":
                     errors.append(f"❌ Web UI HTTP 응답 오류 (포트 {port}, 응답코드: {code})")
