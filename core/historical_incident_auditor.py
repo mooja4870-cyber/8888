@@ -514,13 +514,13 @@ def check_8888_app_and_discord_liveness() -> Dict[str, Any]:
             "recommendation": "R29 8888 app.py 안전 재기동 연동",
             "meta": {"reason": "app_8888_stale_code"},
         })
-    elif (last_discord_age is not None) and last_discord_age > 600.0 and (not is_external_network_down()):
+    elif (last_discord_age is not None) and last_discord_age > 720.0 and (not is_external_network_down()):
         alerts.append({
             "bot_id": "8888",
             "key": "hist_8888_app_stale_or_discord_halt",
             "severity": "WARN",
-            "title": f"M50 8888 1분 디스코드 요약 발송 정지 ({int(last_discord_age)}초 경과)",
-            "details": f"app.log 마지막 [DISCORD 1MIN] ok=True 이후 {int(last_discord_age)}초(>600초) 경과",
+            "title": f"M50 8888 5분 디스코드 요약 발송 정지 ({int(last_discord_age)}초 경과)",
+            "details": f"app.log 마지막 [DISCORD 1MIN] ok=True 이후 {int(last_discord_age)}초(>720초) 경과",
             "recommendation": "R29 8888 app.py 안전 재기동 연동",
             "meta": {"reason": "discord_1min_stalled"},
         })

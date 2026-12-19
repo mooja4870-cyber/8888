@@ -249,9 +249,9 @@ def build_message(data, prev_total, prev_bots, history, title_prefix="전체", s
     
     bots = sorted(data["bots"], key=lambda b: b.get("name", ""))
     
-    # 직전 틱(1분) 대비에 더해 60분 전·24시간 전 대비 변동치를 붙인다. (보스 특별 지시: 총자산 기준 달러 변동치로 표시)
+    # 직전 틱(5분) 대비에 더해 60분 전 대비 변동치를 붙인다. (보스 특별 지시: 총자산 기준 달러 변동치로 표시)
     now_ts = time.time()
-    h1m = _ago_str_asset(assets, asset_series or [], now_ts, 60, 60)
+    h5m = _ago_str_asset(assets, asset_series or [], now_ts, 300, 120)
     h1 = _ago_str_asset(assets, asset_series or [], now_ts, *LOOKBACK[0])
 
     lines = [ts]
@@ -261,7 +261,7 @@ def build_message(data, prev_total, prev_bots, history, title_prefix="전체", s
     else:
         head_title = f"{title_prefix} 일평균수익률"
     lines.extend([
-             f"📊 {head_title} ({head_days}) : {asset_str}{delta_str}{ret_str} [1m]{h1m} [1]{h1}",
+             f"📊 {head_title} ({head_days}) : {asset_str}{delta_str}{ret_str} [5m]{h5m} [1]{h1}",
              "─" * 38])
     bots = sorted(data["bots"], key=lambda b: b.get("name", ""))
     for b in bots:
@@ -883,8 +883,8 @@ def _process_total_summary(data):
                     and now_ts - x[0] <= SERIES_KEEP_SEC and x[0] >= reset_cutoff_ts]
     asset_series.append([now_ts, assets])
 
-    # 직전 틱(1분) 및 60분 전 대비 변동치
-    h1m = _ago_str_asset(assets, asset_series, now_ts, 60, 60)
+    # 직전 틱(5분) 및 60분 전 대비 변동치
+    h5m = _ago_str_asset(assets, asset_series, now_ts, 300, 120)
     h1 = _ago_str_asset(assets, asset_series, now_ts, *LOOKBACK[0])
 
     asset_str = f"{assets:.2f} "
@@ -927,7 +927,7 @@ def _process_total_summary(data):
     lines = [
         ts,
         "=" * 38,
-        f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str} [1m]{h1m} [1]{h1}",
+        f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str} [5m]{h5m} [1]{h1}",
         f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L : {w24}/{l24} & {w20}/{l20})",
         "=" * 38
     ]

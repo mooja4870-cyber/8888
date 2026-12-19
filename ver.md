@@ -1,5 +1,24 @@
 # Version History
 
+## v1.38.6
+
+Date: 2026-12-19
+
+### 변경 내용
+
+* **디스코드 요약 알림(`discord_webhook.txt`) 5분 정각(`00, 05, 10, ..., 55분`) 발송 전환 및 워치독 정합화**:
+  * [`app.py`](file:///Users/l/project/8888/app.py): `discord_1min_loop()`의 매 1분(60초) 주기를 **매 5분 정각(00:00, 05:00, ..., 55:00)** 슬롯 정렬 실행으로 전환(중복 발송 방지 슬롯 락 + 대기 중 핫리로드 체크 유지)
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py): 직전 틱 자산 변화 비교 기준을 `[1m]`(60초±60초)에서 **`[5m]`(300초±120초)** 로 변경하여 `—` 누락 방지
+  * [`watchdog_common.py`](file:///Users/l/project/8888/watchdog_common.py) · [`core/historical_incident_auditor.py`](file:///Users/l/project/8888/core/historical_incident_auditor.py): 5분 주기 전환에 맞춰 Silent Freeze 임계치(`210초→450초`) 및 M50 정지 경보 임계치(`600초→720초`) 상향으로 오탐 재기동 원천 차단
+
+### 수정 파일
+
+* `/Users/l/project/8888/app.py`, `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/watchdog_common.py`, `/Users/l/project/8888/core/historical_incident_auditor.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, `[5m]` 포맷 단위 테스트, `8888/app.py`·워치독 재기동, `21:00:00` 정각 실발송 로그 및 `verify_all.py` 10/10 100% PASS 검증 완료
+
 ## v1.38.5
 
 Date: 2026-12-19

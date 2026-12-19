@@ -1241,9 +1241,9 @@ def check_and_heal_8888_discord_delivery(logger=None) -> dict:
         if contam and uptime >= 30:
             issue_reason = f"8888 프로세스 환경변수 오염 감지({contam})"
         elif uptime >= 120 and fail_streak >= 2:
-            issue_reason = f"1분 주기 디스코드 알림 연속 실패({fail_streak}회)"
-        elif uptime >= 210 and last_ok_ts > 0 and state_age >= 210:
-            issue_reason = f"1분 주기 디스코드 발송 {int(state_age)}초 이상 무응답 정체(Silent Freeze)"
+            issue_reason = f"5분 주기 디스코드 알림 연속 실패({fail_streak}회)"
+        elif uptime >= 450 and last_ok_ts > 0 and state_age >= 450:
+            issue_reason = f"5분 주기 디스코드 발송 {int(state_age)}초 이상 무응답 정체(Silent Freeze)"
 
     if not issue_reason:
         clear_proactive_alert("8888", "discord_delivery_outage")

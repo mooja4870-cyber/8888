@@ -2561,10 +2561,10 @@ def _write_discord_health(ok: bool, fail_streak: int, last_ok_ts: float, info: s
 
 
 def discord_1min_loop():
-    """기존 매 1분(60초) 간격 디스코드 실시간 관제 알림 스레드 (기존 깔끔한 2개 그룹 양식 + 자가치유)."""
+    """매 5분 정각(00분00초, 05분00초, 10분00초... 55분00초) 디스코드 실시간 관제 알림 스레드 (기존 깔끔한 그룹 양식 + 자가치유)."""
     import discord_alert
     import importlib
-    time.sleep(30)   # 거래소 캐시(EX_CACHE) 워밍업 후 첫 발송
+    time.sleep(15)   # 거래소 캐시(EX_CACHE) 워밍업
     loop_count = 0
     fail_streak = 0
     last_ok_ts = 0.0
@@ -2575,7 +2575,18 @@ def discord_1min_loop():
                 last_ok_ts = float(json.load(f).get("last_ok_ts") or 0.0)
     except Exception:
         pass
+    last_slot_id = int(time.time() // 300)
     while True:
+        target_slot = max(int(time.time() // 300) + 1, last_slot_id + 1)
+        target_time = float(target_slot * 300)
+        while time.time() < target_time:
+            rem = target_time - time.time()
+            if rem <= 0:
+                break
+            time.sleep(min(30.0, rem))
+            _check_and_reload_if_modified()
+        last_slot_id = target_slot
+
         t0 = time.time()
         ok = False
         info = ""
@@ -2588,7 +2599,7 @@ def discord_1min_loop():
             ok, info = discord_alert.tick(data, tick_count=loop_count, include_bot_charts=False)
             t2 = time.time()
             loop_count += 1
-            print(f"[DISCORD 1MIN] {time.strftime('%H:%M:%S')} ok={ok} {info} "
+            print(f"[DISCORD 1MIN] {time.strftime('%H:%M:%S')} (5분정각) ok={ok} {info} "
                   f"collect={t1-t0:.1f}s post={t2-t1:.1f}s", flush=True)
             if ok:
                 fail_streak = 0
@@ -2598,7 +2609,7 @@ def discord_1min_loop():
         except Exception as e:
             fail_streak += 1
             info = f"예외:{str(e)[:120]}"
-            print(f"[DISCORD 1MIN] {time.strftime('%H:%M:%S')} 예외: {str(e)[:150]}", flush=True)
+            print(f"[DISCORD 1MIN] {time.strftime('%H:%M:%S')} (5분정각) 예외: {str(e)[:150]}", flush=True)
         _write_discord_health(ok, fail_streak, last_ok_ts, info)
         if not ok:
             try:
@@ -2606,10 +2617,9 @@ def discord_1min_loop():
                 sanitize_sandbox_proxy_env()
             except Exception:
                 pass
-            if fail_streak >= 3:
-                print(f"🚨 [DISCORD 1MIN 자가치유] 연속 {fail_streak}회 실패 감지({info}) — 클린 환경으로 자가 재기동합니다.", flush=True)
+            if fail_streak >= 2:
+                print(f"🚨 [DISCORD 5MIN 자가치유] 연속 {fail_streak}회 실패 감지({info}) — 클린 환경으로 자가 재기동합니다.", flush=True)
                 os.execv(sys.executable, [sys.executable] + sys.argv)
-        time.sleep(max(1, 60 - (time.time() - t0)))
 
 
 def discord_5min_loop():
@@ -2949,7 +2959,7 @@ if __name__ == "__main__":
     threading.Thread(target=collect_cached, daemon=True).start()  # 기동 즉시 첫 스냅샷 워밍업
     threading.Thread(target=snapshot_loop, daemon=True).start()
     threading.Thread(target=asset_loop, daemon=True).start()   # [B안] 총자산 1분 기록
-    threading.Thread(target=discord_1min_loop, daemon=True).start()   # 매 1분 디스코드 2개 그룹(그룹 1, 그룹 2) 실시간 관제 알림 스레드
+    threading.Thread(target=discord_1min_loop, daemon=True).start()   # 매 5분 정각(00,05,10...55분) 디스코드 실시간 관제 알림 스레드
     threading.Thread(target=auto_repair_loop, daemon=True).start()  # 매 5분 매매이력 자동 점검 스레드
     threading.Thread(target=discord_listener_loop, daemon=True).start()  # 디스코드 양방향 원격 제어 봇 스레드
     threading.Thread(target=auto_mode_switch_guard_loop, daemon=True).start()  # 8403,5,7,9 2중 자동 스위칭 중앙 관제 스레드
