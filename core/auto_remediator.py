@@ -445,6 +445,24 @@ def _update_pending_restart(
             fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
 
 
+def _bot_30d_score_and_bal(bot_id: str) -> Tuple[Dict[str, Any], float, float, float, bool]:
+    """Return (scorecard_30d, pf30, net30, live_bal, is_ace_30d) from four_season_state.json."""
+    fs = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+    sc = (((fs.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+    bal = _safe_float(((fs.get("vault_per_bot") or {}).get(str(bot_id)) or {}).get("live_bal"), 10.0)
+    pf30 = _safe_float(sc.get("pf_30d"), 0.0)
+    net30 = _safe_float(sc.get("net_30d_usdt"), 0.0)
+    is_ace = (str(sc.get("tier") or "") == "WINNER") or (pf30 >= 1.30 and net30 >= 1.0)
+    return sc, pf30, net30, bal, is_ace
+
+
+def _safe_floor_max_positions(bot_id: str, cfg: Dict[str, Any]) -> int:
+    """Return unified floor for MAX_POSITIONS so no defense rule crushes proven multi-slot winners or $25+ seeds."""
+    from core.profitability_phase4_auditor import compute_winter_max_positions
+    sc, _, _, bal, _ = _bot_30d_score_and_bal(bot_id)
+    return compute_winter_max_positions(cfg, sc, bal)
+
+
 def _apply_and_restart(
     bot_id: str,
     cwd: str,
@@ -617,7 +635,7 @@ def remediate_peak_mdd(
                 prev_values[mk] = copy.deepcopy(orig_cfg.get(mk))
 
     cur_max_pos = int(float(cfg.get("MAX_POSITIONS", 2) or 2))
-    target_max_pos = 1 if is_kill else 2
+    target_max_pos = 1 if is_kill else max(2, _safe_floor_max_positions(bot_id, cfg))
     if cur_max_pos > target_max_pos:
         prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
         cfg["MAX_POSITIONS"] = target_max_pos
@@ -1369,10 +1387,11 @@ def remediate_loss_streak_or_fee_warn(
 
     if is_kill:
         cur_mp = int(float(cfg.get("MAX_POSITIONS", 2) or 2))
-        if cur_mp > 1:
+        floor_mp = _safe_floor_max_positions(bot_id, cfg)
+        if cur_mp > floor_mp:
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-            cfg["MAX_POSITIONS"] = 1
-            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (최대 연패 방어)")
+            cfg["MAX_POSITIONS"] = floor_mp
+            actions.append(f"MAX_POSITIONS: {cur_mp}→{floor_mp} (최대 연패 방어)")
 
         if cfg.get("USE_AUTO_COMPOUND"):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
@@ -1787,9 +1806,10 @@ def remediate_portfolio_or_blackswan(
         b_acts: List[str] = []
 
         cur_mp = int(float(cfg.get("MAX_POSITIONS", 2) or 2))
-        if cur_mp > 1:
-            cfg["MAX_POSITIONS"] = 1
-            b_acts.append(f"MP {cur_mp}→1")
+        floor_mp = _safe_floor_max_positions(bid, cfg)
+        if cur_mp > floor_mp:
+            cfg["MAX_POSITIONS"] = floor_mp
+            b_acts.append(f"MP {cur_mp}→{floor_mp}")
 
         if cfg.get("USE_AUTO_COMPOUND"):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
@@ -2250,11 +2270,12 @@ def remediate_cusum_sprt_edge_decay(
             cfg["RISK_PER_TRADE_PCT"] = new_r
             actions.append(f"RISK_PER_TRADE_PCT: {cur_r*100:.2f}%→{new_r*100:.2f}% (M4 알파감쇠 선제 감축)")
 
-    if sev == "CRITICAL" and int(_safe_float(cfg.get("MAX_POSITIONS"), 2)) > 1:
+    floor_mp20 = _safe_floor_max_positions(bot_id, cfg)
+    if sev == "CRITICAL" and int(_safe_float(cfg.get("MAX_POSITIONS"), 2)) > floor_mp20:
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 2))
         prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-        cfg["MAX_POSITIONS"] = 1
-        actions.append(f"MAX_POSITIONS: {cur_mp}→1 (CRITICAL 감쇠 동시노출 축소)")
+        cfg["MAX_POSITIONS"] = floor_mp20
+        actions.append(f"MAX_POSITIONS: {cur_mp}→{floor_mp20} (CRITICAL 감쇠 동시노출 축소)")
 
     if not actions:
         return {"applied": False, "skipped": "already_at_defensive_floor"}
@@ -2301,12 +2322,18 @@ def remediate_funding_seasonality_or_skew(
     eval_st = "skipped_na"
 
     if key in ("prof_funding_carry_drain", "prof_session_seasonality"):
-        cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-        target_cd = 6.0 if key == "prof_funding_carry_drain" else min(8.0, cur_cd + 2.0)
-        if cur_cd < target_cd - 0.1:
-            prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
-            cfg["COOLDOWN_HOURS"] = target_cd
-            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{target_cd:.1f}h ({key} 재진입 억제)")
+        _, pf30_21, net30_21, _, ace_21 = _bot_30d_score_and_bal(bot_id)
+        is_1h_21 = str(cfg.get("TIMEFRAME") or "").strip().lower() in ("5m", "15m", "1h")
+        if key == "prof_session_seasonality" and ace_21:
+            pass
+        else:
+            cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
+            cd_cap = 6.0 if (is_1h_21 and pf30_21 >= 1.12 and net30_21 >= 0.40) else 8.0
+            target_cd = 6.0 if key == "prof_funding_carry_drain" else min(cd_cap, cur_cd + 2.0)
+            if cur_cd < target_cd - 0.1:
+                prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
+                cfg["COOLDOWN_HOURS"] = target_cd
+                actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{target_cd:.1f}h ({key} 재진입 억제)")
     elif key == "prof_dir_expectancy_skew":
         m43_bot = (((suite_report or {}).get("m43_dir_skew") or {}).get("per_bot") or {}).get(str(bot_id)) or {}
         weak_side = m43_bot.get("weak_side")
@@ -2387,9 +2414,10 @@ def remediate_corr_spike_and_hrp_budget(
         b_acts: List[str] = []
 
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 2))
-        if cur_mp > 1:
-            cfg["MAX_POSITIONS"] = 1
-            b_acts.append(f"MP {cur_mp}→1")
+        floor_mp22 = _safe_floor_max_positions(bid, cfg)
+        if cur_mp > floor_mp22:
+            cfg["MAX_POSITIONS"] = floor_mp22
+            b_acts.append(f"MP {cur_mp}→{floor_mp22}")
 
         if cfg.get("USE_AUTO_COMPOUND"):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
@@ -3014,10 +3042,11 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
             cfg["COOLDOWN_HOURS"] = 6.0
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (과변동 뇌동체결 차단)")
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
-        if cur_mp > 1 and not _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS"):
+        floor_mp30 = _safe_floor_max_positions(bot_id, cfg)
+        if cur_mp > floor_mp30 and not _is_action_blocked(bot_id, f"{pb}:MAX_POSITIONS"):
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-            cfg["MAX_POSITIONS"] = 1
-            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (고변동 노출 압축)")
+            cfg["MAX_POSITIONS"] = floor_mp30
+            actions.append(f"MAX_POSITIONS: {cur_mp}→{floor_mp30} (고변동 노출 압축)")
 
     elif target_mode == "NORMAL":
         saved = vol_baselines.get(str(bot_id)) or {}
@@ -3840,10 +3869,11 @@ def remediate_checkpoint_verdict_and_transplant(
         orig_cfg = copy.deepcopy(cfg)
         prev_values: Dict[str, Any] = {}
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
-        if cur_mp > 1:
+        floor_mp35 = _safe_floor_max_positions(bot_id, cfg)
+        if cur_mp > floor_mp35:
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-            cfg["MAX_POSITIONS"] = 1
-            actions.append(f"MAX_POSITIONS: {cur_mp}→1 (체크포인트 부진 방어 압축)")
+            cfg["MAX_POSITIONS"] = floor_mp35
+            actions.append(f"MAX_POSITIONS: {cur_mp}→{floor_mp35} (체크포인트 부진 방어 압축)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         if cur_cd < 10.0:
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
@@ -3963,14 +3993,19 @@ def remediate_quant_alpha_alert(
                 _set_field("POST_ONLY_WAIT_SEC", min(25.0, round(cur_w + 5.0, 1)), "지정가 체결 여유 확대")
         if key == "prof_m57_fee_edge_gate":
             m57_bot = ((qa.get("m57_fee_edge_gate") or {}).get("per_bot") or {}).get(bot_id) or {}
+            _, pf30_38, net30_38, _, _ = _bot_30d_score_and_bal(bot_id)
+            is_1h_38 = str(cfg.get("TIMEFRAME") or "").strip().lower() in ("5m", "15m", "1h")
+            cd_cap_38 = 6.0 if (is_1h_38 and pf30_38 >= 1.12 and net30_38 >= 0.40) else 10.0
             if _safe_float(m57_bot.get("fee_to_gross_edge"), 0.0) > 1.0 and "COOLDOWN_HOURS" in cfg:
                 cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
-                if cur_cd < 10.0:
-                    _set_field("COOLDOWN_HOURS", min(10.0, round(cur_cd + 1.5, 1)), "적자 빈도 억제")
+                if cur_cd < cd_cap_38:
+                    _set_field("COOLDOWN_HOURS", min(cd_cap_38, round(cur_cd + 1.5, 1)), "적자 빈도 억제")
         elif key == "prof_m59_shadow_exec_leakage":
             cur_ts = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0)
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.0)
-            if bool(cfg.get("USE_BE_GUARD", True)) and cur_ts > 0 and cur_be > 0 and cur_ts > cur_be:
+            strat_59 = str(cfg.get("STRATEGY_NAME") or (cfg.get("DASHBOARD_META") or {}).get("strategy") or "")
+            is_fusion_or_mr_59 = ("퓨전" in strat_59 or "BB MR" in strat_59 or (cfg.get("BBTS_SL_ATR_MULT") is not None and not cfg.get("DON_LEN")))
+            if is_fusion_or_mr_59 and bool(cfg.get("USE_BE_GUARD", True)) and cur_ts > 0 and cur_be > 0 and cur_ts > cur_be:
                 _set_field("TRAILING_ACTIVATE_PCT", max(0.018, round(cur_be - 0.002, 4)), "본절보다 먼저 트레일링이 돌도록 역전 교정")
             if "TP_ATR_MULT" in cfg and "SL_ATR_MULT" in cfg:
                 cur_sl = _safe_float(cfg.get("SL_ATR_MULT"), 2.0)
@@ -4009,8 +4044,13 @@ def remediate_quant_alpha_alert(
     elif key in ("prof_m61_vol_kelly", "prof_m62_bandit_allocation"):
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 18.0)
         active_pa = load_proactive_alerts().get("active") or {}
+        _, pf30_42, net30_42, bal_42, is_ace_42 = _bot_30d_score_and_bal(bot_id)
         has_decay = any(
-            f"{bot_id}:{ak}" in active_pa
+            (f"{bot_id}:{ak}" in active_pa)
+            and (
+                (not is_ace_42)
+                or str((active_pa.get(f"{bot_id}:{ak}") or {}).get("severity") or "").upper() == "CRITICAL"
+            )
             for ak in ("alpha_decay_early", "prof_cusum_sprt_decay")
         )
         has_def_cut = (
@@ -4037,10 +4077,11 @@ def remediate_quant_alpha_alert(
                     if cur_cmp < 22.0:
                         _set_field("AUTO_COMPOUND_PCT", min(24.0, round(cur_cmp + 2.0, 1)), "Bandit 승자 기본 예산 집중")
             elif bot_id in (meta.get("weak_bots") or []):
-                if cfg.get("USE_AUTO_COMPOUND", False):
+                floor_mp43 = _safe_floor_max_positions(bot_id, cfg)
+                if cfg.get("USE_AUTO_COMPOUND", False) and not (bal_42 >= 25.0 and pf30_42 >= 1.0) and not (pf30_42 >= 1.12 and net30_42 >= 0.40):
                     _set_field("USE_AUTO_COMPOUND", False, "Bandit 부진 봇 복리 해제(탐색 슬롯)")
-                if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > 1:
-                    _set_field("MAX_POSITIONS", 1, "Bandit 부진 봇 최소 1슬롯 탐색 제한")
+                if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > floor_mp43:
+                    _set_field("MAX_POSITIONS", floor_mp43, f"Bandit 부진 봇 최소 {floor_mp43}슬롯 탐색 제한")
 
     elif key == "prof_m63_zero_trade_starvation":
         if "REENTRY_BLOCK_MIN" in cfg and _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 0.0) > 360.0:
@@ -4501,10 +4542,11 @@ def remediate_monthly_alpha_edge_alert(
                     cfg["MARGIN_USDT"] = target_margin
                     actions.append(f"MARGIN_USDT: ${cur_margin:.2f}→${target_margin:.2f} (검증 승자 자본 효율 상향)")
         else:
-            if (not mp_blocked) and (not winter_cap_r55) and cur_mp > 1:
+            floor_mp55 = _safe_floor_max_positions(bot_id, cfg)
+            if (not mp_blocked) and (not winter_cap_r55) and cur_mp > floor_mp55:
                 prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-                cfg["MAX_POSITIONS"] = 1
-                actions.append(f"MAX_POSITIONS: {cur_mp}→1 (부진 봇 최소 탐색 슬롯 압축)")
+                cfg["MAX_POSITIONS"] = floor_mp55
+                actions.append(f"MAX_POSITIONS: {cur_mp}→{floor_mp55} (부진 봇 최소 탐색 슬롯 압축)")
         if not actions:
             return {"applied": False, "skipped": "already_allocated_or_blocked"}
         return _apply_and_restart(

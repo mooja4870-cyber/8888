@@ -1,5 +1,28 @@
 # Version History
 
+## v1.38.8
+
+Date: 2026-12-20
+
+### 변경 내용
+
+* **전 워치독 Playbook(`R2~R55`) 유사 슬롯 압축·과잉 쿨다운·TS 역전 결함 전수 감사 및 일괄 차단**:
+  * **유사 결함 전수 차단 ([`core/auto_remediator.py`](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * 공통 헬퍼 `_bot_30d_score_and_bal()` · `_safe_floor_max_positions()`를 신설해 `R2` · `R11` · `R14` · `R20` · `R22` · `R30` · `R35` · `R43` · `R55` 전체에서 `$25+` 고시드(`8406` 3슬롯) 및 월+4% 검증 승자(`8401·8404·8407·8408` 2슬롯)를 `1슬롯`으로 깎지 못하도록 일괄 보호
+    * `R43`이 `$25+`·승자 봇의 `USE_AUTO_COMPOUND`를 해제하지 못하게 방어하고, `R42/R43`이 30일 에이스(`PF>=1.30, +$1.0+`)의 `M38 WARN` 때문에 복리 복원을 막던 제약 해제
+    * `R21` · `R38`이 `1h` 흑자 봇(`PF>=1.12, +$0.40+`)의 `COOLDOWN_HOURS`를 `8.0~10.0h`까지 과잉 상향해 진입 기근을 유발하던 문제 차단(`1h` 흑자 봇 `<= 6.0h` 상한, `1티어 에이스` 세션 쿨다운 상향 스킵)
+    * `R40_m59_exec_leak`이 추세 추종 봇(`8401·8407·8409·8410`)의 의도된 `TS > BE`를 역전으로 오인해 `TRAILING_ACTIVATE_PCT`를 깎을 수 있던 버그 수정(`is_fusion_or_mr` 한정 교정)
+  * **과잉 억제 실봇 즉시 정상화**: `8404`(`AUTO_COMPOUND 20→25%`, `COOLDOWN 10→6h`, `REENTRY 360→180m`), `8407`(`COOLDOWN 8→6h`), `8408`(`COOLDOWN 8→6h`)
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`
+* `/Users/l/project/8404/{config.json,ver.md}`, `/Users/l/project/8407/{config.json,ver.md}`, `/Users/l/project/8408/{config.json,ver.md}`
+
+### 비고
+
+* `py_compile`, 10개 봇 전 Playbook 보호 floor 단위 테스트, `8404`·`8408`·`watchdog_profitability` 재기동 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.7
 
 Date: 2026-12-20
