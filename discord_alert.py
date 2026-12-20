@@ -44,6 +44,8 @@ except Exception:
 WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook.txt")
 CHANGES_WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook_changes.txt")
 PROACTIVE_WEBHOOK_FILE = os.path.join(_DIR, "discord_webhook_proactive.txt")
+VIRTUAL_RESET_FILE = os.path.join(_DIR, "data", "virtual_reset_baseline.json")
+VIRTUAL_RESET_HEADER = "만약 지금 모든 봇 초기화 한다면..."
 _TIMESTAMP_WEBHOOK_IDS = ("1575657005253918871", "1575657009980637246")
 _TIMESTAMP_PREFIX_RE = re.compile(r"^\s*(?:```[^\n]*\n)?\s*\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}:\d{2}\b")
 STATE_FILE = os.path.join(_DIR, "discord_state.json")
@@ -234,15 +236,19 @@ def _min_reset_epoch(bots):
     return max(epochs) if epochs else 0.0
 
 
-def build_message(data, prev_total, prev_bots, history, title_prefix="전체", sub_assets=None, sub_total=None, prev_sub_total=None, include_bot_charts=False, series=None, asset_history=None, asset_series=None, bot_series=None):
+def build_message(data, prev_total, prev_bots, history, title_prefix="전체", sub_assets=None, sub_total=None, prev_sub_total=None, include_bot_charts=False, series=None, asset_history=None, asset_series=None, bot_series=None, header_prefix=""):
     s = data["summary"]
     total = s.get("daily_ret")
     days = s.get("days")
     head_days = f"{days}일" if days is not None else "—"
+    cum_delta = s.get("cum_delta")
+    if cum_delta is not None and abs(cum_delta) < 0.005:
+        cum_delta = 0.0
+    if total is not None and abs(total) < 0.005:
+        total = 0.0
     tot_str = f"{total:+.2f}" if total is not None else "—"
     ts = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime())   # 매 알림 첫 라인 = 시스템 시각
     assets = s.get("assets")
-    cum_delta = s.get("cum_delta")
     asset_str = f"{assets:.2f} " if assets is not None else ""   # 전체 일평균 줄 앞에 총자산 금액 (대괄호 제거)
     delta_str = f"{cum_delta:+.2f} " if cum_delta is not None else ""
     ret_str = f"{tot_str}%" if total is not None else "—"
@@ -255,6 +261,8 @@ def build_message(data, prev_total, prev_bots, history, title_prefix="전체", s
     h1 = _ago_str_asset(assets, asset_series or [], now_ts, *LOOKBACK[0])
 
     lines = [ts]
+    if header_prefix:
+        lines.append(str(header_prefix))
     lines.append("======================================")
     if "일평균수익률" in title_prefix or "유형" in title_prefix or "순위" in title_prefix:
         head_title = title_prefix
@@ -267,6 +275,8 @@ def build_message(data, prev_total, prev_bots, history, title_prefix="전체", s
     for b in bots:
         dr = b.get("daily_ret")
         dr = float(dr) if dr is not None else 0.0
+        if abs(dr) < 0.005:
+            dr = 0.0
         # [보스 지침] 직전 알림(1분 전) 대비가 아닌 '24시간 전 알림 대비 일평균 수익률 변동폭(%)' 산출
         b_ser = (bot_series or {}).get(b["name"], []) if isinstance(bot_series, dict) else []
         prev_24h = _value_at(b_ser, now_ts, *LOOKBACK[3])
@@ -433,7 +443,7 @@ def recalc_data(data, exclude_names):
     return d
 
 
-def _process_single(data, path, title_prefix, include_bot_charts=False):
+def _process_single(data, path, title_prefix, include_bot_charts=False, header_prefix=""):
     prev_total, prev_bots, history, prev_sub_total, series, asset_history, asset_series, bot_series = _load_state(path)
     total = data["summary"].get("daily_ret")
     history.append(total)
@@ -469,7 +479,7 @@ def _process_single(data, path, title_prefix, include_bot_charts=False):
 
     msg = build_message(data, prev_total, prev_bots, history, title_prefix,
                         include_bot_charts=include_bot_charts, series=series, asset_history=asset_history,
-                        asset_series=asset_series, bot_series=bot_series)
+                        asset_series=asset_series, bot_series=bot_series, header_prefix=header_prefix)
     ok, info = _post(msg)
     if ok:
         new_prev_bots = {b["name"]: (b.get("daily_ret") if b.get("daily_ret") is not None else 0.0)
@@ -479,7 +489,7 @@ def _process_single(data, path, title_prefix, include_bot_charts=False):
     return ok, info
 
 
-def _process_subset(data, target_names, state_suffix, title_prefix, include_bot_charts=False):
+def _process_subset(data, target_names, state_suffix, title_prefix, include_bot_charts=False, state_prefix="", header_prefix=""):
     import copy
     import app
     d_sub = copy.deepcopy(data)
@@ -501,8 +511,8 @@ def _process_subset(data, target_names, state_suffix, title_prefix, include_bot_
             d_single["summary"]["days"] = b_item.get("days", 1.0)
             
             b_name = b_item.get("name")
-            state_file = STATE_FILE.replace(".json", f"_{b_name}.json")
-            ok, info = _process_single(d_single, state_file, f" [{b_name} 봇]", include_bot_charts=True)
+            state_file = STATE_FILE.replace(".json", f"_{state_prefix}{b_name}.json")
+            ok, info = _process_single(d_single, state_file, f" [{b_name} 봇]", include_bot_charts=True, header_prefix=header_prefix)
             results.append(ok)
             time.sleep(0.5)   # 웹훅 레이트리밋 방지
         return any(results), f"5Min Per-Bot Split Sent ({len(results)} bots)"
@@ -532,8 +542,9 @@ def _process_subset(data, target_names, state_suffix, title_prefix, include_bot_
         d_sub["summary"]["daily_ret"] = avg_daily
         d_sub["summary"]["days"] = round(days, 1)
         
-        state_file = STATE_FILE.replace(".json", state_suffix)
-        return _process_single(d_sub, state_file, title_prefix, include_bot_charts=False)
+        eff_suffix = f"_{state_prefix}{state_suffix.lstrip('_')}" if state_prefix else state_suffix
+        state_file = STATE_FILE.replace(".json", eff_suffix)
+        return _process_single(d_sub, state_file, title_prefix, include_bot_charts=False, header_prefix=header_prefix)
 
 
 
@@ -832,17 +843,122 @@ def _classify_groups(bots):
     return g1, g2, g3, g4
 
 
-def _process_total_summary(data):
+def _bot_live_balance(b):
+    if b.get("ex_ok") and b.get("ex_balance") is not None:
+        return float(b["ex_balance"])
+    return float((b.get("seed") or 0.0) + (b.get("total") or 0.0))
+
+
+def load_or_init_virtual_reset_baseline(bots, baseline_path=VIRTUAL_RESET_FILE):
+    """Load persistent virtual-reset T0 baseline without modifying any real bot files."""
+    doc = None
+    if os.path.exists(baseline_path):
+        try:
+            with open(baseline_path, "r", encoding="utf-8") as f:
+                doc = json.load(f)
+        except Exception:
+            doc = None
+
+    changed = False
+    if not isinstance(doc, dict) or not doc.get("reset_at") or not isinstance(doc.get("seeds"), dict):
+        now_ts = time.time()
+        doc = {
+            "reset_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now_ts)),
+            "reset_ts": now_ts,
+            "seeds": {},
+        }
+        changed = True
+
+    seeds = doc.setdefault("seeds", {})
+    for b in (bots or []):
+        bid = str(b.get("name") or "")
+        if not bid:
+            continue
+        if bid not in seeds or float(seeds.get(bid) or 0.0) <= 0.0:
+            seeds[bid] = max(0.0, float(_bot_live_balance(b)))
+            changed = True
+
+    if changed:
+        os.makedirs(os.path.dirname(baseline_path), exist_ok=True)
+        tmp = baseline_path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=2)
+        os.replace(tmp, baseline_path)
+    return doc
+
+
+def build_virtual_reset_data(data, baseline_path=VIRTUAL_RESET_FILE):
+    """Return a deep-copied data payload recalculated as if all bots reset at virtual T0."""
+    import copy
+    import app
+
+    d_sim = copy.deepcopy(data)
+    bots = d_sim.get("bots") or []
+    baseline = load_or_init_virtual_reset_baseline(bots, baseline_path=baseline_path)
+    t0_str = str(baseline["reset_at"])
+    sim_days = app.bot_days(t0_str)
+
+    tot_assets = 0.0
+    tot_seed = 0.0
+    for b in bots:
+        bid = str(b.get("name") or "")
+        bal = _bot_live_balance(b)
+        sim_seed = float(baseline["seeds"].get(bid) or bal)
+        pnl = round(bal - sim_seed, 4)
+        b["perf_start"] = t0_str
+        b["seed"] = sim_seed
+        b["total"] = pnl
+        b["days"] = round(sim_days, 1)
+        cum_ret = round((pnl / sim_seed) * 100.0, 2) if sim_seed > 0 else 0.0
+        b["daily_ret"] = round(cum_ret / sim_days, 2) if sim_days > 0 else 0.0
+
+        folder = b.get("folder") or bid
+        csv_path = os.path.join(app.BASE, folder, "data", "trade_history.csv")
+        if os.path.exists(csv_path):
+            try:
+                hm = app.hist_metrics(csv_path, t0_str, pos_count=len(b.get("positions") or []))
+                for hk in (
+                    "since_w", "since_l", "since_orders", "seq",
+                    "sun20", "yeok20", "sun20_w", "sun20_l", "yeok20_w", "yeok20_l",
+                    "w24", "l24", "w20", "l20", "last20_events", "entries_by_period",
+                ):
+                    if hk in hm:
+                        b[hk] = hm[hk]
+                b["wins"] = hm.get("since_w", 0)
+                b["losses"] = hm.get("since_l", 0)
+            except Exception:
+                pass
+        tot_assets += bal
+        tot_seed += sim_seed
+
+    sim_cum_ret = round((tot_assets - tot_seed) / tot_seed * 100.0, 2) if tot_seed > 0 else 0.0
+    valid_bots = [b for b in bots if b.get("daily_ret") is not None and b.get("seed")]
+    if valid_bots:
+        tot_s = sum(b["seed"] for b in valid_bots)
+        sim_daily = round(sum(b["daily_ret"] * b["seed"] for b in valid_bots) / tot_s, 2) if tot_s else 0.0
+    else:
+        sim_daily = round(sim_cum_ret / sim_days, 2) if sim_days > 0 else 0.0
+
+    summary = d_sim.setdefault("summary", {})
+    summary["assets"] = round(tot_assets, 2)
+    summary["cum_ret"] = sim_cum_ret
+    summary["cum_delta"] = round(tot_assets - tot_seed, 2)
+    summary["daily_ret"] = sim_daily
+    summary["days"] = round(sim_days, 1)
+    return d_sim
+
+
+def _process_total_summary(data, state_filename="discord_state_total.json", header_prefix=""):
     """
-    [보스 특별 지침: 전체 9개 봇 Total 통합 요약 알림]
+    [보스 특별 지침: 전체 10개 봇 Total 통합 요약 알림]
     포맷:
     YYYY-MM-DD HH:MM:SS
     ======================================
-    📊 Total - 9개 봇 (xx.x일) : xx.xx +x.xx +xx.xx% [1m]$0.00- [1]$0.00-
+    📊 Total - 10개 봇 (xx.x일) : xx.xx +x.xx +xx.xx% [5m]$0.00- [1]$0.00-
       (00/00|00/03 38W/55L : 4/2 & 10/10)
     ======================================
     """
-    state_file = os.path.join(_DIR, "discord_state_total.json")
+    state_file = os.path.join(_DIR, state_filename)
     prev_total, prev_bots, history, prev_sub_total, series, asset_history, asset_series, bot_series = _load_state(state_file)
 
     active_names = ["8401", "8402", "8403", "8404", "8405", "8406", "8407", "8408", "8409", "8410"]
@@ -862,6 +978,8 @@ def _process_total_summary(data):
     head_days = f"{days:.1f}일" if days is not None else "—"
 
     cum_delta = round(assets - seed, 2)
+    if abs(cum_delta) < 0.005:
+        cum_delta = 0.0
     valid_bots = [b for b in bots if b.get("daily_ret") is not None and b.get("seed")]
     if valid_bots:
         tot_s = sum(b["seed"] for b in valid_bots)
@@ -869,6 +987,8 @@ def _process_total_summary(data):
     else:
         cum_ret = round((assets - seed) / seed * 100, 2) if seed else 0.0
         avg_daily = round(cum_ret / days, 2) if days else 0.0
+    if abs(avg_daily) < 0.005:
+        avg_daily = 0.0
 
     assets = round(assets, 2)
     now_ts = time.time()
@@ -924,13 +1044,15 @@ def _process_total_summary(data):
         w20 = sum(_safe_int(b.get("w20")) for b in bots)
         l20 = sum(_safe_int(b.get("l20")) for b in bots)
 
-    lines = [
-        ts,
+    lines = [ts]
+    if header_prefix:
+        lines.append(str(header_prefix))
+    lines.extend([
         "=" * 38,
         f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str} [5m]{h5m} [1]{h1}",
         f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L : {w24}/{l24} & {w20}/{l20})",
         "=" * 38
-    ]
+    ])
     msg = "\n".join(lines)
 
     ok, info = _post(msg)
@@ -939,12 +1061,19 @@ def _process_total_summary(data):
     return ok, info
 
 
-def tick(data, tick_count=0, include_bot_charts=False):
-    """집계 1건을 받아 매 1분마다 디스코드 알림 발송 및 상태 갱신 (경과일수 기준 그룹 1~4 동적 분할 발송)."""
-    info_changes = "None"
+def tick(data, tick_count=0, include_bot_charts=False, sim_reset=False):
+    """집계 1건을 받아 디스코드 알림 발송 및 상태 갱신. sim_reset=True면 비파괴 가상 초기화 기준(:02/:07..:57) 발송."""
+    header_prefix = VIRTUAL_RESET_HEADER if sim_reset else ""
+    state_prefix = "sim_" if sim_reset else ""
+    total_state_file = "discord_state_sim_total.json" if sim_reset else "discord_state_total.json"
+
+    if sim_reset:
+        data = build_virtual_reset_data(data)
+
+    info_changes = "Skipped(Sim)" if sim_reset else "None"
     try:
         import time
-        changes = _get_recent_bot_changes(days=7)
+        changes = None if sim_reset else _get_recent_bot_changes(days=7)
         if changes:
             embeds = []
             desc = ""
@@ -993,8 +1122,8 @@ def tick(data, tick_count=0, include_bot_charts=False):
 
     import time
 
-    # 0. [보스 특별 지침] 전체 9개 봇 Total 통합 요약 알림 선발송
-    ok_tot, info_tot = _process_total_summary(data)
+    # 0. [보스 특별 지침] 전체 10개 봇 Total 통합 요약 알림 선발송
+    ok_tot, info_tot = _process_total_summary(data, state_filename=total_state_file, header_prefix=header_prefix)
     time.sleep(1)
 
     # 전략 유형별 봇 그룹 분류 (유형3 -> 유형2 -> 유형1 역순 발송)
@@ -1008,7 +1137,10 @@ def tick(data, tick_count=0, include_bot_charts=False):
     ]
     type_results = []
     for t_num, t_title, t_bots in types:
-        ok_t, info_t = _process_subset(data, t_bots, f"_type{t_num}.json", t_title, include_bot_charts=include_bot_charts)
+        ok_t, info_t = _process_subset(
+            data, t_bots, f"_type{t_num}.json", t_title,
+            include_bot_charts=include_bot_charts, state_prefix=state_prefix, header_prefix=header_prefix,
+        )
         type_results.append((f"T{t_num}", ok_t, info_t))
         time.sleep(1)
 
@@ -1020,7 +1152,10 @@ def tick(data, tick_count=0, include_bot_charts=False):
     ]
     rank_results = []
     for r_num, r_title, r_bots in ranks:
-        ok_r, info_r = _process_subset(data, r_bots, f"_rank{r_num}.json", r_title, include_bot_charts=False)
+        ok_r, info_r = _process_subset(
+            data, r_bots, f"_rank{r_num}.json", r_title,
+            include_bot_charts=False, state_prefix=state_prefix, header_prefix=header_prefix,
+        )
         rank_results.append((f"R{r_num}", ok_r, info_r))
         time.sleep(1)
 

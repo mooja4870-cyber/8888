@@ -1,5 +1,23 @@
 # Version History
 
+## v1.38.9
+
+Date: 2026-12-20
+
+### 변경 내용
+
+* **비파괴 가상 초기화(`02, 07, ..., 52, 57분`) 디스코드 통합 관제 알림 추가**:
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py): 실제 10개 봇(`8401~8410`) 파일은 전혀 변경하지 않고 `data/virtual_reset_baseline.json` 기준 시점(`T0`)의 잔고·이후 체결만 재계산(`build_virtual_reset_data`)해, **정규 알림(`Total` + `유형3·2·1` + `3·2·1순위` 전체 상세 포함)과 100% 동일한 형식**으로 발송하되 상단에 **`만약 지금 모든 봇 초기화 한다면...`** 문구를 추가해 명확히 구분(`discord_state_sim_*.json` 별도 시계열 격리)
+  * [`app.py`](file:///Users/l/project/8888/app.py): `_run_discord_slot_loop` 공통화 및 `discord_sim_reset_loop` 신설(`offset_sec=120` → 매시 `02, 07, 12, ..., 52, 57분 00초` 발송, 정규 `:00/:05...` 알림과 완전 분리)
+
+### 수정 파일
+
+* `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/app.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, 가상 `T0` 비파괴 재계산·포맷 단위 테스트, `02/07` 슬롯 시각 계산 테스트, `8888/app.py` 재기동 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.8
 
 Date: 2026-12-20
