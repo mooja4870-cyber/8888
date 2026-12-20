@@ -627,6 +627,26 @@ def audit_profit_harvest_vault(
     }
 
 
+def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_bal: float) -> int:
+    """Compute safe max concurrent positions in WINTER_BEAR without choking proven winners or $25+ seeds."""
+    pf30 = _safe_float((sc or {}).get("pf_30d"), 0.0)
+    net30 = _safe_float((sc or {}).get("net_30d_usdt"), 0.0)
+    use_cmp = bool(cfg.get("USE_AUTO_COMPOUND", False))
+    eff_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) * _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
+    mgn = _safe_float(cfg.get("MARGIN_USDT"), 2.5)
+    is_winner = (
+        str((sc or {}).get("tier") or "") == "WINNER"
+        or (pf30 >= 1.25 and net30 > 0.15)
+        or (pf30 >= 1.12 and net30 >= 0.40)
+    )
+    safe_2slot = (eff_cmp <= 28.0) if use_cmp else ((mgn * 2.0) <= (live_bal * 0.65))
+    if live_bal >= 25.0 and pf30 >= 1.0 and eff_cmp <= 21.0:
+        return 3
+    if is_winner and safe_2slot:
+        return 2
+    return 1
+
+
 # ── [M54] Funding Rate + 4-Season Market Weather Mode Switcher ───────────────────────
 def audit_funding_and_four_season_balance(
     bots: List[str],
@@ -729,8 +749,10 @@ def audit_funding_and_four_season_balance(
             reasons.append(f"BULL숏차단→{desired_blk_short}")
 
         if season_code == "WINTER_BEAR":
-            if cur_mp > 1:
-                reasons.append(f"겨울현금방어 MP {cur_mp}→1")
+            sc54 = ((fs_doc.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(bid) or {}
+            safe_w_mp = compute_winter_max_positions(cfg, sc54, live_bal)
+            if cur_mp > safe_w_mp:
+                reasons.append(f"겨울현금방어 MP {cur_mp}→{safe_w_mp}")
             if cur_cd < 6.0:
                 reasons.append(f"겨울쿨다운 {cur_cd:.1f}h→6.0h")
             if live_bal >= 20.0 and cur_eq_scale > 0.85:

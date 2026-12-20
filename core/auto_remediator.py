@@ -748,15 +748,20 @@ def remediate_fee_or_alpha_decay(
             actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (연패 재진입 억제)")
             changed = True
         cur_mp = int(float(cfg.get("MAX_POSITIONS", 2) or 2))
+        _fs3 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+        _sc3 = (((_fs3.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+        _bal3 = _safe_float(((_fs3.get("vault_per_bot") or {}).get(str(bot_id)) or {}).get("live_bal"), 10.0)
+        from core.profitability_phase4_auditor import compute_winter_max_positions
+        _floor_mp3 = compute_winter_max_positions(cfg, _sc3, _bal3)
         if (
-            cur_mp > 1
+            cur_mp > _floor_mp3
             and (float(base_metrics.get("pf", 1.0) or 1.0) < 1.1 or float(base_metrics.get("net_pnl", 0.0) or 0.0) < 0)
             and not _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS")
         ):
             prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
-            cfg["MAX_POSITIONS"] = cur_mp - 1
+            cfg["MAX_POSITIONS"] = max(_floor_mp3, cur_mp - 1)
             block_sigs.append("MAX_POSITIONS")
-            actions.append(f"MAX_POSITIONS: {cur_mp}→{cur_mp - 1} (저품질 동시진입 축소)")
+            actions.append(f"MAX_POSITIONS: {cur_mp}→{cfg['MAX_POSITIONS']} (저품질 동시진입 축소)")
             changed = True
         if (
             not changed
@@ -3234,22 +3239,8 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
         snap_w: Dict[str, Any] = dict(winter_baselines.get(str(bot_id)) or {})
         _sc33 = (((fs_state.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
         live_bal = _safe_float(meta.get("live_bal") or ((fs_state.get("vault_per_bot") or {}).get(str(bot_id)) or {}).get("live_bal"), 10.0)
-        _pf30 = _safe_float(_sc33.get("pf_30d"), 0.0)
-        _net30 = _safe_float(_sc33.get("net_30d_usdt"), 0.0)
-        _use_cmp33 = bool(cfg.get("USE_AUTO_COMPOUND", False))
-        _eff_cmp33 = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) * _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
-        _mgn33 = _safe_float(cfg.get("MARGIN_USDT"), 2.5)
-        _is_proven_winner = (
-            str(_sc33.get("tier") or "") == "WINNER"
-            or (_pf30 >= 1.25 and _net30 > 0.15)
-        )
-        _safe_2slot = (_eff_cmp33 <= 28.0) if _use_cmp33 else ((_mgn33 * 2.0) <= (live_bal * 0.65))
-        if live_bal >= 25.0 and _pf30 >= 1.0 and _eff_cmp33 <= 21.0:
-            _max_winter_mp = 3
-        elif _is_proven_winner and _safe_2slot:
-            _max_winter_mp = 2
-        else:
-            _max_winter_mp = 1
+        from core.profitability_phase4_auditor import compute_winter_max_positions
+        _max_winter_mp = compute_winter_max_positions(cfg, _sc33, live_bal)
         cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 1))
         if cur_mp > _max_winter_mp:
             snap_w.setdefault("MAX_POSITIONS", cur_mp)
@@ -3994,8 +3985,13 @@ def remediate_quant_alpha_alert(
                     _set_field("TP_ATR_MULT", min(3.6, round(cur_tp + 0.2, 2)), "기대 익절폭 소폭 상향")
 
     elif key == "prof_m58_vpin_toxic_flow":
-        if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > 1:
-            _set_field("MAX_POSITIONS", 1, "독성 흐름 구간 동시 포지션 1개 방어")
+        _fs58 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
+        _sc58 = (((_fs58.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+        _bal58 = _safe_float(((_fs58.get("vault_per_bot") or {}).get(str(bot_id)) or {}).get("live_bal"), 10.0)
+        from core.profitability_phase4_auditor import compute_winter_max_positions
+        _safe_mp58 = compute_winter_max_positions(cfg, _sc58, _bal58)
+        if "MAX_POSITIONS" in cfg and int(_safe_float(cfg.get("MAX_POSITIONS"), 1)) > _safe_mp58:
+            _set_field("MAX_POSITIONS", _safe_mp58, f"독성 흐름 구간 동시 포지션 {_safe_mp58}개 방어")
         for sl_k in _sl_mult_keys_for_bot(cfg):
             cur_sl = _safe_float(cfg.get(sl_k), 2.0)
             if cur_sl < 2.8:

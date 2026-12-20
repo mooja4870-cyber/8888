@@ -1,5 +1,25 @@
 # Version History
 
+## v1.38.7
+
+Date: 2026-12-20
+
+### 변경 내용
+
+* **전 봇(`8401~8410`) 48~78h 장기 무진입 72h 캔들 리플레이 전수 점검 및 워치독 슬롯 과압축(`MP→1`) 결함 수정**:
+  * **실측 원인 규명**: `8407`(`FIL SHORT`), `8410`(`AVAX SHORT`)는 `12-20 12:05~07` 정상 진입·보유 중이며, `8401·8402·8405·8409`(4h) 및 `8403`(BB MR)은 최근 48~72h BTC `+8.4%` 반등 후 횡보로 원신호 `0건` 정상 관망, `8404·8408`은 `BEAR LONG GUARD`로 역추세 롱(`26건`/`23건`) 의도 차단 확인
+  * **결함 적발·수정**: `R39_m58_vpin_guard`가 `8406`(`$30.85`)을 `MP 3→1`로 깎고 `R33_four_season_mode`가 `8407`(`PF 1.20, +8.68%`)을 `MP 2→1`로 깎아 오늘 `12:05 TRX SHORT(Vol 3.29x)` 진입을 `[ENTRY BLOCK 1/1]`로 막던 결함 수정 ([`core/profitability_phase4_auditor.py`](file:///Users/l/project/8888/core/profitability_phase4_auditor.py) `compute_winter_max_positions` 공통화 및 [`core/auto_remediator.py`](file:///Users/l/project/8888/core/auto_remediator.py) `R3`·`R33`·`R39` 연동)
+  * `8406`(`MP 1→3`), `8407`(`MP 1→2` · 보유 포지션 보호 위해 재기동 유예 예약), `8408`(`MP 1→2`) 슬롯 복원
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/profitability_phase4_auditor.py`, `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`
+* `/Users/l/project/8406/{config.json,ver.md}`, `/Users/l/project/8407/{config.json,ver.md}`, `/Users/l/project/8408/{config.json,ver.md}`
+
+### 비고
+
+* 72h 전수 캔들 리플레이, `py_compile`, `compute_winter_max_positions` 검증, `8406`·`8408`·`watchdog_profitability` 재기동 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.6
 
 Date: 2026-12-19
