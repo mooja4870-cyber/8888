@@ -129,9 +129,10 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 .rank-pill.r2{background:rgba(148,163,184,0.18);color:#e2e8f0;border-color:rgba(203,213,225,0.4)}
 .rank-pill.r3{background:rgba(180,83,9,0.22);color:#fdba74;border-color:rgba(249,115,22,0.38)}
 .hero-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(11,15,24,0.72);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:7px 9px;margin:6px 0}
-.hero-val-col{display:flex;flex-direction:column;min-width:0}
+.hero-val-col{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hero-lbl{font-size:10px;color:#94a3b8;font-weight:600;letter-spacing:-0.2px}
 .hero-num{font-size:25px;font-weight:800;line-height:1.1;letter-spacing:-0.5px;white-space:nowrap}
+.hero-month{font-size:16.5px;font-weight:800;line-height:1.15;letter-spacing:-0.3px;white-space:nowrap}
 .hero-spark{flex:none;width:92px;height:34px;display:block}
 .kpi-grid-4{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:6px}
 .kpi-tile{background:rgba(15,20,30,0.76);border:1px solid rgba(255,255,255,0.06);border-top:1px solid rgba(255,255,255,0.11);border-radius:8px;padding:5px 7px;text-align:left;min-width:0}
@@ -909,6 +910,7 @@ function render(d,anim){
   const _noEntryDur = b.last_entry ? elapsedShort(b.last_entry) : (b.perf_start ? elapsedShort(b.perf_start) : '—');
   const _sinceDur = elapsedShort(b.perf_start, true);
   const _dbgDur = b.app_debug ? elapsedShort(b.app_debug) : '—';
+  const _monthlyRet = b.daily_ret != null ? (Number(b.daily_ret) * 30) : null;
 
   return `<div class="card${b.alive?'':' offline'}${_cdClass}${_isLoss ? ' loss-grey' : ''}" style="${hi}" title="${_cdTitle}" onclick="openBotDashboard(${b.port})">
    <div class="head" style="align-items:flex-start;margin-bottom:4px;"><span class="dot" style="background:${dot};margin-top:6px;flex:none"></span>
@@ -922,10 +924,10 @@ function render(d,anim){
     </div>
    </div>
 
-   <div class="hero-strip" title="누적 수익률 ÷ 경과일수 ${b.days}일 · 우측은 실자산 추이 스파크라인">
+   <div class="hero-strip" title="일평균(${b.days}일 기준) 및 월환산(30일) 수익률 · 우측은 실자산 추이 스파크라인">
     <div class="hero-val-col">
-     <span class="hero-lbl">일 평균 수익률</span>
      <span class="hero-num" style="animation:cardblink 1s ease-in-out infinite">${fmt(b.daily_ret,1)}<span style="font-size:12px;color:var(--muted)">%/일</span></span>
+     <span class="hero-month">${fmt(_monthlyRet,1)}<span style="font-size:9px;color:var(--muted)">%/월</span></span>
     </div>
     ${_cardSpark}
    </div>

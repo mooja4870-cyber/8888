@@ -1,5 +1,25 @@
 # Version History
 
+## v1.39.9
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **`10개 봇 카드` 히어로 수익률 영역 일평균 · 월평균 2단 병기 개편**:
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html):
+    * 기존 `일 평균 수익률` 라벨 문구 제거
+    * 1줄: 일평균 수익률(`+x.xx%/일`, 기존 폰트 크기 `25px`) 유지
+    * 2줄: 월환산 수익률(`+x.xx%/월`, 일평균의 `66%` 크기인 `16.5px`, 30일 환산) 신규 표시(`.hero-month`)
+
+### 수정 파일
+
+* `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* JS 문법(`node --check`), 라이브 `http://127.0.0.1:8888/` HTML 서빙 검증 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.39.8
 
 Date: 2026-12-21
