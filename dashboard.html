@@ -403,10 +403,11 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
   <div class="qa-head">
    <div>
     <div class="qa-ttl">🌊 언더워터 낙폭(Underwater Drawdown) &amp; 고점 회복 탄력성 <span id="qaUwBotTag" style="color:#38bdf8"></span></div>
-    <div class="qa-sub">위 「봇별 총자산 추이」에서 선택한 봇의 최고점 대비 침수 깊이(%) 및 회복 상태를 실시간 추적합니다.</div>
+    <div class="qa-sub">선택한 봇의 최고점 대비 침수 깊이(%) 및 회복 상태를 실시간 추적합니다. (위 「봇별 총자산 추이」와 연동)</div>
    </div>
    <div class="qa-pills" id="qaUwPills"></div>
   </div>
+  <div id="qaUwTabs" role="tablist" aria-label="언더워터 낙폭 봇 선택" style="display:flex;gap:7px;margin:2px 0 12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"></div>
   <div style="position:relative;height:190px;width:100%"><canvas id="qaUnderwaterCanvas"></canvas></div>
  </div>
 
@@ -2002,21 +2003,27 @@ function renderBotAssetSection(d, force = false) {
         'Total': '#2dbd85' // 전체 봇 합산 (에메랄드)
     };
 
-    let prevTier = null;
-    let tabsHtml = tabs.map(t => {
-        const isSel = (t === _selectedBotForAsset) || (t === 'Total' && _selectedBotForAsset === '전체');
-        const col = typeColors[t] || 'var(--text)';
-        const bg = isSel ? 'rgba(255,255,255,0.14)' : 'var(--card2)';
-        const border = isSel ? `2px solid ${col}` : '1px solid var(--border)';
-        const underline = isSel ? `border-bottom:3px solid ${col};` : '';
-        const botObj = botByName.get(t);
-        const rt = botObj ? Number(botObj.rank_tier || 3) : null;
-        const medal = (_tabSortMode === 'rank') ? (rt === 1 ? '🥇' : (rt === 2 ? '🥈' : (rt === 3 ? '🥉' : ''))) : '';
-        const grpDiv = ((_tabSortMode === 'rank' && prevTier !== null && rt !== prevTier) || (_tabSortMode === 'bot' && t === 'Total')) ? '<span style="width:1px;height:20px;background:rgba(148,163,184,0.28);align-self:center;margin:0 2px;flex:none"></span>' : '';
-        prevTier = rt;
-        return `${grpDiv}<button type="button" id="bot-tab-${t}" role="tab" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectBotAsset('${t}')" style="flex:none;background:${bg};color:${col};border:${border};${underline}border-radius:7px;font-size:13.5px;font-weight:700;padding:8px 13px;cursor:pointer;transition:background-color 0.15s;white-space:nowrap">${medal ? `<span style="font-size:12px;margin-right:3px">${medal}</span>` : ''}${t}</button>`;
-    }).join('');
-    document.getElementById('botAssetTabs').innerHTML = tabsHtml;
+    const buildTabsHtml = (idPrefix, padStyle) => {
+        let prevTier = null;
+        return tabs.map(t => {
+            const isSel = (t === _selectedBotForAsset) || (t === 'Total' && _selectedBotForAsset === '전체');
+            const col = typeColors[t] || 'var(--text)';
+            const bg = isSel ? 'rgba(255,255,255,0.14)' : 'var(--card2)';
+            const border = isSel ? `2px solid ${col}` : '1px solid var(--border)';
+            const underline = isSel ? `border-bottom:3px solid ${col};` : '';
+            const botObj = botByName.get(t);
+            const rt = botObj ? Number(botObj.rank_tier || 3) : null;
+            const medal = (_tabSortMode === 'rank') ? (rt === 1 ? '🥇' : (rt === 2 ? '🥈' : (rt === 3 ? '🥉' : ''))) : '';
+            const grpDiv = ((_tabSortMode === 'rank' && prevTier !== null && rt !== prevTier) || (_tabSortMode === 'bot' && t === 'Total')) ? '<span style="width:1px;height:20px;background:rgba(148,163,184,0.28);align-self:center;margin:0 2px;flex:none"></span>' : '';
+            prevTier = rt;
+            return `${grpDiv}<button type="button" id="${idPrefix}-${t}" role="tab" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectBotAsset('${t}')" style="flex:none;background:${bg};color:${col};border:${border};${underline}border-radius:7px;${padStyle}font-weight:700;cursor:pointer;transition:background-color 0.15s;white-space:nowrap">${medal ? `<span style="font-size:12px;margin-right:3px">${medal}</span>` : ''}${t}</button>`;
+        }).join('');
+    };
+    document.getElementById('botAssetTabs').innerHTML = buildTabsHtml('bot-tab', 'font-size:13.5px;padding:8px 13px;');
+    const _uwTabsEl = document.getElementById('qaUwTabs');
+    if (_uwTabsEl) {
+        _uwTabsEl.innerHTML = buildTabsHtml('uw-tab', 'font-size:12.5px;padding:6px 11px;');
+    }
     const _assetPanelEl = document.getElementById('botAssetPanel');
     if (_assetPanelEl) _assetPanelEl.setAttribute('aria-labelledby', `bot-tab-${_selectedBotForAsset === '전체' ? 'Total' : _selectedBotForAsset}`);
 
