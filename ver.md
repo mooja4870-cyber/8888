@@ -1,5 +1,23 @@
 # Version History
 
+## v1.39.6
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **`8888` 대시보드 우하단 `'맨 위로 가기!'` 플로팅 버튼 추가**:
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html):
+    * 화면 우하단 고정(`position: fixed; right: 20px; bottom: 20px`) 글래스모피즘 버튼(`⬆️ 맨 위로 가기!`, `#backToTopBtn`) 추가
+    * `#topScrollSentinel` 기반 `IntersectionObserver` 스크롤 감지 강조(`.scrolled`), `prefers-reduced-motion` 존중 부드러운 최상단 이동(`scrollDashboardToTop()`), 하단 여백(`padding: 18px 18px 72px`) 확보로 최하단 패널 가림 방지
+
+### 수정 파일
+
+* `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* JS 문법(`node --check`), `http://127.0.0.1:8888/` 라이브 HTML 반영 검증 및 `verify_all.py` 10/10 100% PASS 완료
 
 <!-- Aegis V8 Autonomous Action 2026-12-21 12:34:24 -->
 - **[자율 조치 2026-12-21 12:34:24]** [8410] R35 8404 승자 전략 자율 이식
