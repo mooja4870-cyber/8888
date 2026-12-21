@@ -2732,6 +2732,112 @@ def remediate_peak_assets_drift(alert: Dict[str, Any]) -> Dict[str, Any]:
     return {"applied": True, "actions": updated_list}
 
 
+def remediate_epoch_perf_drift(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
+    """[Playbook R48] Auto-align stats.json perf_start_time & seed_money to strategy_effective_since without disturbing positions."""
+    pb = "R48_m47_epoch_perf_sync"
+    allowed, rem = _check_and_mark_cooldown(bot_id, pb, cooldown_sec=3600, dry_run=True)
+    if not allowed:
+        return {"applied": False, "skipped": f"cooldown_{rem}s"}
+
+    meta = (alert.get("meta") if isinstance(alert.get("meta"), dict) else None) or {}
+    eff_since = str(meta.get("eff_since") or "").strip()[:19]
+    if not eff_since:
+        return {"applied": False, "skipped": "no_eff_since"}
+
+    stats_p = os.path.join(cwd, "data", "stats.json")
+    st_data = _load_json(stats_p, {}) or {}
+    if not isinstance(st_data, dict) or not st_data:
+        return {"applied": False, "skipped": "missing_stats"}
+
+    old_ps = str(st_data.get("perf_start_time") or "").strip()[:19]
+    old_seed = _safe_float(st_data.get("seed_money"), 10.0)
+    if old_ps and old_ps >= eff_since:
+        return {"applied": False, "skipped": "already_synced"}
+
+    import csv
+    csv_p = os.path.join(cwd, "data", "trade_history.csv")
+    pre_net, post_net = 0.0, 0.0
+    post_wins, post_losses = 0, 0
+    if os.path.exists(csv_p):
+        try:
+            with open(csv_p, "r", encoding="utf-8") as cf:
+                rows = list(csv.reader(cf))[1:]
+            for r in rows:
+                if len(r) < 7:
+                    continue
+                ts_r = str(r[0] or "").strip()[:19]
+                if not ts_r:
+                    continue
+                typ = str(r[2] or "")
+                is_close = "청산" in typ
+                pnl = _safe_float(r[6], 0.0) if is_close else 0.0
+                fee = _safe_float(r[12], 0.0) if len(r) > 12 else 0.0
+                if ts_r >= eff_since:
+                    post_net += pnl - fee
+                    if is_close:
+                        if pnl > 0:
+                            post_wins += 1
+                        elif pnl < 0:
+                            post_losses += 1
+                elif not old_ps or ts_r >= old_ps:
+                    pre_net += pnl - fee
+        except Exception:
+            pass
+
+    live_bal = None
+    live_upnl = 0.0
+    sent_cache = (_load_json(os.path.join(BASE_8888, "data", "sentinel_live_cache.json"), {}) or {}).get("bots") or {}
+    if isinstance(sent_cache.get(str(bot_id)), dict) and sent_cache[str(bot_id)].get("balance") is not None:
+        live_bal = _safe_float(sent_cache[str(bot_id)].get("balance"), 0.0)
+        live_upnl = _safe_float(sent_cache[str(bot_id)].get("u_pnl"), 0.0)
+    if live_bal is None or live_bal <= 0:
+        try:
+            import urllib.request
+            req = urllib.request.Request("http://127.0.0.1:8888/api/status")
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(req, timeout=3) as resp:
+                api_st = json.loads(resp.read().decode("utf-8"))
+            for b in (api_st.get("bots") or []):
+                if str(b.get("name")) == str(bot_id) and b.get("ex_balance"):
+                    live_bal = float(b["ex_balance"])
+                    live_upnl = _safe_float(b.get("ex_upnl"), 0.0)
+                    break
+        except Exception:
+            pass
+
+    if live_bal is not None and live_bal > 0:
+        new_seed = round(max(1.0, live_bal - live_upnl - post_net), 4)
+    else:
+        new_seed = round(max(1.0, old_seed + pre_net), 4)
+
+    prev_values = {"perf_start_time": old_ps, "seed_money": old_seed}
+    st_data["perf_start_time"] = eff_since
+    st_data["seed_money"] = new_seed
+    st_data["total_pnl_usdt"] = round(post_net, 4)
+    st_data["total_wins"] = post_wins
+    st_data["total_losses"] = post_losses
+    st_data["total_trades"] = post_wins + post_losses
+    _atomic_write_json(stats_p, st_data)
+
+    seeds_p = os.path.join(BASE_8888, "seeds.json")
+    seeds_doc = _load_json(seeds_p, {}) or {}
+    if isinstance(seeds_doc, dict):
+        seeds_doc[str(bot_id)] = {"seed": new_seed, "perf_start": eff_since}
+        _atomic_write_json(seeds_p, seeds_doc)
+
+    _check_and_mark_cooldown(bot_id, pb, cooldown_sec=3600, dry_run=False)
+    actions = [
+        f"가동 시작일 자동 정렬: {old_ps}→{eff_since}",
+        f"기준 시드 역산 동기화: ${old_seed:.4f}→${new_seed:.4f} (교체 후 순손익 ${post_net:+.4f}, {post_wins}W/{post_losses}L)",
+    ]
+    _append_history_event(
+        bot_id, pb, "M47 전략 교체일 ↔ 가동일수 자동 동기화", actions,
+        str(alert.get("details") or pb), severity="INFO", notify_discord=True,
+        extra={"prev_values": prev_values, "eval_status": "skipped_na"},
+    )
+    return {"applied": True, "actions": actions}
+
+
 def remediate_config_hazards(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Dict[str, Any]:
     """[Playbook R27] Auto-heal USE_WEBSOCKET=True, small-account EQUITY_SCALE_FACTOR<1.0, stale halt."""
     if os.path.exists(os.path.join(cwd, ".stopped")):
@@ -2860,6 +2966,8 @@ def dispatch_historical_incident_remediations(
             res = remediate_cross_exchange_symbols(bid, cwd, a)
         elif key == "hist_registry_or_peak_drift" and isinstance(a.get("meta"), dict) and a["meta"].get("peak_lag"):
             res = remediate_peak_assets_drift(a)
+        elif key == "hist_epoch_perf_drift" and bid in allowed_bots:
+            res = remediate_epoch_perf_drift(bid, cwd, a)
         elif key == "hist_config_hazard" and bid in allowed_bots:
             res = remediate_config_hazards(bid, cwd, a)
         elif key == "hist_scanner_silent_drop" and bid in allowed_bots:

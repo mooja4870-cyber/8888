@@ -268,6 +268,7 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
 
     seed_issues: List[str] = []
     peak_lag: Dict[str, float] = {}
+    epoch_drift: Dict[str, Dict[str, Any]] = {}
     for bid in _active_bot_dirs(bots):
         stats = _load_json(os.path.join(BASE_PROJECT, bid, "data", "stats.json"), {}) or {}
         seed = _safe_float(stats.get("seed_money"), 0.0)
@@ -279,6 +280,22 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
             pk_val = _safe_float((peak_doc.get(bid) or {}).get("peak_asset"), 0.0)
             if live_bal > 0 and live_bal > pk_val * 1.005:
                 peak_lag[bid] = round(live_bal, 4)
+
+        eff_str = str((baselines.get(bid) or {}).get("strategy_effective_since") or "").strip()
+        ps_str = str(stats.get("perf_start_time") or "").strip()
+        if eff_str and ps_str:
+            try:
+                eff_dt = datetime.strptime(eff_str[:19], "%Y-%m-%d %H:%M:%S")
+                ps_dt = datetime.strptime(ps_str[:19], "%Y-%m-%d %H:%M:%S")
+                drift_sec = (eff_dt - ps_dt).total_seconds()
+                if drift_sec > 3600.0:
+                    epoch_drift[bid] = {
+                        "eff_since": eff_str[:19],
+                        "perf_start": ps_str[:19],
+                        "drift_hours": round(drift_sec / 3600.0, 1),
+                    }
+            except Exception:
+                pass
 
     if missing_registry:
         alerts.append({
@@ -309,11 +326,25 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
             "recommendation": "R26 peak_assets.json 상향 동기화 연동",
             "meta": {"peak_lag": peak_lag},
         })
+    for bid, ed in epoch_drift.items():
+        alerts.append({
+            "bot_id": bid,
+            "key": "hist_epoch_perf_drift",
+            "severity": "WARN",
+            "title": f"M47 전략 교체일({ed['eff_since'][:10]}) 대비 가동일수({ed['perf_start'][:10]}) 미동기화",
+            "details": (
+                f"[{bid}] strategy_effective_since={ed['eff_since']} vs "
+                f"stats.perf_start_time={ed['perf_start']} (괴리 {ed['drift_hours']}h)"
+            ),
+            "recommendation": "R48 가동일수·기준시드 전략 교체 시점 자동 정렬",
+            "meta": ed,
+        })
 
     return {
         "missing_registry": missing_registry,
         "seed_issues": seed_issues,
         "peak_lag": peak_lag,
+        "epoch_drift": epoch_drift,
         "alerts": alerts,
     }
 

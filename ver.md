@@ -1,5 +1,27 @@
 # Version History
 
+## v1.40.0
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **전략 교체일(`strategy_effective_since`) ↔ 가동일수(`perf_start_time`) 불일치 영구 자동 탐지·자가보정 도입 (`M47` 확장 + `R48` 신설)**:
+  * [`core/historical_incident_auditor.py`](file:///Users/l/project/8888/core/historical_incident_auditor.py): `M47 check_fleet_registry_and_peak_seed_integrity()`에 `epoch_drift` 검사 추가(`strategy_effective_since`가 `stats.json perf_start_time`보다 1시간 이상 최신이면 `hist_epoch_perf_drift` 경보 발동; 단순 파라미터 튜닝 봇은 건드리지 않아 리셋 편향 방지)
+  * [`core/auto_remediator.py`](file:///Users/l/project/8888/core/auto_remediator.py): `R48_m47_epoch_perf_sync` (`remediate_epoch_perf_drift()`) 신설 및 디스패처 연결 — 보유 포지션은 유지한 채 `perf_start_time = strategy_effective_since` 자동 정렬, 교체 시점 이후 실현손익/수수료·미실현PnL 역산 기반 `seed_money` 및 `seeds.json` 자동 보정
+  * **실전 자동 정렬 완결 (`8401 · 8402 · 8409`, `2026-11-28 11:52:00` → `23.48일`차)**:
+    * `8401`: `11/15` → `11/28 11:52`, 시드 `$10.0000` → `$9.8866` (`+5.16%`, `+0.22%/일`)
+    * `8402`: `11/15` → `11/28 11:52`, 시드 `$10.0000` → `$9.8091` (`-2.30%`, `-0.10%/일`)
+    * `8409`: `11/20` → `11/28 11:52`, 시드 `$10.0000` → `$9.7539` (`+2.80%`, `+0.12%/일`)
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/historical_incident_auditor.py`, `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/ver.md`, `/Users/l/project/8401/ver.md`, `/Users/l/project/8402/ver.md`, `/Users/l/project/8409/ver.md`
+
+### 비고
+
+* `py_compile`, `M47+R48` 1회차 자동 보정 및 2회차 `epoch_drift == {}` 무경보 통과, `watchdog_profitability.py` 데몬 무오류 재기동, `8888/api/status` 실시간 지표 정합화 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.39.9
 
 Date: 2026-12-21
