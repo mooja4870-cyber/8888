@@ -1,5 +1,22 @@
 # Version History
 
+## v1.39.2
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **대시보드 섹션 순서 변경 (`봇별 총자산 추이` 우선 배치)**:
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html): `⚔️ 매매기법 비교`와 `봇별 총자산 추이` 영역 순서를 맞바꿔 **`봇별 총자산 추이`가 먼저 표시**되도록 조정
+
+### 수정 파일
+
+* `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* 파일 저장 검증, `http://127.0.0.1:8888` 라이브 서빙 DOM 순서 검증 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.39.1
 
 Date: 2026-12-21
