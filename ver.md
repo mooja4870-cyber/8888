@@ -1,5 +1,24 @@
 # Version History
 
+## v1.39.8
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **`8410` 봇 추가 입금액 반영 초기화 자금(`seed_money`) 보정** (기존 보유 포지션 100% 유지):
+  * 바이낸스 선물 계좌 이체(`TRANSFER` @ `2026-12-21 22:57:22`, **`+8.91300431 USDT`**) 실측 확인
+  * [`/Users/l/project/8410/data/stats.json`](file:///Users/l/project/8410/data/stats.json): `seed_money` `$8.1573` → **`$17.0703`** 반영 (`AVAX SHORT` 보유 포지션 및 `perf_start_time: 2026-12-21 12:34:10` 그대로 유지)
+  * [`/Users/l/project/8888/data/virtual_reset_baseline.json`](file:///Users/l/project/8888/data/virtual_reset_baseline.json): `8410` 가상 리셋 기준값 `8.31541195` → **`17.22841626`** 동시 보정 (`8888`·디스코드 가짜 수익 왜곡 차단)
+
+### 수정 파일
+
+* `/Users/l/project/8410/data/stats.json`, `/Users/l/project/8410/ver.md`, `/Users/l/project/8888/data/virtual_reset_baseline.json`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `8888/api/status` 실시간 수익률 정상화(`+109.59%` → `+0.16%`, `+$0.0278`), `8410` `bot_engine.log` 무오류 가동 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.39.7
 
 Date: 2026-12-21
