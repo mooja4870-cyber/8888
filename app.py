@@ -2455,6 +2455,139 @@ def asset_chart(tf):
     return {"tf": tf, "points": points, "asset_from": hist[0]["ts"] if hist else None}
 
 
+def _build_ops_telemetry():
+    """Aggregate real-time operational, infra, security, ledger, and remediation telemetry JSON files."""
+    data_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+    now_ts = time.time()
+
+    def _load(name):
+        obj = safe_load_json(os.path.join(data_dir, name), {})
+        return obj if isinstance(obj, dict) else {}
+
+    sc = _load("watchdog_scorecard.json")
+    hb = _load("watchdog_heartbeat.json")
+    disc = _load("discord_delivery_health.json")
+    vreset = _load("virtual_reset_baseline.json")
+    sent_raw = _load("sentinel_live_cache.json")
+    infra = _load("infra_health.json")
+    sec = _load("security_ops_health.json")
+    hist = _load("historical_audit_health.json")
+    host = _load("host_ops_state.json")
+    ledger = _load("ledger_integrity_state.json")
+    eerr_raw = _load("entry_error_tracker.json")
+    remed_raw = _load("auto_remediation_history.json")
+    bandit = _load("quant_bandit_state.json")
+
+    sent_bots = {}
+    for k, v in (sent_raw.get("bots") or {}).items():
+        if not isinstance(v, dict):
+            continue
+        sent_bots[k] = {
+            "ts": v.get("ts"),
+            "ts_str": v.get("ts_str"),
+            "exchange": v.get("exchange"),
+            "balance": v.get("balance"),
+            "u_pnl": v.get("u_pnl"),
+            "positions": v.get("positions") or [],
+            "stale_open_orders": len(v.get("stale_open_orders") or []),
+            "dust_positions": len(v.get("dust_positions") or []),
+            "orphan_algo_orders": len(v.get("orphan_algo_orders") or []),
+        }
+
+    blocked_map = remed_raw.get("blocked_actions") or {}
+    active_blocked = [k for k, v in blocked_map.items() if isinstance(v, (int, float)) and v > now_ts]
+
+    return {
+        "now_ts": now_ts,
+        "scorecard": {
+            "updated": sc.get("updated"),
+            "score": sc.get("score"),
+            "grade": sc.get("grade"),
+            "breakdown": sc.get("breakdown") or {},
+            "active_critical": sc.get("active_critical", 0),
+            "active_warn": sc.get("active_warn", 0),
+            "portfolio": sc.get("portfolio") or {},
+        },
+        "heartbeats": {
+            "updated": hb.get("updated"),
+            "heartbeats": {
+                k: {"pid": v.get("pid"), "ts": v.get("ts"), "ts_str": v.get("ts_str")}
+                for k, v in (hb.get("heartbeats") or {}).items()
+                if isinstance(v, dict)
+            },
+        },
+        "discord": {
+            "ok": disc.get("ok"),
+            "fail_streak": disc.get("fail_streak", 0),
+            "last_ok_ts": disc.get("last_ok_ts"),
+            "last_tick_ts": disc.get("last_tick_ts"),
+            "info": disc.get("info") or "",
+            "pid": disc.get("pid"),
+        },
+        "virtual_reset": {
+            "reset_at": vreset.get("reset_at"),
+            "reset_ts": vreset.get("reset_ts"),
+            "seeds": vreset.get("seeds") or {},
+        },
+        "sentinel": {
+            "updated": sent_raw.get("updated"),
+            "bots": sent_bots,
+        },
+        "infra": {
+            "updated": infra.get("updated"),
+            "alert_count": infra.get("alert_count", 0),
+            "m17_maintenance_listings": infra.get("m17_maintenance_listings") or {},
+            "m18_clock_latency_429": infra.get("m18_clock_latency_429") or {},
+            "m20_funding_rates": infra.get("m20_funding_rates") or {},
+            "m23_api_auth_lifecycle": infra.get("m23_api_auth_lifecycle") or {},
+            "m24_host_resources": infra.get("m24_host_resources") or {},
+            "m64_feed_idempotency": infra.get("m64_feed_idempotency") or {},
+            "m65_bot_clock_sync": infra.get("m65_bot_clock_sync") or {},
+        },
+        "security": {
+            "updated": sec.get("updated"),
+            "alert_count": sec.get("alert_count", 0),
+            "m28_usdt_peg": sec.get("m28_usdt_peg") or {},
+            "m29_env_perms": sec.get("m29_env_perms") or {},
+            "m32_feed_freeze": sec.get("m32_feed_freeze") or {},
+            "m33_host_ops": sec.get("m33_host_ops") or {},
+            "m34_canary_ledger_backup": sec.get("m34_canary_ledger_backup") or {},
+        },
+        "historical": {
+            "updated": hist.get("updated"),
+            "elapsed_sec": hist.get("elapsed_sec"),
+            "m45_ui_health": hist.get("m45_ui_health") or {},
+            "m46_identity_symbols": {
+                "duplicate_keys": (hist.get("m46_identity_symbols") or {}).get("duplicate_keys") or {},
+                "alerts": (hist.get("m46_identity_symbols") or {}).get("alerts") or [],
+            },
+            "m47_registry_peak": hist.get("m47_registry_peak") or {},
+            "m48_config_hazards": hist.get("m48_config_hazards") or {},
+            "m49_scanner_drop": hist.get("m49_scanner_drop") or {},
+            "m50_8888_liveness": hist.get("m50_8888_liveness") or {},
+            "alerts": hist.get("alerts") or [],
+        },
+        "host_ops": {
+            "public_ip": host.get("public_ip"),
+            "last_ip_change": host.get("last_ip_change") or {},
+            "updated": host.get("updated"),
+        },
+        "ledger_integrity": ledger,
+        "entry_errors": {k: (len(v) if isinstance(v, list) else 0) for k, v in eerr_raw.items()},
+        "remediation": {
+            "updated": remed_raw.get("updated"),
+            "events": list((remed_raw.get("events") or [])[-12:])[::-1],
+            "active_blocked_cnt": len(active_blocked),
+            "active_blocked_keys": active_blocked[:10],
+            "pending_restarts": remed_raw.get("pending_restarts") or {},
+        },
+        "bandit": {
+            "updated": bandit.get("updated"),
+            "posteriors": bandit.get("posteriors") or {},
+        },
+    }
+
+
 # dashboard.html은 요청마다 새로 읽는다(파일 수정 시 서버 재시작 없이 반영)
 HTML_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
 
@@ -2480,6 +2613,9 @@ class Handler(BaseHTTPRequestHandler):
             except Exception:
                 rep_obj = {"updated": None, "modules": ["M36", "M37", "M38", "M39", "M40", "M41", "M42", "M43", "M44", "M51", "M52", "M53", "M54", "M55", "M56"], "status": "not_generated_yet"}
             body = json.dumps(rep_obj, ensure_ascii=False).encode()
+            ctype = "application/json; charset=utf-8"
+        elif self.path.startswith("/api/ops_telemetry"):
+            body = json.dumps(_build_ops_telemetry(), ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
 
         elif self.path == "/" or self.path.startswith("/index"):

@@ -1,5 +1,28 @@
 # Version History
 
+## v1.39.4
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **`8888` 감시·관리·분석 10대 신규 패널 추가 및 4대 주제별 레이아웃 재정렬** (상단 4개 기본 영역 `KPI · 10개 봇 카드 · 봇별 총자산 추이 · 매매기법 비교`는 기존 위치 그대로 유지):
+  * [`app.py`](file:///Users/l/project/8888/app.py): 실시간 운영·인프라·보안·장부·자율조치 텔레메트리 집계 엔드포인트 `GET /api/ops_telemetry` 추가 (`_build_ops_telemetry()`)
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html):
+    * 헤더 우측 달성률 배지 `title="..."` 따옴표 누출(`%)">`) 버그 수정 (`fmt()` HTML 대신 순수 숫자 문자열 출력)
+    * **그룹 ① 핵심 성과 · 낙폭 · 가상 초기화 · 자본 목표**: `qaUnderwaterCard` → `[신규 1] qaVirtualResetCard`(가상 초기화 기준선 추적) → `qaScoreboardCard` → (`qaSimCard` + `qaVaultCard`) → `qaCheckpointCard`
+    * **그룹 ② 통계 알파 · 포트폴리오 배분 · 손익 누수 분석**: (`[신규 2] qaDsrBanditCard`(DSR/Thompson Bandit) + `[신규 3] qaKellyEdgeCard`(변동성 켈리/수수료 엣지)) → (`qaCorrCard` + `qaHrpCard`) → (`qaTailCard` + `qaCarverCard`) → (`qaCusumCard` + `qaAttribCard`) → (`qaExecCard` + `qaFunnelCard`)
+    * **그룹 ③ 시장 미시구조 · 시간 패턴 · 실포지션 청산 방어**: (`qaMacroRadarCard` + `qaFleetConcCard`) → `qaMicroCard` → `[신규 4] qaSentinelPosCard`(실포지션 청산거리/베이시스/ADL/펀딩/지연주문) → (`qaSessionCard` + `qaWeekdayHmCard`) → `qaSeqDnaCard`
+    * **그룹 ④ 시스템 인프라 · 장부 무결성 · 워치독 자율 관제**: (`[신규 5] qaWatchdogScoreCard`(100점 스코어카드) + `[신규 6] qaDaemonsDiscordCard`(4대 데몬/디스코드)) → (`[신규 7] qaInfraClockCard`(거래소 RTT/시계/디스크/IP) + `[신규 8] qaFeedSecUiCard`(스캐너/피드/보안/UI 무결)) → (`[신규 9] qaLedgerErrCard`(CSV 장부/진입오류/OTR) + `qaParitySlipCard`) → (`[신규 10] qaRemediationCard`(자율조치 타임라인) + `qaAlertsTapeCard`)
+
+### 수정 파일
+
+* `/Users/l/project/8888/app.py`, `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, JS 문법(`node --check`), 라이브 `/api/ops_telemetry` HTTP 200, DOM 순서 검증, Node 모의 DOM 31개 패널 무오류 렌더링 검증 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.39.3
 
 Date: 2026-12-21

@@ -260,6 +260,11 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .qa-pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(30,41,59,0.85);border:1px solid rgba(148,163,184,0.22);color:#e2e8f0;white-space:nowrap}
 .qa-2col{display:grid;grid-template-columns:1.05fr 1fr;gap:16px}
 @media(max-width:1150px){.qa-2col{grid-template-columns:1fr}}
+.qa-group-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-top:8px;border-radius:12px;background:linear-gradient(90deg,rgba(56,189,248,0.14) 0%,rgba(15,23,42,0.88) 70%);border:1px solid rgba(56,189,248,0.28);border-left:4px solid #38bdf8;font-size:13.5px;font-weight:800;color:#f1f5f9}
+.qa-group-hdr .qa-sub{font-size:11px;font-weight:500;color:#94a3b8}
+.qa-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:950px){.qa-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.qa-kpi-mini{background:rgba(15,23,42,0.74);border:1px solid rgba(148,163,184,0.16);border-radius:9px;padding:7px 9px;text-align:center}
 .qa-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:11.8px}
 .qa-tbl th{padding:8px 8px;text-align:center;font-weight:700;color:#cbd5e1;background:rgba(15,23,42,0.85);border-bottom:1px solid rgba(148,163,184,0.2);white-space:nowrap}
 .qa-tbl td{padding:7px 8px;text-align:center;border-top:1px solid rgba(148,163,184,0.09);font-weight:600;white-space:nowrap}
@@ -397,8 +402,10 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 <h2>⚔️ 매매기법 비교 <span style="font-size:12px;color:var(--muted);font-weight:400">(10개 봇 전략 · 리스크 · 4계절 방어가드 · 장기 검증 비교)</span></h2>
 <div id="comparisonTable" style="margin-bottom:22px"></div>
 
-<h2 style="margin-top:8px">🧠 10개 봇 퀀트 정밀 분석 · 포트폴리오 관리 허브 <span style="font-size:12px;color:var(--muted);font-weight:400">(Markowitz 분산 · QuantStats 침수 · Van Tharp 품질 · 무기한선물 누수 귀속 · 세션/자본 시뮬레이터)</span></h2>
+<h2 style="margin-top:8px">🧠 10개 봇 통합 관제 · 퀀트 정밀 분석 · 워치독 자율 운영 허브 <span style="font-size:12px;color:var(--muted);font-weight:400">(4대 주제별 재정렬 · 기존 21패널 + 신규 10대 운영·분석 패널 = 총 31개 실시간 모듈)</span></h2>
 <div id="quantAnalyticsSection" class="qa-wrap">
+ <div class="qa-group-hdr"><span>① 핵심 성과 · 낙폭 · 가상 초기화 · 자본 목표</span><span class="qa-sub">실시간 언더워터 침수 · 가상 리셋(7일) 비교 · 퀀트 스코어보드 · 복리/안전금고 · 전진 체크포인트</span></div>
+
  <div class="qa-card" id="qaUnderwaterCard">
   <div class="qa-head">
    <div>
@@ -410,6 +417,8 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
   <div id="qaUwTabs" role="tablist" aria-label="언더워터 낙폭 봇 선택" style="display:flex;gap:7px;margin:2px 0 12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px"></div>
   <div style="position:relative;height:190px;width:100%"><canvas id="qaUnderwaterCanvas"></canvas></div>
  </div>
+
+ <div class="qa-card" id="qaVirtualResetCard"></div>
 
  <div class="qa-card" id="qaScoreboardCard">
   <div class="qa-head">
@@ -423,49 +432,76 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
  </div>
 
  <div class="qa-2col">
-  <div class="qa-card" id="qaCorrCard"></div>
-  <div class="qa-card" id="qaAttribCard"></div>
+  <div class="qa-card" id="qaSimCard"></div>
+  <div class="qa-card" id="qaVaultCard"></div>
+ </div>
+
+ <div class="qa-card" id="qaCheckpointCard"></div>
+
+ <div class="qa-group-hdr"><span>② 통계 알파 · 포트폴리오 배분 · 손익 누수 분석</span><span class="qa-sub">DSR/PSR 유의성 &amp; Thompson Bandit · 변동성 켈리/수수료 엣지 · 10×10 상관/HRP · 꼬리위험 · CUSUM/누수</span></div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaDsrBanditCard"></div>
+  <div class="qa-card" id="qaKellyEdgeCard"></div>
  </div>
 
  <div class="qa-2col">
-  <div class="qa-card" id="qaSessionCard"></div>
-  <div class="qa-card" id="qaSimCard"></div>
+  <div class="qa-card" id="qaCorrCard"></div>
+  <div class="qa-card" id="qaHrpCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaTailCard"></div>
+  <div class="qa-card" id="qaCarverCard"></div>
  </div>
 
  <div class="qa-2col">
   <div class="qa-card" id="qaCusumCard"></div>
-  <div class="qa-card" id="qaExecCard"></div>
+  <div class="qa-card" id="qaAttribCard"></div>
  </div>
 
  <div class="qa-2col">
-  <div class="qa-card" id="qaHrpCard"></div>
-  <div class="qa-card" id="qaTailCard"></div>
+  <div class="qa-card" id="qaExecCard"></div>
+  <div class="qa-card" id="qaFunnelCard"></div>
+ </div>
+
+ <div class="qa-group-hdr"><span>③ 시장 미시구조 · 시간 패턴 · 실포지션 청산 방어</span><span class="qa-sub">거시 프랙탈 &amp; 집중도 · 펀딩/OI/청산밀집 · Sentinel 라이브 포지션 방어 · 세션/요일 히트맵 · 거래 DNA</span></div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaMacroRadarCard"></div>
+  <div class="qa-card" id="qaFleetConcCard"></div>
  </div>
 
  <div class="qa-card" id="qaMicroCard"></div>
 
+ <div class="qa-card" id="qaSentinelPosCard"></div>
+
  <div class="qa-2col">
-  <div class="qa-card" id="qaCarverCard"></div>
-  <div class="qa-card" id="qaFunnelCard"></div>
+  <div class="qa-card" id="qaSessionCard"></div>
+  <div class="qa-card" id="qaWeekdayHmCard"></div>
+ </div>
+
+ <div class="qa-card" id="qaSeqDnaCard"></div>
+
+ <div class="qa-group-hdr"><span>④ 시스템 인프라 · 장부 무결성 · 워치독 자율 관제</span><span class="qa-sub">워치독 100점 스코어카드 · 4대 데몬/디스코드 · 거래소 레이턴시/시각동기 · 피드/보안/UI · 장부무결/OTR · 자율조치 이력</span></div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaWatchdogScoreCard"></div>
+  <div class="qa-card" id="qaDaemonsDiscordCard"></div>
  </div>
 
  <div class="qa-2col">
-  <div class="qa-card" id="qaFleetConcCard"></div>
+  <div class="qa-card" id="qaInfraClockCard"></div>
+  <div class="qa-card" id="qaFeedSecUiCard"></div>
+ </div>
+
+ <div class="qa-2col">
+  <div class="qa-card" id="qaLedgerErrCard"></div>
   <div class="qa-card" id="qaParitySlipCard"></div>
  </div>
 
  <div class="qa-2col">
-  <div class="qa-card" id="qaWeekdayHmCard"></div>
-  <div class="qa-card" id="qaSeqDnaCard"></div>
- </div>
-
- <div class="qa-2col">
-  <div class="qa-card" id="qaVaultCard"></div>
-  <div class="qa-card" id="qaCheckpointCard"></div>
- </div>
-
- <div class="qa-2col">
-  <div class="qa-card" id="qaMacroRadarCard"></div>
+  <div class="qa-card" id="qaRemediationCard"></div>
   <div class="qa-card" id="qaAlertsTapeCard"></div>
  </div>
 </div>
@@ -505,6 +541,7 @@ var _botAssetChart=null;
 var _selectedBotForAsset='8404';
 var _lastBotAssetRenderTime=0;
 var _qaAlphaCache=null, _qaAlphaLastFetch=0, _qaAlphaFetching=false;
+var _qaOpsCache=null, _qaOpsLastFetch=0, _qaOpsFetching=false;
 var _qaUwChart=null, _qaSimPreset=0, _qaLastRenderTs=0;
 var _escH=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 // 좌측 아코디언: 기본화면 ↔ 시간별(수익율순/봇이름순). 시간별은 /api/snapshots(매시 :00·:30 누적) 표.
@@ -706,7 +743,8 @@ function render(d,anim){
    const regCode = fs.season_code || 'NORMAL';
    const volReg = fs.vol_regime ? `·${fs.vol_regime}` : '';
    const goalPct = s.monthly_goal_pct != null ? Number(s.monthly_goal_pct) : (s.cum_ret != null ? Math.max(0, (Number(s.cum_ret) / 4.0) * 100) : 0);
-   _pillsEl.innerHTML = `<span class="hdr-pill ${whCls}" title="Aegis 워치독(진입·청산·포지션·수익성) 가동 상태">${whTxt}</span><span class="hdr-pill regime" title="M54 4계절 시장 레짐 · 변동성 국면">🌦️ 레짐: ${regCode}${volReg}</span><span class="hdr-pill goal" title="월 +4.0% 목표 대비 현재 달성률 (누적 ${fmt(s.cum_ret,1)}%)">🎯 월 +4% 달성률 ${goalPct.toFixed(1)}%</span>`;
+   const cumTxt = s.cum_ret != null ? ((Number(s.cum_ret)>=0?'+':'') + Number(s.cum_ret).toFixed(1)) : '0.0';
+   _pillsEl.innerHTML = `<span class="hdr-pill ${whCls}" title="Aegis 워치독(진입·청산·포지션·수익성) 가동 상태">${whTxt}</span><span class="hdr-pill regime" title="M54 4계절 시장 레짐 · 변동성 국면">🌦️ 레짐: ${regCode}${volReg}</span><span class="hdr-pill goal" title="월 +4.0% 목표 대비 현재 달성률 (누적 ${cumTxt}%)">🎯 월 +4% 달성률 ${goalPct.toFixed(1)}%</span>`;
  }
 
  // 상단 6개 KPI 카드 하단 시각화 요소
@@ -2595,6 +2633,27 @@ function _loadAlphaReport(cb) {
         .finally(() => { _qaAlphaFetching = false; });
 }
 
+function _loadOpsTelemetry(cb) {
+    const now = Date.now();
+    if (_qaOpsCache && (now - _qaOpsLastFetch) < 20000) {
+        if (cb) cb(_qaOpsCache);
+        return;
+    }
+    if (_qaOpsFetching) return;
+    _qaOpsFetching = true;
+    fetch('/api/ops_telemetry', { cache: 'no-store' })
+        .then(r => r.ok ? r.json() : null)
+        .then(ops => {
+            if (ops) {
+                _qaOpsCache = ops;
+                _qaOpsLastFetch = Date.now();
+                if (cb) cb(ops);
+            }
+        })
+        .catch(() => {})
+        .finally(() => { _qaOpsFetching = false; });
+}
+
 function renderUnderwaterPanel(tabName, labels, dataVals) {
     try {
     const canvas = document.getElementById('qaUnderwaterCanvas');
@@ -2787,14 +2846,19 @@ function renderQuantAnalytics(d) {
     if (!d || !Array.isArray(d.bots)) return;
     const now = Date.now();
     _loadAlphaReport(rep => {
-        try { _renderQaBody(d, rep); } catch (e) { console.error('renderQaBody(rep) err', e); }
+        try { _renderQaBody(d, rep, _qaOpsCache || {}); } catch (e) { console.error('renderQaBody(rep) err', e); }
     });
-    if ((now - _qaLastRenderTs) < 25000 && document.getElementById('qaScoreTableWrap').innerHTML.trim()) return;
+    _loadOpsTelemetry(ops => {
+        try { _renderQaBody(d, _qaAlphaCache || {}, ops); } catch (e) { console.error('renderQaBody(ops) err', e); }
+    });
+    if ((now - _qaLastRenderTs) < 20000 && document.getElementById('qaScoreTableWrap').innerHTML.trim() && _qaOpsCache) return;
     _qaLastRenderTs = now;
-    try { _renderQaBody(d, _qaAlphaCache || {}); } catch (e) { console.error('renderQaBody err', e); }
+    try { _renderQaBody(d, _qaAlphaCache || {}, _qaOpsCache || {}); } catch (e) { console.error('renderQaBody err', e); }
 }
 
-function _renderQaBody(d, ar) {
+function _renderQaBody(d, ar, ops) {
+    ar = ar || {};
+    ops = ops || {};
     const bots = [...(d.bots || [])].filter(b => b.alive !== false).sort((a, b) => Number(a.rank_tier || 3) - Number(b.rank_tier || 3) || (parseInt(a.name, 10) - parseInt(b.name, 10)));
     const pbs = ar.per_bot_summary || {};
     const m57 = ar.m57_m63_quant_alpha || {};
@@ -3585,6 +3649,396 @@ function _renderQaBody(d, ar) {
       <div class="qa-scroll-box">${alertsHtml}</div>
       <div class="qa-scroll-box">${tapeHtml}</div>
      </div>`;
+
+    // === 신규 추가 10대 운영·분석 패널 (v1.39.4) ===
+    const nowSec = Number(ops.now_ts || (Date.now() / 1000));
+    const fmtAge = (sec) => {
+        if (sec == null || !isFinite(sec)) return '—';
+        if (sec < 60) return `${Math.max(0, Math.round(sec))}초전`;
+        if (sec < 3600) return `${Math.floor(sec / 60)}분전`;
+        return `${(sec / 3600).toFixed(1)}시간전`;
+    };
+
+    // [신규 1] 가상 초기화 기준선 대비 실시간 성과 보드 (virtual_reset_baseline)
+    const vr = ops.virtual_reset || {};
+    const vrSeeds = vr.seeds || {};
+    const vrElapsedDays = vr.reset_ts ? Math.max(0.01, (nowSec - Number(vr.reset_ts)) / 86400) : null;
+    let vrSeedSum = 0, vrCurSum = 0, vrWins = 0;
+    const vrRows = bots.map(b => {
+        const nm = b.name;
+        const base = vrSeeds[nm] != null ? Number(vrSeeds[nm]) : Number(b.seed || 10);
+        const cur = Number(b.ex_balance != null ? b.ex_balance : (b.balance != null ? b.balance : base));
+        vrSeedSum += base; vrCurSum += cur;
+        const delta = cur - base;
+        const pct = base > 0 ? (delta / base) * 100 : 0;
+        if (delta > 0) vrWins++;
+        const dailyPct = (vrElapsedDays && vrElapsedDays > 0) ? (pct / vrElapsedDays) : 0;
+        const cCol = delta > 0 ? '#ff6b6b' : (delta < 0 ? '#60a5fa' : '#94a3b8');
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td>$${base.toFixed(2)}</td>
+         <td>$${cur.toFixed(2)}</td>
+         <td style="color:${cCol};font-weight:800">${delta>=0?'+':''}$${delta.toFixed(3)}</td>
+         <td style="color:${cCol};font-weight:800">${pct>=0?'+':''}${pct.toFixed(2)}%</td>
+         <td style="color:${cCol}">${dailyPct>=0?'+':''}${dailyPct.toFixed(2)}%/일</td>
+         <td><span class="qa-badge ${delta>0?'ok':(delta<0?'bad':'warn')}">${delta>0?'흑자':(delta<0?'손실':'보합')}</span></td>
+        </tr>`;
+    }).join('');
+    const vrTotDelta = vrCurSum - vrSeedSum;
+    const vrTotPct = vrSeedSum > 0 ? (vrTotDelta / vrSeedSum) * 100 : 0;
+    const vrTotDaily = (vrElapsedDays && vrElapsedDays > 0) ? (vrTotPct / vrElapsedDays) : 0;
+    const vrTotCol = vrTotDelta >= 0 ? '#ff6b6b' : '#60a5fa';
+    const elVr = document.getElementById('qaVirtualResetCard');
+    if (elVr) elVr.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🔄 가상 초기화(Virtual Reset) 기준 10개 봇 실전 추적 보드</div>
+       <div class="qa-sub">실제 초기화 없이 기준시점(${_escH(vr.reset_at||'—')}) 이후 각 봇·합산 순수익과 일평균/월환산 페이스를 독립 검증합니다.</div>
+      </div>
+      <div class="qa-pills">
+       <span class="qa-pill">경과 ${vrElapsedDays!=null?vrElapsedDays.toFixed(2)+'일':'—'}</span>
+       <span class="qa-pill" style="color:${vrTotCol}">합산 ${vrTotDelta>=0?'+':''}$${vrTotDelta.toFixed(2)} (${vrTotPct>=0?'+':''}${vrTotPct.toFixed(2)}%)</span>
+       <span class="qa-pill">월환산 ${vrTotDaily>=0?'+':''}${(vrTotDaily*30).toFixed(1)}% · ${vrWins}/${bots.length}흑자</span>
+      </div>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>기준잔고</th><th>현재실자산</th><th>변동($)</th><th>누적(%)</th><th>일평균</th><th>상태</th></tr></thead>
+      <tbody>${vrRows}</tbody>
+     </table></div>`;
+
+    // [신규 2] DSR 다중검정 보정 & Thompson Bandit 배분 현황 (M60 · M62)
+    const banditPost = (ops.bandit && ops.bandit.posteriors) || {};
+    let dsrValidCnt = 0;
+    const dsrRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const p60 = m60Map[nm] || s.m60 || {};
+        const p62 = banditPost[nm] || m62Map[nm] || s.m62 || {};
+        const sr = p60.sr_trade != null ? Number(p60.sr_trade) : null;
+        const dsr = p60.dsr != null ? Number(p60.dsr) * 100 : null;
+        const thr = p60.dsr_threshold_sr != null ? Number(p60.dsr_threshold_sr) : null;
+        const pMean = p62.post_mean_pct != null ? Number(p62.post_mean_pct) : null;
+        const pMon = p62.post_monthly_pct != null ? Number(p62.post_monthly_pct) : null;
+        const bWin = p62.bandit_win_prob != null ? Number(p62.bandit_win_prob) * 100 : null;
+        if (dsr != null && dsr >= 50) dsrValidCnt++;
+        const tier = p60.stat_tier || '—';
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td>${sr!=null?sr.toFixed(3):'—'} <span style="color:#64748b;font-size:10px">/ ${thr!=null?thr.toFixed(2):'—'}</span></td>
+         <td style="color:${dsr!=null&&dsr>=75?'#34d399':(dsr!=null&&dsr>=40?'#fbbf24':'#94a3b8')}">${dsr!=null?dsr.toFixed(1)+'%':'—'}</td>
+         <td style="color:${pMean!=null&&pMean>0?'#ff6b6b':'#60a5fa'}">${pMean!=null?(pMean>=0?'+':'')+pMean.toFixed(2)+'%':'—'}</td>
+         <td style="color:${pMon!=null&&pMon>=4?'#34d399':(pMon!=null&&pMon>0?'#ff6b6b':'#60a5fa')}">${pMon!=null?(pMon>=0?'+':'')+pMon.toFixed(1)+'%':'—'}</td>
+         <td style="color:#38bdf8">${bWin!=null?bWin.toFixed(1)+'%':'—'}</td>
+         <td><span style="font-size:10px;color:#cbd5e1">${_escH(String(tier).replace(/_/g,' '))}</span></td>
+        </tr>`;
+    }).join('');
+    const elDsr = document.getElementById('qaDsrBanditCard');
+    if (elDsr) elDsr.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🧬 DSR 다중검정 보정 &amp; Thompson Bandit 사후분포 <span class="qa-sub">(M60 · M62)</span></div>
+       <div class="qa-sub">과최적화(10전략 다중시행)를 보정한 Deflated Sharpe Ratio와 베이즈 월간 기대수익 사후 확률입니다.</div>
+      </div>
+      <span class="qa-pill">DSR≥50%: ${dsrValidCnt}/${bots.length}봇</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>SR/임계</th><th>DSR신뢰</th><th>사후평균</th><th>월기대</th><th>Bandit승률</th><th>통계등급</th></tr></thead>
+      <tbody>${dsrRows}</tbody>
+     </table></div>`;
+
+    // [신규 3] 변동성 타겟 켈리 사이징 & 수수료 대비 엣지 게이트 (M61 · M57)
+    const m57FeeMap = (m57.m57_fee_edge_gate && m57.m57_fee_edge_gate.per_bot) || {};
+    let makerPrefCnt = 0;
+    const kellyRows = bots.map(b => {
+        const nm = b.name, s = pbs[nm] || {};
+        const p61 = m61Map[nm] || s.m61 || {};
+        const p57 = m57FeeMap[nm] || {};
+        if (p57.prefer_maker) makerPrefCnt++;
+        const vrRatio = p61.vol_ratio_recent_vs_base != null ? Number(p61.vol_ratio_recent_vs_base) : null;
+        const vScale = p61.vol_scale != null ? Number(p61.vol_scale) : null;
+        const curC = p61.cur_compound_pct != null ? Number(p61.cur_compound_pct) : null;
+        const tgtC = p61.target_compound_pct != null ? Number(p61.target_compound_pct) : null;
+        const rtBps = p57.avg_roundtrip_fee_bps != null ? Number(p57.avg_roundtrip_fee_bps) : null;
+        const feeEdge = p57.fee_to_gross_edge != null ? Number(p57.fee_to_gross_edge) * 100 : null;
+        const notionalRat = p57.avg_notional_vs_target != null ? Number(p57.avg_notional_vs_target) * 100 : null;
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td>${curC!=null?curC.toFixed(0)+'%':'—'} → <b style="color:#38bdf8">${tgtC!=null?tgtC.toFixed(0)+'%':'—'}</b></td>
+         <td style="color:${vrRatio!=null&&vrRatio>1.3?'#fbbf24':'#cbd5e1'}">${vrRatio!=null?vrRatio.toFixed(2)+'x':'—'} <span style="color:#64748b">(${vScale!=null?vScale.toFixed(2):'—'})</span></td>
+         <td>${rtBps!=null?rtBps.toFixed(1)+'bps':'—'}</td>
+         <td style="color:${feeEdge!=null&&feeEdge>45?'#f87171':(feeEdge!=null&&feeEdge>25?'#fbbf24':'#34d399')}">${feeEdge!=null?feeEdge.toFixed(1)+'%':'—'}</td>
+         <td style="color:${notionalRat!=null&&notionalRat<80?'#fbbf24':'#cbd5e1'}">${notionalRat!=null?notionalRat.toFixed(0)+'%':'—'}</td>
+         <td><span class="qa-badge ${p57.prefer_maker?'ok':'warn'}">${p57.prefer_maker?'Maker우대':'Taker혼합'}</span></td>
+        </tr>`;
+    }).join('');
+    const elKelly = document.getElementById('qaKellyEdgeCard');
+    if (elKelly) elKelly.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">📐 변동성 타겟 켈리 &amp; 수수료-엣지 효율 게이트 <span class="qa-sub">(M61 · M57)</span></div>
+       <div class="qa-sub">변동성 역수 사이징, 분수 켈리 목표 비중, 왕복 수수료 잠식률(Fee/Gross Edge)을 감시합니다.</div>
+      </div>
+      <span class="qa-pill">Maker우대 ${makerPrefCnt}/${bots.length}봇</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>복리→목표</th><th>변동비(배수)</th><th>왕복수수료</th><th>수수료잠식</th><th>체결크기비</th><th>주문모드</th></tr></thead>
+      <tbody>${kellyRows}</tbody>
+     </table></div>`;
+
+    // [신규 4] Sentinel 실시간 거래소 라이브 포지션 · 청산거리 · 펀딩 리스크 매트릭스
+    const sentBots = (ops.sentinel && ops.sentinel.bots) || {};
+    const fundList = ((ops.infra && ops.infra.m20_funding_rates && ops.infra.m20_funding_rates.positions) || []);
+    const m16 = (ops.scorecard && ops.scorecard.portfolio && ops.scorecard.portfolio.m16_exposure) || {};
+    const fundMap = {};
+    fundList.forEach(fp => { fundMap[`${fp.bot}:${fp.symbol}`] = fp; });
+    const posRows = [];
+    let totStale = 0, totDust = 0, totOrphan = 0, minLiqDist = null;
+    bots.forEach(b => {
+        const sb = sentBots[b.name] || {};
+        totStale += Number(sb.stale_open_orders || 0);
+        totDust += Number(sb.dust_positions || 0);
+        totOrphan += Number(sb.orphan_algo_orders || 0);
+        (sb.positions || []).forEach(p => {
+            const sym = String(p.symbol || '').replace('/USDT:USDT', '');
+            const side = String(p.side || '').toUpperCase();
+            const liq = p.liq_dist_pct != null ? Number(p.liq_dist_pct) : null;
+            if (liq != null && (minLiqDist == null || liq < minLiqDist)) minLiqDist = liq;
+            const upnl = p.unrealized_pnl != null ? Number(p.unrealized_pnl) : 0;
+            const fp = fundMap[`${b.name}:${p.symbol}`];
+            const fRate = fp && fp.rate_pct != null ? Number(fp.rate_pct) : null;
+            const fAdv = fp && fp.adverse_pct != null ? Number(fp.adverse_pct) : null;
+            posRows.push(`<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+             <td style="text-align:left;padding-left:8px"><b>${b.name}</b> <span style="color:#64748b;font-size:10px">${_escH(sb.exchange||b.exchange||'')}</span></td>
+             <td><b>${_escH(sym)}</b> <span class="qa-badge ${side==='LONG'?'bad':'ok'}" style="font-size:9.5px">${side}</span></td>
+             <td>$${Number(p.notional_usdt||0).toFixed(2)} <span style="color:#64748b;font-size:10px">(증 $${Number(p.margin_usdt||0).toFixed(2)})</span></td>
+             <td style="color:${upnl>0?'#ff6b6b':(upnl<0?'#60a5fa':'#94a3b8')};font-weight:800">${upnl>=0?'+':''}$${upnl.toFixed(4)}</td>
+             <td style="color:${liq!=null&&liq<12?'#f87171':(liq!=null&&liq<25?'#fbbf24':'#34d399')};font-weight:800">${liq!=null?liq.toFixed(1)+'%':'—'}</td>
+             <td>${p.basis_pct!=null?Number(p.basis_pct).toFixed(3)+'%':'—'}</td>
+             <td>ADL ${p.adl_rank!=null?p.adl_rank:'—'}</td>
+             <td style="color:${fAdv!=null&&fAdv>0.01?'#34d399':(fAdv!=null&&fAdv<-0.01?'#fbbf24':'#94a3b8')}">${fRate!=null?(fRate>=0?'+':'')+fRate.toFixed(4)+'%':'—'}</td>
+            </tr>`);
+        });
+    });
+    const elSent = document.getElementById('qaSentinelPosCard');
+    if (elSent) elSent.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🛡️ Sentinel 라이브 포지션 · 청산거리 · 펀딩 · 잔여주문 감시 <span class="qa-sub">(갱신 ${_escH(String((ops.sentinel&&ops.sentinel.updated)||'—').slice(11))})</span></div>
+       <div class="qa-sub">실거래소 API 직접 대조(진입/마크가 괴리·청산여유·ADL·펀딩비·잔여미체결/더스트/고아Algo 주문) 현황입니다.</div>
+      </div>
+      <div class="qa-pills">
+       <span class="qa-pill">총노출 $${Number(m16.gross_notional||0).toFixed(1)} (${Number(m16.fleet_leverage||0).toFixed(2)}x)</span>
+       <span class="qa-pill" style="color:${minLiqDist!=null&&minLiqDist<15?'#f87171':'#34d399'}">최소 청산거리 ${minLiqDist!=null?minLiqDist.toFixed(1)+'%':'안전'}</span>
+       <span class="qa-pill" style="color:${(totStale+totDust+totOrphan)>0?'#fbbf24':'#34d399'}">지연주문 ${totStale} · 더스트 ${totDust} · 고아Algo ${totOrphan}</span>
+      </div>
+     </div>
+     ${posRows.length
+       ? `<div style="overflow-x:auto"><table class="qa-tbl"><thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>심볼/방향</th><th>노출(증거금)</th><th>미실현PnL</th><th>청산거리</th><th>베이시스</th><th>ADL</th><th>펀딩률</th></tr></thead><tbody>${posRows.join('')}</tbody></table></div>`
+       : '<div style="font-size:12px;color:#94a3b8;padding:10px">현재 10개 봇 모두 안전 무포지션(현금 보유) 상태입니다.</div>'}`;
+
+    // [신규 5] 워치독 종합 100점 건강 스코어카드 (watchdog_scorecard)
+    const sc = ops.scorecard || {};
+    const bd = sc.breakdown || {};
+    const scScore = Number(sc.score != null ? sc.score : 0);
+    const scCol = scScore >= 85 ? '#34d399' : (scScore >= 65 ? '#fbbf24' : '#f87171');
+    const scAxes = [
+        ['프로세스·동기화', bd.process_and_sync_30, 30],
+        ['보호주문·증거금', bd.protection_and_margin_25, 25],
+        ['인프라·시각동기', bd.infra_and_clock_15, 15],
+        ['포트폴리오 노출', bd.portfolio_exposure_15, 15],
+        ['알파·체결비용(TCA)', bd.alpha_and_tca_15, 15],
+    ];
+    const elWs = document.getElementById('qaWatchdogScoreCard');
+    if (elWs) elWs.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🏅 워치독 종합 100점 건강 스코어카드 <span class="qa-sub">(${_escH(String(sc.updated||'—').slice(11))})</span></div>
+       <div class="qa-sub">5대 핵심 운영 영역을 100점 만점으로 정량 평가해 시스템 병목 영역을 즉시 식별합니다.</div>
+      </div>
+      <div class="qa-pills">
+       <span class="qa-pill" style="color:${scCol};font-size:12.5px">${scScore}점 · ${_escH(sc.grade||'—')}</span>
+       <span class="qa-pill" style="color:${(sc.active_critical||0)>0?'#f87171':'#34d399'}">CRIT ${sc.active_critical||0} / WARN ${sc.active_warn||0}</span>
+      </div>
+     </div>
+     <div style="display:flex;flex-direction:column;gap:8px">${scAxes.map(([lbl, v, mx]) => {
+         const val = Number(v != null ? v : 0);
+         const pct = mx > 0 ? Math.min(100, (val / mx) * 100) : 0;
+         const bc = pct >= 80 ? '#34d399' : (pct >= 50 ? '#fbbf24' : '#f87171');
+         return `<div>
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px"><span>${lbl}</span><b style="color:${bc}">${val} / ${mx}점 (${pct.toFixed(0)}%)</b></div>
+          <div class="qa-meter-bg"><div class="qa-meter-fill" style="width:${pct.toFixed(0)}%;background:${bc}"></div></div>
+         </div>`;
+     }).join('')}</div>`;
+
+    // [신규 6] 4대 워치독 하트비트 · 디스코드 전송 · 8888 관제 생존
+    const hbWrap = (ops.heartbeats && ops.heartbeats.heartbeats) || {};
+    const disc = ops.discord || {};
+    const m50 = (ops.historical && ops.historical.m50_8888_liveness) || {};
+    const hbNames = [
+        ['watchdog_entry', '진입 워치독 (Entry)'],
+        ['watchdog_exit', '청산 워치독 (Exit)'],
+        ['watchdog_position', '포지션 워치독 (Sentinel)'],
+        ['watchdog_profitability', '수익성 워치독 (Alpha/Auto)'],
+    ];
+    const hbRows = hbNames.map(([key, label]) => {
+        const h = hbWrap[key] || {};
+        const age = h.ts ? (nowSec - Number(h.ts)) : null;
+        const alive = age != null && age < 180;
+        return `<div class="qa-sim-row">
+         <span><span class="qa-badge ${alive?'ok':'bad'}">${alive?'정상':'지연/중단'}</span> <b>${label}</b></span>
+         <span style="color:#94a3b8;font-size:11px">PID ${h.pid||'—'} · ${fmtAge(age)}</span>
+        </div>`;
+    }).join('');
+    const discOkAge = disc.last_ok_ts ? (nowSec - Number(disc.last_ok_ts)) : null;
+    const elDd = document.getElementById('qaDaemonsDiscordCard');
+    if (elDd) elDd.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">💓 4대 워치독 데몬 하트비트 &amp; 디스코드 전송 감시</div>
+       <div class="qa-sub">상시 백그라운드 데몬 4개와 8888 웹 관제 서버·디스코드 웹훅 발송 상태를 실시간 추적합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:${disc.ok?'#34d399':'#f87171'}">Discord ${disc.ok?'OK':'장애'} (연속실패 ${disc.fail_streak||0})</span>
+     </div>
+     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">${hbRows}</div>
+     <div style="background:rgba(15,23,42,0.72);border:1px solid rgba(148,163,184,0.16);border-radius:9px;padding:8px 10px;font-size:11px;display:flex;flex-direction:column;gap:3px">
+      <div style="display:flex;justify-content:space-between"><span>🌐 8888 HTTP &amp; 파일상태</span><b style="color:${m50.http_ok?'#34d399':'#fbbf24'}">${m50.http_ok?'HTTP 200 정상':'점검필요'} (PIDs: ${_escH((m50.app_pids||[]).join(',')||'—')})</b></div>
+      <div style="display:flex;justify-content:space-between"><span>📨 최근 Discord 전송</span><span style="color:#cbd5e1">${fmtAge(discOkAge)} (PID ${disc.pid||'—'})</span></div>
+      <div style="color:#64748b;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${_escH(disc.info||'')}">${_escH(disc.info||'상태 정보 없음')}</div>
+     </div>`;
+
+    // [신규 7] 거래소 레이턴시 · 시각 오차 · 점검/호스트 자원 (infra_health + host_ops + m65)
+    const inf = ops.infra || {};
+    const m18v = (inf.m18_clock_latency_429 && inf.m18_clock_latency_429.venues) || {};
+    const okxV = m18v.okx || {}, bncV = m18v.binance || {};
+    const m17 = inf.m17_maintenance_listings || {};
+    const m24 = inf.m24_host_resources || {};
+    const hOps = ops.host_ops || {};
+    const m65 = inf.m65_bot_clock_sync || {};
+    const clkErrTot = Object.values(m65).reduce((a, v) => a + Number((v && v.clock_errors_30m) || 0), 0);
+    const maintIssues = (m17.okx_maintenance || []).length + (m17.delisting_or_missing || []).length + (m17.leverage_tier_issues || []).length;
+    const elIc = document.getElementById('qaInfraClockCard');
+    if (elIc) elIc.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🌐 거래소 레이턴시 · 시각 동기화 · 호스트 자원 <span class="qa-sub">(M17·M18·M24·M65)</span></div>
+       <div class="qa-sub">OKX/Binance API 응답속도, 시계 오차(ms), 상장폐지/점검, 429 제한, 디스크/공인 IP 변동을 감시합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:${maintIssues===0&&clkErrTot===0?'#34d399':'#fbbf24'}">점검/상폐 ${maintIssues}건 · 시각오류 ${clkErrTot}건</span>
+     </div>
+     <div class="qa-kpi-strip">
+      <div class="qa-kpi-mini"><div class="am-kpi-lbl">OKX RTT / Drift</div><div class="am-kpi-val" style="font-size:15px;color:${okxV.ok?'#34d399':'#f87171'}">${okxV.rtt_ms!=null?Number(okxV.rtt_ms).toFixed(0)+'ms':'—'}</div><div class="am-kpi-sub">오차 ${okxV.clock_drift_ms!=null?Number(okxV.clock_drift_ms).toFixed(1)+'ms':'—'}</div></div>
+      <div class="qa-kpi-mini"><div class="am-kpi-lbl">Binance RTT / Drift</div><div class="am-kpi-val" style="font-size:15px;color:${bncV.ok?'#34d399':'#f87171'}">${bncV.rtt_ms!=null?Number(bncV.rtt_ms).toFixed(0)+'ms':'—'}</div><div class="am-kpi-sub">오차 ${bncV.clock_drift_ms!=null?Number(bncV.clock_drift_ms).toFixed(1)+'ms':'—'}</div></div>
+      <div class="qa-kpi-mini"><div class="am-kpi-lbl">디스크 사용률</div><div class="am-kpi-val" style="font-size:15px;color:${Number(m24.disk_used_pct||0)>=85?'#f87171':'#38bdf8'}">${m24.disk_used_pct!=null?Number(m24.disk_used_pct).toFixed(1)+'%':'—'}</div><div class="am-kpi-sub">고메모리 ${(m24.high_rss||[]).length} · 로테이트 ${(m24.rotated_logs||[]).length}</div></div>
+      <div class="qa-kpi-mini"><div class="am-kpi-lbl">공인 IP</div><div class="am-kpi-val" style="font-size:12.5px;color:#cbd5e1">${_escH(hOps.public_ip||'—')}</div><div class="am-kpi-sub">${hOps.last_ip_change&&hOps.last_ip_change.ts_str?String(hOps.last_ip_change.ts_str).slice(5,16):'변동없음'}</div></div>
+     </div>
+     <div style="font-size:11px;color:#94a3b8;display:flex;justify-content:space-between;background:rgba(15,23,42,0.65);padding:7px 10px;border-radius:8px">
+      <span>429 Rate-Limit(5m): <b>${Object.keys((inf.m18_clock_latency_429&&inf.m18_clock_latency_429.rate_limit_5m)||{}).length}건</b></span>
+      <span>고아헬퍼: <b>${(m24.orphan_helpers||[]).length}</b> · 상폐감시 심볼: <b>${m17.checked_listings||'—'}종</b></span>
+     </div>`;
+
+    // [신규 8] 캔들 피드 동결 · 보안(.env·USDT페그) · 봇 UI 무결성 (M28·M29·M32·M45·M48·M64)
+    const secOps = ops.security || {};
+    const m28 = secOps.m28_usdt_peg || {};
+    const m29 = secOps.m29_env_perms || {};
+    const m32 = secOps.m32_feed_freeze || {};
+    const m64 = inf.m64_feed_idempotency || {};
+    const m45 = (ops.historical && ops.historical.m45_ui_health && ops.historical.m45_ui_health.per_bot) || {};
+    const m48 = (ops.historical && ops.historical.m48_config_hazards && ops.historical.m48_config_hazards.per_bot) || {};
+    const uiRows = bots.map(b => {
+        const nm = b.name;
+        const f64 = m64[nm] || {}, f32 = m32[nm] || {}, u45 = m45[nm] || {}, h48 = m48[nm] || {};
+        const ageS = f64.feed_age_sec != null ? Number(f64.feed_age_sec) : (f32.age_sec != null ? Number(f32.age_sec) : null);
+        const uiOk = u45.http_ok !== false && !u45.ui_log_err && !u45.passive_overwrite;
+        const hazCnt = (h48.hazards || []).length;
+        const envPerm = m29[nm] || '—';
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td><span class="qa-badge ${f64.scanner_on?'ok':'warn'}">${f64.scanner_on?'ON':'OFF'}</span></td>
+         <td style="color:${ageS!=null&&ageS>180?'#fbbf24':'#34d399'}">${ageS!=null?ageS.toFixed(0)+'s':'—'}</td>
+         <td>${f32.pairs||'—'}종 <span style="color:#64748b">(동결 ${f32.frozen_streak||0})</span></td>
+         <td><span class="qa-badge ${uiOk?'ok':'bad'}">${u45.http_code||'200'} ${uiOk?'정상':'이상'}</span></td>
+         <td style="color:${envPerm==='600'?'#34d399':'#fbbf24'}">${envPerm}</td>
+         <td style="color:${hazCnt===0?'#34d399':'#f87171'}">${hazCnt}건</td>
+        </tr>`;
+    }).join('');
+    const elFs = document.getElementById('qaFeedSecUiCard');
+    if (elFs) elFs.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🔐 피드 동결 · 보안(.env/USDT페그) · 봇 UI 무결성 <span class="qa-sub">(M28·M32·M45·M64)</span></div>
+       <div class="qa-sub">10개 봇 스캐너 가동, 캔들 데이터 최신성, 84xx Streamlit HTTP 200, .env 권한(600), 설정 위험을 감시합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:${Number(m28.max_dev_pct||0)<0.5?'#34d399':'#fbbf24'}">USDT ${m28.usdt_usd_avg!=null?Number(m28.usdt_usd_avg).toFixed(4):'—'} (괴리 ${m28.max_dev_pct!=null?Number(m28.max_dev_pct).toFixed(2)+'%':'—'})</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>스캐너</th><th>피드경과</th><th>감시심볼(동결)</th><th>봇 UI</th><th>.env권한</th><th>설정위험</th></tr></thead>
+      <tbody>${uiRows}</tbody>
+     </table></div>`;
+
+    // [신규 9] 거래 장부 무결성 · 진입 오류 · OTR 주문취소율 (ledger + entry_errors + M30 + M46)
+    const ledMap = ops.ledger_integrity || {};
+    const eerrMap = ops.entry_errors || {};
+    const otrMap = (sc.portfolio && sc.portfolio.m30_otr) || {};
+    const dupKeys = (ops.historical && ops.historical.m46_identity_symbols && ops.historical.m46_identity_symbols.duplicate_keys) || {};
+    const dupCnt = Object.keys(dupKeys).length;
+    const ledRows = bots.map(b => {
+        const nm = b.name;
+        const ld = ledMap[nm] || {};
+        const ee = Number(eerrMap[nm] || 0);
+        const otr = otrMap[nm] || {};
+        const kb = ld.size != null ? (Number(ld.size) / 1024).toFixed(1) + 'KB' : '—';
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+         <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
+         <td>${ld.lines!=null?ld.lines+'행':'—'}</td>
+         <td style="color:#94a3b8">${kb}</td>
+         <td style="color:${ee===0?'#34d399':'#f87171'};font-weight:800">${ee}건</td>
+         <td>${otr.order_events_15m||0} / ${otr.fills_15m||0}</td>
+         <td style="color:${Number(otr.otr_15m||0)>5?'#fbbf24':'#34d399'}">${otr.otr_15m!=null?Number(otr.otr_15m).toFixed(1):'0.0'}</td>
+         <td><span class="qa-badge ${ee===0?'ok':'bad'}">${ee===0?'정합':'오류감지'}</span></td>
+        </tr>`;
+    }).join('');
+    const elLe = document.getElementById('qaLedgerErrCard');
+    if (elLe) elLe.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">📒 거래 장부(CSV) 무결성 · 진입오류 · OTR 추적 <span class="qa-sub">(M30·M34·M46)</span></div>
+       <div class="qa-sub">trade_history.csv 라인/용량, 진입 오류 누적, 15분 주문대비 체결률(OTR), 중복 API 키를 상시 점검합니다.</div>
+      </div>
+      <span class="qa-pill" style="color:${dupCnt>0?'#fbbf24':'#34d399'}">중복 API 키 그룹 ${dupCnt}건</span>
+     </div>
+     <div style="overflow-x:auto"><table class="qa-tbl">
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>장부행수</th><th>파일크기</th><th>진입오류</th><th>15m주문/체결</th><th>OTR배율</th><th>무결상태</th></tr></thead>
+      <tbody>${ledRows}</tbody>
+     </table></div>`;
+
+    // [신규 10] 워치독 자율조치 · 롤백 · 지연재기동 타임라인 (auto_remediation_history)
+    const rem = ops.remediation || {};
+    const remEvs = rem.events || [];
+    const pendCnt = Object.keys(rem.pending_restarts || {}).length;
+    const remHtml = remEvs.length ? remEvs.map(ev => {
+        const sev = String(ev.severity || 'INFO');
+        const bCol = sev === 'CRIT' ? '#f87171' : (sev === 'WARN' ? '#fbbf24' : '#38bdf8');
+        const actTxt = Array.isArray(ev.actions) ? ev.actions.join(' / ') : (ev.reason || '');
+        return `<div class="qa-alert-item" style="border-left-color:${bCol}">
+         <div style="display:flex;justify-content:space-between;gap:6px;font-weight:700;color:#f8fafc">
+          <span>[${_escH(ev.bot_id||'—')}] ${_escH(ev.title||ev.playbook||'조치')}</span>
+          <span style="font-size:10px;color:#94a3b8;font-family:ui-monospace,monospace">${_escH(String(ev.ts_str||'').slice(5,16))}</span>
+         </div>
+         <div style="color:#94a3b8;font-size:10.5px;margin-top:2px">${_escH(actTxt)}</div>
+        </div>`;
+    }).join('') : '<div style="font-size:11.5px;color:#94a3b8;padding:8px">최근 자율조치 이력이 없습니다.</div>';
+    const elRm = document.getElementById('qaRemediationCard');
+    if (elRm) elRm.innerHTML = `
+     <div class="qa-head">
+      <div>
+       <div class="qa-ttl">🤖 워치독 자율조치 · 재기동 · 차단 플레이북 타임라인</div>
+       <div class="qa-sub">수익성·방어·복구 플레이북의 실제 실행 결과, 활성 차단 쿨다운, 포지션 청산 후 지연 적용 대기열을 추적합니다.</div>
+      </div>
+      <div class="qa-pills">
+       <span class="qa-pill">차단가드 ${rem.active_blocked_cnt||0}건</span>
+       <span class="qa-pill" style="color:${pendCnt>0?'#fbbf24':'#34d399'}">지연재기동 대기 ${pendCnt}봇</span>
+      </div>
+     </div>
+     <div class="qa-scroll-box">${remHtml}</div>`;
 }
 
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeRetModal();});
