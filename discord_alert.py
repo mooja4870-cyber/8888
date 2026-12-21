@@ -1122,10 +1122,6 @@ def tick(data, tick_count=0, include_bot_charts=False, sim_reset=False):
 
     import time
 
-    # 0. [보스 특별 지침] 전체 10개 봇 Total 통합 요약 알림 선발송
-    ok_tot, info_tot = _process_total_summary(data, state_filename=total_state_file, header_prefix=header_prefix)
-    time.sleep(1)
-
     # 전략 유형별 봇 그룹 분류 (유형3 -> 유형2 -> 유형1 역순 발송)
     # 유형3: 8404, 8408 (Various Fusion 다양한 퓨전 전략)
     # 유형2: 8403, 8405, 8407 (BB MR 평균회귀 / Donchian 돌파 전략)
@@ -1144,7 +1140,7 @@ def tick(data, tick_count=0, include_bot_charts=False, sim_reset=False):
         type_results.append((f"T{t_num}", ok_t, info_t))
         time.sleep(1)
 
-    # [보스 지시 2026-12-14] 월 +4% 달성 가능성 순위별 집계 (기존 알림 직후 3순위 -> 2순위 -> 1순위)
+    # [보스 지시 2026-12-14] 월 +4% 달성 가능성 순위별 집계 (3순위 -> 2순위 -> 1순위)
     ranks = [
         (3, "3순위 장기보완·검증필요", ["8401", "8405", "8406", "8409", "8410"]),
         (2, "2순위 조건부 유망", ["8402", "8403", "8408"]),
@@ -1159,7 +1155,11 @@ def tick(data, tick_count=0, include_bot_charts=False, sim_reset=False):
         rank_results.append((f"R{r_num}", ok_r, info_r))
         time.sleep(1)
 
-    all_results = [("Total", ok_tot, info_tot)] + type_results + rank_results
+    # [보스 지시 2026-12-21] 전체 10개 봇 Total 통합 요약 알림은 매 회차 맨 마지막에 발송
+    ok_tot, info_tot = _process_total_summary(data, state_filename=total_state_file, header_prefix=header_prefix)
+    time.sleep(1)
+
+    all_results = type_results + rank_results + [("Total", ok_tot, info_tot)]
     any_ok = any(ok for _, ok, _ in all_results)
     info_all = " / ".join([f"{name}:{inf}" for name, _, inf in all_results]) if all_results else "None"
     return any_ok, f"Changes:{info_changes} / {info_all}"

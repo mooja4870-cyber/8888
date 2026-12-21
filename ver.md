@@ -1,5 +1,22 @@
 # Version History
 
+## v1.39.0
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **디스코드 `Total - 10개 봇` 통합 요약 발송 순서 변경 (맨 처음 → 맨 마지막)**:
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py): 정규(`00/05...`) 및 가상 초기화(`02/07...`, `만약 지금 모든 봇 초기화 한다면...`) 회차 모두에서 `_process_total_summary()`를 `유형3·2·1 → 3·2·1순위` 발송 완료 후 **맨 마지막 순서**로 발송하도록 변경
+
+### 수정 파일
+
+* `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, 정규·가상초기화 양쪽 모의 발송 순서(`T3→T2→T1→R3→R2→R1→Total`) 단위 테스트, `8888/app.py` 안전 재기동 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.38.9
 
 Date: 2026-12-20
