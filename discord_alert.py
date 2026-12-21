@@ -954,8 +954,8 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
     포맷:
     YYYY-MM-DD HH:MM:SS
     ======================================
-    📊 Total - 10개 봇 (xx.x일) : xx.xx +x.xx +xx.xx% [5m]$0.00- [1]$0.00-
-      (00/00|00/03 38W/55L : 4/2 & 10/10)
+    📊 Total - 10개 봇 (xx.x일) : xx.xx +x.xx +xx.xx%
+      (00/00|00/03 38W/55L : 4/2,10/10 : 4/10)
     ======================================
     """
     state_file = os.path.join(_DIR, state_filename)
@@ -1003,10 +1003,6 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
                     and now_ts - x[0] <= SERIES_KEEP_SEC and x[0] >= reset_cutoff_ts]
     asset_series.append([now_ts, assets])
 
-    # 직전 틱(5분) 및 60분 전 대비 변동치
-    h5m = _ago_str_asset(assets, asset_series, now_ts, 300, 120)
-    h1 = _ago_str_asset(assets, asset_series, now_ts, *LOOKBACK[0])
-
     asset_str = f"{assets:.2f} "
     delta_str = f"{cum_delta:+.2f} "
     ret_str = f"{avg_daily:+.2f}%"
@@ -1044,13 +1040,20 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
         w20 = sum(_safe_int(b.get("w20")) for b in bots)
         l20 = sum(_safe_int(b.get("l20")) for b in bots)
 
+    pos_bots = sum(
+        1 for b in bots
+        if (_safe_int(b.get("ex_poslong")) + _safe_int(b.get("ex_posshort"))) > 0
+        or bool(b.get("positions"))
+        or bool(b.get("holding"))
+    )
+
     lines = [ts]
     if header_prefix:
         lines.append(str(header_prefix))
     lines.extend([
         "=" * 38,
-        f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str} [5m]{h5m} [1]{h1}",
-        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L : {w24}/{l24} & {w20}/{l20})",
+        f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str}",
+        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L : {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)})",
         "=" * 38
     ])
     msg = "\n".join(lines)

@@ -1,5 +1,24 @@
 # Version History
 
+## v1.39.7
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **디스코드 `Total - 10개 봇` 요약 블록 포맷 간결화 및 포지션 보유 봇 비율 추가** (정규 Total · 가상 초기화 Total 공통):
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py):
+    * 첫째 줄 끝의 `[5m]$0.0x↑ [1]$0.0x↑` 단기 자산 변동폭 표기 제거
+    * 둘째 줄 끝의 `: {24h승/패} & {최근20승/패}`를 `: {24h승/패},{최근20승/패} : {포지션보유봇수}/10` 형식으로 변경
+
+### 수정 파일
+
+* `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, 라이브 `/api/status` 데이터 기반 가상초기화/정규 Total 포맷 dry-run 검증, `8888/app.py` 자동 재기동(Auto-Reload) 확인 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.39.6
 
 Date: 2026-12-21
