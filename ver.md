@@ -1,5 +1,22 @@
 # Version History
 
+## v1.39.1
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **봇별 총자산 추이 차트 헤더 최고가·최저가 바탕색 강조**:
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html): `formatAssetHeaderMetrics()` 내 `최고가: $ xx.xx` 구간에 빨강 바탕(`#dc2626` · 흰 글자), `최저가: $ xx.xx` 구간에 파랑 바탕(`#2563eb` · 흰 글자) 배지 스타일 적용
+
+### 수정 파일
+
+* `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* 파일 저장 검증, `http://127.0.0.1:8888` 라이브 서빙 HTML·배지 마크업 검증 및 `verify_all.py` 10/10 100% PASS 확인 완료
+
 ## v1.39.0
 
 Date: 2026-12-21
