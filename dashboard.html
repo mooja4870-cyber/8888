@@ -147,6 +147,8 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 .pos-strip.flat{background:rgba(15,23,42,0.55);border:1px solid rgba(148,163,184,0.2);color:#94a3b8}
 @keyframes diamond-sparkle{0%,100%{opacity:1;transform:scale(1.15);filter:drop-shadow(0 0 6px rgba(0,210,211,0.9))}50%{opacity:.35;transform:scale(.85);filter:drop-shadow(0 0 2px rgba(0,210,211,0.3))}}
 .diamond-sparkle{display:inline-block;animation:diamond-sparkle 1s ease-in-out infinite;margin-left:5px;vertical-align:middle;font-size:1.05em}
+@keyframes tri-blink-1s{0%,45%,100%{opacity:1;transform:scale(1.22);filter:drop-shadow(0 0 6px currentColor)}55%,95%{opacity:.18;transform:scale(.88);filter:none}}
+.tri-blink{display:inline-block;animation:tri-blink-1s 1s linear infinite;vertical-align:middle}
 @keyframes popper-burst{0%,100%{transform:scale(1) rotate(0deg);filter:drop-shadow(0 0 6px rgba(255,215,0,0.8))}25%{transform:scale(1.28) rotate(-14deg);filter:drop-shadow(0 0 14px rgba(255,87,87,0.9))}50%{transform:scale(1.38) rotate(14deg);filter:drop-shadow(0 0 18px rgba(255,215,0,1))}75%{transform:scale(1.15) rotate(-6deg);filter:drop-shadow(0 0 10px rgba(78,205,196,0.8))}}
 .popper-burst{display:inline-block;animation:popper-burst 1.2s cubic-bezier(0.25,1,0.5,1) infinite;font-size:26px;user-select:none;vertical-align:middle}
 .card .head{display:flex;align-items:center;gap:7px;margin-bottom:8px}
@@ -391,8 +393,8 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 <div id="botAssetPanel" role="tabpanel" style="position:relative;background:linear-gradient(135deg,#1e2638,#141923);border:1px solid #3b475d;border-radius:14px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,0.5);margin-bottom:22px;">
  <div style="font-weight:700;font-size:16px;color:#2dbd85;margin-bottom:6px;padding-right:48px;" id="botAssetTitle">📊 [전체] 총자산 잔고($) 추이</div>
  <div id="botAssetSubLegend" style="font-size:11.5px;color:#8b93a5;margin-bottom:8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-  <span><span style="color:#ff2a44">▼</span> 최고가</span>
-  <span><span style="color:#38bdf8">▲</span> 최저가</span>
+  <span><span class="tri-blink" style="color:#ff2a44">▼</span> 최고가</span>
+  <span><span class="tri-blink" style="color:#38bdf8">▲</span> 최저가</span>
   <span><span style="color:#a78bfa">┆●</span> 주요 수정·개편 (<span style="color:#38bdf8">┆●</span> 워치독 자율조치 — 선 위에 마우스 올리면 내역 표시)</span>
  </div>
  <div id="botAssetPopper" style="position:absolute;top:18px;right:22px;display:none;pointer-events:none;z-index:5;"></div>
@@ -2432,7 +2434,7 @@ function renderBotAssetSection(d, force = false) {
                 ctx.restore();
             });
 
-            // 2) 최고가(▼) 및 최저가(▲) 마커 산출
+            // 2) 최고가(▼) 및 최저가(▲) 마커 산출 (1초 주기 고시인성 깜빡임)
             let maxVal = -Infinity, maxIdx = -1;
             let minVal = Infinity, minIdx = -1;
             d0.forEach((v, i) => {
@@ -2443,18 +2445,20 @@ function renderBotAssetSection(d, force = false) {
                 }
             });
 
-            const halfW = 7;
-            const triH = 9.5;
+            const blinkOn = (Math.floor(Date.now() / 500) % 2) === 0;
+            const halfW = blinkOn ? 8.5 : 6.5;
+            const triH = blinkOn ? 11.5 : 8.5;
 
             if (maxIdx !== -1 && meta.data[maxIdx]) {
                 const pt = meta.data[maxIdx];
                 if (pt && pt.x != null && pt.y != null && !isNaN(pt.x) && !isNaN(pt.y)) {
                     ctx.save();
+                    ctx.globalAlpha = blinkOn ? 1.0 : 0.16;
                     ctx.fillStyle = '#ff2a44';
                     ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 1.5;
-                    ctx.shadowColor = 'rgba(255, 42, 68, 0.85)';
-                    ctx.shadowBlur = 7;
+                    ctx.lineWidth = blinkOn ? 2.0 : 1.0;
+                    ctx.shadowColor = 'rgba(255, 42, 68, 0.95)';
+                    ctx.shadowBlur = blinkOn ? 14 : 0;
                     ctx.beginPath();
                     ctx.moveTo(pt.x - halfW, pt.y - triH - 1.5);
                     ctx.lineTo(pt.x + halfW, pt.y - triH - 1.5);
@@ -2471,11 +2475,12 @@ function renderBotAssetSection(d, force = false) {
                 if (pt && pt.x != null && pt.y != null && !isNaN(pt.x) && !isNaN(pt.y)) {
                     const tipY = Math.min(pt.y + 0.5, area.bottom - triH - 2);
                     ctx.save();
+                    ctx.globalAlpha = blinkOn ? 1.0 : 0.16;
                     ctx.fillStyle = '#38bdf8';
                     ctx.strokeStyle = '#ffffff';
-                    ctx.lineWidth = 1.5;
-                    ctx.shadowColor = 'rgba(56, 189, 248, 0.85)';
-                    ctx.shadowBlur = 7;
+                    ctx.lineWidth = blinkOn ? 2.0 : 1.0;
+                    ctx.shadowColor = 'rgba(56, 189, 248, 0.95)';
+                    ctx.shadowBlur = blinkOn ? 14 : 0;
                     ctx.beginPath();
                     ctx.moveTo(pt.x, tipY);
                     ctx.lineTo(pt.x - halfW, tipY + triH + 1);
@@ -2491,6 +2496,13 @@ function renderBotAssetSection(d, force = false) {
     if (window.Chart && typeof Chart.register === 'function' && !window._athMarkerPluginRegistered) {
         Chart.register(_athMarkerPlugin);
         window._athMarkerPluginRegistered = true;
+    }
+    if (!window._athBlinkTimer) {
+        window._athBlinkTimer = setInterval(() => {
+            if (_botAssetChart && !document.hidden) {
+                try { _botAssetChart.draw(); } catch (_) {}
+            }
+        }, 500);
     }
 
     if (_botAssetChart) {

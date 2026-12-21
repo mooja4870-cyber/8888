@@ -1,5 +1,24 @@
 # Version History
 
+## v1.39.5
+
+Date: 2026-12-21
+
+### 변경 내용
+
+* **최고가(`▼`)·최저가(`▲`) 마커 1초 주기 고시인성 깜빡임 적용**:
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html):
+    * 차트 캔버스(`_athMarkerPlugin`) 내 최고가(빨강 역삼각형 `▼`) 및 최저가(파랑 삼각형 `▲`) 마커에 1초 주기 깜빡임(`window._athBlinkTimer` 500ms 토글 → 0.5초 밝기 100%·확대·네온 후광 ↔ 0.5초 반투명) 적용
+    * 차트 범례(`#botAssetSubLegend`) 내 `▼ 최고가` · `▲ 최저가` 기호에도 동일 1초 주기 CSS `@keyframes tri-blink-1s` 애니메이션 적용
+
+### 수정 파일
+
+* `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* 파일 저장 검증, JS 문법(`node --check`), 라이브 `http://127.0.0.1:8888/` 서빙 검증 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.39.4
 
 Date: 2026-12-21
