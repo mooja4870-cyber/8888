@@ -38,7 +38,19 @@ def run_33_point_audit(bot_id: int, cwd: str) -> list:
 
     max_pos = int(conf.get("MAX_POSITIONS", 2) or 2)
     if isinstance(pos_data, dict) and len(pos_data) > max_pos:
-        anomalies.append(f"MAX_POSITIONS 초과 (D21) - 현재 {len(pos_data)}/{max_pos}개")
+        # Ignore transient exceedance while deferred_apply / pending_restarts awaits safe position exit (e.g., R14/R33)
+        _has_pending_rst = False
+        try:
+            _remed_p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "auto_remediation_history.json")
+            if os.path.exists(_remed_p):
+                with open(_remed_p, "r", encoding="utf-8") as _rf:
+                    _rdoc = json.load(_rf)
+                if str(bot_id) in ((_rdoc.get("pending_restarts") or {}) if isinstance(_rdoc, dict) else {}):
+                    _has_pending_rst = True
+        except Exception:
+            pass
+        if not _has_pending_rst:
+            anomalies.append(f"MAX_POSITIONS 초과 (D21) - 현재 {len(pos_data)}/{max_pos}개")
 
     # 2. 엔진 로그 파싱 (최근 15분 내 에러, 거절, 타임아웃, 프리즈 확인)
     errors = []

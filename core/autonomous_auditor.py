@@ -385,9 +385,25 @@ def check_cooldown_and_reentry_integrity(bot_id: int, cwd: str) -> Tuple[bool, s
             stats["global_cooldown_until"] = None
             changed = True
 
+    m79_map = stats.get("m79_shield_until")
+    active_m79_syms: Set[str] = set()
+    if isinstance(m79_map, dict) and m79_map:
+        cleaned_m79 = {}
+        for ms, miso in m79_map.items():
+            try:
+                mdt = datetime.fromisoformat(str(miso).split("+")[0])
+                if mdt > now:
+                    active_m79_syms.add(ms)
+                    cleaned_m79[ms] = miso
+            except Exception:
+                pass
+        if cleaned_m79 != m79_map:
+            stats["m79_shield_until"] = cleaned_m79
+            changed = True
+
     s_cd = stats.get("symbol_cooldown_until")
     if isinstance(s_cd, dict) and s_cd:
-        # 최근 종목별 청산 손익 확인 (익절 청산인데 장기 쿨다운 걸린 경우 해제)
+        # 최근 종목별 청산 손익 확인 (익절 청산인데 장기 쿨다운 걸린 경우 해제 — 단, M79 플릿 방어 차단 심볼은 보존)
         last_exit_pnl: Dict[str, float] = {}
         csv_file = os.path.join(cwd, "data", "trade_history.csv")
         if os.path.exists(csv_file):
@@ -411,7 +427,7 @@ def check_cooldown_and_reentry_integrity(bot_id: int, cwd: str) -> Tuple[bool, s
                 if rem_sec <= 0:
                     changed = True
                     healed.append(f"{sym} 만료 쿨다운 청소")
-                elif rem_sec > 1800 and last_exit_pnl.get(sym, -1.0) > 0:
+                elif rem_sec > 1800 and last_exit_pnl.get(sym, -1.0) > 0 and sym not in active_m79_syms:
                     changed = True
                     healed.append(f"{sym} 익절 후 오작동 쿨다운 자동 해제")
                 else:
@@ -696,7 +712,8 @@ def check_self_heal_loop_and_repeat_restarts(bot_id: int, cwd: str) -> Tuple[boo
                 continue
             if (now - float(att.get("ts") or 0.0)) <= 3600:
                 sig = str(att.get("sig") or "")
-                if sig:
+                # Ignore self-referential loop signatures so AI 15 doesn't recursively re-trigger on its own reason string
+                if sig and not sig.startswith("동일오류반복재기동감지"):
                     counts[sig] = counts.get(sig, 0) + 1
         for sig, cnt in counts.items():
             if cnt >= 2:

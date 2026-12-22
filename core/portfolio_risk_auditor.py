@@ -647,9 +647,9 @@ def compute_and_save_health_scorecard(
             protect_score = max(0, protect_score - pts)
         elif any(x in akey for x in ("infra_", "host_", "feed_", "canary_", "security_")):
             infra_score = max(0, infra_score - pts)
-        elif any(x in akey for x in ("portfolio_", "blackswan_")):
+        elif any(x in akey for x in ("portfolio_", "blackswan_", "sudden_drawdown")):
             portfolio_score = max(0, portfolio_score - pts)
-        elif any(x in akey for x in ("alpha_", "tca_", "market_regime", "fee_ratio", "loss_streak", "peak_mdd", "config_gap", "otr_")):
+        elif any(x in akey for x in ("alpha_", "tca_", "market_regime", "fee_ratio", "loss_streak", "peak_mdd", "config_gap", "otr_", "prof_", "season_")):
             alpha_score = max(0, alpha_score - pts)
         else:
             process_score = max(0, process_score - pts)

@@ -3958,7 +3958,7 @@ def remediate_checkpoint_verdict_and_transplant(
         tag_mode = "조기 손절 후 자동 교체" if meta.get("early_fail") else "정기 판정 자동 교체"
         acts = [
             f"쉽게 설명: 기존 전략이 계속 마이너스(N={n_val}건, PF={pf_val:.2f}, ${net_val:+.2f})여서, 잘 벌고 있는 {src_id}번 봇의 전략으로 자동 교체했습니다({tag_mode}).",
-            f"새 전략: {res_tr['new_strategy']} ({res_tr['new_tf']}) | 경과일수 0일차·기준시드 ${reset_seed:.2f} 리셋 | 다음 확인일={next_eval_date}",
+            f"새 전략: {res_tr['new_strategy']}" + ("" if f"({res_tr['new_tf']})" in str(res_tr["new_strategy"]) else f" ({res_tr['new_tf']})") + f" | 경과일수 0일차·기준시드 ${reset_seed:.2f} 리셋 | 다음 확인일={next_eval_date}",
             f"재기동: 봇엔진={'완료' if ok_bot else det_bot}, 화면UI={'완료' if res_ui.get('applied') else res_ui.get('skipped')}",
         ]
         _sync_ver_md(cwd, f"R35 체크포인트 불합격 → {src_id} 승자 전략 자율 이식", acts)
@@ -4829,7 +4829,7 @@ def audit_and_remediate_sudden_drawdown(
 
     # 3) Root-cause attribution across realized trades (8h), open positions & directional crowding
     realized_hits: List[Tuple[float, str]] = []
-    sym_loss_hits: Dict[str, List[Tuple[str, float]]] = {}
+    sym_loss_orders: Dict[Tuple[str, str, str], float] = {}
     open_side_cnt = {"LONG": 0, "SHORT": 0}
     open_sym_map: Dict[str, List[str]] = {}
     open_upnl_hits: List[Tuple[float, str]] = []
@@ -4853,7 +4853,9 @@ def audit_and_remediate_sudden_drawdown(
                                 sym = sym_r.replace("/USDT:USDT", "")
                                 realized_hits.append((pnl, f"{bid}({sym} {pnl:+.2f}$)"))
                             if pnl < -1e-6 and sym_r:
-                                sym_loss_hits.setdefault(sym_r, []).append((bid, pnl))
+                                oid = str(r.get("주문ID") or r.get("order_id") or ts_s[:16]).strip()
+                                okey = (bid, sym_r, oid)
+                                sym_loss_orders[okey] = sym_loss_orders.get(okey, 0.0) + pnl
             except Exception:
                 pass
         ap = _load_json(os.path.join(bdir, "data", "active_positions.json"), {}) or {}
@@ -4944,9 +4946,13 @@ def audit_and_remediate_sudden_drawdown(
                 applied_bots.append(f"{bid}({', '.join(actions)})")
 
     # 4.5) Fleet-wide repeat stop-out symbol shield during one-way crowding / squeeze
+    # Group by distinct order ID per bot & require >= 2 distinct bots so single-bot partial fills don't lock all 10 bots.
+    sym_loss_hits: Dict[str, List[Tuple[str, float]]] = {}
+    for (obid, osym, _oid), opnl in sym_loss_orders.items():
+        sym_loss_hits.setdefault(osym, []).append((obid, opnl))
     repeat_losers = [
         s for s, hits in sym_loss_hits.items()
-        if len(hits) >= 2 and sum(p for _, p in hits) <= -0.10
+        if len({b for b, _ in hits}) >= 2 and sum(p for _, p in hits) <= -0.10
     ]
     shielded_syms: List[str] = []
     if repeat_losers and (dom_pct >= 75.0 or fleet_drop_pct <= -1.25):
@@ -4964,6 +4970,14 @@ def audit_and_remediate_sudden_drawdown(
             cd_map = st_obj.get("symbol_cooldown_until")
             if not isinstance(cd_map, dict):
                 cd_map = {}
+            m79_map = st_obj.get("m79_shield_until")
+            if not isinstance(m79_map, dict):
+                m79_map = {}
+            now_dt_cur = dt.datetime.now()
+            m79_map = {
+                k: v for k, v in m79_map.items()
+                if k in cd_map and dt.datetime.fromisoformat(str(v).split("+")[0]) > now_dt_cur
+            } if m79_map else {}
             changed_cd = False
             for rsym in repeat_losers:
                 if rsym in held_syms:
@@ -4976,13 +4990,16 @@ def audit_and_remediate_sudden_drawdown(
                     except Exception:
                         cur_dt = None
                 if cur_dt is None or (cd_until_dt - cur_dt).total_seconds() > 1800:
-                    cd_map[rsym] = cd_until_dt.isoformat()
+                    iso_str = cd_until_dt.isoformat()
+                    cd_map[rsym] = iso_str
+                    m79_map[rsym] = iso_str
                     changed_cd = True
                     short_sym = rsym.split("/")[0]
                     if short_sym not in shielded_syms:
                         shielded_syms.append(short_sym)
             if changed_cd:
                 st_obj["symbol_cooldown_until"] = cd_map
+                st_obj["m79_shield_until"] = m79_map
                 _atomic_write_json(st_p, st_obj)
         if shielded_syms:
             applied_bots.append(f"다중손절심볼 4h차단({','.join(shielded_syms)})")

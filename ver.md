@@ -1,5 +1,39 @@
 # Version History
 
+## v1.40.7
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **야간 급락(-2.68%) 원인 정밀 점검 및 워치독 자가충돌(Civil War)·오탐 4건 자율 수정**:
+  * [`/Users/l/project/8888/core/auto_remediator.py`](file:///Users/l/project/8888/core/auto_remediator.py):
+    * `M79(R58)` 다중 손절 심볼 차단 시 동일 봇의 부분체결 분할행(`8406 FIL`·`8410 DOGE`)을 2건으로 오인하던 버그 수정(`(bot_id, sym, order_id)` 집계 및 최소 2개 이상 서로 다른 봇 손절 시에만 4h 차단 적용).
+    * M79 차단 심볼을 `stats.json["m79_shield_until"]`에 명시 기록해 `AI 14대`와의 상호 삭제 충돌 차단.
+    * `R35` 이식 이력 문자열 `(1h) (1h)` 중복 표기 수정.
+  * [`/Users/l/project/8888/core/autonomous_auditor.py`](file:///Users/l/project/8888/core/autonomous_auditor.py):
+    * `AI 14대(모듈 7)`가 M79 플릿 차단(`m79_shield_until`)을 `익절 후 오작동 쿨다운`으로 오판해 삭제·재기동 루프(`06:57~08:26` 6봇 반복 재기동)를 유발하던 결함 수정.
+    * `AI 15대(모듈 12)`가 자기 자신의 `"동일오류반복재기동감지..."` 사유를 재귀 재집계하지 않도록 차단.
+  * [`/Users/l/project/8888/core/audit_33.py`](file:///Users/l/project/8888/core/audit_33.py):
+    * `R14/R33` 지연 재기동 대기(`pending_restarts`) 중 보유 포지션 정리 전 `MAX_POSITIONS 초과 (D21)` 반복 오탐 트리거 제외.
+  * [`/Users/l/project/8888/core/portfolio_risk_auditor.py`](file:///Users/l/project/8888/core/portfolio_risk_auditor.py):
+    * `prof_*`, `season_*`, `sudden_drawdown` 경보가 `process_and_sync_30`에서 감점되어 `0/30`으로 왜곡되던 스코어카드 도메인 분류 수정.
+  * 오판 쿨다운(`DOGE/FIL`)·오염 재기동 상태·허위 `ai_self_heal_loop` 경보 정리 후 워치독 데몬 재기동.
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/core/autonomous_auditor.py`, `/Users/l/project/8888/core/audit_33.py`, `/Users/l/project/8888/core/portfolio_risk_auditor.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, 수정 모듈 단위 검증(`audit[8401/8406/8407] issues=[]`, `audit_33[8406]=[]`), 스코어카드 `process_and_sync_30` 정상화 및 `verify_all.py` 10/10 100% PASS 완료
+
+<!-- Aegis V8 Autonomous Action 2026-12-23 06:47:49 -->
+- **[자율 조치 2026-12-23 06:47:49]** [8406] R35 8404 승자 전략 자율 이식
+  - 쉽게 설명: 기존 전략이 계속 마이너스(N=20건, PF=0.79, $-0.93)여서, 잘 벌고 있는 8404번 봇의 전략으로 자동 교체했습니다(조기 손절 후 자동 교체).
+  - 새 전략: 유형2+유형3 퓨전 (MR+BBTS) (1h) (1h) | 경과일수 0일차·기준시드 $29.73 리셋 | 다음 확인일=2027-01-22
+  - 재기동: 봇엔진=완료, 화면UI=완료
+
 ## v1.40.6
 
 Date: 2026-12-23
