@@ -965,7 +965,7 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
     YYYY-MM-DD HH:MM:SS
     ======================================
     📊 Total - 10개 봇 (xx.x일) : xx.xx +x.xx +xx.xx%
-      (00/00|00/03 38W/55L : 4/2,10/10 : 4/10)
+      (00/00|00/03 38W/55L 4/2,10/10 : 4/10 +7-3)
     ======================================
     """
     state_file = os.path.join(_DIR, state_filename)
@@ -976,11 +976,18 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
 
     assets = 0.0
     seed = 0.0
+    profit_bots = 0
+    loss_bots = 0
     for b in bots:
         bal = b.get("ex_balance") if (b.get("ex_ok") and b.get("ex_balance") is not None) else ((b.get("seed") or 0) + (b.get("total") or 0))
         bseed = b.get("seed") if b.get("seed") else bal
         assets += bal
         seed += bseed
+        diff_u = bal - bseed
+        if diff_u > 0.005:
+            profit_bots += 1
+        elif diff_u < -0.005:
+            loss_bots += 1
 
     import app
     days_list = [app.bot_days(b["perf_start"]) for b in bots if b.get("perf_start")]
@@ -1063,7 +1070,7 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
     lines.extend([
         "=" * 38,
         f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str}",
-        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L : {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)})",
+        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)} +{profit_bots}-{loss_bots})",
         "=" * 38
     ])
     msg = "\n".join(lines)

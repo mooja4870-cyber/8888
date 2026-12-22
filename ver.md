@@ -1,5 +1,24 @@
 # Version History
 
+## v1.40.2
+
+Date: 2026-12-22
+
+### 변경 내용
+
+* **디스코드 `Total - 10개 봇` 요약 블록 포맷 개선 (`+x-y` 수익/손실 봇 수 추가 및 `: ` 제거)** (정규 Total · 가상 초기화 Total 공통):
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py):
+    * `{sw:02d}W/{sl:02d}L : {w24}/{l24}` 사이의 `: ` 제거 (`{sw:02d}W/{sl:02d}L {w24}/{l24}`)
+    * `{pos_bots}/10)` 뒤에 `+{profit_bots}-{loss_bots})` 추가 (기준시드 대비 `+$0.005` 초과 수익 봇 `x`개 / `-$0.005` 미만 손실 봇 `y`개)
+
+### 수정 파일
+
+* `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, 정규/가상초기화 포맷 Dry-Run 검증, `8888/app.py` 자동 재기동(`AUTO-RELOAD`) 확인 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.1
 
 Date: 2026-12-22
