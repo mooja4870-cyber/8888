@@ -1,5 +1,22 @@
 # Version History
 
+## v1.40.3
+
+Date: 2026-12-22
+
+### 변경 내용
+
+* **`10개 봇 카드` 테두리 깜빡임 애니메이션 제거 (고정 테두리 유지)**:
+  * [`dashboard.html`](file:///Users/l/project/8888/dashboard.html): `.card.holding-red`, `.card.cooldown-blink`, `.card.switch-lock-blink`, `.card.holding`의 테두리 깜빡임(`red-blink`·`yellow-blink`·`pink-blink`·`blinkgreen`)을 제거하고(`animation:none`), 상태별 색상 테두리(`1.5mm`) 및 은은한 고정 네온 글로우만 유지
+
+### 수정 파일
+
+* `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `http://127.0.0.1:8888/` 라이브 서빙 HTML CSS 반영 검증 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.2
 
 Date: 2026-12-22

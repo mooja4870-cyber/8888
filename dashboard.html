@@ -100,13 +100,10 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 @keyframes miblink{0%,100%{font-size:166%}50%{font-size:184.26%}}
 @keyframes orderblink{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
 @keyframes cardblink{0%,100%{opacity:1}50%{opacity:.4}}
-@keyframes yellow-blink{0%,100%{border-color:#ffd700;box-shadow:0 0 16px rgba(255,215,0,.95), inset 0 0 6px rgba(255,215,0,.3)}50%{border-color:transparent;box-shadow:none}}
-.card.cooldown-blink{border:1.5mm solid #ffd700 !important;animation:yellow-blink 0.5s ease-in-out infinite !important}
-@keyframes pink-blink{0%,100%{border-color:#ff2d75;box-shadow:0 0 16px rgba(255,45,117,.95), inset 0 0 6px rgba(255,45,117,.3)}50%{border-color:transparent;box-shadow:none}}
-.card.switch-lock-blink{border:1.5mm solid #ff2d75 !important;animation:pink-blink 0.5s ease-in-out infinite !important}
-@keyframes red-blink{0%,100%{border-color:#ff3b3b;box-shadow:0 0 16px rgba(255,59,59,.92), inset 0 0 6px rgba(255,59,59,.28)}50%{border-color:transparent;box-shadow:0 4px 11px rgba(0,0,0,.55)}}
-.card.holding-red{border:1.5mm solid #ff3b3b !important;animation:red-blink 1s ease-in-out infinite !important}
-.card.holding{border:1.5mm solid #a3e635;animation:blinkgreen 1s ease-in-out infinite}
+.card.cooldown-blink{border:1.5mm solid #ffd700 !important;box-shadow:0 0 14px rgba(255,215,0,.75), inset 0 0 6px rgba(255,215,0,.22) !important;animation:none !important}
+.card.switch-lock-blink{border:1.5mm solid #ff2d75 !important;box-shadow:0 0 14px rgba(255,45,117,.75), inset 0 0 6px rgba(255,45,117,.22) !important;animation:none !important}
+.card.holding-red{border:1.5mm solid #ff3b3b !important;box-shadow:0 0 14px rgba(255,59,59,.72), inset 0 0 6px rgba(255,59,59,.22) !important;animation:none !important}
+.card.holding{border:1.5mm solid #a3e635;animation:none}
 .card.loss-grey{--text:#f3f4f6;--muted:#cbd5e1;--profit:#ff6b6b;--loss:#60a5fa;--green:#34d399;--amber:#fbbf24;color:#f3f4f6;background:linear-gradient(145deg, #4b5563 0%, #374151 100%) !important;box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -2px 4px rgba(0,0,0,.3) !important}
 .card.loss-grey .name{color:#ffffff !important}
 .card.loss-grey span[style*="#4d9fff"]{color:#60a5fa !important}
