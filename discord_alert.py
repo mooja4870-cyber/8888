@@ -965,7 +965,7 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
     YYYY-MM-DD HH:MM:SS
     ======================================
     📊 Total - 10개 봇 (xx.x일) : xx.xx +x.xx +xx.xx%
-      (00/00|00/03 38W/55L 4/2,10/10 : 4/10 +7-3)
+      (00/00|00/03 38W/55L 4/2,10/10 : 4/10 541)
     ======================================
     """
     state_file = os.path.join(_DIR, state_filename)
@@ -1064,13 +1064,19 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
         or bool(b.get("holding"))
     )
 
+    flat_bots = max(0, len(bots) - profit_bots - loss_bots)
+    if max(profit_bots, flat_bots, loss_bots) >= 10:
+        wfl_str = f"{profit_bots}-{flat_bots}-{loss_bots}"
+    else:
+        wfl_str = f"{profit_bots}{flat_bots}{loss_bots}"
+
     lines = [ts]
     if header_prefix:
         lines.append(str(header_prefix))
     lines.extend([
         "=" * 38,
         f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str}",
-        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)} +{profit_bots}-{loss_bots})",
+        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)} {wfl_str})",
         "=" * 38
     ])
     msg = "\n".join(lines)

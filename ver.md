@@ -1,5 +1,22 @@
 # Version History
 
+## v1.40.4
+
+Date: 2026-12-22
+
+### 변경 내용
+
+* **디스코드 `Total - 10개 봇` 요약 블록 승-보합-패 3자리 표기(`541` 형식) 적용** (정규 Total · 가상 초기화 Total 공통):
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py): 끝부분 `+{profit_bots}-{loss_bots}`를 **승(수익)·보합(±$0.005)·패(손실)** 3자리 숫자(`{profit_bots}{flat_bots}{loss_bots}`, 예: `541`·`703`)로 변경 (합계 10봇 한눈에 파악; 10 단독 시 `10-0-0` 폴백)
+
+### 수정 파일
+
+* `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, 정규/가상초기화 포맷 Dry-Run 검증, `8888/app.py` 자동 재기동(`AUTO-RELOAD`) 확인 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.3
 
 Date: 2026-12-22
