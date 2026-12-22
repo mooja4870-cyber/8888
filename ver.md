@@ -1,5 +1,25 @@
 # Version History
 
+## v1.40.5
+
+Date: 2026-12-22
+
+### 변경 내용
+
+* **`8409` 봇(`EMA 추세 눌림목 V2 4h`, BNC) 5일+ 무포지션 완화 — 바이낸스 검증 고유동성 8종목 추가 (`17→25개`)**:
+  * [`/Users/l/project/8409/config.json`](file:///Users/l/project/8409/config.json):
+    * 바이낸스 선물 실측 최소주문(`$5.00`) 및 저스프레드(`0.0026%~0.0806%`) 검증 통과 8개 종목 추가: `XPL/USDT:USDT`, `TRUMP/USDT:USDT`, `1000PEPE/USDT:USDT`, `ADA/USDT:USDT`, `HBAR/USDT:USDT`, `OP/USDT:USDT`, `INJ/USDT:USDT`, `TIA/USDT:USDT` (`ETH·BCH·LINK·LTC`는 `$20` 최소주문·`AAVE` `$9.12`로 제외)
+    * `REENTRY_BLOCK_MIN`: `240.0` → `180.0` (`8401` 동일 전략과 동기화)
+  * `8403`(`BB MR`)은 `BEAR 롱 차단`·`MR 스퀴즈 가드`가 하락장 역추세 물림을 방어(`11/30` 이후 `PF 1.78`) 중이므로 현행 유지
+
+### 수정 파일
+
+* `/Users/l/project/8409/config.json`, `/Users/l/project/8409/ver.md`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `8409` `bot.py` + UI 안전 재기동 후 `25개` 스캔 로그 확인, `8409` 포트 HTTP 200 확인 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.4
 
 Date: 2026-12-22
