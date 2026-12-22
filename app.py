@@ -2527,6 +2527,7 @@ def _build_ops_telemetry():
         "virtual_reset": {
             "reset_at": vreset.get("reset_at"),
             "reset_ts": vreset.get("reset_ts"),
+            "virtual_seed_per_bot": float(vreset.get("virtual_seed_per_bot") or 10.0),
             "seeds": vreset.get("seeds") or {},
         },
         "sentinel": {

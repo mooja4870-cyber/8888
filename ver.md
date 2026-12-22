@@ -1,5 +1,24 @@
 # Version History
 
+## v1.40.1
+
+Date: 2026-12-22
+
+### 변경 내용
+
+* **가상 초기화(Virtual Reset) 알림 및 관제 보드 기준자본 봇당 `$10` (총 `$100`) 일괄 정규화**:
+  * [`data/virtual_reset_baseline.json`](file:///Users/l/project/8888/data/virtual_reset_baseline.json): `"virtual_seed_per_bot": 10.0` 기준 필드 추가 (실제 T0 원시잔고 `seeds`는 수익률 비율 계산용으로 보존)
+  * [`discord_alert.py`](file:///Users/l/project/8888/discord_alert.py): `build_virtual_reset_data()`가 T0 대비 실제 수익률(`live_bal / t0_real`)을 `$10.00` 기준원금에 비례 적용(`Total` 기준 `$100.00` 출발)해 `"만약 지금 모든 봇 초기화 한다면..."` 알림 가독성 극대화
+  * [`app.py`](file:///Users/l/project/8888/app.py), [`dashboard.html`](file:///Users/l/project/8888/dashboard.html): `/api/ops_telemetry` 및 `qaVirtualResetCard`도 동일하게 봇당 `$10.00` · 합산 `$100.00` 기준 성과 표시
+
+### 수정 파일
+
+* `/Users/l/project/8888/data/virtual_reset_baseline.json`, `/Users/l/project/8888/discord_alert.py`, `/Users/l/project/8888/app.py`, `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, JS `node --check`, `/api/ops_telemetry` HTTP 200, 디스코드 가상 초기화 dry-run(`$100.00` 기준) 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.0
 
 Date: 2026-12-21

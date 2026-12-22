@@ -865,8 +865,12 @@ def load_or_init_virtual_reset_baseline(bots, baseline_path=VIRTUAL_RESET_FILE):
         doc = {
             "reset_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now_ts)),
             "reset_ts": now_ts,
+            "virtual_seed_per_bot": 10.0,
             "seeds": {},
         }
+        changed = True
+    if float(doc.get("virtual_seed_per_bot") or 0.0) != 10.0:
+        doc["virtual_seed_per_bot"] = 10.0
         changed = True
 
     seeds = doc.setdefault("seeds", {})
@@ -888,7 +892,7 @@ def load_or_init_virtual_reset_baseline(bots, baseline_path=VIRTUAL_RESET_FILE):
 
 
 def build_virtual_reset_data(data, baseline_path=VIRTUAL_RESET_FILE):
-    """Return a deep-copied data payload recalculated as if all bots reset at virtual T0."""
+    """Return a deep-copied data payload recalculated as if all bots reset at virtual T0 with $10 seed each."""
     import copy
     import app
 
@@ -897,16 +901,22 @@ def build_virtual_reset_data(data, baseline_path=VIRTUAL_RESET_FILE):
     baseline = load_or_init_virtual_reset_baseline(bots, baseline_path=baseline_path)
     t0_str = str(baseline["reset_at"])
     sim_days = app.bot_days(t0_str)
+    sim_seed_unit = float(baseline.get("virtual_seed_per_bot") or 10.0)
 
     tot_assets = 0.0
     tot_seed = 0.0
     for b in bots:
         bid = str(b.get("name") or "")
-        bal = _bot_live_balance(b)
-        sim_seed = float(baseline["seeds"].get(bid) or bal)
-        pnl = round(bal - sim_seed, 4)
+        live_bal = _bot_live_balance(b)
+        t0_real = float(baseline["seeds"].get(bid) or live_bal)
+        ratio = (live_bal / t0_real) if t0_real > 0 else 1.0
+        sim_seed = sim_seed_unit
+        sim_bal = round(sim_seed * ratio, 4)
+        pnl = round(sim_bal - sim_seed, 4)
         b["perf_start"] = t0_str
         b["seed"] = sim_seed
+        b["ex_balance"] = sim_bal
+        b["balance"] = sim_bal
         b["total"] = pnl
         b["days"] = round(sim_days, 1)
         cum_ret = round((pnl / sim_seed) * 100.0, 2) if sim_seed > 0 else 0.0
@@ -928,7 +938,7 @@ def build_virtual_reset_data(data, baseline_path=VIRTUAL_RESET_FILE):
                 b["losses"] = hm.get("since_l", 0)
             except Exception:
                 pass
-        tot_assets += bal
+        tot_assets += sim_bal
         tot_seed += sim_seed
 
     sim_cum_ret = round((tot_assets - tot_seed) / tot_seed * 100.0, 2) if tot_seed > 0 else 0.0

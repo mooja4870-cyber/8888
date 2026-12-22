@@ -3678,25 +3678,28 @@ function _renderQaBody(d, ar, ops) {
         return `${(sec / 3600).toFixed(1)}시간전`;
     };
 
-    // [신규 1] 가상 초기화 기준선 대비 실시간 성과 보드 (virtual_reset_baseline)
+    // [신규 1] 가상 초기화 기준선 대비 실시간 성과 보드 (virtual_reset_baseline, 봇당 $10 기준 환산)
     const vr = ops.virtual_reset || {};
     const vrSeeds = vr.seeds || {};
+    const vUnitSeed = Number(vr.virtual_seed_per_bot || 10.0);
     const vrElapsedDays = vr.reset_ts ? Math.max(0.01, (nowSec - Number(vr.reset_ts)) / 86400) : null;
     let vrSeedSum = 0, vrCurSum = 0, vrWins = 0;
     const vrRows = bots.map(b => {
         const nm = b.name;
-        const base = vrSeeds[nm] != null ? Number(vrSeeds[nm]) : Number(b.seed || 10);
-        const cur = Number(b.ex_balance != null ? b.ex_balance : (b.balance != null ? b.balance : base));
-        vrSeedSum += base; vrCurSum += cur;
-        const delta = cur - base;
-        const pct = base > 0 ? (delta / base) * 100 : 0;
+        const t0Real = vrSeeds[nm] != null ? Number(vrSeeds[nm]) : Number(b.seed || 10);
+        const curReal = Number(b.ex_balance != null ? b.ex_balance : (b.balance != null ? b.balance : t0Real));
+        const ratio = t0Real > 0 ? (curReal / t0Real) : 1.0;
+        const vCur = vUnitSeed * ratio;
+        vrSeedSum += vUnitSeed; vrCurSum += vCur;
+        const delta = vCur - vUnitSeed;
+        const pct = vUnitSeed > 0 ? (delta / vUnitSeed) * 100 : 0;
         if (delta > 0) vrWins++;
         const dailyPct = (vrElapsedDays && vrElapsedDays > 0) ? (pct / vrElapsedDays) : 0;
         const cCol = delta > 0 ? '#ff6b6b' : (delta < 0 ? '#60a5fa' : '#94a3b8');
-        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})">
+        return `<tr style="cursor:pointer" onclick="openBotDashboard(${b.port})" title="실제 T0 $${t0Real.toFixed(2)} → 현재 $${curReal.toFixed(2)}">
          <td style="text-align:left;padding-left:8px"><b>${nm}</b></td>
-         <td>$${base.toFixed(2)}</td>
-         <td>$${cur.toFixed(2)}</td>
+         <td>$${vUnitSeed.toFixed(2)}</td>
+         <td>$${vCur.toFixed(2)}</td>
          <td style="color:${cCol};font-weight:800">${delta>=0?'+':''}$${delta.toFixed(3)}</td>
          <td style="color:${cCol};font-weight:800">${pct>=0?'+':''}${pct.toFixed(2)}%</td>
          <td style="color:${cCol}">${dailyPct>=0?'+':''}${dailyPct.toFixed(2)}%/일</td>
@@ -3711,17 +3714,17 @@ function _renderQaBody(d, ar, ops) {
     if (elVr) elVr.innerHTML = `
      <div class="qa-head">
       <div>
-       <div class="qa-ttl">🔄 가상 초기화(Virtual Reset) 기준 10개 봇 실전 추적 보드</div>
-       <div class="qa-sub">실제 초기화 없이 기준시점(${_escH(vr.reset_at||'—')}) 이후 각 봇·합산 순수익과 일평균/월환산 페이스를 독립 검증합니다.</div>
+       <div class="qa-ttl">🔄 가상 초기화(Virtual Reset · 봇당 $10 기준) 실전 추적 보드</div>
+       <div class="qa-sub">실제 초기화 없이 기준시점(${_escH(vr.reset_at||'—')})부터 전 봇 동일 원금($${vUnitSeed.toFixed(0)} × ${bots.length} = $${vrSeedSum.toFixed(0)}) 기준 성과를 검증합니다.</div>
       </div>
       <div class="qa-pills">
        <span class="qa-pill">경과 ${vrElapsedDays!=null?vrElapsedDays.toFixed(2)+'일':'—'}</span>
-       <span class="qa-pill" style="color:${vrTotCol}">합산 ${vrTotDelta>=0?'+':''}$${vrTotDelta.toFixed(2)} (${vrTotPct>=0?'+':''}${vrTotPct.toFixed(2)}%)</span>
+       <span class="qa-pill" style="color:${vrTotCol}">$${vrSeedSum.toFixed(0)}→$${vrCurSum.toFixed(2)} (${vrTotDelta>=0?'+':''}${vrTotDelta.toFixed(2)}, ${vrTotPct>=0?'+':''}${vrTotPct.toFixed(2)}%)</span>
        <span class="qa-pill">월환산 ${vrTotDaily>=0?'+':''}${(vrTotDaily*30).toFixed(1)}% · ${vrWins}/${bots.length}흑자</span>
       </div>
      </div>
      <div style="overflow-x:auto"><table class="qa-tbl">
-      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>기준잔고</th><th>현재실자산</th><th>변동($)</th><th>누적(%)</th><th>일평균</th><th>상태</th></tr></thead>
+      <thead><tr><th style="text-align:left;padding-left:8px">봇</th><th>가상시드</th><th>가상평가액</th><th>변동($)</th><th>누적(%)</th><th>일평균</th><th>상태</th></tr></thead>
       <tbody>${vrRows}</tbody>
      </table></div>`;
 
