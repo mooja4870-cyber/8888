@@ -1,5 +1,23 @@
 # Version History
 
+## v1.40.6
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **8888 관제판 `봇별 총자산 추이` 차트 모드 전환 옵션 추가 (`기존 실자산 추이` vs `만약 지금 모든 봇 초기화한다면 ($10)`)**:
+  * [`/Users/l/project/8888/app.py`](file:///Users/l/project/8888/app.py): `_build_virtual_reset_chart()` 및 `GET /api/virtual_reset_chart` 엔드포인트 신설 (`virtual_reset_baseline.json` 기준 `2026-12-20 21:37:15` 이후 봇당 `$10.00` · 합산 `$100.00` 시계열 산출, `8410` 추납 입금분 제외 및 `snapshots.json`·실시간 잔고 연속 정합).
+  * [`/Users/l/project/8888/dashboard.html`](file:///Users/l/project/8888/dashboard.html): `봇별 총자산 추이` 상단 바에 `#botAssetModeGrp` 라디오 전환 버튼(`📈 기존 실자산 추이` / `🔄 만약 지금 모든 봇 초기화한다면 ($10)`) 추가 (`localStorage` 유지, `Total` 및 `8401~8410` 개별 탭·최고가/최저가 배지·`+4%` 목표선·핀·`언더워터 낙폭` 패널까지 동시 전환).
+
+### 수정 파일
+
+* `/Users/l/project/8888/app.py`, `/Users/l/project/8888/dashboard.html`, `/Users/l/project/8888/ver.md`
+
+### 비고
+
+* `py_compile`, HTML JS 구문 검증, 라이브 `GET /api/virtual_reset_chart` 정합성 검증, Node 모의 DOM 양모드(`real`/`virtual_reset`) 렌더링 검증 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.5
 
 Date: 2026-12-22

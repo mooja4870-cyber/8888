@@ -2589,6 +2589,164 @@ def _build_ops_telemetry():
     }
 
 
+_VR_CHART_CACHE = {"ts": 0.0, "data": None}
+_VR_CHART_LOCK = threading.Lock()
+
+
+def _build_virtual_reset_chart():
+    """Build $10/bot ($100 total) time series from virtual_reset_baseline.json reset_at to now."""
+    now_ep = int(time.time())
+    with _VR_CHART_LOCK:
+        if _VR_CHART_CACHE["data"] is not None and (now_ep - _VR_CHART_CACHE["ts"]) < 15:
+            return _VR_CHART_CACHE["data"]
+
+    app_dir = os.path.dirname(os.path.abspath(__file__))
+    vb = safe_load_json(os.path.join(app_dir, "data", "virtual_reset_baseline.json"), {})
+    if not isinstance(vb, dict) or not vb.get("reset_at"):
+        return {"error": "virtual_reset_baseline.json missing"}
+
+    t0_str = str(vb["reset_at"])[:19]
+    try:
+        t0_ep = int(time.mktime(time.strptime(t0_str, "%Y-%m-%d %H:%M:%S")))
+    except Exception:
+        t0_ep = int(float(vb.get("reset_ts") or now_ep))
+        t0_str = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t0_ep))
+
+    unit_seed = float(vb.get("virtual_seed_per_bot") or 10.0)
+    seeds_map = vb.get("seeds") or {}
+
+    d = collect_cached()
+    bots = d.get("bots") or []
+
+    snaps = safe_load_json(os.path.join(app_dir, "snapshots.json"), [])
+    snap_rows = []
+    t0_prefix = t0_str[:16]
+    for s in (snaps if isinstance(snaps, list) else []):
+        st_ts = str(s.get("ts") or "")
+        sbots = s.get("bots") or {}
+        tot_a = s.get("total_assets")
+        if not st_ts or st_ts[:16] < t0_prefix or not isinstance(sbots, dict) or tot_a is None:
+            continue
+        try:
+            sb_sum = sum(float(v) for v in sbots.values())
+            if abs(sb_sum - float(tot_a)) >= 0.30:
+                continue
+            s_ep = int(time.mktime(time.strptime(st_ts[:16], "%Y-%m-%d %H:%M")))
+            s_ts_full = st_ts[:16] + ":00" if len(st_ts) == 16 else st_ts[:19]
+            if s_ep >= t0_ep:
+                snap_rows.append((s_ep, s_ts_full, sbots))
+        except Exception:
+            continue
+    snap_rows.sort(key=lambda x: x[0])
+
+    grid = [(t0_ep, t0_str, None)]
+    first_snap_ep = snap_rows[0][0] if snap_rows else (now_ep + 1)
+    step_ep = ((t0_ep // 900) + 1) * 900
+    while step_ep < min(first_snap_ep, now_ep - 60):
+        grid.append((step_ep, time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(step_ep)), None))
+        step_ep += 900
+    for s_ep, s_ts_full, sbots in snap_rows:
+        if s_ep > grid[-1][0] and s_ep < now_ep - 30:
+            grid.append((s_ep, s_ts_full, sbots))
+    now_str = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(now_ep))
+    if now_ep > grid[-1][0]:
+        grid.append((now_ep, now_str, "__LIVE__"))
+    else:
+        grid[-1] = (grid[-1][0], grid[-1][1], "__LIVE__")
+
+    ep_list = [g[0] for g in grid]
+    ts_list = [g[1] for g in grid]
+
+    raw_bots = {}
+    bot_ids = []
+    for b in bots:
+        bid = str(b.get("name") or "")
+        if not bid:
+            continue
+        bot_ids.append(bid)
+        folder = str(b.get("folder") or bid)
+        if b.get("ex_balance") is not None:
+            live_bal = float(b["ex_balance"])
+        elif b.get("current_asset") is not None:
+            live_bal = float(b["current_asset"])
+        else:
+            live_bal = float(b.get("seed") or 0.0) + float(b.get("since_pnl") or 0.0)
+
+        s0 = float(seeds_map.get(bid) or live_bal or unit_seed)
+        csv_path = os.path.join(BASE, folder, "data", "trade_history.csv")
+        flows = [fl for fl in _load_net_cashflows(csv_path) if fl[0] >= t0_str] if os.path.exists(csv_path) else []
+
+        series = []
+        cum_net = 0.0
+        cf_idx = 0
+        n_flows = len(flows)
+        for g_ep, g_ts, sbots in grid:
+            while cf_idx < n_flows and flows[cf_idx][0] <= g_ts:
+                cum_net += flows[cf_idx][1]
+                cf_idx += 1
+            if sbots == "__LIVE__":
+                real_val = live_bal
+            elif isinstance(sbots, dict) and bid in sbots:
+                real_val = float(sbots[bid])
+            else:
+                real_val = s0 + cum_net
+            ratio = (real_val / s0) if s0 > 0 else 1.0
+            series.append(unit_seed * ratio)
+        raw_bots[bid] = series
+
+    total_series = [sum(raw_bots[bid][i] for bid in bot_ids) for i in range(len(grid))]
+    days_val = round(bot_days(t0_str), 2)
+
+    def _pack_series(vals, seed_val):
+        rvals = [round(v, 2) for v in vals]
+        n = len(rvals)
+        if n == 0:
+            return {
+                "seed": round(seed_val, 2), "curr_bal": round(seed_val, 2),
+                "cum_ret": 0.0, "daily_ret": 0.0, "days": days_val,
+                "max_asset": round(seed_val, 2), "max_asset_ts": t0_str,
+                "min_asset": round(seed_val, 2), "min_asset_ts": t0_str,
+                "labels": [], "data": [], "data_ret": [],
+            }
+        max_idx = max(range(n), key=lambda i: (rvals[i], i))
+        min_idx = min(range(n), key=lambda i: (rvals[i], -i))
+        step = max(1, n // 72)
+        keep = sorted(set(range(0, n, step)) | {0, n - 1, max_idx, min_idx})
+        curr_b = rvals[-1]
+        c_ret = round(((curr_b - seed_val) / seed_val) * 100.0, 2) if seed_val > 0 else 0.0
+        d_ret = round(c_ret / max(1.0, days_val), 2)
+        return {
+            "seed": round(seed_val, 2),
+            "curr_bal": curr_b,
+            "cum_ret": c_ret,
+            "daily_ret": d_ret,
+            "days": days_val,
+            "max_asset": rvals[max_idx],
+            "max_asset_ts": ts_list[max_idx],
+            "min_asset": rvals[min_idx],
+            "min_asset_ts": ts_list[min_idx],
+            "labels": [ts_list[i] for i in keep],
+            "data": [rvals[i] for i in keep],
+            "data_ret": [
+                round((((vals[i] - seed_val) / seed_val) * 100.0) / max(1.0, (ep_list[i] - t0_ep) / 86400.0), 2)
+                if seed_val > 0 else 0.0
+                for i in keep
+            ],
+        }
+
+    total_seed = round(unit_seed * len(bot_ids), 2)
+    payload = {
+        "reset_at": t0_str,
+        "unit_seed": round(unit_seed, 2),
+        "total": _pack_series(total_series, total_seed),
+        "bots": {bid: _pack_series(raw_bots[bid], unit_seed) for bid in bot_ids},
+    }
+    with _VR_CHART_LOCK:
+        _VR_CHART_CACHE["ts"] = time.time()
+        _VR_CHART_CACHE["data"] = payload
+    return payload
+
+
 # dashboard.html은 요청마다 새로 읽는다(파일 수정 시 서버 재시작 없이 반영)
 HTML_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
 
@@ -2617,6 +2775,9 @@ class Handler(BaseHTTPRequestHandler):
             ctype = "application/json; charset=utf-8"
         elif self.path.startswith("/api/ops_telemetry"):
             body = json.dumps(_build_ops_telemetry(), ensure_ascii=False).encode()
+            ctype = "application/json; charset=utf-8"
+        elif self.path.startswith("/api/virtual_reset_chart"):
+            body = json.dumps(_build_virtual_reset_chart(), ensure_ascii=False).encode()
             ctype = "application/json; charset=utf-8"
 
         elif self.path == "/" or self.path.startswith("/index"):
