@@ -184,11 +184,16 @@ def audit_config_and_baseline_invariants(
         issues: List[str] = []
         ts_act = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0)
         be_trig = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.0)
-        ts_be_inverted = bool(cfg.get("USE_BE_GUARD") and cfg.get("USE_TRAILING_STOP") and ts_act > be_trig + 0.0005 and be_trig > 0)
-        # Intentional wide trend runner (Donchian/EMA 4h with TS>=3.0% and BE=2.4~2.6%) is normal; flag tight 1h Fusion/MR inversions
+        ts_be_inverted = bool(
+            cfg.get("USE_BE_GUARD")
+            and cfg.get("USE_TRAILING_STOP")
+            and ts_act > 0
+            and be_trig >= ts_act - 0.0005
+        )
+        # BE must arm strictly before Trailing Stop activates so BE (+0.5% lock) protects before trailing takes over
         is_fusion_or_mr = ("퓨전" in strat or "BB MR" in strat or (cfg.get("BBTS_SL_ATR_MULT") is not None and not cfg.get("DON_LEN")))
         if ts_be_inverted and is_fusion_or_mr:
-            issues.append(f"TS({ts_act*100:.1f}%) > BE({be_trig*100:.1f}%) 본절 선차단 역전")
+            issues.append(f"BE({be_trig*100:.1f}%) >= TS({ts_act*100:.1f}%) 본절 선행무장 역전")
 
         don_sl = _safe_float(cfg.get("DON_SL_ATR_MULT"), 0.0)
         if "Donchian" in strat and 0 < don_sl < 1.8:

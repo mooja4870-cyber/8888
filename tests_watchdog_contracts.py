@@ -207,6 +207,54 @@ def test_m68_pingpong_monotonic_vs_opposing():
         assert rep["per_bot"]["8407"]["oscillating_fields"], f"Opposing DOWN/UP must flag pingpong: {rep['per_bot']['8407']}"
 
 
+def test_be_ts_ordering_guard():
+    with tempfile.TemporaryDirectory() as tmp:
+        bdir = os.path.join(tmp, "8404")
+        os.makedirs(bdir, exist_ok=True)
+        cfg_p = os.path.join(bdir, "config.json")
+        json.dump(
+            {
+                "USE_BE_GUARD": True,
+                "USE_TRAILING_STOP": True,
+                "BE_GUARD_TRIGGER_PCT": 0.016,
+                "TRAILING_ACTIVATE_PCT": 0.018,
+                "COOLDOWN_HOURS": 5.0,
+            },
+            open(cfg_p, "w"),
+        )
+        # R18 must respect TRAILING_ACTIVATE_PCT - 0.002 ceiling (0.016), never writing live history
+        with patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
+             patch.object(auto_remediator, "_has_recent_playbook_field", return_value=False), \
+             patch.object(auto_remediator, "_append_history_event", return_value=None):
+            res = auto_remediator.remediate_mae_mfe_exit_efficiency(
+                "8404", bdir, {"premature_be_ratio": 0.8, "avg_exit_efficiency": 0.2}
+            )
+            cfg_after = json.load(open(cfg_p))
+            assert cfg_after["BE_GUARD_TRIGGER_PCT"] == 0.016, f"R18 must not push BE >= TS-0.002: {res}, {cfg_after}"
+            assert cfg_after["BE_GUARD_TRIGGER_PCT"] <= cfg_after["TRAILING_ACTIVATE_PCT"] - 0.002
+
+        # M67 invariant: BE=1.6% < TS=2.4% must be clean; BE=1.9% >= TS=1.8% must flag
+        ok_root = os.path.join(tmp, "ok_root")
+        bad_root = os.path.join(tmp, "bad_root")
+        os.makedirs(os.path.join(ok_root, "8404"), exist_ok=True)
+        os.makedirs(os.path.join(bad_root, "8404"), exist_ok=True)
+        json.dump(
+            {"STRATEGY_NAME": "유형2+유형3 퓨전", "USE_BE_GUARD": True, "USE_TRAILING_STOP": True, "BE_GUARD_TRIGGER_PCT": 0.016, "TRAILING_ACTIVATE_PCT": 0.024, "BBTS_SL_ATR_MULT": 2.8},
+            open(os.path.join(ok_root, "8404", "config.json"), "w"),
+        )
+        json.dump(
+            {"STRATEGY_NAME": "유형2+유형3 퓨전", "USE_BE_GUARD": True, "USE_TRAILING_STOP": True, "BE_GUARD_TRIGGER_PCT": 0.019, "TRAILING_ACTIVATE_PCT": 0.018, "BBTS_SL_ATR_MULT": 2.8},
+            open(os.path.join(bad_root, "8404", "config.json"), "w"),
+        )
+        with patch.object(structural_integrity_auditor, "BASE_PROJECT", ok_root):
+            rep_ok = structural_integrity_auditor.audit_config_and_baseline_invariants(["8404"])
+        with patch.object(structural_integrity_auditor, "BASE_PROJECT", bad_root):
+            rep_bad = structural_integrity_auditor.audit_config_and_baseline_invariants(["8404"])
+        assert not rep_ok["per_bot"]["8404"]["ts_be_inverted"], f"BE<TS must pass M67: {rep_ok}"
+        assert rep_bad["per_bot"]["8404"]["ts_be_inverted"], f"BE>=TS must flag M67: {rep_bad}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -214,7 +262,8 @@ def run_all():
     test_fleet_guard_caps_and_squeeze()
     test_winter_max_positions_floor()
     test_m68_pingpong_monotonic_vs_opposing()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (6/6)")
+    test_be_ts_ordering_guard()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (7/7)")
 
 
 if __name__ == "__main__":

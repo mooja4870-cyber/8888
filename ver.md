@@ -1,5 +1,32 @@
 # Version History
 
+## v1.42.2
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **`8404` 10연속 손실 원인 해소 및 퓨전 4인방(`8404·8406·8408·8410`) SL 상한·BE/트레일링 순서 일괄 정상화**:
+  * **핵심 결함 ① (`DYNAMIC_SL_CAP_PCT = 0.015` 과잉 절단 해소)**: `8404`의 10연패 중 9건이 `1h ATR×2.8` 변동성을 버티지 못하고 `1.5% (-4.5% ROE)` 캡에 조기 손절되던 문제를 `8404·8406·8408·8410` 전수 `0.024 (2.4% / -7.2% ROE)`로 상향(메타 `sl_str`/`indicators` 동기화).
+  * **핵심 결함 ② (`BE_GUARD_TRIGGER_PCT 1.9% > TRAILING_ACTIVATE_PCT 1.8%` 순서 역전 교정 + 워치독 재역전 방지)**:
+    * 퓨전 4봇 모두 `BE_GUARD_TRIGGER_PCT: 0.019 → 0.016` (+0.5% 본절 잠금) → `TRAILING_ACTIVATE_PCT: 0.018 → 0.024`로 단계화하고, [8404/app.py](file:///Users/l/project/8404/app.py)·`8406/app.py`·`8408/app.py`·`8410/app.py` 본절 버퍼 표시를 `BE_GUARD_PROTECT_PCT` 동적 연동으로 수정.
+    * [core/structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py) `M67`과 [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py) `R18`·`R40`·`R46`·`R54` 간 역전 부호 불일치(`TS>BE` vs `BE>=TS`)를 `BE < TS` 단방향으로 통일하고, `R11` 연패 주의 구간(`warn` 8~11연패) `COOLDOWN_HOURS` 목표를 `5.0h`(`is_kill` >=12 시 `6.0h`)로 정합화해 `8404 COOLDOWN_HOURS=5.0h` 및 `TRAILING_ACTIVATE_PCT=0.024` 재덮어쓰기 차단.
+  * **계약 테스트 확장 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py), [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py))**: `test_be_ts_ordering_guard` 추가(`7/7 PASS`).
+
+### 수정 파일
+
+* core/structural_integrity_auditor.py
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* 8404/app.py · 8406/app.py · 8408/app.py · 8410/app.py
+* 8404/ver.md · ver.md (`8404·8406·8408·8410/config.json` 정합화 및 안전 재기동)
+
+### 비고
+
+* 무포지션 상태에서 `bot_restart_locked`로 `8404·8406·8408·8410` 안전 재기동 완료(보유 포지션 `8401`·`8409` 무중단 보존)
+* `tests_watchdog_contracts.py` 7/7, `hourly_self_audit.py`, `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.42.1
 
 Date: 2026-12-23

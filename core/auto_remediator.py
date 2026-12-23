@@ -1380,10 +1380,11 @@ def remediate_loss_streak_or_fee_warn(
                 prev_values[mk] = copy.deepcopy(orig_cfg.get(mk))
 
     cur_cd = float(cfg.get("COOLDOWN_HOURS", 4.0) or 4.0)
-    if cur_cd < 6.0:
+    _r11_target_cd = 6.0 if is_kill else 5.0
+    if cur_cd < _r11_target_cd:
         prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
-        cfg["COOLDOWN_HOURS"] = 6.0
-        actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (연패 과매매 억제)")
+        cfg["COOLDOWN_HOURS"] = _r11_target_cd
+        actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{_r11_target_cd:.1f}h (연패 과매매 억제)")
 
     if is_kill:
         cur_mp = int(float(cfg.get("MAX_POSITIONS", 2) or 2))
@@ -2202,8 +2203,10 @@ def remediate_mae_mfe_exit_efficiency(
         and not _has_recent_playbook_field(bot_id, ("R58_sudden_drawdown_guard",), "BE_GUARD_TRIGGER_PCT", hours=48.0)
     ):
         cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.016)
-        if cur_be < 0.025 and (premature >= 0.45 or avg_eff < 0.35):
-            new_be = min(0.025, round(cur_be + 0.002, 4))
+        _ts_act18 = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0) if cfg.get("USE_TRAILING_STOP", True) else 0.0
+        _be_ceil18 = min(0.025, round(_ts_act18 - 0.002, 4)) if _ts_act18 > 0.004 else 0.025
+        if cur_be < _be_ceil18 and (premature >= 0.45 or avg_eff < 0.35):
+            new_be = min(_be_ceil18, round(cur_be + 0.002, 4))
             if new_be > cur_be + 1e-4:
                 prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
                 if "DASHBOARD_META" in orig_cfg:
@@ -4196,8 +4199,8 @@ def remediate_quant_alpha_alert(
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.0)
             strat_59 = str(cfg.get("STRATEGY_NAME") or (cfg.get("DASHBOARD_META") or {}).get("strategy") or "")
             is_fusion_or_mr_59 = ("퓨전" in strat_59 or "BB MR" in strat_59 or (cfg.get("BBTS_SL_ATR_MULT") is not None and not cfg.get("DON_LEN")))
-            if is_fusion_or_mr_59 and bool(cfg.get("USE_BE_GUARD", True)) and cur_ts > 0 and cur_be > 0 and cur_ts > cur_be:
-                _set_field("TRAILING_ACTIVATE_PCT", max(0.018, round(cur_be - 0.002, 4)), "본절보다 먼저 트레일링이 돌도록 역전 교정")
+            if is_fusion_or_mr_59 and bool(cfg.get("USE_BE_GUARD", True)) and cur_ts > 0 and cur_be > 0 and cur_be >= cur_ts - 0.0005:
+                _set_field("TRAILING_ACTIVATE_PCT", min(0.032, max(0.024, round(cur_be + 0.006, 4))), "본절 선행무장 후 트레일링 가동되도록 단계화")
             if "TP_ATR_MULT" in cfg and "SL_ATR_MULT" in cfg:
                 cur_sl = _safe_float(cfg.get("SL_ATR_MULT"), 2.0)
                 cur_tp = _safe_float(cfg.get("TP_ATR_MULT"), 3.5)
@@ -4477,11 +4480,11 @@ def remediate_structural_integrity_alert(
         prev_values = {}
         actions = []
         if meta.get("ts_be_inverted") and bool(cfg.get("USE_BE_GUARD", True)):
-            be_t = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
-            new_ts = max(0.018, round(be_t - 0.002, 4))
+            be_t = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.016)
+            new_ts = min(0.032, max(0.024, round(be_t + 0.006, 4)))
             prev_values["TRAILING_ACTIVATE_PCT"] = orig_cfg.get("TRAILING_ACTIVATE_PCT")
             cfg["TRAILING_ACTIVATE_PCT"] = new_ts
-            actions.append(f"TRAILING_ACTIVATE_PCT: {orig_cfg.get('TRAILING_ACTIVATE_PCT')}→{new_ts} (TS>BE 역전 자동 교정)")
+            actions.append(f"TRAILING_ACTIVATE_PCT: {orig_cfg.get('TRAILING_ACTIVATE_PCT')}→{new_ts} (BE≥TS 역전 자동 교정)")
         if meta.get("don_sl_low"):
             prev_values["DON_SL_ATR_MULT"] = orig_cfg.get("DON_SL_ATR_MULT")
             cfg["DON_SL_ATR_MULT"] = 2.0
@@ -4662,7 +4665,9 @@ def remediate_monthly_alpha_edge_alert(
             and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
-            new_be = min(0.032, round(cur_be + 0.003, 4))
+            _ts_act54 = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0) if cfg.get("USE_TRAILING_STOP", True) else 0.0
+            _be_ceil54 = min(0.032, round(_ts_act54 - 0.002, 4)) if _ts_act54 > 0.004 else 0.032
+            new_be = min(_be_ceil54, round(cur_be + 0.003, 4))
             if new_be > cur_be + 0.0005:
                 prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
                 cfg["BE_GUARD_TRIGGER_PCT"] = new_be
