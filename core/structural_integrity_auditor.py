@@ -246,10 +246,12 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
     """Detect opposing mutations on the same bot+field within 24h or >=3 restarts in 2h."""
     hdoc = _load_json(HISTORY_FILE, {}) or {}
     events = hdoc.get("events") if isinstance(hdoc.get("events"), list) else []
+    blocked = hdoc.get("blocked_actions") if isinstance(hdoc.get("blocked_actions"), dict) else {}
     now = time.time()
 
     field_ops: Dict[Tuple[str, str], List[Tuple[float, str, str]]] = {}
     restarts_2h: Dict[str, List[float]] = {}
+    last_freeze_ts: Dict[str, float] = {}
 
     for ev in events:
         if not isinstance(ev, dict):
@@ -258,6 +260,9 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
         bid = str(ev.get("bot_id") or "")
         pb = str(ev.get("playbook") or "")
         if not bid or ts <= 0 or (now - ts) > 86400 or pb in ("R8_auto_rollback",):
+            continue
+        if pb == "R47_m68_pingpong_freeze":
+            last_freeze_ts[bid] = max(last_freeze_ts.get(bid, 0.0), ts)
             continue
 
         # Count autonomous restarts (exclude R00 manual boss audits)
@@ -291,11 +296,19 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
         str_flips = {d for d in dirs if "->" in d}
         has_bool_flip = len(str_flips) >= 2 and any(f"{b}->{a}" in str_flips for s in str_flips for a, b in [s.split("->", 1)])
         if has_numeric_flip or has_bool_flip or len(ops) >= 6:
+            pbs = sorted({o[2] for o in ops})
+            max_op_ts = max(o[0] for o in ops)
+            already_frozen = (
+                max_op_ts <= last_freeze_ts.get(bid, 0.0)
+                and all(_safe_float(blocked.get(f"{bid}:{op_pb}:{fld}"), 0.0) > now for op_pb in pbs)
+            )
+            if already_frozen:
+                continue
             oscillating.setdefault(bid, []).append({
                 "field": fld,
                 "count_24h": len(ops),
                 "directions": [o[1] for o in ops],
-                "playbooks": sorted({o[2] for o in ops}),
+                "playbooks": pbs,
             })
 
     for b in bots:

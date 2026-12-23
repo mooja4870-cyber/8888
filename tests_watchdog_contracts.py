@@ -208,6 +208,25 @@ def test_m68_pingpong_monotonic_vs_opposing():
         assert not rep["per_bot"]["8403"]["oscillating_fields"], f"Monotonic UP/UP/UP must not flag pingpong: {rep['per_bot']['8403']}"
         assert rep["per_bot"]["8407"]["oscillating_fields"], f"Opposing DOWN/UP must flag pingpong: {rep['per_bot']['8407']}"
 
+        # Once R47 froze those conflicting playbooks, old 24h events must not re-trigger M68 12h later
+        json.dump(
+            {
+                "events": [
+                    {"ts": now - 44000, "bot_id": "8401", "playbook": "R58_sudden_drawdown_guard", "actions": ["BE_GUARD_TRIGGER_PCT: +2.80%→+2.50%"]},
+                    {"ts": now - 43990, "bot_id": "8401", "playbook": "R17_peer_be_sync", "actions": ["BE_GUARD_TRIGGER_PCT: +2.5%→+2.8%"]},
+                    {"ts": now - 43600, "bot_id": "8401", "playbook": "R47_m68_pingpong_freeze", "actions": ["핑퐁 동결"]},
+                ],
+                "blocked_actions": {
+                    "8401:R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT": now + 100000,
+                    "8401:R17_peer_be_sync:BE_GUARD_TRIGGER_PCT": now + 100000,
+                },
+            },
+            open(hp, "w"),
+        )
+        with patch.object(structural_integrity_auditor, "HISTORY_FILE", hp):
+            rep_frozen = structural_integrity_auditor.audit_watchdog_pingpong(["8401"])
+        assert not rep_frozen["per_bot"]["8401"]["oscillating_fields"], f"Already-frozen old pingpong must not re-fire: {rep_frozen}"
+
 
 def test_be_ts_ordering_guard():
     with tempfile.TemporaryDirectory() as tmp:

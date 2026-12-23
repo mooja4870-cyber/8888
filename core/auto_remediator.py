@@ -4363,23 +4363,32 @@ def remediate_structural_integrity_alert(
         if not allowed:
             return {"applied": False, "skipped": f"cooldown_{rem}s"}
         osc_fields = meta.get("oscillating_fields") or []
-        freeze_until = time.time() + 48 * 3600
+        now_ts = time.time()
+        freeze_until = now_ts + 48 * 3600
         locked_items: List[str] = []
+        skipped_already_frozen = False
         os.makedirs(os.path.dirname(HISTORY_FILE), exist_ok=True)
         with open(HISTORY_LOCK, "w") as lf:
             fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
             try:
                 doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
                 blocked = doc.setdefault("blocked_actions", {})
-                for item in osc_fields:
-                    fld = str(item.get("field") or "")
-                    for conflict_pb in (item.get("playbooks") or []):
-                        sig = f"{bot_id}:{conflict_pb}:{fld}"
+                target_sigs = [
+                    (f"{bot_id}:{conflict_pb}:{str(item.get('field') or '')}", f"{conflict_pb}:{str(item.get('field') or '')}")
+                    for item in osc_fields
+                    for conflict_pb in (item.get("playbooks") or [])
+                ]
+                if target_sigs and int(meta.get("restarts_2h", 0) or 0) < 3 and all(_safe_float(blocked.get(s), 0.0) > now_ts for s, _ in target_sigs):
+                    skipped_already_frozen = True
+                else:
+                    for sig, label in target_sigs:
                         blocked[sig] = max(_safe_float(blocked.get(sig), 0.0), freeze_until)
-                        locked_items.append(f"{conflict_pb}:{fld}")
-                _atomic_write_json(HISTORY_FILE, doc)
+                        locked_items.append(label)
+                    _atomic_write_json(HISTORY_FILE, doc)
             finally:
                 fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+        if skipped_already_frozen:
+            return {"applied": False, "skipped": "already_frozen"}
         _check_and_mark_cooldown(bot_id, pb, cooldown_sec=43200, dry_run=False)
         acts = (
             [f"핑퐁 진동 설정 48시간 상호 동결 완료: {', '.join(locked_items)}"]

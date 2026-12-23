@@ -1,5 +1,29 @@
 # Version History
 
+## v1.43.4
+
+Date: 2026-12-24
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 22) `M68` 12시간 주기 좀비 동결 재발 결함 치유**:
+  * **원인**: `07:21:47` `8401` 봇에서 `R47_m68_pingpong_freeze`가 12시간 전 이미 동결한 과거(`2026-12-23 19:09`) `R58`↔`R17` 이벤트를 24h 감사 창 내에서 재감지해 재동결을 반복. (`audit_watchdog_pingpong`가 기존 `blocked_actions` 활성 동결·`last_freeze_ts` 이전 이력을 제외하지 않았고, `R47_m68_pingpong_freeze`도 이미 전 항목 동결 상태 시 건너뛰지 않음)
+  * **수정 ([core/structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `audit_watchdog_pingpong`가 마지막 `R47_m68_pingpong_freeze` 이전 연산이며 모든 충돌 플레이북이 현재 `blocked_actions`에 활성 동결 중인 항목은 재경보에서 제외하도록 보강.
+    * `R47_m68_pingpong_freeze` 역시 대상 시그니처가 모두 이미 활성 동결 중이고 2시간 재기동 3회 미만이면 `already_frozen`으로 스킵해 중복 경보/이력 오염 차단.
+  * **회귀 테스트 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**: `test_m68_pingpong_monotonic_vs_opposing` 내 기동결 이력 재감지 차단 검증 추가.
+
+### 수정 파일
+
+* core/structural_integrity_auditor.py
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* ver.md
+
+### 비고
+
+* Iteration 22 정기 점검 중 적발·즉시 치유, `watchdog_profitability.py`·`watchdog_entry.py` 안전 재기동 후 `tests_watchdog_contracts.py` `9/9`, `hourly_self_audit.py`, `verify_all.py` `10/10 PASS` 확인 후 배포
+
 ## v1.43.3
 
 Date: 2026-12-24
