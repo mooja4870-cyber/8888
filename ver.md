@@ -1,5 +1,24 @@
 # Version History
 
+## v1.41.5
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **1시간 정기 자율 점검·치유 사이클(`task-22004`) 중 포착된 `R21`·`R45` 기근봇 재잠김 방지 패치 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+  * **결함 원인**: `R21(M40 세션)`이 `COOLDOWN_HOURS`를 `8.0h`까지 올려 기존 완화와 충돌하고, `R45(M66)`가 8일 무진입 기근(`prof_m63_zero_trade_starvation`) 상태인 `8409`의 `REENTRY_BLOCK_MIN`을 `90→240분`으로 재상향하던 현상 확인.
+  * **조치**: `R21` 쿨다운 상한을 `5.5~6.0h`로 제한하고 기근 봇(`M63`)은 `R21`/`R45` 차단 상향 대상에서 제외하며 `8409` `REENTRY_BLOCK_MIN: 240→90` 복구.
+
+### 수정 파일
+
+* core/auto_remediator.py
+* ver.md (`8409/config.json` 복구 반영)
+
+### 비고
+
+* `tests_watchdog_contracts.py` 4/4 PASS, `hourly_self_audit.py`, `verify_all.py` 10/10 PASS 완료
+
 ## v1.41.4
 
 Date: 2026-12-23

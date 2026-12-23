@@ -2389,13 +2389,14 @@ def remediate_funding_seasonality_or_skew(
 
     if key in ("prof_funding_carry_drain", "prof_session_seasonality"):
         _, pf30_21, net30_21, _, ace_21 = _bot_30d_score_and_bal(bot_id)
-        is_1h_21 = str(cfg.get("TIMEFRAME") or "").strip().lower() in ("5m", "15m", "1h")
-        if key == "prof_session_seasonality" and ace_21:
+        _pa21 = load_proactive_alerts().get("active") or {}
+        _starved_21 = f"{bot_id}:prof_m63_zero_trade_starvation" in _pa21
+        if (key == "prof_session_seasonality" and ace_21) or _starved_21:
             pass
         else:
             cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-            cd_cap = 6.0 if (is_1h_21 and pf30_21 >= 1.12 and net30_21 >= 0.40) else 8.0
-            target_cd = 6.0 if key == "prof_funding_carry_drain" else min(cd_cap, cur_cd + 2.0)
+            cd_cap = 5.5 if (pf30_21 >= 1.12 and net30_21 >= 0.30) else 6.0
+            target_cd = 5.5 if key == "prof_funding_carry_drain" else min(cd_cap, cur_cd + 1.5)
             if cur_cd < target_cd - 0.1:
                 prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
                 cfg["COOLDOWN_HOURS"] = target_cd
@@ -4428,7 +4429,9 @@ def remediate_structural_integrity_alert(
 
         cfg_path, cfg = _load_bot_config_with_backup(cwd)
         prev_values: Dict[str, Any] = {}
-        if cfg:
+        _pa45 = load_proactive_alerts().get("active") or {}
+        _starved_45 = f"{bot_id}:prof_m63_zero_trade_starvation" in _pa45
+        if cfg and not _starved_45:
             cur_rb = _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 60.0)
             if cur_rb < 180.0 or meta.get("revenge_hits_count", 0) > 0:
                 new_rb = max(240.0, round(cur_rb * 2.0, 0)) if cur_rb < 240.0 else cur_rb
