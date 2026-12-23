@@ -1,5 +1,24 @@
 # Version History
 
+## v1.41.1
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **워치독 주기별 자가점검 바 클릭 리포트 무반응 결함 즉시 수정 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 5초 주기 `render()` 호출마다 `#watchdogCadenceBar` DOM이 무조건 재생성되며 클릭 이벤트가 소실되던 문제를 `_cadenceLastSig` 변경 감지 가드 및 영구 이벤트 위임(`_bindCadenceBarEvents`)으로 구조 수정.
+  * 좌측 종합 배지(`🚨 주기점검` / `🛡️ 주기별 자가점검`)도 클릭 가능 버튼(`data-cadkey="__ALL__"`)으로 전환해 전체 8대 주기 통합 상세 리포트를 표시하도록 확장.
+  * `#cadenceReportModal`을 `z-index: 10050` 및 모달 컨테이너 영역으로 분리하고, 캐시 미적재 시 클릭 즉시 `/api/ops_telemetry`를 온디맨드 페치해 모달이 즉시 열리도록 보강.
+
+### 수정 파일
+
+* dashboard.html
+
+### 비고
+
+* 헤드리스 Chrome `1600x960` 실클릭 테스트(통합 배지·녹색 정상 배지·빨간 깜빡임 배지·모달 열기/닫기·콘솔 0건 에러) 및 `verify_all.py` 10/10 PASS 검증 후 배포
+
 ## v1.41.0
 
 Date: 2026-12-23
