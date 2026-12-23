@@ -2680,10 +2680,12 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
             return "-"
         return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts_val))
 
-    def _pack(key, label, daemon, last_ts, stale_sec, checks, incidents, extra_note="", info_ops=None):
+    def _pack(key, label, daemon, last_ts, stale_sec, checks, incidents, extra_note="", info_ops=None, active_warns=None, hist_24h=None):
         stale = (last_ts <= 0) or ((now_ts - last_ts) > stale_sec)
         inc_list = list(incidents)
         ops_list = list(info_ops or [])
+        warn_list = list(active_warns or [])[:18]
+        h24_list = list(hist_24h or [])[:15]
         if stale:
             inc_list.insert(0, {
                 "ts_str": _fmt_ts(now_ts),
@@ -2695,7 +2697,23 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
                 "severity": "CRITICAL",
             })
         has_alert = len(inc_list) > 0
-        st_txt = f"이상·조치 {len(inc_list)}건" if has_alert else (f"이상 무 · 방어 {len(ops_list)}" if ops_list else "이상 무")
+        has_warn = (not has_alert) and len(warn_list) > 0
+        crit_warns = sum(1 for w in warn_list if str(w.get("severity") or "").upper() == "CRITICAL")
+        if has_alert:
+            status_val = "alert"
+            st_txt = f"이상·조치 {len(inc_list)}건"
+        elif has_warn:
+            status_val = "warn"
+            rem_w = len(warn_list) - crit_warns
+            st_txt = f"경보 {crit_warns}·주의 {rem_w}" if crit_warns > 0 and rem_w > 0 else (f"수익경보 CRITICAL {crit_warns}" if crit_warns > 0 else f"지속주의 {len(warn_list)}건")
+        else:
+            status_val = "ok"
+            if ops_list:
+                st_txt = f"이상 무 · 방어 {len(ops_list)}"
+            elif h24_list:
+                st_txt = f"이상 무 (24h {len(h24_list)})"
+            else:
+                st_txt = "이상 무"
         return {
             "key": key,
             "label": label,
@@ -2703,11 +2721,13 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
             "last_ts": round(last_ts, 1) if last_ts else 0,
             "last_ts_str": _fmt_ts(last_ts),
             "age_str": _age_str(last_ts),
-            "status": "alert" if has_alert else "ok",
+            "status": status_val,
             "status_text": st_txt,
             "checks": checks,
             "incidents": inc_list[:8],
             "info_ops": ops_list[:10],
+            "active_warns": warn_list[:18],
+            "hist_24h": h24_list[:15],
             "note": extra_note,
         }
 
@@ -2744,12 +2764,27 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
             })
             if len(inc_20s) >= 4:
                 break
+    hist24_20s = []
+    for ln in reversed(pos_lines + exit_lines):
+        lts, lstr = _extract_line_ts(ln)
+        if lts > 0 and (now_ts - lts) <= 86400 and any(w in ln for w in ("재기동", "🚨", "ERROR", "FATAL")):
+            hist24_20s.append({
+                "ts_str": lstr,
+                "bot_id": "8888",
+                "playbook": "log_watchdog_20s",
+                "title": "진입/청산 로그 감시 적발",
+                "actions": [ln.strip()[-160:]],
+                "severity": "WARN",
+            })
+            if len(hist24_20s) >= 10:
+                break
     c_20s = _pack(
         "20s", "20초", "watchdog_position.py · watchdog_exit.py · fleet_guard",
         ts_20s, 120,
         ["진입/청산 로그 오류·주문거절·30분 침묵 감시", "봇 프로세스 중단·CPU 폭주 감시", f"M80 장세 피벗({m80_reg}, BTC 1h {float(fg.get('btc_ret_1h_pct') or 0):+.2f}%) & 플릿 쏠림 상한 갱신"],
         inc_20s,
         info_ops=ops_20s,
+        hist_24h=hist24_20s,
     )
 
     # 2) 1분: watchdog_entry + AI 14/15 + sentinel + M16~M34
@@ -2783,11 +2818,13 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
                     "reason": str(pv.get("details") or ""),
                     "severity": str(pv.get("severity") or "WARN"),
                 })
+    hist24_1m = _recent_events(["R16_", "R7_", "R14_", "R15_", "R17_", "R11_"], 86400)
     c_1m = _pack(
         "1m", "1분", "watchdog_entry.py · AI 14/15대 · bot_sentinel",
         ts_1m, 180,
         ["10개 봇 프로세스 생존 확인 및 중단 즉시복구(cooldown=0)", "M1 스탈코드 · M6 PID/FD · AI 14/15대 자율감사", "bot_sentinel 거래소↔장부 동기화 · 고아 알고주문 청소", "M16~M34 노출·시계오차·펀딩·디스크·보안 종합 감시"],
         inc_1m,
+        hist_24h=hist24_1m,
     )
 
     # 3) 2분: audit_33
@@ -2810,11 +2847,27 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
                 })
     if ts_2m == 0.0:
         ts_2m = ts_1m
+    hist24_2m = []
+    for ln in reversed(entry_lines):
+        if "33대 자체점검" in ln and "이상 감지" in ln:
+            lts, lstr = _extract_line_ts(ln)
+            if lts > 0 and (now_ts - lts) <= 86400:
+                hist24_2m.append({
+                    "ts_str": lstr,
+                    "bot_id": "8888",
+                    "playbook": "audit_33_D21_E27",
+                    "title": "2분 33대 점검 이상 적발",
+                    "actions": [ln.strip()[-160:]],
+                    "severity": "WARN",
+                })
+                if len(hist24_2m) >= 10:
+                    break
     c_2m = _pack(
         "2m", "2분", "watchdog_entry.py → core/audit_33.py",
         ts_2m, 240,
         ["보유 포지션 vs MAX_POSITIONS(D21) 초과 점검", "봇 엔진 로그 에러·주문 거절·API 타임아웃 파싱", "엔진 좀비/프리즈(E27) 300초 이상 정지 감시"],
         inc_2m,
+        hist_24h=hist24_2m,
     )
 
     # 4) 5분: watchdog_profitability (M79 + R8) + M45~M50 + discord_alert
@@ -2850,12 +2903,14 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
             "reason": "discord_alert.py 전송 오류",
             "severity": "CRITICAL",
         })
+    hist24_5m = _recent_events(["R24_", "R25_", "R26_", "R27_", "R28_", "R29_", "R58_", "R8_", "deferred_apply"], 86400)
     c_5m = _pack(
         "5m", "5분", "watchdog_profitability.py · M45~M50 · discord_alert.py",
         ts_5m, 450,
         ["M45~M50 UI·심볼·고점·스캐너 사각감사 & Config 드리프트 복구", "무포지션 봇 진입 준비도 감사 & 지연 재기동(pending_restarts) 반영", "M79(R58) 8h 급락 방어 · R8 과거 조치 사후 성과 검증/롤백", "디스코드 5분(정규·가상초기화 $10) 통합 요약 발송"],
         inc_5m,
         info_ops=ops_5m,
+        hist_24h=hist24_5m,
     )
 
     # 5) 10분: Aegis V12 M36~M63
@@ -2868,14 +2923,42 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
                 break
     if ts_10m == 0.0:
         ts_10m = float((hbs.get("watchdog_profitability") or {}).get("ts") or 0.0)
-    inc_10m = _recent_events(["R19_", "R20_", "R22_", "R23_"], 1800)
+    inc_10m = _recent_events(["R19_", "R20_", "R22_", "R23_", "R46_"], 1800)
     ops_10m = _recent_events(["R3_", "R18_", "R21_", "R33_", "R34_", "R35_", "R47_", "R50_", "R53_", "R54_", "R55_", "R56_"], 1800)
+    hist24_10m = _recent_events(["R3_", "R18_", "R19_", "R20_", "R21_", "R22_", "R23_", "R33_", "R34_", "R35_", "R40_", "R44_", "R45_", "R46_", "R47_", "R50_", "R53_", "R54_", "R55_", "R56_"], 86400)
+    warns_10m = []
+    _warn_keys_10m = (
+        "fee_ratio", "loss_streak", "peak_mdd",
+        "prof_m63_zero_trade_starvation", "prof_m66_revenge_reentry",
+        "prof_m71_carver_pace", "prof_m75_payoff_clipping",
+        "prof_m59_shadow_exec_leakage", "prof_m68_watchdog_pingpong",
+        "prof_m67_config_invariant",
+    )
+    if isinstance(pa_active, dict):
+        for pk, pv in pa_active.items():
+            if not isinstance(pv, dict):
+                continue
+            sev_w = str(pv.get("severity") or "WARN").upper()
+            akey = str(pv.get("key") or pk).split(":", 1)[-1]
+            if sev_w == "CRITICAL" or any(akey == wk or akey.startswith(wk) for wk in _warn_keys_10m):
+                warns_10m.append({
+                    "ts_str": str(pv.get("last_seen") or pv.get("updated") or _fmt_ts(ts_10m)),
+                    "bot_id": str(pv.get("bot_id") or pk.split(":")[0]),
+                    "playbook": akey,
+                    "title": str(pv.get("title") or akey),
+                    "actions": [str(pv.get("recommendation") or "")],
+                    "reason": str(pv.get("details") or ""),
+                    "severity": sev_w,
+                })
+    warns_10m.sort(key=lambda w: (0 if w.get("severity") == "CRITICAL" else 1, str(w.get("bot_id"))))
     c_10m = _pack(
         "10m", "10분", "watchdog_profitability.py (Aegis V12 M36~M63)",
         ts_10m, 900,
         ["M36 MAE/MFE · M37 스프레드 · M38 CUSUM/SPRT 알파 감쇠", "M39 펀딩비 · M40 취약세션 · M42 상관급등 · M43 방향비대칭", "M54 4계절 방어 · M56 R35 체크포인트 · M68 핑퐁 동결 · M71 Carver · M76 자본재배치"],
         inc_10m,
         info_ops=ops_10m,
+        active_warns=warns_10m,
+        hist_24h=hist24_10m,
     )
 
     # 6) 15분: M17 거래소 상장/점검 공지
@@ -2936,11 +3019,27 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
         })
     if ts_1h == 0.0:
         ts_1h = _parse_ts_sec(sec.get("updated"))
+    hist24_1h = []
+    for ln in reversed(hourly_lines):
+        if "HOURLY_AUDIT" in ln:
+            lts, lstr = _extract_line_ts(ln)
+            if lts > 0 and (now_ts - lts) <= 86400:
+                hist24_1h.append({
+                    "ts_str": lstr,
+                    "bot_id": "8888",
+                    "playbook": "hourly_self_audit",
+                    "title": "1시간 정기 자가점검 실행 결과",
+                    "actions": [ln.strip()[-170:]],
+                    "severity": "WARN" if ("ISSUES:" in ln or "HEALED:" in ln) else "INFO",
+                })
+                if len(hist24_1h) >= 10:
+                    break
     c_1h = _pack(
         "1h", "1시간", "hourly_self_audit.py · M34 카나리아 · 크론(task-22004)",
         ts_1h, 4200,
-        ["회귀 계약 테스트 4종 검증 (M79·AI14/15·스코어카드·M80)", "중단 봇 즉시복구(cooldown=0) · 스탈코드 무포지션 봇 재기동 · 4데몬 하트비트 점검", "최근 2h 급락 분석 · 스코어카드(proc 30/30) 재산출 · M34 카나리아 & verify_all 10/10 확인"],
+        ["회귀 계약 테스트 7종 검증 (M79·AI14/15·스코어카드·M80·8408슬롯·M68·BE<TS)", "중단 봇 즉시복구(cooldown=0) · 스탈코드 무포지션 봇 재기동 · 4데몬 하트비트 점검", "최근 2h 급락 분석 · 스코어카드(proc 30/30) 재산출 · M34 카나리아 & verify_all 10/10 확인"],
         inc_1h,
+        hist_24h=hist24_1h,
     )
 
     # 8) 매일: 08:00 일일 스코어카드 브리핑 & M34 일일 전체 백업
@@ -2995,6 +3094,7 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
         [f"매일 08:00 일일 스코어카드 브리핑 ({brief_date or '-'})", f"M34 일일 전체 설정·장부 아카이브 백업 ({bk_date or '-'})", "금일 R35 전략승계 및 비상방어(R7/R14) 이력 종합"],
         inc_daily,
         info_ops=today_ops[:6],
+        hist_24h=today_ops[:10],
     )
 
     return [c_20s, c_1m, c_2m, c_5m, c_10m, c_15m, c_1h, c_daily]

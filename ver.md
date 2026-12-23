@@ -1,5 +1,30 @@
 # Version History
 
+## v1.42.3
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **8대 주기별 자가점검 바(`#watchdogCadenceBar`) 미해소 수익경보·24시간 감시 이력 투명 노출 및 `R33` 1h 쿨다운 덮어쓰기 방지**:
+  * **지속 수익성 경보 투명화 ([app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+    * 단기(5~30분) 감시 창에 새 장애가 없더라도 `proactive_alerts.json`에 미해소 `CRITICAL`(수수료 적자 등) 및 핵심 `WARN`(장기 기근 `M63`·10연패·`M71`·`M75`·`M68`) 경보가 존재하면 `10분` 주기를 초록 `이상 무` 대신 황색 **`warn` (`⚠️ 수익경보 CRITICAL N`)** 배지로 구분 표시하고, 상세 모달에 **`⚠️ 현재 미해소 수익성·전략 활성 경보`** 섹션 추가.
+    * 모든 8개 주기 배지/모달에 **`🕒 최근 24시간 감시·적발·자율조치 실측 이력 (`hist_24h`)`**을 추가해 실제 데몬 점검 증거를 투명 공개하고, `1시간` 체크 문구를 `회귀 계약 테스트 7종`으로 동기화.
+  * **`R33_four_season_mode` `8406·8408` 쿨다운 덮어쓰기 차단 ([core/profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * BEAR 롱 차단이 활성화된 1h 퓨전/신규 봇(`8406·8408`)의 겨울 쿨다운 하한을 `4.5h`로 인정해 `5.0h` 재덮어쓰기를 방지하고 `8406·8408` `COOLDOWN_HOURS=4.5` 복원.
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+* core/profitability_phase4_auditor.py
+* core/auto_remediator.py
+* ver.md (`8406·8408/config.json` 복원)
+
+### 비고
+
+* `8888/app.py` 재기동 및 브라우저 실측 검증(렌더링·황색 `10분` 수익경보·모달 24h 이력), `hourly_self_audit.py`, `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.42.2
 
 Date: 2026-12-23

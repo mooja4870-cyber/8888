@@ -3465,11 +3465,15 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         _pa_r33 = load_proactive_alerts().get("active") or {}
         _starved_r33 = f"{bot_id}:prof_m63_zero_trade_starvation" in _pa_r33
-        if not _starved_r33 and cur_cd < 5.0:
+        _w_cd_floor = 4.5 if (
+            str(cfg.get("TIMEFRAME") or "").lower() == "1h"
+            and (bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)) or int(_safe_float(_sc33.get("n_30d"), 0)) < 10)
+        ) else 5.0
+        if not _starved_r33 and cur_cd < _w_cd_floor:
             snap_w.setdefault("COOLDOWN_HOURS", cur_cd)
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
-            cfg["COOLDOWN_HOURS"] = 5.0
-            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→5.0h (하락장 신중 진입)")
+            cfg["COOLDOWN_HOURS"] = _w_cd_floor
+            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{_w_cd_floor:.1f}h (하락장 신중 진입)")
         cur_eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
         if live_bal >= 20.0 and cur_eq_scale > 0.85:
             snap_w.setdefault("EQUITY_SCALE_FACTOR", cur_eq_scale)

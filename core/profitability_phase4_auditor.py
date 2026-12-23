@@ -763,8 +763,9 @@ def audit_funding_and_four_season_balance(
             safe_w_mp = compute_winter_max_positions(cfg, sc54, live_bal)
             if cur_mp > safe_w_mp:
                 reasons.append(f"겨울현금방어 MP {cur_mp}→{safe_w_mp}")
-            if cur_cd < 6.0:
-                reasons.append(f"겨울쿨다운 {cur_cd:.1f}h→6.0h")
+            _w_cd_floor = 4.5 if (str(cfg.get("TIMEFRAME") or "").lower() == "1h" and (cur_blk_long or int(_safe_float(sc54.get("n_30d"), 0)) < 10)) else 5.0
+            if cur_cd < _w_cd_floor:
+                reasons.append(f"겨울쿨다운 {cur_cd:.1f}h→{_w_cd_floor:.1f}h")
             if live_bal >= 20.0 and cur_eq_scale > 0.85:
                 reasons.append(f"겨울현금비중 Scale {cur_eq_scale:.2f}→0.80")
             # Signal selectivity boost so MAX_POSITIONS=1 bots ALSO increase Time-in-Cash safely
