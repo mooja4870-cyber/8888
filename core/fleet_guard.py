@@ -30,6 +30,25 @@ STATE_PATH = os.path.join(BASE_8888, "data", "fleet_guard_state.json")
 MAX_SAME_SIDE_BOTS = 5
 MAX_SAME_SIDE_PIVOT_BOTS = 6
 MAX_SAME_SYMBOL_BOTS = 2
+MAX_EXCHANGE_SYMBOL_BOTS = 1
+_BOT_EXCHANGE_FALLBACK = {
+    "8401": "okx", "8402": "okx", "8403": "okx", "8404": "okx", "8405": "okx", "8406": "okx",
+    "8407": "binance", "8408": "binance", "8409": "binance", "8410": "binance",
+}
+
+
+def _bot_exchange(bot_id: str) -> str:
+    bid = str(bot_id)
+    try:
+        cfg_p = os.path.join(BASE_PROJECT, bid, "config.json")
+        if os.path.exists(cfg_p):
+            with open(cfg_p, "r", encoding="utf-8") as f:
+                ex = str(json.load(f).get("EXCHANGE_ID") or "").strip().lower()
+            if ex:
+                return ex
+    except Exception:
+        pass
+    return _BOT_EXCHANGE_FALLBACK.get(bid, "okx")
 
 PIVOT_1H_PCT = 1.5
 PIVOT_2H_PCT = 2.2
@@ -110,10 +129,11 @@ def refresh_fleet_guard_state(
     now = time.time()
     prev = _load_json(state_path)
     sent_bots = (_load_json(os.path.join(BASE_8888, "data", "sentinel_live_cache.json")).get("bots") or {})
-    bot_list = [str(b) for b in (bots or DEFAULT_BOTS)]
+    bot_list = [str(b) for b in (DEFAULT_BOTS if bots is None else bots)]
 
     side_sets: Dict[str, set] = {"long": set(), "short": set()}
     sym_sets: Dict[str, Dict[str, set]] = {}
+    ex_sym_sets: Dict[str, Dict[str, Dict[str, set]]] = {}
 
     for bid in bot_list:
         bdir = os.path.join(BASE_PROJECT, bid)
@@ -145,9 +165,11 @@ def refresh_fleet_guard_state(
                 if d_norm:
                     pos_sides[sym] = d_norm
 
+        ex_id = _bot_exchange(bid)
         for sym, d_norm in pos_sides.items():
             side_sets[d_norm].add(bid)
             sym_sets.setdefault(str(sym), {"long": set(), "short": set()})[d_norm].add(bid)
+            ex_sym_sets.setdefault(ex_id, {}).setdefault(str(sym), {"long": set(), "short": set()})[d_norm].add(bid)
 
     last_btc_ts = float(prev.get("btc_ts") or 0.0)
     btc_px = prev.get("btc_price")
@@ -209,6 +231,7 @@ def refresh_fleet_guard_state(
         "freeze_until": datetime.fromtimestamp(override_until).strftime("%Y-%m-%d %H:%M:%S") if override_until > 0 else "",
         "max_same_side_bots": max_side,
         "max_same_symbol_bots": MAX_SAME_SYMBOL_BOTS,
+        "max_exchange_symbol_bots": MAX_EXCHANGE_SYMBOL_BOTS,
         "open_side_bots": {
             "long": sorted(side_sets["long"]),
             "short": sorted(side_sets["short"]),
@@ -216,6 +239,13 @@ def refresh_fleet_guard_state(
         "open_sym_bots": {
             s: {"long": sorted(v["long"]), "short": sorted(v["short"])}
             for s, v in sorted(sym_sets.items())
+        },
+        "open_ex_sym_bots": {
+            ex: {
+                s: {"long": sorted(v["long"]), "short": sorted(v["short"])}
+                for s, v in sorted(smap.items())
+            }
+            for ex, smap in sorted(ex_sym_sets.items())
         },
     }
     _atomic_write(state_path, doc)
@@ -265,5 +295,12 @@ def check_fleet_entry_guard(
     max_sym = int(st.get("max_same_symbol_bots") or MAX_SAME_SYMBOL_BOTS)
     if len(same_sym) >= max_sym:
         return False, f"동시 동일종목 집중 상한 도달 ({symbol} {d_norm.upper()} {len(same_sym)}/{max_sym}봇)"
+
+    ex_id = _bot_exchange(bid)
+    ex_sym_map = ((st.get("open_ex_sym_bots") or {}).get(ex_id) or {}).get(symbol) or {}
+    same_ex_sym = [str(x) for x in (ex_sym_map.get(d_norm) or []) if str(x) != bid]
+    max_ex_sym = int(st.get("max_exchange_symbol_bots") or MAX_EXCHANGE_SYMBOL_BOTS)
+    if len(same_ex_sym) >= max_ex_sym:
+        return False, f"거래소별 동일종목 중복 진입 차단 ({ex_id.upper()} {symbol} {d_norm.upper()} {len(same_ex_sym)}/{max_ex_sym}봇)"
 
     return True, ""

@@ -72,7 +72,7 @@ SEASON_LABELS_KR: Dict[str, str] = {
     "WINTER_BEAR": "❄️ 겨울 (하락·고변동 현금방어)",
 }
 
-_MR_OR_FUSION_BOTS = {"8403", "8404", "8408"}
+_MR_OR_FUSION_BOTS = {"8403", "8404", "8406", "8408", "8410"}
 
 
 def _fetch_btc_bars(interval: str, limit: int, budget_box: List[int]) -> List[Dict[str, float]]:
@@ -628,24 +628,34 @@ def audit_profit_harvest_vault(
 
 
 def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_bal: float) -> int:
-    """Compute safe max concurrent positions in WINTER_BEAR without choking proven winners or $15+ R35/seed bots."""
+    """Compute safe max concurrent positions in WINTER_BEAR without choking proven winners or Carver-risk-capped bots."""
     pf30 = _safe_float((sc or {}).get("pf_30d"), 0.0)
     net30 = _safe_float((sc or {}).get("net_30d_usdt"), 0.0)
     n30 = int(_safe_float((sc or {}).get("n_30d"), 0))
     use_cmp = bool(cfg.get("USE_AUTO_COMPOUND", False))
     eff_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) * _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
     mgn = _safe_float(cfg.get("MARGIN_USDT"), 2.5)
+    risk_pct = _safe_float(cfg.get("RISK_PER_TRADE_PCT"), 0.0)
+    max_mf = _safe_float(cfg.get("QUANT_MAX_MARGIN_FRAC"), 0.28)
+    use_carver_meta = (
+        bool(cfg.get("QUANT_CARVER_ENABLED", False))
+        and bool(cfg.get("QUANT_META_ENABLED", False))
+        and 0.0 < risk_pct <= 0.018
+        and max_mf <= 0.28
+    )
     is_winner = (
         str((sc or {}).get("tier") or "") == "WINNER"
         or (pf30 >= 1.25 and net30 > 0.15)
         or (pf30 >= 1.05 and net30 >= 0.0)
     )
-    safe_2slot = (eff_cmp <= 28.0) if use_cmp else ((mgn * 2.0) <= (live_bal * 0.65))
-    if live_bal >= 25.0 and (pf30 >= 1.0 or n30 < 10) and eff_cmp <= 21.0:
+    safe_2slot = True if use_carver_meta else ((eff_cmp <= 28.0) if use_cmp else ((mgn * 2.0) <= (live_bal * 0.65)))
+    if live_bal >= 25.0 and (pf30 >= 1.0 or n30 < 10) and (use_carver_meta or eff_cmp <= 21.0):
         return 3 if pf30 >= 1.0 else 2
     if live_bal >= 15.0 and safe_2slot and (pf30 >= 1.0 or n30 < 10):
         return 2
     if is_winner and safe_2slot:
+        return 2
+    if use_carver_meta:
         return 2
     if (
         safe_2slot

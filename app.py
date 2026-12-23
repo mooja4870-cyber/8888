@@ -810,23 +810,24 @@ def read_bot_config(folder):
         be_str = f"{be_trig * 100:.1f}%" if use_be and be_trig > 0 else "미사용"
         
         if folder == "8403":
-            rr_str = "1:1.5+ (BB중심)"
+            _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.8) or 1.8)
+            rr_str = f"MR {_mr_rr_v:g}R+ (BB중심)"
         elif folder in ["8405", "8407"]:
             _don_sl = float(cfg.get("DON_SL_ATR_MULT", 2.0) or 2.0)
             _don_tp = float(cfg.get("DON_TP_ATR_MULT", 4.5) or 4.5)
             _rr_ratio = round(_don_tp / _don_sl, 2) if _don_sl > 0 else 2.25
             rr_str = f"1:{_rr_ratio:g} (ATR×{_don_tp:g})"
-        elif folder in ["8404", "8408"]:
+        elif folder in ["8404", "8406", "8408", "8410"]:
             _bbsl = float(cfg.get("BBTS_SL_ATR_MULT", 1.5) or 1.5)
             _bbtp = float(cfg.get("BBTS_TP_ATR_MULT", 4.5) or 4.5)
             _bb_rr = round(_bbtp / _bbsl, 2) if _bbsl > 0 else 3.0
             _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.5) or 1.5)
             rr_str = f"MR {_mr_rr_v:g}R+ / BBTS 1:{_bb_rr:g}"
-        elif folder in ["8401", "8402", "8406", "8409", "8410"]:
-            _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
-            _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
+        elif folder in ["8401", "8402", "8409"]:
+            _sl_m = float(cfg.get("BBTS_SL_ATR_MULT", cfg.get("SL_ATR_MULT", 2.0)) or 2.0) if folder == "8402" else float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
+            _tp_m = float(cfg.get("BBTS_TP_ATR_MULT", cfg.get("TP_ATR_MULT", 5.2)) or 5.2) if folder == "8402" else float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
             _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.25
-            rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})" if folder != "8406" else "추세1:2.05 / 급등1:1.88 / 횡보1.6R"
+            rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})"
         elif "SMA" in tp_str or "BB Mid" in tp_str:
             rr_str = "SMA(동적)"
         elif "(1:3)" in tp_str or "(1:3.0)" in tp_str:
@@ -3037,7 +3038,7 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
     c_1h = _pack(
         "1h", "1시간", "hourly_self_audit.py · M34 카나리아 · 크론(task-22004)",
         ts_1h, 4200,
-        ["회귀 계약 테스트 7종 검증 (M79·AI14/15·스코어카드·M80·8408슬롯·M68·BE<TS)", "중단 봇 즉시복구(cooldown=0) · 스탈코드 무포지션 봇 재기동 · 4데몬 하트비트 점검", "최근 2h 급락 분석 · 스코어카드(proc 30/30) 재산출 · M34 카나리아 & verify_all 10/10 확인"],
+        ["회귀 계약 테스트 8종 검증 (M79·AI14/15·스코어카드·M80·Carver/ER20/거래소상한·M68·BE<TS)", "중단 봇 즉시복구(cooldown=0) · 스탈코드 무포지션 봇 재기동 · 4데몬 하트비트 점검", "최근 2h 급락 분석 · 스코어카드(proc 30/30) 재산출 · M34 카나리아 & verify_all 10/10 확인"],
         inc_1h,
         hist_24h=hist24_1h,
     )

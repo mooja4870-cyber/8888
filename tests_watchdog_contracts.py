@@ -15,7 +15,7 @@ BASE_8888 = os.path.dirname(os.path.abspath(__file__))
 if BASE_8888 not in sys.path:
     sys.path.insert(0, BASE_8888)
 
-from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor, profitability_phase4_auditor, structural_integrity_auditor
+from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor, profitability_phase4_auditor, quant_alpha_gate, structural_integrity_auditor
 
 
 def test_m79_partial_fill_dedup_and_ai14_coexistence():
@@ -183,6 +183,8 @@ def test_winter_max_positions_floor():
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_8408, {"pf_30d": 0.93, "net_30d_usdt": -0.28, "n_30d": 80}, 10.02) >= 2
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 0.0, "net_30d_usdt": -0.7, "n_30d": 3}, 28.98) >= 2
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 0.85, "net_30d_usdt": -0.3, "n_30d": 30}, 9.5) == 1
+    cfg_carver = {"QUANT_CARVER_ENABLED": True, "QUANT_META_ENABLED": True, "RISK_PER_TRADE_PCT": 0.014, "QUANT_MAX_MARGIN_FRAC": 0.28, "TIMEFRAME": "4h"}
+    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_carver, {"pf_30d": 0.85, "net_30d_usdt": -0.3, "n_30d": 30}, 9.5) == 2
 
 
 def test_m68_pingpong_monotonic_vs_opposing():
@@ -223,7 +225,9 @@ def test_be_ts_ordering_guard():
             open(cfg_p, "w"),
         )
         # R18 must respect TRAILING_ACTIVATE_PCT - 0.002 ceiling (0.016), never writing live history
-        with patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+        hp_r18 = os.path.join(tmp, "r18_hist.json")
+        with patch.object(auto_remediator, "HISTORY_FILE", hp_r18), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
              patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
              patch.object(auto_remediator, "_has_recent_playbook_field", return_value=False), \
              patch.object(auto_remediator, "_append_history_event", return_value=None):
@@ -255,6 +259,52 @@ def test_be_ts_ordering_guard():
         assert rep_bad["per_bot"]["8404"]["ts_be_inverted"], f"BE>=TS must flag M67: {rep_bad}"
 
 
+def test_quant_alpha_gate_and_exchange_cap():
+    import numpy as np
+    import pandas as pd
+
+    with tempfile.TemporaryDirectory() as tmp:
+        sp = os.path.join(tmp, "fg_ex.json")
+        now = time.time()
+        json.dump(
+            {
+                "updated_ts": now,
+                "intraday_regime": "NORMAL",
+                "override_until_ts": 0.0,
+                "max_same_side_bots": 5,
+                "max_same_symbol_bots": 2,
+                "max_exchange_symbol_bots": 1,
+                "open_side_bots": {"long": [], "short": ["8408"]},
+                "open_sym_bots": {"TRX/USDT:USDT": {"long": [], "short": ["8408"]}},
+                "open_ex_sym_bots": {"binance": {"TRX/USDT:USDT": {"long": [], "short": ["8408"]}}},
+            },
+            open(sp, "w"),
+        )
+        # 8410 (binance) must be blocked by per-exchange symbol cap (1/1), whereas 8404 (okx) is allowed!
+        ok_bn, rsn_bn = fleet_guard.check_fleet_entry_guard("8410", "TRX/USDT:USDT", "short", state_path=sp, now_ts=now)
+        assert not ok_bn and "거래소별" in rsn_bn, f"8410 binance duplicate TRX short must block: {ok_bn}, {rsn_bn}"
+        ok_okx, rsn_okx = fleet_guard.check_fleet_entry_guard("8404", "TRX/USDT:USDT", "short", state_path=sp, now_ts=now)
+        assert ok_okx, f"8404 okx TRX short should diversify across exchanges: {ok_okx}, {rsn_okx}"
+
+    # Verify Carver margin works and scales smoothly without crashing
+    m_small, _ = quant_alpha_gate.compute_carver_margin(12.0, 0.015, 0.025, 3.0, exchange_id="okx", meta_scale=1.0)
+    m_large, _ = quant_alpha_gate.compute_carver_margin(30.0, 0.015, 0.020, 3.0, exchange_id="okx", meta_scale=1.15)
+    assert 1.5 <= m_small <= 3.5 and m_large > m_small, f"Carver sizing bounds unexpected: {m_small}, {m_large}"
+
+    # Verify ER20 + RS meta gate: chop TREND blocked, runaway MR blocked, clean TREND allowed
+    chop_c = 100.0 + np.sin(np.arange(40) * 1.6) * 0.5
+    df_chop = pd.DataFrame({"close": chop_c})
+    ok_chop, _, _, _ = quant_alpha_gate.evaluate_entry_meta(df_chop, "TEST/USDT:USDT", "long", "TREND", btc_ret12=0.0, btc_ret24=0.0)
+    assert not ok_chop, "Choppy sideways df should fail TREND ER20 gate"
+
+    trend_c = np.linspace(100.0, 112.0, 40)
+    df_trend = pd.DataFrame({"close": trend_c})
+    ok_tr, sc_tr, _, _ = quant_alpha_gate.evaluate_entry_meta(df_trend, "TEST/USDT:USDT", "long", "TREND", btc_ret12=0.01, btc_ret24=0.02)
+    assert ok_tr and sc_tr >= 1.05, f"Strong RS trend should pass with boost: {ok_tr}, {sc_tr}"
+    ok_mr_fade, _, _, _ = quant_alpha_gate.evaluate_entry_meta(df_trend, "TEST/USDT:USDT", "short", "Mean Reversion", btc_ret12=0.01, btc_ret24=0.02)
+    assert not ok_mr_fade, "MR short into runaway strong coin must be blocked!"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -263,7 +313,8 @@ def run_all():
     test_winter_max_positions_floor()
     test_m68_pingpong_monotonic_vs_opposing()
     test_be_ts_ordering_guard()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (7/7)")
+    test_quant_alpha_gate_and_exchange_cap()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (8/8)")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,43 @@
 # Version History
 
+## v1.43.0
+
+Date: 2026-12-24
+
+### 변경 내용
+
+* **전 봇 4트랙 저상관 아키텍처 개편 · 횡단면 RS/ER20 메타게이트 · Robert Carver 변동성 사이징 · 거래소별 동일종목 캡 도입 (최근 53일 + 3년 OOS 실증 기반)**:
+  * **1) 3년 OOS(1,000일+) · 53일 동시 검증 기반 4트랙 분산 재편**:
+    * **`8402` (`ROC16_Momentum` 3y PF 0.99 → `BBTS20_Trend_4h` 교체)**: [8402/core/strategy.py](file:///Users/l/project/8402/core/strategy.py)·`config.json`·`app.py`를 `BB(20, 2.0σ)+EMA20/50+ER≥0.25+RS+ATR(2.2/5.2)`로 전환 (`53d WR 51.7% PF 1.74 +10.07%/mo | 3y OOS PF 1.13 +2.58%/mo`).
+    * **`8406` (`1h BB40` 쌍둥이 해소 → `FUSION_Hybrid_2h`)**: `TIMEFRAME="2h"`, `BE +2.2% / TS +3.0%`로 `8404` OKX 중복 제거 (`53d PF 1.29 +5.76%/mo MDD -6.30% | 3y OOS PF 1.05`).
+    * **`8410` (`1h BB40` 쌍둥이·라벨 불일치 해소 → `BB30_Vol_Hybrid_1h`)**: `BB(30, 2.2σ)+ADX≥24+ER≥0.24`, `BE +2.2% / TS +3.0%` (`53d PF 1.27 +10.11%/mo | 3y OOS PF 1.07 +3.00%/mo`).
+    * **`8404`·`8408` (1h FUSION 본절 조기절단 해소)**: `BE_GUARD_TRIGGER_PCT 1.6% → 2.2%`, `TRAILING_ACTIVATE_PCT 2.4% → 3.0%`, `8408 MAX_POSITIONS=2` (`53d PF 1.41 +11.32%/mo | 3y OOS PF 1.06~1.14`).
+    * **`8403` (`1h BB MR` 정예화)**: `MR_SL_ATR_MULT 2.7→2.0`, `MR_TP_MIN_RR 1.5→1.8`, `MR_MAX_ADX 28→23`, `ALLOW_ADX_COUNTER=False`, `RSI(34/66)`, `ER≤0.30`, `MAX_POSITIONS=2`, Carver `1.3%` (`53d PF 1.45`).
+    * **`8405`·`8409` 자본/빈도 기근 해소**: `8405` (`Donchian 4h`) `MAX_POSITIONS 1→2` + Carver `1.3%` (`53d PF 1.77 | 3y OOS PF 1.15`); `8409` (`PB 4h`) `MAX_POSITIONS 1→2`, `PB_VOL_MULT=0.85`, `PB_TOUCH_TOL=0.007`, Carver `1.5%` (신호 고립 해소, `ER_MIN=0.0` 유지).
+  * **2) 공용 퀀트 메타게이트 & Carver 사이징 모듈 신설 ([core/quant_alpha_gate.py](file:///Users/l/project/8888/core/quant_alpha_gate.py))**:
+    * BTC 12h/24h 대비 **횡단면 상대강도(RS)** + **Kaufman 효율성 비율(ER20)** 필터(`apply_router_post_guards`)를 10개 봇 `core/regime_router.py`에 일체 연결.
+    * `USE_AUTO_COMPOUND=True` 여부에 관계없이 10개 봇 `core/trader.py`에서 `RISK_PER_TRADE_PCT` + `meta_scale(0.70~1.25x)` + `28%` 마진 상한 기반 **Robert Carver ATR 변동성 사이징** 통합 가동, 전 봇 `core/config.py` `TradingConfig` 필드 동기화.
+  * **3) 거래소별 동일종목 집중 상한 & 겨울 슬롯 가드 정합화**:
+    * [core/fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py) 및 전 봇 `trader.py`에 `open_ex_sym_bots` (`MAX_EXCHANGE_SYMBOL_BOTS=1`) 추가해 동일 거래소·동일 코인 동시 쏠림 원천 차단.
+    * [core/profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py) `compute_winter_max_positions`가 Carver 위험제한(`RISK<=1.8%`, `QUANT_MAX_MARGIN_FRAC<=28%`) + 메타게이트 활성 봇의 `2슬롯`을 보존하도록 수정 및 [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json) 리셋.
+    * [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py) `8/8 PASS` (`test_quant_alpha_gate_and_exchange_cap` 추가) 및 [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py)·[app.py](file:///Users/l/project/8888/app.py) `8종` 동기화.
+
+### 수정 파일
+
+* core/quant_alpha_gate.py (신규)
+* core/fleet_guard.py
+* core/profitability_phase4_auditor.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* strategy_baselines.json
+* app.py
+* ver.md
+* 8401~8410/core/{config.py,regime_router.py,trader.py}, 8402/core/strategy.py, 8401~8410/config.json, 8402·8406·8410/app.py
+
+### 비고
+
+* 무포지션 8개 봇(`8402·8403·8404·8405·8406·8407·8408·8410`) 안전 재기동 및 UI/백엔드/계약/verify_all 3중 검증 완료; 보유 포지션 봇(`8401·8409`) 청산 시 자동 재기동 대기열(`pending_restarts`) 등록
+
 ## v1.42.3
 
 Date: 2026-12-23
