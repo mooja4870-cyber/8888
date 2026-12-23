@@ -1,5 +1,27 @@
 # Version History
 
+## v1.41.3
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **전 봇(`8401~8410`) 무포지션 장기화 엄중 감사 및 `M79` 롤링 차단·과잉 쿨다운·승자 `MAX_POSITIONS` 자율 해소 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), `8402·8403·8405~8410/config.json`)**:
+  * **실제 결함 ① (`M79` 반복 손절 심볼 4h 방패 롤링 연장 버그)**: `core/auto_remediator.py` 4.5절이 8시간 내 손절이 2봇 이상 겹친 심볼(`DOT`, `BNB`)에 대해 30분마다 `now + 4h`를 계속 앞으로 연장하던 문제를 **6시간 내 1회 2시간(`2h`) 단발 차단**으로 수정하고, 이미 롤링 연장되어 있던 `DOT`·`BNB` 쿨다운 상한을 45분으로 정리(실손절·`R7` 쿨다운 보존).
+  * **실제 결함 ② (`R58` 쿨다운 과잉 팽창 및 승자 `MAX_POSITIONS=1` 축소 고착 해소)**: `R58` `COOLDOWN_HOURS` 상한을 `9.5h→6.5h`로 제한하고, 승자/고시드 봇(`8406·8407·8408·8410`) `MAX_POSITIONS`를 `1→2`로 원복하며 `8402·8403·8405~8410`의 과잉 쿨다운(`8.0~9.5h` → `4.0~5.5h`) 완화.
+  * **실제 결함 ③ (`8403` 141h·`8409` 196h 장기 기근 완화)**: `8403` `MR_MAX_ADX: 24→28` (`DASHBOARD_META` 동기화)·`REENTRY_BLOCK_MIN: 240→120`, `8409` `PB_ADX_MIN: 23→20`·`REENTRY_BLOCK_MIN: 180→90` 조정 후 안전 재기동(`bot_restart_locked`).
+
+### 수정 파일
+
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* ver.md (외부 봇 `8402·8403·8405~8410/config.json` 및 `stats.json` 반영)
+
+### 비고
+
+* `M80 = CRASH_BEAR (BTC 4h -3.89~-4.04%)` 급락장에서의 역추세 롱(`TRX`) 차단은 정상 방어 동작임을 확인함.
+* `tests_watchdog_contracts.py` 4/4 PASS + `hourly_self_audit.py` + `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.41.2
 
 Date: 2026-12-23

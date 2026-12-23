@@ -4991,11 +4991,11 @@ def audit_and_remediate_sudden_drawdown(
                 _sync_meta_be(cfg, new_be)
                 actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (반등 휩쏘 본절 방어)")
 
-        # Slow down re-entry crowding on lagging bots during 85%+ same-direction squeeze
+        # Slow down re-entry crowding on lagging bots during 85%+ same-direction squeeze (cap 6.5h)
         if dom_pct >= 85.0 and not _is_action_blocked(bid, f"{pb}:COOLDOWN_HOURS"):
             cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-            if cur_cd < 9.0:
-                new_cd = min(9.5, round(cur_cd + 1.0, 1))
+            if cur_cd < 6.5:
+                new_cd = min(6.5, round(cur_cd + 1.0, 1))
                 prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
                 cfg["COOLDOWN_HOURS"] = new_cd
                 actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→{new_cd:.1f}h ({dom_side} {dom_pct:.0f}% 동시쏠림 과열 완충)")
@@ -5022,7 +5022,7 @@ def audit_and_remediate_sudden_drawdown(
     ]
     shielded_syms: List[str] = []
     if repeat_losers and (dom_pct >= 75.0 or fleet_drop_pct <= -1.25):
-        cd_until_dt = dt.datetime.now() + dt.timedelta(hours=4)
+        cd_until_dt = dt.datetime.now() + dt.timedelta(hours=2)
         for bid, info in worst_ranked:
             if info["diff_pct"] > -0.5:
                 continue
@@ -5039,14 +5039,24 @@ def audit_and_remediate_sudden_drawdown(
             m79_map = st_obj.get("m79_shield_until")
             if not isinstance(m79_map, dict):
                 m79_map = {}
+            m79_recent = st_obj.get("m79_recent_shield_ts")
+            if not isinstance(m79_recent, dict):
+                m79_recent = {}
             now_dt_cur = dt.datetime.now()
             m79_map = {
                 k: v for k, v in m79_map.items()
                 if k in cd_map and dt.datetime.fromisoformat(str(v).split("+")[0]) > now_dt_cur
             } if m79_map else {}
+            m79_recent = {
+                k: float(v) for k, v in m79_recent.items()
+                if (now_ts - float(v)) < 21600
+            } if m79_recent else {}
             changed_cd = False
             for rsym in repeat_losers:
                 if rsym in held_syms:
+                    continue
+                # Prevent rolling 30m extensions on the same 8h stop-out events (1x 2h shield per 6h)
+                if rsym in m79_map or (rsym in m79_recent and (now_ts - float(m79_recent[rsym])) < 21600):
                     continue
                 cur_iso = cd_map.get(rsym)
                 cur_dt = None
@@ -5055,10 +5065,11 @@ def audit_and_remediate_sudden_drawdown(
                         cur_dt = dt.datetime.fromisoformat(str(cur_iso).split("+")[0])
                     except Exception:
                         cur_dt = None
-                if cur_dt is None or (cd_until_dt - cur_dt).total_seconds() > 1800:
+                if cur_dt is None or cur_dt <= now_dt_cur:
                     iso_str = cd_until_dt.isoformat()
                     cd_map[rsym] = iso_str
                     m79_map[rsym] = iso_str
+                    m79_recent[rsym] = now_ts
                     changed_cd = True
                     short_sym = rsym.split("/")[0]
                     if short_sym not in shielded_syms:
@@ -5066,9 +5077,10 @@ def audit_and_remediate_sudden_drawdown(
             if changed_cd:
                 st_obj["symbol_cooldown_until"] = cd_map
                 st_obj["m79_shield_until"] = m79_map
+                st_obj["m79_recent_shield_ts"] = m79_recent
                 _atomic_write_json(st_p, st_obj)
         if shielded_syms:
-            applied_bots.append(f"다중손절심볼 4h차단({','.join(shielded_syms)})")
+            applied_bots.append(f"다중손절심볼 2h차단({','.join(shielded_syms)})")
 
     top_drop_str = ", ".join(f"{b}({d['diff_pct']:+.2f}%/${d['diff_usd']:+.2f})" for b, d in worst_ranked[:4] if d["diff_pct"] < -0.5)
     realized_str = ", ".join(x[1] for x in realized_hits[:3]) or "없음"

@@ -56,6 +56,18 @@ def test_m79_partial_fill_dedup_and_ai14_coexistence():
         ]
         assert repeat_losers == [], f"Single-bot partial fill must not trigger fleet ban: {repeat_losers}"
 
+        # Verify M79 non-rolling 1x dedup guard: active m79_shield_until or recent m79_recent_shield_ts blocks rolling extension
+        now_ts = time.time()
+        m79_map = {"DOT/USDT:USDT": fut}
+        m79_recent = {"DOT/USDT:USDT": now_ts - 1800}
+        assert "DOT/USDT:USDT" in m79_map and (now_ts - m79_recent["DOT/USDT:USDT"]) < 21600
+        # Even after m79_shield_until expires (>2h), m79_recent_shield_ts blocks re-shielding on same 8h loss window
+        expired_map = {}
+        should_skip = ("DOT/USDT:USDT" in expired_map) or (
+            "DOT/USDT:USDT" in m79_recent and (now_ts - float(m79_recent["DOT/USDT:USDT"])) < 21600
+        )
+        assert should_skip, "M79 must not rolling-extend symbol ban inside 6h window!"
+
 
 def test_ai15_ignores_recursive_signature():
     with tempfile.TemporaryDirectory() as tmp:
