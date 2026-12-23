@@ -712,8 +712,15 @@ def check_self_heal_loop_and_repeat_restarts(bot_id: int, cwd: str) -> Tuple[boo
                 continue
             if (now - float(att.get("ts") or 0.0)) <= 3600:
                 sig = str(att.get("sig") or "")
-                # Ignore self-referential loop signatures and routine expired-cooldown cleanup signatures
-                if sig and not sig.startswith("동일오류반복재기동감지") and "쿨다운방치감지청소완료" not in sig:
+                # Ignore self-referential loop signatures, routine cleanup, and manual rollout tags
+                if (
+                    sig
+                    and not sig.startswith("동일오류반복재기동감지")
+                    and "쿨다운방치감지청소완료" not in sig
+                    and "rollout" not in sig
+                    and "overhaul" not in sig
+                    and "tooltipsync" not in sig
+                ):
                     counts[sig] = counts.get(sig, 0) + 1
         for sig, cnt in counts.items():
             if cnt >= 2:

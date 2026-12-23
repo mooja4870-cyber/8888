@@ -1,5 +1,24 @@
 # Version History
 
+## v1.43.2
+
+Date: 2026-12-24
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 15) 실전 결함 조기 적발 및 자가 치유**:
+  * **실시간 플릿 거래소별 동일종목 캡 활성화**: `core/fleet_guard.py` 배포 전부터 가동 중이던 `watchdog_position.py`·`watchdog_entry.py`·`watchdog_exit.py` 데몬을 재기동해 `fleet_guard_state.json` 내 `open_ex_sym_bots` (`max_exchange_symbol_bots=1`) 실시간 추적을 활성화.
+  * **`AI15` 수동 배포 롤아웃 오탐 차단 ([core/autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py))**: `check_self_heal_loop_and_repeat_restarts`가 `rollout`/`overhaul`/`tooltipsync` 배포 시그니처를 동일 오류 반복 재기동으로 오인하지 않도록 예외 처리하고, 오탐 경보(`8405:ai_self_heal_loop`) 해제 및 스코어카드(`proc 30/30 → 85점 A`) 복원.
+
+### 수정 파일
+
+* core/autonomous_auditor.py
+* ver.md
+
+### 비고
+
+* Iteration 15 정기 점검 중 적발·즉시 치유, `tests_watchdog_contracts.py` `8/8`, `hourly_self_audit.py`, `verify_all.py` `10/10 PASS` 확인 후 배포
+
 ## v1.43.1
 
 Date: 2026-12-24
