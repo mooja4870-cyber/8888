@@ -3451,11 +3451,13 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
             cfg["MAX_POSITIONS"] = _max_winter_mp
             actions.append(f"MAX_POSITIONS: {cur_mp}→{_max_winter_mp} (겨울 하락장 현금비중 확대)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-        if cur_cd < 6.0:
+        _pa_r33 = load_proactive_alerts().get("active") or {}
+        _starved_r33 = f"{bot_id}:prof_m63_zero_trade_starvation" in _pa_r33
+        if not _starved_r33 and cur_cd < 5.0:
             snap_w.setdefault("COOLDOWN_HOURS", cur_cd)
             prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
-            cfg["COOLDOWN_HOURS"] = 6.0
-            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→6.0h (하락장 신중 진입)")
+            cfg["COOLDOWN_HOURS"] = 5.0
+            actions.append(f"COOLDOWN_HOURS: {cur_cd:.1f}h→5.0h (하락장 신중 진입)")
         cur_eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
         if live_bal >= 20.0 and cur_eq_scale > 0.85:
             snap_w.setdefault("EQUITY_SCALE_FACTOR", cur_eq_scale)

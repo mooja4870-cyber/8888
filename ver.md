@@ -1,5 +1,26 @@
 # Version History
 
+## v1.41.4
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **정상 자율 방어/최적화와 실제 장애 분리(`app.py` · `dashboard.html`) 및 `R33` 겨울 동시보유 축소·쿨다운 덮어쓰기 차단**:
+  * **과도한 적색 알람 근본 해소 ([app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**: `M80 CRASH_BEAR` 장세 피벗·`R33` 4계절 방어·`R21` 세션 보정·`R35` 전략 승계·`deferred_apply` 등 **정상 자율 최적화/방어 가동**이 20초/5분/10분/매일 빨간 경고(`이상·조치 22건`)로 오표시되던 분류를 교정해, 정상 자율 가동은 녹색(`이상 무 · 방어 N` + 클릭 모달 파란 섹션 `🤖 정상 자율 방어·전략 최적화 내역`)으로 분리하고 실제 장애·지연·긴급조치만 빨간 깜빡임으로 표시.
+  * **`R33` 재오버라이드 차단 ([core/profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**: `$15+` 시드 및 `R35` 이식 직후 봇(`8406·8410`)의 겨울 최대 슬롯을 2개로 보장하고 `R33` 쿨다운 상한을 `6.0h→5.0h`로 완화(기근 경고 `M63` 봇 제외)해 `8406·8409·8410` 재잠김 방지.
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+* core/profitability_phase4_auditor.py
+* core/auto_remediator.py
+
+### 비고
+
+* `tests_watchdog_contracts.py` 4/4 PASS, 라이브 `/api/ops_telemetry` 8주기 전수 녹색/정상 분류, `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.41.3
 
 Date: 2026-12-23

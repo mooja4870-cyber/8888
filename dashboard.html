@@ -2845,7 +2845,15 @@ function _renderCadenceModalBody(key, ops) {
             bodyEl.innerHTML = list.map(item => {
                 const isAlert = item.status === 'alert';
                 const incs = Array.isArray(item.incidents) ? item.incidents : [];
-                const detailHtml = isAlert
+                const opsArr = Array.isArray(item.info_ops) ? item.info_ops : [];
+                const opsCardsHtml = opsArr.map(op => {
+                    const acts = (Array.isArray(op.actions) && op.actions.length) ? op.actions.join('\n') : (op.reason || '');
+                    return `<div class="cad-chk-item" style="background:rgba(56,189,248,0.08);border-color:rgba(56,189,248,0.28);color:#e0f2fe;flex-direction:column;align-items:stretch;gap:4px">`
+                        + `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:11.5px"><span>🤖 ${_escCad(op.title || op.playbook)} (${_escCad(op.bot_id || '8888')})</span><span style="opacity:0.75">${_escCad(op.ts_str || '')}</span></div>`
+                        + (acts ? `<div style="font-size:11px;color:#cbd5e1">${_escCad(acts)}</div>` : '')
+                        + `</div>`;
+                }).join('');
+                const detailHtml = (isAlert
                     ? (incs.length > 0
                         ? incs.map(inc => {
                             const acts = (Array.isArray(inc.actions) && inc.actions.length) ? inc.actions.join('\n') : (inc.reason || '자동 복구/조치 수행');
@@ -2854,7 +2862,8 @@ function _renderCadenceModalBody(key, ops) {
                                 + `<div class="cad-inc-act">${_escCad(acts)}</div></div>`;
                         }).join('')
                         : `<div class="cad-inc-card"><div class="cad-inc-head"><span>🚨 지연/경고</span><span>${_escCad(item.age_str || '')}</span></div><div class="cad-inc-act">${_escCad(item.note || item.status_text || '')}</div></div>`)
-                    : `<div class="cad-chk-item"><span>✅</span><span>이상 없음 — 점검항목: ${_escCad((item.checks || []).join(' · '))}</span></div>`;
+                    : `<div class="cad-chk-item"><span>✅</span><span>이상 없음 — 점검항목: ${_escCad((item.checks || []).join(' · '))}</span></div>`)
+                    + opsCardsHtml;
                 return `<div class="am-subpanel"><div class="am-subttl"><span>${isAlert ? '🚨' : '✅'} [${_escCad(item.label)}] ${_escCad(item.daemon || '')}</span><span style="font-size:11px;color:#94a3b8">${_escCad(item.last_ts_str || '-')} (${_escCad(item.age_str || '-')})</span></div><div class="cad-list">${detailHtml}</div></div>`;
             }).join('');
         }
@@ -2863,10 +2872,12 @@ function _renderCadenceModalBody(key, ops) {
 
     const item = list.find(c => c && c.key === key) || list[0];
     const isAlert = item.status === 'alert';
+    const opsArr = Array.isArray(item.info_ops) ? item.info_ops : [];
     if (ttlEl) ttlEl.innerHTML = `${isAlert ? '🚨' : '✅'} [${_escCad(item.label)}] 워치독 주기별 자가점검 · 조치 리포트`;
     if (subEl) subEl.textContent = `담당 데몬: ${item.daemon || '-'} · 최근 점검: ${item.last_ts_str || '-'} (${item.age_str || '-'})`;
     if (chipsEl) {
         chipsEl.innerHTML = `<span class="am-chip ${isAlert ? 'alpha-dn' : 'alpha-up'}">${_escCad(item.status_text || (isAlert ? '이상 감지·조치' : '이상 무'))}</span>`
+            + (opsArr.length ? `<span class="am-chip">자율방어·최적화 ${opsArr.length}건</span>` : '')
             + `<span class="am-chip">점검항목 ${(item.checks || []).length}종</span>`;
     }
     const checksHtml = (item.checks || []).map(chk => `<div class="cad-chk-item"><span>✅</span><span>${_escCad(chk)}</span></div>`).join('')
@@ -2888,10 +2899,19 @@ function _renderCadenceModalBody(key, ops) {
             incHtml = `<div class="cad-inc-card"><div class="cad-inc-head"><span>🚨 주기 지연/경고</span><span>${_escCad(item.age_str || '')}</span></div><div class="cad-inc-act">${_escCad(item.note)}</div></div>`;
         }
     } else {
-        incHtml = `<div class="cad-chk-item" style="background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.45);font-weight:700"><span>🛡️</span><span>${_escCad(item.label)} 주기 자가점검 결과: 이상 없음 — 모든 감시 대상이 정상 가동 중이며 최근 장애/개입 이력이 없습니다.</span></div>`;
+        incHtml = `<div class="cad-chk-item" style="background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.45);font-weight:700"><span>🛡️</span><span>${_escCad(item.label)} 주기 자가점검 결과: 이상 없음 — 모든 감시 대상이 정상 가동 중이며 시스템 장애가 없습니다.</span></div>`;
     }
+    const opsHtml = opsArr.length ? (`<div class="am-subpanel"><div class="am-subttl"><span>🤖 정상 자율 방어 · 전략 최적화 내역 (${opsArr.length}건)</span></div><div class="cad-list">` + opsArr.map(op => {
+        const acts = (Array.isArray(op.actions) && op.actions.length) ? op.actions.join('\n') : (op.reason || '정상 가동');
+        return `<div class="cad-chk-item" style="background:rgba(56,189,248,0.09);border-color:rgba(56,189,248,0.3);color:#e0f2fe;flex-direction:column;align-items:stretch;gap:4px">`
+            + `<div style="display:flex;justify-content:space-between;font-weight:700;font-size:12px"><span>🤖 ${_escCad(op.title || op.playbook)} (${_escCad(op.bot_id || '8888')})</span><span style="font-size:11px;opacity:0.8">${_escCad(op.ts_str || '')}</span></div>`
+            + (op.reason ? `<div style="font-size:11px;color:#bae6fd">${_escCad(op.reason)}</div>` : '')
+            + `<div style="font-size:11.5px;color:#f1f5f9;background:rgba(15,23,42,0.65);border-radius:6px;padding:6px 8px;white-space:pre-wrap">${_escCad(acts)}</div>`
+            + `</div>`;
+    }).join('') + `</div></div>`) : '';
     if (bodyEl) {
         bodyEl.innerHTML = `<div class="am-subpanel"><div class="am-subttl"><span>${isAlert ? '🚨 감지된 이상 및 즉각 조치 내역' : '✅ 자가점검 판정 결과'}</span></div><div class="cad-list">${incHtml}</div></div>`
+            + opsHtml
             + `<div class="am-subpanel"><div class="am-subttl"><span>📋 해당 주기 상시 점검 항목</span></div><div class="cad-list">${checksHtml}</div></div>`;
     }
 }

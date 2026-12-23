@@ -628,9 +628,10 @@ def audit_profit_harvest_vault(
 
 
 def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_bal: float) -> int:
-    """Compute safe max concurrent positions in WINTER_BEAR without choking proven winners or $25+ seeds."""
+    """Compute safe max concurrent positions in WINTER_BEAR without choking proven winners or $15+ R35/seed bots."""
     pf30 = _safe_float((sc or {}).get("pf_30d"), 0.0)
     net30 = _safe_float((sc or {}).get("net_30d_usdt"), 0.0)
+    n30 = int(_safe_float((sc or {}).get("n_30d"), 0))
     use_cmp = bool(cfg.get("USE_AUTO_COMPOUND", False))
     eff_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0) * _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
     mgn = _safe_float(cfg.get("MARGIN_USDT"), 2.5)
@@ -640,8 +641,10 @@ def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_b
         or (pf30 >= 1.12 and net30 >= 0.40)
     )
     safe_2slot = (eff_cmp <= 28.0) if use_cmp else ((mgn * 2.0) <= (live_bal * 0.65))
-    if live_bal >= 25.0 and pf30 >= 1.0 and eff_cmp <= 21.0:
-        return 3
+    if live_bal >= 25.0 and (pf30 >= 1.0 or n30 < 10) and eff_cmp <= 21.0:
+        return 3 if pf30 >= 1.0 else 2
+    if live_bal >= 15.0 and safe_2slot and (pf30 >= 1.0 or n30 < 10):
+        return 2
     if is_winner and safe_2slot:
         return 2
     return 1
