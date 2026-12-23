@@ -1,5 +1,32 @@
 # Version History
 
+## v1.42.0
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **10개 봇 전수 엄중 점검(안정성 + 월 +4% 수익성 장애물 일괄 해소)**:
+  * **`8402`·`8405` 조기 본절 스캘핑(`+$0.002~+$0.008`) vs `-15%` 손절 비대칭 근본 해소 (`8402/config.json`, `8405/config.json`)**:
+    * `BE_GUARD_PROTECT_PCT: 0.002→0.008`(+2.4% ROE 이익 잠금), `TRAILING_ACTIVATE_PCT: 0.045/0.048→0.032`(BE↔트레일링 사각지대 제거), `DYNAMIC_SL_CAP_PCT: 0.035→0.025`, `BLOCK_COUNTER_TREND_LONG_IN_BEAR: False→True`, `COOLDOWN_HOURS: 8.0→5.0`.
+    * `8405`(4h)의 1h용 고정 SL/TP 잔존(`STOP_LOSS_PCT=0.012/TAKE_PROFIT_PCT=0.025`)을 4h 표준(`0.020/0.045`)으로 정합화.
+  * **`8403`(6일 무진입 기근) 구조적 필터 개선 ([8403/core/strategy.py](file:///Users/l/project/8403/core/strategy.py), `8403/config.json`)**:
+    * 하드코딩 RSI 임계(`30/70`)를 설정(`RSI_OVERSOLD=35`/`RSI_OVERBOUGHT=65`) 동적 연동으로 수정하고, `ALLOW_ADX_COUNTER: True`·`MR_SQUEEZE_GUARD_PCT: 0.04`·`COOLDOWN_HOURS: 4.5` 조정.
+  * **퓨전 4인방(`8404·8406·8408·8410`) BEAR 롱 방어·자본가동률·본절 잠금 일괄 강화 ([core/profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py))**:
+    * `8406·8410`에 `BLOCK_COUNTER_TREND_LONG_IN_BEAR: True` 통일(M80 SURGE_BULL 시 동적 해제), `8408` `MAX_POSITIONS: 1→2`·`COOLDOWN_HOURS: 8.0→4.5` 원복(`compute_winter_max_positions` 승자 기준 `pf30>=1.05 & net30>=0.0` 반영), 4봇 모두 `BE_GUARD_PROTECT_PCT: 0.002→0.005` 상향.
+
+### 수정 파일
+
+* 8403/core/strategy.py
+* core/profitability_phase4_auditor.py
+* tests_watchdog_contracts.py
+* 8403/ver.md · ver.md (`8402~8406·8408·8410/config.json` 최적화 및 재기동)
+
+### 비고
+
+* 보유 포지션 가동 중인 `8401`(2포지션)·`8409`(1포지션) 및 1순위 `8407`(+14.9%)은 무중단 보존
+* `tests_watchdog_contracts.py` 4/4, `hourly_self_audit.py`, `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.41.6
 
 Date: 2026-12-23

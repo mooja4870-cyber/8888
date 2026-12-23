@@ -638,7 +638,7 @@ def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_b
     is_winner = (
         str((sc or {}).get("tier") or "") == "WINNER"
         or (pf30 >= 1.25 and net30 > 0.15)
-        or (pf30 >= 1.12 and net30 >= 0.40)
+        or (pf30 >= 1.05 and net30 >= 0.0)
     )
     safe_2slot = (eff_cmp <= 28.0) if use_cmp else ((mgn * 2.0) <= (live_bal * 0.65))
     if live_bal >= 25.0 and (pf30 >= 1.0 or n30 < 10) and eff_cmp <= 21.0:

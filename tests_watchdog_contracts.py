@@ -15,7 +15,7 @@ BASE_8888 = os.path.dirname(os.path.abspath(__file__))
 if BASE_8888 not in sys.path:
     sys.path.insert(0, BASE_8888)
 
-from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor
+from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor, profitability_phase4_auditor
 
 
 def test_m79_partial_fill_dedup_and_ai14_coexistence():
@@ -170,12 +170,21 @@ def test_fleet_guard_caps_and_squeeze():
         assert ok, "Stale state must fail open!"
 
 
+def test_winter_max_positions_floor():
+    # 8408 (PF 1.10, +0.02) and 8406 ($28.98, post-R35 n_30d=3) MUST keep >=2 slots in WINTER_BEAR
+    cfg_cmp = {"USE_AUTO_COMPOUND": True, "AUTO_COMPOUND_PCT": 20.0, "EQUITY_SCALE_FACTOR": 1.0}
+    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 1.10, "net_30d_usdt": 0.02, "n_30d": 87}, 10.02) >= 2
+    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 0.0, "net_30d_usdt": -0.7, "n_30d": 3}, 28.98) >= 2
+    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 0.85, "net_30d_usdt": -0.3, "n_30d": 30}, 9.5) == 1
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
     test_scorecard_bucketing()
     test_fleet_guard_caps_and_squeeze()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (4/4)")
+    test_winter_max_positions_floor()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (5/5)")
 
 
 if __name__ == "__main__":
