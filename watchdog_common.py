@@ -1619,6 +1619,12 @@ def run_log_watchdog(
                         time.sleep(5)
 
             update_watchdog_heartbeat(role_name, {"bots": len(bots)})
+            if role_name == "watchdog_position":
+                try:
+                    from core.fleet_guard import refresh_fleet_guard_state
+                    refresh_fleet_guard_state(bots)
+                except Exception:
+                    pass
 
             if not restarted:
                 time.sleep(check_interval)

@@ -1777,13 +1777,77 @@ def remediate_delisting_or_funding(
     return {"applied": False, "skipped": "unsupported_r13_key"}
 
 
+def _protect_live_counter_positions_on_squeeze(bots: List[Any], ret_1h: float) -> List[str]:
+    """Immediately tighten live trailing/BE thresholds on engine_states.json for counter-trend open positions during a 1h BTC shock."""
+    if abs(ret_1h) < 2.0:
+        return []
+    counter_side = "short" if ret_1h > 0 else "long"
+    sent_bots = ((_load_json(os.path.join(BASE_8888, "data", "sentinel_live_cache.json"), {}) or {}).get("bots") or {})
+    tightened: List[str] = []
+    for b in bots:
+        bid = str(b)
+        bdir = os.path.join(BASE_PROJECT, bid)
+        ap_path = os.path.join(bdir, "data", "active_positions.json")
+        es_path = os.path.join(bdir, "data", "engine_states.json")
+        ap = _load_json(ap_path, {}) or {}
+        if not isinstance(ap, dict) or not ap:
+            continue
+        es = _load_json(es_path, {}) or {}
+        if not isinstance(es, dict):
+            continue
+        sent_sides: Dict[str, str] = {}
+        s_rec = sent_bots.get(bid) if isinstance(sent_bots, dict) else None
+        if isinstance(s_rec, dict):
+            for sp in (s_rec.get("positions") or []):
+                if isinstance(sp, dict) and sp.get("symbol"):
+                    ss = str(sp.get("side") or "").lower()
+                    if ss in ("buy", "long"):
+                        sent_sides[sp["symbol"]] = "long"
+                    elif ss in ("sell", "short"):
+                        sent_sides[sp["symbol"]] = "short"
+        acts_map = es.setdefault("position_atr_activations", {})
+        cbs_map = es.setdefault("position_atr_callbacks", {})
+        changed = False
+        syms_hit = []
+        for sym, meta in ap.items():
+            if not isinstance(meta, dict):
+                continue
+            d_norm = sent_sides.get(sym, "")
+            if not d_norm:
+                sd = str(meta.get("side") or meta.get("direction") or "").lower()
+                d_norm = "long" if sd in ("buy", "long") else ("short" if sd in ("sell", "short") else "")
+            if d_norm == counter_side:
+                cur_a = _safe_float(acts_map.get(sym), 0.025)
+                cur_c = _safe_float(cbs_map.get(sym), 0.012)
+                if cur_a > 0.015 or cur_c > 0.008:
+                    acts_map[sym] = min(cur_a, 0.015)
+                    cbs_map[sym] = min(cur_c, 0.008)
+                    changed = True
+                    syms_hit.append(sym.split("/")[0])
+        if changed:
+            _atomic_write_json(es_path, es)
+            tightened.append(f"{bid}({','.join(syms_hit)} TS 1.5%/0.8% 긴급압축)")
+    return tightened
+
+
 def remediate_portfolio_or_blackswan(
     alert: Dict[str, Any], bots: List[Any]
 ) -> Dict[str, Any]:
-    """[Playbook R14] 포트폴리오 쏠림·24h 급락·USDT 디페깅·BTC 급변동 CRITICAL 시 전 봇 자율 방어."""
+    """[Playbook R14] 포트폴리오 쏠림·24h 급락·USDT 디페깅·BTC 급변동 시 전 봇 자율 방어."""
     key = str(alert.get("key") or "")
     sev = str(alert.get("severity") or "WARN").upper()
+    meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
+    ret_1h = _safe_float(meta.get("ret_1h_pct"), 0.0)
     if sev != "CRITICAL":
+        if key == "market_regime_shock" and abs(ret_1h) >= 2.0:
+            try:
+                from core.fleet_guard import refresh_fleet_guard_state
+                refresh_fleet_guard_state(bots)
+            except Exception:
+                pass
+            t_acts = _protect_live_counter_positions_on_squeeze(bots, ret_1h)
+            if t_acts:
+                return {"applied": True, "actions": t_acts}
         return {"applied": False, "skipped": "warn_monitoring"}
     if key not in ("portfolio_net_exposure", "portfolio_24h_drawdown", "blackswan_usdt_depeg", "market_regime_shock"):
         return {"applied": False, "skipped": "unsupported_r14_key"}
@@ -1794,6 +1858,8 @@ def remediate_portfolio_or_blackswan(
         return {"applied": False, "skipped": f"cooldown_{rem}s"}
 
     hardened: List[str] = []
+    if key == "market_regime_shock" and abs(ret_1h) >= 2.0:
+        hardened.extend(_protect_live_counter_positions_on_squeeze(bots, ret_1h))
     for b in bots:
         bid = str(b)
         cwd = os.path.join(BASE_PROJECT, bid)

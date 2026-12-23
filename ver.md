@@ -1,5 +1,31 @@
 # Version History
 
+## v1.40.8
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **매 1시간 자율 점검 자동화 + 밤사이 `-2%` 급락·숏스퀴즈 5대 방어 대책 구축**:
+  * **1시간 정기 자율 점검 ([hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+    * 워치독 모듈 간 충돌 방지 회귀 계약 테스트 4종(`M79 분할체결 중복 차단`, `M79↔AI14 공존`, `AI15 재귀 차단`, `스코어카드 도메인 분리`, `fleet_guard 쏠림·스퀴즈 상한`) 구축 및 매시 정각(`0 * * * *`) 에이전트 상시 데몬 크론 등록.
+  * **BTC `1h/2h` 스퀴즈 조기 차단 & 플릿 쏠림 상한 ([core/fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py), [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py), 전 봇 `8401~8410/core/trader.py`)**:
+    * `watchdog_position` 20초 루프에서 60초마다 BTC `1h >= ±2.0%`·`2h >= ±2.8%` 스퀴즈를 조기 감지해 60분간 역방향·고점 추격 진입 차단, 동일방향 최대 `5봇`, 동일종목 동시보유 최대 `2봇` 상한 적용(`fleet_guard_state.json`, 장애/만료 시 Fail-Open).
+  * **조기 급변동 시 보유 포지션 실시간 보호 ([core/portfolio_risk_auditor.py](file:///Users/l/project/8888/core/portfolio_risk_auditor.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `R14`에 `|1h| >= 2.0%` 기준 추가 및 스퀴즈 발동 시 역방향 보유 포지션의 `engine_states.json` 트레일링 활성/콜백선(`1.5% / 0.8%`) 즉시 압축.
+  * **`8406` 대형 시드 손절 캡 일원화 ([/Users/l/project/8406/config.json](file:///Users/l/project/8406/config.json))**:
+    * `MAX_SL_PCT: 0.05 → null`(`DYNAMIC_SL_CAP_PCT: 0.015` 일원화), `AUTO_COMPOUND_PCT: 21.6% → 20.0%`.
+  * **전 봇 오프라인 청산 `PnL=+0.0000 -> WIN` 오기록 방지 (`8401~8410/core/engine.py`)**:
+    * 센티넬 선복원으로 `exit_trade is None`일 때 `WIN(0.0000)` 처리 및 `60초` 쿨다운 덮어쓰기 차단.
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/fleet_guard.py`, `/Users/l/project/8888/core/portfolio_risk_auditor.py`, `/Users/l/project/8888/core/auto_remediator.py`, `/Users/l/project/8888/watchdog_common.py`, `/Users/l/project/8888/tests_watchdog_contracts.py`, `/Users/l/project/8888/hourly_self_audit.py`, `/Users/l/project/8888/ver.md`, `/Users/l/project/8406/config.json`, `/Users/l/project/8406/ver.md`, `/Users/l/project/8401~8410/core/{engine,trader}.py`
+
+### 비고
+
+* 전 파일 `py_compile`(26파일) 통과, 회귀 계약 테스트 4/4 PASS, 라이브 `fleet_guard`(`L=2` `8406·8410` 포지션 감지) 확인, 스코어카드 `79 B (프로세스·동기화 30/30)` 및 `verify_all.py` 10/10 100% PASS 완료
+
 ## v1.40.7
 
 Date: 2026-12-23

@@ -387,6 +387,8 @@ def check_alpha_decay_and_market_regime(bots: List[int]) -> Dict[str, Any]:
         try:
             closes = [float(k[4]) for k in klines]
             rets = [(closes[i] - closes[i - 1]) / closes[i - 1] for i in range(1, len(closes)) if closes[i - 1] > 0]
+            ret_1h = ((closes[-1] - closes[-2]) / closes[-2]) * 100.0 if len(closes) >= 2 and closes[-2] > 0 else 0.0
+            ret_2h = ((closes[-1] - closes[-3]) / closes[-3]) * 100.0 if len(closes) >= 3 and closes[-3] > 0 else 0.0
             ret_4h = ((closes[-1] - closes[-5]) / closes[-5]) * 100.0 if len(closes) >= 5 else 0.0
             ret_24h = ((closes[-1] - closes[-25]) / closes[-25]) * 100.0 if len(closes) >= 25 else 0.0
             vol_48 = math.sqrt(sum(r * r for r in rets) / max(len(rets), 1))
@@ -395,26 +397,30 @@ def check_alpha_decay_and_market_regime(bots: List[int]) -> Dict[str, Any]:
             btc_regime = {
                 "ok": True,
                 "price": closes[-1],
+                "ret_1h_pct": round(ret_1h, 2),
+                "ret_2h_pct": round(ret_2h, 2),
                 "ret_4h_pct": round(ret_4h, 2),
                 "ret_24h_pct": round(ret_24h, 2),
                 "vol_ratio_6h_vs_48h": vol_ratio,
             }
-            if abs(ret_4h) >= 7.0 or abs(ret_24h) >= 12.0:
+            if abs(ret_1h) >= 3.0 or abs(ret_4h) >= 6.0 or abs(ret_24h) >= 12.0:
                 alerts.append({
                     "bot_id": "8888",
                     "key": "market_regime_shock",
                     "severity": "CRITICAL",
-                    "title": f"BTC 극단적 급변동 쇼크 (4h {ret_4h:+.2f}%, 24h {ret_24h:+.2f}%)",
+                    "title": f"BTC 극단적 급변동 쇼크 (1h {ret_1h:+.2f}%, 4h {ret_4h:+.2f}%, 24h {ret_24h:+.2f}%)",
                     "details": f"BTC=${closes[-1]:,.0f}, 변동성 배율 {vol_ratio:.2f}x",
+                    "meta": {"ret_1h_pct": round(ret_1h, 2), "ret_2h_pct": round(ret_2h, 2), "ret_4h_pct": round(ret_4h, 2)},
                     "recommendation": "급변동 장세 중 슬리피지·연쇄청산·역추세 전략 리스크 주의",
                 })
-            elif abs(ret_4h) >= 4.0 or abs(ret_24h) >= 7.0 or vol_ratio >= 2.5:
+            elif abs(ret_1h) >= 2.0 or abs(ret_2h) >= 2.8 or abs(ret_4h) >= 4.0 or abs(ret_24h) >= 7.0 or vol_ratio >= 2.5:
                 alerts.append({
                     "bot_id": "8888",
                     "key": "market_regime_shock",
                     "severity": "WARN",
-                    "title": f"BTC 변동성 레짐 급변 주의 (4h {ret_4h:+.2f}%, 변동성 {vol_ratio:.2f}x)",
+                    "title": f"BTC 변동성 레짐 급변 주의 (1h {ret_1h:+.2f}%, 4h {ret_4h:+.2f}%, 변동성 {vol_ratio:.2f}x)",
                     "details": f"BTC=${closes[-1]:,.0f}, 24h {ret_24h:+.2f}%",
+                    "meta": {"ret_1h_pct": round(ret_1h, 2), "ret_2h_pct": round(ret_2h, 2), "ret_4h_pct": round(ret_4h, 2)},
                     "recommendation": "레짐 급변에 따른 손익 변동성 확대 관찰 권고",
                 })
         except Exception as e:

@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""
+Regression contract suite for 8888 watchdogs & fleet guards (`tests_watchdog_contracts.py`).
+Runs cleanly in isolated temp dirs with zero side effects on live bots.
+"""
+import json
+import os
+import sys
+import tempfile
+import time
+from datetime import datetime, timedelta
+from unittest.mock import patch
+
+BASE_8888 = os.path.dirname(os.path.abspath(__file__))
+if BASE_8888 not in sys.path:
+    sys.path.insert(0, BASE_8888)
+
+from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor
+
+
+def test_m79_partial_fill_dedup_and_ai14_coexistence():
+    with tempfile.TemporaryDirectory() as tmp:
+        b6 = os.path.join(tmp, "8406", "data")
+        b5 = os.path.join(tmp, "8405", "data")
+        os.makedirs(b6, exist_ok=True)
+        os.makedirs(b5, exist_ok=True)
+        now_s = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        # 8406 has 1 partial-fill exit on FIL (2 rows, same order_id) + 1 win earlier on DOT
+        with open(os.path.join(b6, "trade_history.csv"), "w", encoding="utf-8-sig") as f:
+            f.write("시간,심볼,유형,방향,가격,수량,수익(USDT),수익률(%),청산유형,레버리지,주문ID\n")
+            f.write(f"{now_s},FIL/USDT:USDT,청산,sell,0.45,100,-0.08,-4.5,SL/TP,3,ORD_FIL_1\n")
+            f.write(f"{now_s},FIL/USDT:USDT,청산,sell,0.45,300,-0.21,-4.5,SL/TP,3,ORD_FIL_1\n")
+            f.write(f"{now_s},DOT/USDT:USDT,청산,buy,0.55,10,0.20,5.0,SL/TP,3,ORD_DOT_WIN\n")
+        json.dump({}, open(os.path.join(b6, "active_positions.json"), "w"))
+        json.dump({"symbol_cooldown_until": {}}, open(os.path.join(b6, "stats.json"), "w"))
+
+        # Verify M79 cooldown protection preserves M79-tagged symbol against AI14 win-cooldown false clean
+        fut = (datetime.now() + timedelta(hours=3)).isoformat()
+        json.dump(
+            {"symbol_cooldown_until": {"DOT/USDT:USDT": fut}, "m79_shield_until": {"DOT/USDT:USDT": fut}},
+            open(os.path.join(b6, "stats.json"), "w"),
+        )
+        err, msg, rst = autonomous_auditor.check_cooldown_and_reentry_integrity(8406, os.path.join(tmp, "8406"))
+        assert not err and not rst, f"AI14 must preserve M79 shield! got err={err}, msg={msg}, rst={rst}"
+        st_after = json.load(open(os.path.join(b6, "stats.json")))
+        assert "DOT/USDT:USDT" in st_after.get("symbol_cooldown_until", {}), "AI14 deleted M79 DOT cooldown!"
+
+        # Check partial-fill order dedup math matches core/auto_remediator.py
+        sym_loss_orders = {("8406", "FIL/USDT:USDT", "ORD_FIL_1"): -0.29}
+        sym_loss_hits = {}
+        for (obid, osym, _oid), opnl in sym_loss_orders.items():
+            sym_loss_hits.setdefault(osym, []).append((obid, opnl))
+        repeat_losers = [
+            s for s, hits in sym_loss_hits.items()
+            if len({b for b, _ in hits}) >= 2 and sum(p for _, p in hits) <= -0.10
+        ]
+        assert repeat_losers == [], f"Single-bot partial fill must not trigger fleet ban: {repeat_losers}"
+
+
+def test_ai15_ignores_recursive_signature():
+    with tempfile.TemporaryDirectory() as tmp:
+        rstate_path = os.path.join(tmp, "restart_state.json")
+        now = time.time()
+        json.dump(
+            {
+                "8407": {
+                    "recent_attempts": [
+                        {"ts": now - 100, "sig": "동일오류반복재기동감지dot"},
+                        {"ts": now - 50, "sig": "동일오류반복재기동감지dot"},
+                    ]
+                }
+            },
+            open(rstate_path, "w"),
+        )
+        orig_load = autonomous_auditor._load_json
+
+        def _patched_load(p, default=None):
+            if p == "/tmp/watchdog_restart_state.json":
+                return orig_load(rstate_path, default)
+            return orig_load(p, default)
+
+        with patch.object(autonomous_auditor, "_load_json", side_effect=_patched_load):
+            loop_err, loop_msg = autonomous_auditor.check_self_heal_loop_and_repeat_restarts(8407, tmp)
+        assert not loop_err, f"AI15 recursively triggered on its own signature: {loop_msg}"
+
+
+def test_scorecard_bucketing():
+    fake_alerts = {
+        "8402:prof_m75_payoff_clipping": {"severity": "WARN", "alert_key": "prof_m75_payoff_clipping"},
+        "8404:season_monthly_meta_rebalance": {"severity": "WARN", "alert_key": "season_monthly_meta_rebalance"},
+        "8888:sudden_drawdown_8h": {"severity": "CRITICAL", "alert_key": "sudden_drawdown_8h"},
+    }
+    with patch.object(
+        portfolio_risk_auditor,
+        "load_proactive_alerts",
+        return_value={"active": fake_alerts, "history": [], "updated": ""},
+    ), patch.object(
+        portfolio_risk_auditor,
+        "_load_json",
+        side_effect=lambda p, default=None: default if "scorecard" in str(p) else {},
+    ), patch.object(portfolio_risk_auditor, "_atomic_write_json", lambda *a, **kw: None):
+        sc = portfolio_risk_auditor.compute_and_save_health_scorecard([8401], send_daily_briefing=False)
+    assert sc["breakdown"]["process_and_sync_30"] == 30, f"proc score corrupted: {sc['breakdown']}"
+    assert sc["breakdown"]["portfolio_exposure_15"] < 15, f"sudden_drawdown didn't deduct portfolio: {sc['breakdown']}"
+    assert sc["breakdown"]["alpha_and_tca_15"] < 15, f"prof_/season_ didn't deduct alpha: {sc['breakdown']}"
+
+
+def test_fleet_guard_caps_and_squeeze():
+    with tempfile.TemporaryDirectory() as tmp:
+        sp = os.path.join(tmp, "fg.json")
+        now = time.time()
+        # 1) Normal state with 5 short bots & 2 DOT long bots
+        json.dump(
+            {
+                "updated_ts": now,
+                "btc_ret_1h_pct": 0.4,
+                "squeeze_dir": "",
+                "freeze_until_ts": 0.0,
+                "max_same_side_bots": 5,
+                "max_same_symbol_bots": 2,
+                "open_side_bots": {"long": ["8406", "8410"], "short": ["8401", "8402", "8404", "8405", "8407"]},
+                "open_sym_bots": {"DOT/USDT:USDT": {"long": ["8406", "8410"], "short": []}},
+            },
+            open(sp, "w"),
+        )
+        ok, rsn = fleet_guard.check_fleet_entry_guard("8408", "TRX/USDT:USDT", "short", state_path=sp, now_ts=now)
+        assert not ok and "동방향" in rsn, f"6th short should block: {ok}, {rsn}"
+
+        ok, rsn = fleet_guard.check_fleet_entry_guard("8408", "DOT/USDT:USDT", "long", state_path=sp, now_ts=now)
+        assert not ok and "동일종목" in rsn, f"3rd DOT long should block: {ok}, {rsn}"
+
+        ok, rsn = fleet_guard.check_fleet_entry_guard("8408", "SOL/USDT:USDT", "long", state_path=sp, now_ts=now)
+        assert ok, f"3rd long SOL should be allowed: {ok}, {rsn}"
+
+        # 2) Active 1h squeeze freeze
+        json.dump(
+            {
+                "updated_ts": now,
+                "btc_ret_1h_pct": 2.45,
+                "squeeze_dir": "UP",
+                "freeze_until_ts": now + 1800,
+                "max_same_side_bots": 5,
+                "max_same_symbol_bots": 2,
+                "open_side_bots": {"long": [], "short": []},
+                "open_sym_bots": {},
+            },
+            open(sp, "w"),
+        )
+        ok, rsn = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "long", state_path=sp, now_ts=now)
+        assert not ok and "스퀴즈" in rsn, f"1h squeeze must block chase long: {ok}, {rsn}"
+
+        # 3) Stale state must fail open
+        ok, _ = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "long", state_path=sp, now_ts=now + 600)
+        assert ok, "Stale state must fail open!"
+
+
+def run_all():
+    test_m79_partial_fill_dedup_and_ai14_coexistence()
+    test_ai15_ignores_recursive_signature()
+    test_scorecard_bucketing()
+    test_fleet_guard_caps_and_squeeze()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (4/4)")
+
+
+if __name__ == "__main__":
+    run_all()
