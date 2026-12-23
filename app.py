@@ -2586,7 +2586,391 @@ def _build_ops_telemetry():
             "updated": bandit.get("updated"),
             "posteriors": bandit.get("posteriors") or {},
         },
+        "cadence_status": _build_cadence_status(
+            data_dir, now_ts, hb, sc, disc, infra, sec, hist, remed_raw
+        ),
     }
+
+
+def _parse_ts_sec(ts_str):
+    if not ts_str:
+        return 0.0
+    s = str(ts_str).strip()[:19].replace("T", " ")
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return time.mktime(time.strptime(s[:len(fmt) if fmt == "%Y-%m-%d %H:%M" else 19], fmt))
+        except Exception:
+            continue
+    return 0.0
+
+
+def _tail_log_lines(log_path, max_bytes=32768):
+    if not os.path.exists(log_path):
+        return []
+    try:
+        with open(log_path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            sz = f.tell()
+            f.seek(max(0, sz - max_bytes))
+            return f.read().decode("utf-8", errors="ignore").splitlines()
+    except Exception:
+        return []
+
+
+def _extract_line_ts(line):
+    import re as _re
+    m = _re.search(r"(20\d{2}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2})", str(line))
+    return (_parse_ts_sec(m.group(1)), m.group(1).replace("T", " ")) if m else (0.0, "")
+
+
+def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, remed_raw):
+    """Aggregate live status, last check time, and recent anomaly/remediation reports for all 8 watchdog cadences."""
+    app_dir = os.path.dirname(data_dir)
+    hbs = (hb.get("heartbeats") or {}) if isinstance(hb, dict) else {}
+    fg = safe_load_json(os.path.join(data_dir, "fleet_guard_state.json"), {}) or {}
+    pa_raw = safe_load_json(os.path.join(data_dir, "proactive_alerts.json"), {}) or {}
+    pa_active = (pa_raw.get("active") or pa_raw.get("alerts") or {}) if isinstance(pa_raw, dict) else {}
+    all_events = list(remed_raw.get("events") or []) if isinstance(remed_raw, dict) else []
+
+    def _ev_ts(ev):
+        t = ev.get("ts")
+        if isinstance(t, (int, float)) and t > 0:
+            return float(t)
+        return _parse_ts_sec(ev.get("ts_str"))
+
+    def _recent_events(playbooks_prefix, win_sec):
+        hits = []
+        for ev in reversed(all_events[-80:]):
+            ets = _ev_ts(ev)
+            if ets <= 0 or (now_ts - ets) > win_sec:
+                continue
+            pb = str(ev.get("playbook") or "")
+            if any(pb == p or pb.startswith(p) for p in playbooks_prefix):
+                hits.append({
+                    "ts_str": str(ev.get("ts_str") or time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ets))),
+                    "bot_id": str(ev.get("bot_id") or "8888"),
+                    "playbook": pb,
+                    "title": str(ev.get("title") or pb),
+                    "actions": list(ev.get("actions") or []),
+                    "reason": str(ev.get("reason") or ""),
+                    "severity": str(ev.get("severity") or "INFO"),
+                })
+        return hits
+
+    entry_lines = _tail_log_lines(os.path.join(app_dir, "watchdog_entry.log"))
+    pos_lines = _tail_log_lines(os.path.join(app_dir, "watchdog_position.log"), 16384)
+    exit_lines = _tail_log_lines(os.path.join(app_dir, "watchdog_exit.log"), 16384)
+    prof_lines = _tail_log_lines(os.path.join(app_dir, "watchdog_profitability.log"))
+    hourly_lines = _tail_log_lines(os.path.join(app_dir, "hourly_self_audit.log"), 16384)
+
+    def _age_str(ts_val):
+        if not ts_val or ts_val <= 0:
+            return "기록없음"
+        diff = max(0, int(now_ts - ts_val))
+        if diff < 60:
+            return f"{diff}s전"
+        if diff < 3600:
+            return f"{diff // 60}m전"
+        if diff < 86400:
+            return f"{diff // 3600}h전"
+        return f"{diff // 86400}d전"
+
+    def _fmt_ts(ts_val):
+        if not ts_val or ts_val <= 0:
+            return "-"
+        return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts_val))
+
+    def _pack(key, label, daemon, last_ts, stale_sec, checks, incidents, extra_note=""):
+        stale = (last_ts <= 0) or ((now_ts - last_ts) > stale_sec)
+        inc_list = list(incidents)
+        if stale:
+            inc_list.insert(0, {
+                "ts_str": _fmt_ts(now_ts),
+                "bot_id": "8888",
+                "playbook": "stale_watchdog",
+                "title": f"{label} 워치독 점검 지연 감지 (최근: {_fmt_ts(last_ts)}, 경과 {_age_str(last_ts)})",
+                "actions": [f"기준 주기({stale_sec}s) 초과 — 데몬 생존/재기동 점검 필요"],
+                "reason": "하트비트 또는 실행 로그 갱신 지연",
+                "severity": "CRITICAL",
+            })
+        has_alert = len(inc_list) > 0
+        return {
+            "key": key,
+            "label": label,
+            "daemon": daemon,
+            "last_ts": round(last_ts, 1) if last_ts else 0,
+            "last_ts_str": _fmt_ts(last_ts),
+            "age_str": _age_str(last_ts),
+            "status": "alert" if has_alert else "ok",
+            "status_text": f"이상·조치 {len(inc_list)}건" if has_alert else "이상 무",
+            "checks": checks,
+            "incidents": inc_list[:8],
+            "note": extra_note,
+        }
+
+    # 1) 20초: watchdog_position + watchdog_exit + M80 fleet_guard
+    ts_20s = max(
+        float((hbs.get("watchdog_position") or {}).get("ts") or 0.0),
+        float((hbs.get("watchdog_exit") or {}).get("ts") or 0.0),
+        float(fg.get("updated_ts") or 0.0),
+    )
+    inc_20s = []
+    m80_reg = str(fg.get("intraday_regime") or "NORMAL")
+    if m80_reg in ("SURGE_BULL", "CRASH_BEAR") and float(fg.get("override_until_ts") or 0.0) > now_ts:
+        inc_20s.append({
+            "ts_str": str(fg.get("updated") or _fmt_ts(ts_20s)),
+            "bot_id": "8888",
+            "playbook": "M80_intraday_pivot",
+            "title": f"M80 실시간 장세 피벗 가동 ({m80_reg}, BTC 1h {float(fg.get('btc_ret_1h_pct') or 0):+.2f}%)",
+            "actions": [f"{'SHORT 차단 · LONG 배치' if m80_reg == 'SURGE_BULL' else 'LONG 차단 · SHORT 배치'} (L={len((fg.get('open_side_bots') or {}).get('long') or [])}, S={len((fg.get('open_side_bots') or {}).get('short') or [])})"],
+            "reason": "BTC 단기 급변동 감지 → 역추세 진입 차단 및 추세 전환",
+            "severity": "WARN",
+        })
+    for ln in reversed(pos_lines + exit_lines):
+        lts, lstr = _extract_line_ts(ln)
+        if lts > 0 and (now_ts - lts) <= 300 and any(w in ln for w in ("재기동", "🚨", "ERROR", "FATAL")):
+            inc_20s.append({
+                "ts_str": lstr,
+                "bot_id": "8888",
+                "playbook": "log_watchdog_20s",
+                "title": "진입/청산 로그 워치독 이상 포착·재기동",
+                "actions": [ln.strip()[-160:]],
+                "reason": "20초 실시간 로그 감시 포착",
+                "severity": "WARN",
+            })
+            if len(inc_20s) >= 4:
+                break
+    c_20s = _pack(
+        "20s", "20초", "watchdog_position.py · watchdog_exit.py · fleet_guard",
+        ts_20s, 120,
+        ["진입/청산 로그 오류·주문거절·30분 침묵 감시", "봇 프로세스 중단·CPU 폭주 감시", f"M80 장세 피벗({m80_reg}, BTC 1h {float(fg.get('btc_ret_1h_pct') or 0):+.2f}%) & 플릿 쏠림 상한 갱신"],
+        inc_20s,
+    )
+
+    # 2) 1분: watchdog_entry + AI 14/15 + sentinel + M16~M34
+    ts_1m = float((hbs.get("watchdog_entry") or {}).get("ts") or 0.0)
+    inc_1m = _recent_events(["R16_", "R7_", "R14_", "R15_"], 600)
+    for ln in reversed(entry_lines):
+        lts, lstr = _extract_line_ts(ln)
+        if lts <= 0 or (now_ts - lts) > 600:
+            continue
+        if any(w in ln for w in ("센티넬 감사 조치", "핫리로드 트리거", "프로세스가 죽어", "AI 15대 자율감사", "즉각적인 적의조처")):
+            inc_1m.append({
+                "ts_str": lstr,
+                "bot_id": "8888",
+                "playbook": "watchdog_entry_1m",
+                "title": "1분 순찰 이상 감지 및 즉각 복구",
+                "actions": [ln.strip()[-180:]],
+                "reason": "watchdog_entry 1분 상시 감시",
+                "severity": "WARN",
+            })
+            if len(inc_1m) >= 5:
+                break
+    for ak in ("ai_self_heal_loop", "auto_trading_off", "host_mac_sleep_wake"):
+        for pk, pv in (pa_active.items() if isinstance(pa_active, dict) else []):
+            if ak in str(pk):
+                inc_1m.append({
+                    "ts_str": str(pv.get("updated") or _fmt_ts(ts_1m)),
+                    "bot_id": str(pv.get("bot_id") or pk.split(":")[0]),
+                    "playbook": ak,
+                    "title": str(pv.get("title") or ak),
+                    "actions": [str(pv.get("recommendation") or "")],
+                    "reason": str(pv.get("details") or ""),
+                    "severity": str(pv.get("severity") or "WARN"),
+                })
+    c_1m = _pack(
+        "1m", "1분", "watchdog_entry.py · AI 14/15대 · bot_sentinel",
+        ts_1m, 180,
+        ["10개 봇 프로세스 생존 확인 및 중단 즉시복구(cooldown=0)", "M1 스탈코드 · M6 PID/FD · AI 14/15대 자율감사", "bot_sentinel 거래소↔장부 동기화 · 고아 알고주문 청소", "M16~M34 노출·시계오차·펀딩·디스크·보안 종합 감시"],
+        inc_1m,
+    )
+
+    # 3) 2분: audit_33
+    ts_2m = 0.0
+    inc_2m = []
+    for ln in reversed(entry_lines):
+        if "33대 자체점검" in ln:
+            lts, lstr = _extract_line_ts(ln)
+            if ts_2m == 0.0 and lts > 0:
+                ts_2m = lts
+            if "이상 감지" in ln and lts > 0 and (now_ts - lts) <= 600:
+                inc_2m.append({
+                    "ts_str": lstr,
+                    "bot_id": "8888",
+                    "playbook": "audit_33_D21_E27",
+                    "title": "2분 33대 자체점검 이상 감지 및 복구 트리거",
+                    "actions": [ln.strip()[-180:]],
+                    "reason": "core/audit_33.py 2분 주기 점검 적발",
+                    "severity": "WARN",
+                })
+    if ts_2m == 0.0:
+        ts_2m = ts_1m
+    c_2m = _pack(
+        "2m", "2분", "watchdog_entry.py → core/audit_33.py",
+        ts_2m, 240,
+        ["보유 포지션 vs MAX_POSITIONS(D21) 초과 점검", "봇 엔진 로그 에러·주문 거절·API 타임아웃 파싱", "엔진 좀비/프리즈(E27) 300초 이상 정지 감시"],
+        inc_2m,
+    )
+
+    # 4) 5분: watchdog_profitability (M79 + R8) + M45~M50 + discord_alert
+    ts_5m = max(
+        float((hbs.get("watchdog_profitability") or {}).get("ts") or 0.0),
+        _parse_ts_sec(hist.get("updated")),
+        float(disc.get("last_ok_ts") or 0.0),
+    )
+    inc_5m = _recent_events(["R58_", "deferred_apply", "R24_", "R25_", "R26_", "R27_", "R28_", "R29_"], 900)
+    if isinstance(pa_active, dict) and "8888:sudden_drawdown_8h" in pa_active:
+        sd_v = pa_active["8888:sudden_drawdown_8h"]
+        inc_5m.insert(0, {
+            "ts_str": str(sd_v.get("updated") or _fmt_ts(ts_5m)),
+            "bot_id": "8888",
+            "playbook": "M79_R58_sudden_drawdown",
+            "title": str(sd_v.get("title") or "M79 단기 급락 감지"),
+            "actions": [str(sd_v.get("recommendation") or "")],
+            "reason": str(sd_v.get("details") or ""),
+            "severity": str(sd_v.get("severity") or "CRITICAL"),
+        })
+    if disc.get("ok") is False:
+        inc_5m.append({
+            "ts_str": _fmt_ts(float(disc.get("last_tick_ts") or now_ts)),
+            "bot_id": "8888",
+            "playbook": "discord_alert_5m",
+            "title": f"디스코드 5분 알림 연속 실패 ({disc.get('fail_streak', 0)}회)",
+            "actions": [str(disc.get("info") or "웹훅 상태 확인")],
+            "reason": "discord_alert.py 전송 오류",
+            "severity": "CRITICAL",
+        })
+    c_5m = _pack(
+        "5m", "5분", "watchdog_profitability.py · M45~M50 · discord_alert.py",
+        ts_5m, 450,
+        ["M45~M50 UI·심볼·고점·스캐너 사각감사 & Config 드리프트 복구", "무포지션 봇 진입 준비도 감사 & 지연 재기동(pending_restarts) 반영", "M79(R58) 8h 급락 방어 · R8 과거 조치 사후 성과 검증/롤백", "디스코드 5분(정규·가상초기화 $10) 통합 요약 발송"],
+        inc_5m,
+    )
+
+    # 5) 10분: Aegis V12 M36~M63
+    ts_10m = 0.0
+    for ln in reversed(prof_lines):
+        if "Aegis V12 수익·퀀트알파감사" in ln:
+            lts, _ = _extract_line_ts(ln)
+            if lts > 0:
+                ts_10m = lts
+                break
+    if ts_10m == 0.0:
+        ts_10m = float((hbs.get("watchdog_profitability") or {}).get("ts") or 0.0)
+    inc_10m = _recent_events(["R3_", "R18_", "R19_", "R20_", "R21_", "R22_", "R23_", "R33_", "R34_", "R35_", "R47_", "R50_", "R53_", "R54_", "R55_", "R56_"], 1800)
+    c_10m = _pack(
+        "10m", "10분", "watchdog_profitability.py (Aegis V12 M36~M63)",
+        ts_10m, 900,
+        ["M36 MAE/MFE · M37 스프레드 · M38 CUSUM/SPRT 알파 감쇠", "M39 펀딩비 · M40 취약세션 · M42 상관급등 · M43 방향비대칭", "M54 4계절 방어 · M56 R35 체크포인트 · M68 핑퐁 동결 · M71 Carver · M76 자본재배치"],
+        inc_10m,
+    )
+
+    # 6) 15분: M17 거래소 상장/점검 공지
+    ts_15m = _parse_ts_sec(infra.get("updated"))
+    m17 = infra.get("m17_maintenance_listings") or {}
+    inc_15m = []
+    for fk in ("okx_maintenance", "delisting_or_missing", "leverage_tier_issues", "spec_changes"):
+        items = m17.get(fk) or []
+        if items:
+            inc_15m.append({
+                "ts_str": _fmt_ts(ts_15m),
+                "bot_id": "8888",
+                "playbook": f"M17_{fk}",
+                "title": f"M17 거래소 {fk} 감지 ({len(items)}건)",
+                "actions": [str(x)[:120] for x in items[:3]],
+                "reason": "15분 거래소 공지·규격 스캔 적발",
+                "severity": "WARN",
+            })
+    c_15m = _pack(
+        "15m", "15분", "watchdog_entry.py (M17 거래소 공지·규격 감사)",
+        ts_15m, 1200,
+        ["M17 OKX·Binance 시스템 점검 및 공지 스캔", "상장폐지·미상장 종목 및 레버리지 티어·주문 규격 변동 감시"],
+        inc_15m,
+    )
+
+    # 7) 1시간: hourly_self_audit.py + M34 카나리아 + 크론
+    ts_1h = 0.0
+    inc_1h = []
+    for ln in reversed(hourly_lines):
+        if "HOURLY_AUDIT" in ln:
+            lts, lstr = _extract_line_ts(ln)
+            if lts > 0:
+                ts_1h = lts
+                if (now_ts - lts) <= 3900 and ("HEALED:" in ln or "ISSUES:" in ln):
+                    parts = ln.split("HEALED:", 1)
+                    h_txt = parts[1].split("| ISSUES:")[0].strip() if len(parts) > 1 else ""
+                    i_txt = ln.split("ISSUES:", 1)[1].strip() if "ISSUES:" in ln else ""
+                    inc_1h.append({
+                        "ts_str": lstr,
+                        "bot_id": "8888",
+                        "playbook": "hourly_self_audit",
+                        "title": "1시간 정기 자가점검 이상 색출 및 즉각 복구 완료",
+                        "actions": ([x.strip() for x in h_txt.split(";") if x.strip()] or ["verify_all 점검"]),
+                        "reason": i_txt or "1시간 무인 자가 색출·치유 가동",
+                        "severity": "CRITICAL" if i_txt else "WARN",
+                    })
+                break
+    m34 = (sec.get("m34_canary_ledger_backup") or {}) if isinstance(sec, dict) else {}
+    if m34.get("corrupted_json") or m34.get("truncated_csv"):
+        inc_1h.append({
+            "ts_str": _fmt_ts(_parse_ts_sec(sec.get("updated"))),
+            "bot_id": "8888",
+            "playbook": "M34_canary",
+            "title": "M34 카나리아 장부/설정 파일 손상 감지",
+            "actions": [f"json={m34.get('corrupted_json')}, csv={m34.get('truncated_csv')}"],
+            "reason": "1시간 카나리아 무결성 검사",
+            "severity": "CRITICAL",
+        })
+    if ts_1h == 0.0:
+        ts_1h = _parse_ts_sec(sec.get("updated"))
+    c_1h = _pack(
+        "1h", "1시간", "hourly_self_audit.py · M34 카나리아 · 크론(task-22004)",
+        ts_1h, 4200,
+        ["회귀 계약 테스트 4종 검증 (M79·AI14/15·스코어카드·M80)", "중단 봇 즉시복구(cooldown=0) · 스탈코드 무포지션 봇 재기동 · 4데몬 하트비트 점검", "최근 2h 급락 분석 · 스코어카드(proc 30/30) 재산출 · M34 카나리아 & verify_all 10/10 확인"],
+        inc_1h,
+    )
+
+    # 8) 매일: 08:00 일일 스코어카드 브리핑 & M34 일일 전체 백업
+    today_str = time.strftime("%Y-%m-%d", time.localtime(now_ts))
+    daily_bk = m34.get("daily_backup") or {}
+    bk_date = str(daily_bk.get("date") or "")
+    brief_date = str(sc.get("last_briefing_date") or "")
+    ts_daily = _parse_ts_sec(f"{max(bk_date, brief_date)} 08:00:00") if (bk_date or brief_date) else _parse_ts_sec(sc.get("updated"))
+    inc_daily = []
+    if bk_date and bk_date != today_str:
+        inc_daily.append({
+            "ts_str": _fmt_ts(now_ts),
+            "bot_id": "8888",
+            "playbook": "M34_daily_backup",
+            "title": f"M34 일일 장부 백업 미완료 (마지막: {bk_date})",
+            "actions": ["다음 1시간 사이클에서 일일 백업 재시도"],
+            "reason": "일일 아카이브 날짜 불일치",
+            "severity": "WARN",
+        })
+    today_crits = [
+        {
+            "ts_str": str(ev.get("ts_str") or ""),
+            "bot_id": str(ev.get("bot_id") or "8888"),
+            "playbook": str(ev.get("playbook") or ""),
+            "title": str(ev.get("title") or ""),
+            "actions": list(ev.get("actions") or []),
+            "reason": str(ev.get("reason") or ""),
+            "severity": "CRITICAL",
+        }
+        for ev in reversed(all_events[-80:])
+        if str(ev.get("ts_str") or "").startswith(today_str)
+        and str(ev.get("severity") or "").upper() == "CRITICAL"
+        and str(ev.get("playbook") or "") in ("R7_emergency_close", "R14_market_regime_shock", "R35_checkpoint_verdict")
+    ]
+    inc_daily.extend(today_crits[:4])
+    c_daily = _pack(
+        "daily", "매일", "portfolio_risk_auditor.py · security_ops(M34)",
+        ts_daily, 90000,
+        [f"매일 08:00 일일 스코어카드 브리핑 ({brief_date or '-'})", f"M34 일일 전체 설정·장부 아카이브 백업 ({bk_date or '-'})", "금일 CRITICAL 긴급 방어(R7/R14/R35) 이력 종합"],
+        inc_daily,
+    )
+
+    return [c_20s, c_1m, c_2m, c_5m, c_10m, c_15m, c_1h, c_daily]
 
 
 _VR_CHART_CACHE = {"ts": 0.0, "data": None}

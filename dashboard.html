@@ -313,12 +313,43 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .back-to-top-btn.scrolled{opacity:1;border-color:rgba(125,211,252,0.85);box-shadow:0 10px 28px rgba(0,0,0,0.65),0 0 20px rgba(56,189,248,0.48),inset 0 1px 0 rgba(255,255,255,0.28)}
 .back-to-top-btn:hover{opacity:1;transform:translateY(-2px);border-color:#7dd3fc;box-shadow:0 12px 30px rgba(0,0,0,0.7),0 0 22px rgba(56,189,248,0.55)}
 .back-to-top-btn:focus-visible{outline:2px solid #7dd3fc;outline-offset:3px}
+.cadence-strip{width:100%;min-height:31px;display:flex;align-items:center;gap:6px;margin:-4px 0 10px 0;padding:4px 8px;border-radius:10px;background:linear-gradient(90deg,rgba(15,23,42,0.94),rgba(17,24,39,0.92));border:1px solid rgba(52,211,153,0.28);box-shadow:0 4px 14px rgba(0,0,0,0.32);box-sizing:border-box;overflow-x:auto}
+.cadence-strip.has-alert{border-color:rgba(248,113,113,0.55);box-shadow:0 4px 18px rgba(239,68,68,0.22)}
+.cadence-lbl{font-size:11px;font-weight:800;color:#cbd5e1;white-space:nowrap;padding:0 6px 0 2px;border-right:1px solid rgba(148,163,184,0.25);display:flex;align-items:center;gap:5px}
+.cadence-pills{display:flex;align-items:center;gap:5px;flex:1;min-width:0}
+.cadence-pill{flex:1 1 0;min-width:96px;height:23px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:space-between;gap:5px;white-space:nowrap;transition:transform .12s,filter .15s;border:1px solid transparent;font-family:inherit}
+.cadence-pill:hover{transform:translateY(-1px);filter:brightness(1.12)}
+.cadence-pill.ok{background:linear-gradient(135deg,rgba(16,185,129,0.26),rgba(5,150,105,0.34));border-color:rgba(52,211,153,0.62);color:#d1fae5}
+.cadence-pill.alert{background:linear-gradient(135deg,rgba(239,68,68,0.36),rgba(185,28,28,0.48));border-color:rgba(248,113,113,0.92);color:#fee2e2;animation:cadenceAlertBlink 1s ease-in-out infinite}
+@keyframes cadenceAlertBlink{0%,100%{box-shadow:0 0 12px rgba(239,68,68,0.75),inset 0 0 6px rgba(248,113,113,0.35);border-color:#fca5a5}50%{box-shadow:0 0 2px rgba(239,68,68,0.18);border-color:rgba(239,68,68,0.45);filter:brightness(0.88)}}
+.cadence-pill-k{font-weight:800;color:#fff}
+.cadence-pill-s{font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
+.cadence-pill-t{font-size:10px;opacity:0.82;font-variant-numeric:tabular-nums}
+.cad-list{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.cad-chk-item{padding:7px 10px;border-radius:9px;background:rgba(16,185,129,0.09);border:1px solid rgba(52,211,153,0.28);font-size:12px;color:#d1fae5;display:flex;align-items:center;gap:8px}
+.cad-inc-card{padding:10px 12px;border-radius:10px;background:rgba(239,68,68,0.11);border:1px solid rgba(248,113,113,0.42);display:flex;flex-direction:column;gap:5px}
+.cad-inc-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:#fecaca}
+.cad-inc-act{font-size:11.5px;color:#f1f5f9;background:rgba(15,23,42,0.72);border-radius:6px;padding:6px 8px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
 </style>
 
 </head>
 <body>
 <div id="topScrollSentinel" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:140px;pointer-events:none"></div>
 <header><h1>봇 통합 관제</h1><span style="font-size:12px;color:var(--muted)">수익 <span style="color:var(--profit)">빨강</span> · 손실 <span style="color:var(--loss)">파랑</span></span><select id="viewmode" onchange="applyView()" title="화면 모드"><option value="base" selected>기본화면</option><option value="name">시간별 봇 이름 순</option></select><select id="botfilter" onchange="if(_lastData)render(_lastData,true)" title="봇 필터 (전체/수익/손실)"><option value="all" selected>전체 봇 (10개)</option><option value="profit">수익 봇</option><option value="loss">손실 봇</option></select><div id="headerStatusPills" class="hdr-pills"></div><select id="layout" onchange="if(_lastData)render(_lastData,true)" title="배치 형태"><option value="pyramid">피라미드(1·2·3·4)</option><option value="three">3개씩(2줄)</option><option value="four">4개씩(2줄)</option><option value="four_three">4개씩(3열)</option><option value="five" selected>5개씩(2줄)</option></select><select id="sortby" onchange="if(_lastData)render(_lastData,true)" title="정렬 기준(내림차순)"><option value="daily_ret">일평균 수익률</option><option value="cum_ret">누적 수익률</option><option value="ex_balance">총 잔고</option><option value="since_orders">누적 주문수</option><option value="orders_today">당일 주문수</option><option value="elapsed">초기화 후 경과</option><option value="name">봇 번호 순</option></select><span id="updated">불러오는 중…</span></header>
+<div id="watchdogCadenceBar" class="cadence-strip" aria-live="polite"><span class="cadence-lbl">🛡️ 주기별 자가점검</span><div class="cadence-pills"><span style="font-size:11px;color:#94a3b8">워치독 주기별 감시 상태 불러오는 중…</span></div></div>
+<div id="cadenceReportModal" class="am-backdrop" role="dialog" aria-modal="true" aria-labelledby="cadModalTitle">
+ <div class="am-dialog" style="max-width:760px">
+  <div class="am-head">
+   <div class="am-title-wrap">
+    <h2 class="am-title" id="cadModalTitle">🛡️ 워치독 주기별 자가점검 리포트</h2>
+    <div class="am-sub" id="cadModalSub">대상 데몬 및 최근 점검 시각</div>
+   </div>
+   <div class="am-chips" id="cadModalChips"></div>
+   <button type="button" class="am-close" onclick="closeCadenceReport()" aria-label="닫기">&times;</button>
+  </div>
+  <div id="cadModalBody" style="display:flex;flex-direction:column;gap:12px"></div>
+ </div>
+</div>
 <div class="summary" id="summary"></div>
 <div class="legend">
 <span><span class="dot" style="background:var(--green)"></span>정상</span>
@@ -753,6 +784,7 @@ function render(d,anim){
    const goalPct = s.monthly_goal_pct != null ? Number(s.monthly_goal_pct) : (s.cum_ret != null ? Math.max(0, (Number(s.cum_ret) / 4.0) * 100) : 0);
    const cumTxt = s.cum_ret != null ? ((Number(s.cum_ret)>=0?'+':'') + Number(s.cum_ret).toFixed(1)) : '0.0';
    _pillsEl.innerHTML = `<span class="hdr-pill ${whCls}" title="Aegis 워치독(진입·청산·포지션·수익성) 가동 상태">${whTxt}</span><span class="hdr-pill regime" title="M54 4계절 시장 레짐 · 변동성 국면">🌦️ 레짐: ${regCode}${volReg}</span><span class="hdr-pill goal" title="월 +4.0% 목표 대비 현재 달성률 (누적 ${cumTxt}%)">🎯 월 +4% 달성률 ${goalPct.toFixed(1)}%</span>`;
+   try { _loadOpsTelemetry(); } catch (e) {}
  }
 
  // 상단 6개 KPI 카드 하단 시각화 요소
@@ -2734,9 +2766,88 @@ function _loadAlphaReport(cb) {
         .finally(() => { _qaAlphaFetching = false; });
 }
 
+function _escCad(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function renderCadenceBar(ops) {
+    const bar = document.getElementById('watchdogCadenceBar');
+    if (!bar) return;
+    const list = (ops && Array.isArray(ops.cadence_status)) ? ops.cadence_status : [];
+    if (!list.length) return;
+    const alertCnt = list.filter(c => c && c.status === 'alert').length;
+    bar.classList.toggle('has-alert', alertCnt > 0);
+    const lblText = alertCnt > 0 ? `🚨 주기점검 (${alertCnt}건)` : `🛡️ 주기점검 (${list.length}/${list.length})`;
+    const pillsHtml = list.map(c => {
+        const isAlert = c.status === 'alert';
+        const cls = isAlert ? 'alert' : 'ok';
+        const icon = isAlert ? '🚨' : '✅';
+        const stTxt = _escCad(c.status_text || (isAlert ? '이상·조치' : '이상 무'));
+        const ageTxt = _escCad(c.age_str || '');
+        const tip = `${c.label || ''} [${c.daemon || ''}] 최근 ${c.last_ts_str || '-'} (${c.age_str || '-'}) — 클릭해 상세 리포트 보기`;
+        return `<button type="button" class="cadence-pill ${cls}" onclick="openCadenceReport('${_escCad(c.key)}')" title="${_escCad(tip)}">`
+            + `<span class="cadence-pill-k">${icon} ${_escCad(c.label)}</span>`
+            + `<span class="cadence-pill-s">${stTxt}</span>`
+            + `<span class="cadence-pill-t">${ageTxt}</span>`
+            + `</button>`;
+    }).join('');
+    bar.innerHTML = `<span class="cadence-lbl">${lblText}</span><div class="cadence-pills">${pillsHtml}</div>`;
+}
+
+window.openCadenceReport = function(key) {
+    const modal = document.getElementById('cadenceReportModal');
+    const ops = _qaOpsCache;
+    if (!modal || !ops || !Array.isArray(ops.cadence_status)) return;
+    const item = ops.cadence_status.find(c => c && c.key === key);
+    if (!item) return;
+    const isAlert = item.status === 'alert';
+    const ttlEl = document.getElementById('cadModalTitle');
+    const subEl = document.getElementById('cadModalSub');
+    const chipsEl = document.getElementById('cadModalChips');
+    const bodyEl = document.getElementById('cadModalBody');
+    if (ttlEl) ttlEl.innerHTML = `${isAlert ? '🚨' : '✅'} [${_escCad(item.label)}] 워치독 주기별 자가점검 · 조치 리포트`;
+    if (subEl) subEl.textContent = `담당 데몬: ${item.daemon || '-'} · 최근 점검: ${item.last_ts_str || '-'} (${item.age_str || '-'})`;
+    if (chipsEl) {
+        chipsEl.innerHTML = `<span class="am-chip ${isAlert ? 'alpha-dn' : 'alpha-up'}">${_escCad(item.status_text || (isAlert ? '이상 감지·조치' : '이상 무'))}</span>`
+            + `<span class="am-chip">점검항목 ${(item.checks || []).length}종</span>`;
+    }
+    const checksHtml = (item.checks || []).map(chk => `<div class="cad-chk-item"><span>✅</span><span>${_escCad(chk)}</span></div>`).join('')
+        || `<div class="cad-chk-item"><span>✅</span><span>등록된 감시 항목 정상 확인</span></div>`;
+    const incs = Array.isArray(item.incidents) ? item.incidents : [];
+    let incHtml = '';
+    if (isAlert || incs.length > 0) {
+        if (incs.length > 0) {
+            incHtml = incs.map(inc => {
+                const acts = (Array.isArray(inc.actions) && inc.actions.length) ? inc.actions.join('\n') : (inc.reason || '자동 복구/조치 수행');
+                return `<div class="cad-inc-card">`
+                    + `<div class="cad-inc-head"><span>🚨 ${_escCad(inc.title || '이상 감지')} (${_escCad(inc.bot_id || '8888')} · ${_escCad(inc.playbook || '-')})</span>`
+                    + `<span style="font-size:11px;color:#fca5a5">${_escCad(inc.ts_str || '')}</span></div>`
+                    + (inc.reason ? `<div style="font-size:11px;color:#fde68a">원인/감지: ${_escCad(inc.reason)}</div>` : '')
+                    + `<div class="cad-inc-act">${_escCad(acts)}</div>`
+                    + `</div>`;
+            }).join('');
+        } else if (item.note) {
+            incHtml = `<div class="cad-inc-card"><div class="cad-inc-head"><span>🚨 주기 지연/경고</span><span>${_escCad(item.age_str || '')}</span></div><div class="cad-inc-act">${_escCad(item.note)}</div></div>`;
+        }
+    } else {
+        incHtml = `<div class="cad-chk-item" style="background:rgba(16,185,129,0.14);border-color:rgba(52,211,153,0.45);font-weight:700"><span>🛡️</span><span>${_escCad(item.label)} 주기 자가점검 결과: 이상 없음 — 모든 감시 대상이 정상 가동 중이며 최근 장애/개입 이력이 없습니다.</span></div>`;
+    }
+    if (bodyEl) {
+        bodyEl.innerHTML = `<div class="am-subpanel"><div class="am-subttl"><span>${isAlert ? '🚨 감지된 이상 및 즉각 조치 내역' : '✅ 자가점검 판정 결과'}</span></div><div class="cad-list">${incHtml}</div></div>`
+            + `<div class="am-subpanel"><div class="am-subttl"><span>📋 해당 주기 상시 점검 항목</span></div><div class="cad-list">${checksHtml}</div></div>`;
+    }
+    modal.style.display = 'flex';
+};
+
+window.closeCadenceReport = function() {
+    const modal = document.getElementById('cadenceReportModal');
+    if (modal) modal.style.display = 'none';
+};
+
 function _loadOpsTelemetry(cb) {
     const now = Date.now();
     if (_qaOpsCache && (now - _qaOpsLastFetch) < 20000) {
+        try { renderCadenceBar(_qaOpsCache); } catch (e) {}
         if (cb) cb(_qaOpsCache);
         return;
     }
@@ -2748,6 +2859,7 @@ function _loadOpsTelemetry(cb) {
             if (ops) {
                 _qaOpsCache = ops;
                 _qaOpsLastFetch = Date.now();
+                try { renderCadenceBar(ops); } catch (e) {}
                 if (cb) cb(ops);
             }
         })
@@ -4145,8 +4257,9 @@ function _renderQaBody(d, ar, ops) {
      <div class="qa-scroll-box">${remHtml}</div>`;
 }
 
-window.addEventListener('keydown',e=>{if(e.key==='Escape')closeRetModal();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeRetModal();closeCadenceReport();}});
 document.getElementById('retModal').addEventListener('click',e=>{if(e.target.id==='retModal')closeRetModal();});
+document.getElementById('cadenceReportModal').addEventListener('click',e=>{if(e.target.id==='cadenceReportModal')closeCadenceReport();});
 function scrollDashboardToTop(){
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });

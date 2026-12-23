@@ -1,5 +1,28 @@
 # Version History
 
+## v1.41.0
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **대시보드 최상단 워치독 주기별 자가점검 실시간 상태 바(`#watchdogCadenceBar`) & 클릭 리포트 모달(`#cadenceReportModal`) 신설 ([app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * **백엔드 주기별 감시·조치 집계 API (`_build_cadence_status()` → `/api/ops_telemetry.cadence_status`)**:
+    * 실제 워치독 8대 주기(`20초`, `1분`, `2분`, `5분`, `10분`, `15분`, `1시간`, `매일`)별로 `watchdog_heartbeat.json`, `fleet_guard_state.json`, `proactive_alerts.json`, `auto_remediation_history.json`, `watchdog_*.log`, `hourly_self_audit.log`, `watchdog_scorecard.json`, `infra_health.json`, `security_ops_health.json`을 실시간 통합 집계.
+    * 각 주기의 최근 점검 시각(`last_ts_str`, `age_str`), 상시 점검 항목 리스트(`checks`), 최근 이상 탐지 및 즉각 조치 내역(`incidents`)을 반환.
+  * **대시보드 상단 가로 상태 스트립 (`<header>` ↔ `#summary` 사이, 높이 `31px`)**:
+    * 정상(`ok`) 주기: **녹색(`✅ 이상 무`)** 배지 표기 — 클릭 시 점검 항목과 `"이상 없음"` 리포트 모달 표시.
+    * 이상·조치 또는 지연(`alert`) 주기: **1초 간격 빨간색 깜빡임(`@keyframes cadenceAlertBlink`, `🚨 이상·조치 N건`)** — 클릭 시 감지된 이상 내용, 원인, 대상 봇, 즉각 조치 내역과 점검 항목 리포트 모달 표시.
+
+### 수정 파일
+
+* app.py
+* dashboard.html
+
+### 비고
+
+* 3중 검증(`py_compile`, `node --check`, 라이브 `/api/ops_telemetry` 8주기 검증, Mock-DOM 녹색/빨강 클릭 모달 검증, `verify_all.py` 10/10 PASS) 완료 후 Git 배포
+
 ## v1.40.9
 
 Date: 2026-12-23
