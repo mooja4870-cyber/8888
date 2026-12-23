@@ -1,5 +1,29 @@
 # Version History
 
+## v1.43.3
+
+Date: 2026-12-24
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 19) `R17`↔`R58` BE 가드 자가핑퐁 근본 원인 치유**:
+  * **원인**: `03:30:58` `8409` 봇 단기 하락 대응으로 `R58_sudden_drawdown_guard`가 `BE_GUARD_TRIGGER_PCT`를 `+2.90% → +2.60%` 하향한 직후(7초 뒤), `R17_peer_be_sync`가 `R58` 활성·차단 여부를 확인하지 않고 동일 전략 피어(`8401` `+2.8%`) 기준으로 `+2.6% → +2.8%` 즉시 되돌려 `M68` 48시간 동결(`R47_m68_pingpong_freeze`)을 유발(과거 `8401`에서도 동일 패턴 이력 확인).
+  * **구조적 상호배제 강화 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `sync_peer_be_guard`(`R17_peer_be_sync`)가 `R58_sudden_drawdown_guard`·`R33_four_season_mode`·`R54_m75_payoff_unclip`·`R18_mae_mfe_tune`·`R3_alpha_tune`·`R23_shadow_relax`의 최근 48h `BE_GUARD_TRIGGER_PCT` 변경·동결 시 건너뛰도록 상호배제 추가.
+    * `R58_sudden_drawdown_guard`·`R33_four_season_mode` 역시 `R17_peer_be_sync` 포함 `BE_GUARD_TRIGGER_PCT` 변경 플레이북 간 48h 상호배제 보강.
+  * **회귀 계약 테스트 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py), [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py))**: `test_r17_r58_be_pingpong_mutex` 추가 (`8/8` → `9/9 PASS`).
+
+### 수정 파일
+
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* ver.md
+
+### 비고
+
+* Iteration 19 정기 점검 중 적발·즉시 치유, `watchdog_profitability.py`·`watchdog_entry.py` 안전 재기동 후 `tests_watchdog_contracts.py` `9/9`, `hourly_self_audit.py`, `verify_all.py` `10/10 PASS` 확인 후 배포
+
 ## v1.43.2
 
 Date: 2026-12-24

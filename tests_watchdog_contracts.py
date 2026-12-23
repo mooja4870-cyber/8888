@@ -305,6 +305,35 @@ def test_quant_alpha_gate_and_exchange_cap():
     assert not ok_mr_fade, "MR short into runaway strong coin must be blocked!"
 
 
+def test_r17_r58_be_pingpong_mutex():
+    with tempfile.TemporaryDirectory() as tmp:
+        b1 = os.path.join(tmp, "8401")
+        b9 = os.path.join(tmp, "8409")
+        os.makedirs(b1, exist_ok=True)
+        os.makedirs(b9, exist_ok=True)
+        json.dump(
+            {"TIMEFRAME": "4h", "USE_BE_GUARD": True, "BE_GUARD_TRIGGER_PCT": 0.028, "TRAILING_ACTIVATE_PCT": 0.030},
+            open(os.path.join(b1, "config.json"), "w"),
+        )
+        json.dump(
+            {"TIMEFRAME": "4h", "USE_BE_GUARD": True, "BE_GUARD_TRIGGER_PCT": 0.026, "TRAILING_ACTIVATE_PCT": 0.035},
+            open(os.path.join(b9, "config.json"), "w"),
+        )
+        bl_doc = {
+            "bots": {
+                "8401": {"strategy_id": "EMA_PullbackV2_4h_M4"},
+                "8409": {"strategy_id": "EMA_PullbackV2_4h_M4"},
+            }
+        }
+        with patch.object(auto_remediator, "BASE_PROJECT", tmp), \
+             patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
+             patch.object(auto_remediator, "_has_recent_playbook_field", side_effect=lambda bid, pbs, fld, hours=48.0: str(bid) == "8409" and "R58_sudden_drawdown_guard" in pbs), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_apply_and_restart", side_effect=AssertionError("R17 must not override R58 BE guard!")):
+            synced = auto_remediator.sync_peer_be_guard(["8401", "8409"], baselines_doc=bl_doc)
+            assert synced == [], f"Expected no sync while R58 active on 8409, got {synced}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -314,7 +343,8 @@ def run_all():
     test_m68_pingpong_monotonic_vs_opposing()
     test_be_ts_ordering_guard()
     test_quant_alpha_gate_and_exchange_cap()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (8/8)")
+    test_r17_r58_be_pingpong_mutex()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (9/9)")
 
 
 if __name__ == "__main__":

@@ -2132,7 +2132,24 @@ def sync_peer_be_guard(bots: List[Any], baselines_doc: Optional[Dict[str, Any]] 
         for bid, cwd, cfg in members:
             if "BE_GUARD_TRIGGER_PCT" not in cfg or not bool(cfg.get("USE_BE_GUARD", True)):
                 continue
-            if _is_action_blocked(bid, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT"):
+            if (
+                _is_action_blocked(bid, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT")
+                or _is_action_blocked(bid, "R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT")
+                or _is_action_blocked(bid, "R33_four_season_mode:BE_GUARD_TRIGGER_PCT")
+                or _has_recent_playbook_field(
+                    bid,
+                    (
+                        "R58_sudden_drawdown_guard",
+                        "R33_four_season_mode",
+                        "R54_m75_payoff_unclip",
+                        "R18_mae_mfe_tune",
+                        "R3_alpha_tune",
+                        "R23_shadow_relax",
+                    ),
+                    "BE_GUARD_TRIGGER_PCT",
+                    hours=48.0,
+                )
+            ):
                 continue
             cur_be = float(cfg.get("BE_GUARD_TRIGGER_PCT", 0.0) or 0.0)
             ts_act = float(cfg.get("TRAILING_ACTIVATE_PCT", 0.03) or 0.03)
@@ -3182,7 +3199,17 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                     cfg[tk] = new_tp
                     actions.append(f"{tk}: {cur_tp:.2f}→{new_tp:.2f} (저변동 추세봇 TP 현실화)")
                     break
-        if bool(cfg.get("USE_BE_GUARD", True)) and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+        if (
+            bool(cfg.get("USE_BE_GUARD", True))
+            and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT")
+            and not _has_recent_playbook_field(
+                bot_id,
+                ("R17_peer_be_sync", "R18_mae_mfe_tune", "R54_m75_payoff_unclip", "R58_sudden_drawdown_guard"),
+                "BE_GUARD_TRIGGER_PCT",
+                hours=48.0,
+            )
+        ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.02)
             be_floor = 0.014 if str(bot_id) in ("8403", "8404", "8408") else 0.018
             if cur_be > be_floor + 0.001:
@@ -5003,13 +5030,27 @@ def audit_and_remediate_sudden_drawdown(
                 cfg["AUTO_COMPOUND_PCT"] = new_cmp
                 actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (단기 급락 1회 손실폭 억제)")
 
-        # Tighten BE guard slightly only when R54/R18/R3 payoff-unclip is NOT actively defending BE_GUARD_TRIGGER_PCT
+        # Tighten BE guard slightly only when R54/R18/R3/R17/R33/R23 is NOT actively managing BE_GUARD_TRIGGER_PCT
         if (
             bool(cfg.get("USE_BE_GUARD", True))
             and not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bid, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bid, "R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bid, "R18_mae_mfe_tune:BE_GUARD_TRIGGER_PCT")
-            and not _has_recent_playbook_field(bid, ("R54_m75_payoff_unclip", "R18_mae_mfe_tune", "R3_alpha_tune"), "BE_GUARD_TRIGGER_PCT", hours=48.0)
+            and not _is_action_blocked(bid, "R33_four_season_mode:BE_GUARD_TRIGGER_PCT")
+            and not _has_recent_playbook_field(
+                bid,
+                (
+                    "R17_peer_be_sync",
+                    "R54_m75_payoff_unclip",
+                    "R18_mae_mfe_tune",
+                    "R3_alpha_tune",
+                    "R33_four_season_mode",
+                    "R23_shadow_relax",
+                ),
+                "BE_GUARD_TRIGGER_PCT",
+                hours=48.0,
+            )
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
             be_floor = 0.018 if bid in ("8403", "8404", "8408") else 0.020
