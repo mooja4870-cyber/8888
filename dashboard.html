@@ -585,6 +585,7 @@ var _lastBotAssetRenderTime=0;
 var _qaAlphaCache=null, _qaAlphaLastFetch=0, _qaAlphaFetching=false;
 var _qaOpsCache=null, _qaOpsLastFetch=0, _qaOpsFetching=false;
 var _qaUwChart=null, _qaSimPreset=0, _qaLastRenderTs=0;
+var _vrChartCache=null, _vrChartLastFetch=0, _vrChartFetching=false, _cadenceLastSig='', _cadenceBound=false;
 var _escH=t=>String(t==null?'':t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 // 좌측 아코디언: 기본화면 ↔ 시간별(수익율순/봇이름순). 시간별은 /api/snapshots(매시 :00·:30 누적) 표.
 function applyView(){
@@ -1542,8 +1543,8 @@ function render(d,anim){
 
   document.getElementById('comparisonTable').innerHTML=compTable;
 
-  renderBotAssetSection(d);
-  if (typeof renderQuantAnalytics === 'function') renderQuantAnalytics(d);
+  try { renderBotAssetSection(d); } catch (e) { console.error('renderBotAssetSection err', e); }
+  try { if (typeof renderQuantAnalytics === 'function') renderQuantAnalytics(d); } catch (e) { console.error('renderQuantAnalytics err', e); }
 
  applyView();  // 시간별 모드면 표 갱신, 기본화면이면 카드 표시 유지
  // (v0.8.0에서 손익차트 섹션 제거됨 — 관련 차트 JS도 삭제. 잔존 시 new Chart(null) 예외로 render 크래시→오'끊김')
@@ -1571,8 +1572,7 @@ async function tick(){
   else { u.textContent='서버 연결 끊김 — 자동 재시도 중'; }                          // 데이터는 화면에 유지
  }
 }
-render(window._FB_DATA);
-  tick();setInterval(tick,5000);
+function _scheduleRenderInit(){}
 // ===== 봇 카드 클릭 → 개별 봇 대시보드 새 창 직행 연결 =====
 function openBotDashboard(port){
  if(!port) return;
@@ -1588,7 +1588,6 @@ window.setBotAssetTabSort=function(mode){
  const d=_lastData||window._FB_DATA;
  if(d)renderBotAssetSection(d,true);
 };
-let _vrChartCache=null, _vrChartLastFetch=0, _vrChartFetching=false;
 function _loadVirtualResetChart(cb){
  const now=Date.now();
  if(_vrChartCache && (now-_vrChartLastFetch)<15000){ if(cb)cb(_vrChartCache); return; }
@@ -2772,9 +2771,6 @@ function _loadAlphaReport(cb) {
 function _escCad(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
-
-let _cadenceLastSig = '';
-let _cadenceBound = false;
 
 function _bindCadenceBarEvents() {
     if (_cadenceBound) return;
@@ -4344,6 +4340,9 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'){closeRetModal();close
 document.getElementById('retModal').addEventListener('click',e=>{if(e.target.id==='retModal')closeRetModal();});
 document.getElementById('cadenceReportModal').addEventListener('click',e=>{if(e.target.id==='cadenceReportModal')closeCadenceReport();});
 try { _bindCadenceBarEvents(); } catch (e) {}
+try { render(window._FB_DATA); } catch (e) { console.error('init render err', e); }
+tick();
+setInterval(tick, 5000);
 function scrollDashboardToTop(){
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });

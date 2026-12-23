@@ -1,5 +1,23 @@
 # Version History
 
+## v1.41.2
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **`가상 초기화(virtual_reset)` 선택 상태 재로딩 시 전 Quant 패널·워치독 상태바 멈춤(JS TDZ) 근본 수정 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 원인: `<script>` 중간(1574행)에서 `render(window._FB_DATA)`가 동기 실행되는 시점에, `bot_asset_view_mode === 'virtual_reset'`(`localStorage`)이면 `renderBotAssetSection()`이 1591행 `let _vrChartCache` 선언보다 앞서 참조해 `ReferenceError: Cannot access '_vrChartCache' before initialization`가 발생하고 스크립트가 중단됨(그 결과 `tick()`, `#watchdogCadenceBar`, `renderUnderwaterPanel`, `renderQuantAnalytics` 전체가 정지하고 빈 스켈레톤만 노출됨).
+  * 조치: `_vrChartCache`·`_cadenceLastSig`·`_cadenceBound`를 스크립트 최상단 `var`로 호이스팅하고, `render(window._FB_DATA); tick(); setInterval(tick, 5000);` 부트스트랩을 모든 함수·변수 선언 완료 후인 스크립트 최하단으로 이동했으며 `renderBotAssetSection`/`renderQuantAnalytics` 호출을 `try/catch`로 격리.
+
+### 수정 파일
+
+* dashboard.html
+
+### 비고
+
+* 헤드리스 Chrome `virtual_reset` + 일반 모드 양쪽 재로딩 테스트(20+ Quant 카드, 언더워터 차트, 워치독 바, 배지 클릭 모달, 콘솔 0건 에러) 및 `verify_all.py` 10/10 PASS 완료
+
 ## v1.41.1
 
 Date: 2026-12-23
