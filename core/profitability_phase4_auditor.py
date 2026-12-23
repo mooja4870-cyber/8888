@@ -647,6 +647,13 @@ def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_b
         return 2
     if is_winner and safe_2slot:
         return 2
+    if (
+        safe_2slot
+        and bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False))
+        and str(cfg.get("TIMEFRAME") or "") == "1h"
+        and pf30 >= 0.90
+    ):
+        return 2
     return 1
 
 
@@ -735,7 +742,7 @@ def audit_funding_and_four_season_balance(
             desired_blk_short = True if ((not has_btc_4h_filter) or extreme_pos_funding or weak_side == "short") else False
             desired_blk_long = True if (weak_side == "long" or (long_n >= 12 and long_pf < 0.85)) else False
         elif season_code == "WINTER_BEAR":
-            desired_blk_long = True if ((not has_btc_4h_filter) or extreme_neg_funding or weak_side == "long") else False
+            desired_blk_long = True if (cur_blk_long or (not has_btc_4h_filter) or extreme_neg_funding or weak_side == "long") else False
             desired_blk_short = False
         else:
             desired_blk_short = False

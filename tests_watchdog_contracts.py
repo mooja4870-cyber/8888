@@ -15,7 +15,7 @@ BASE_8888 = os.path.dirname(os.path.abspath(__file__))
 if BASE_8888 not in sys.path:
     sys.path.insert(0, BASE_8888)
 
-from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor, profitability_phase4_auditor
+from core import auto_remediator, autonomous_auditor, fleet_guard, portfolio_risk_auditor, profitability_phase4_auditor, structural_integrity_auditor
 
 
 def test_m79_partial_fill_dedup_and_ai14_coexistence():
@@ -173,9 +173,38 @@ def test_fleet_guard_caps_and_squeeze():
 def test_winter_max_positions_floor():
     # 8408 (PF 1.10, +0.02) and 8406 ($28.98, post-R35 n_30d=3) MUST keep >=2 slots in WINTER_BEAR
     cfg_cmp = {"USE_AUTO_COMPOUND": True, "AUTO_COMPOUND_PCT": 20.0, "EQUITY_SCALE_FACTOR": 1.0}
+    cfg_8408 = {
+        "USE_AUTO_COMPOUND": False,
+        "MARGIN_USDT": 2.5,
+        "TIMEFRAME": "1h",
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR": True,
+    }
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 1.10, "net_30d_usdt": 0.02, "n_30d": 87}, 10.02) >= 2
+    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_8408, {"pf_30d": 0.93, "net_30d_usdt": -0.28, "n_30d": 80}, 10.02) >= 2
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 0.0, "net_30d_usdt": -0.7, "n_30d": 3}, 28.98) >= 2
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_cmp, {"pf_30d": 0.85, "net_30d_usdt": -0.3, "n_30d": 30}, 9.5) == 1
+
+
+def test_m68_pingpong_monotonic_vs_opposing():
+    with tempfile.TemporaryDirectory() as tmp:
+        hp = os.path.join(tmp, "hist.json")
+        now = time.time()
+        json.dump(
+            {
+                "events": [
+                    {"ts": now - 300, "bot_id": "8403", "playbook": "R21_prof", "actions": ["COOLDOWN_HOURS: 4.0h→5.0h"]},
+                    {"ts": now - 200, "bot_id": "8403", "playbook": "R33_four", "actions": ["COOLDOWN_HOURS: 5.0h→5.5h"]},
+                    {"ts": now - 100, "bot_id": "8403", "playbook": "R3_alpha", "actions": ["COOLDOWN_HOURS: 5.5h→6.0h"]},
+                    {"ts": now - 200, "bot_id": "8407", "playbook": "R58_dd", "actions": ["BE_GUARD_TRIGGER_PCT: +2.40%→+2.10%"]},
+                    {"ts": now - 100, "bot_id": "8407", "playbook": "R18_mae", "actions": ["BE_GUARD_TRIGGER_PCT: +2.10%→+2.30%"]},
+                ]
+            },
+            open(hp, "w"),
+        )
+        with patch.object(structural_integrity_auditor, "HISTORY_FILE", hp):
+            rep = structural_integrity_auditor.audit_watchdog_pingpong(["8403", "8407"])
+        assert not rep["per_bot"]["8403"]["oscillating_fields"], f"Monotonic UP/UP/UP must not flag pingpong: {rep['per_bot']['8403']}"
+        assert rep["per_bot"]["8407"]["oscillating_fields"], f"Opposing DOWN/UP must flag pingpong: {rep['per_bot']['8407']}"
 
 
 def run_all():
@@ -184,7 +213,8 @@ def run_all():
     test_scorecard_bucketing()
     test_fleet_guard_caps_and_squeeze()
     test_winter_max_positions_floor()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (5/5)")
+    test_m68_pingpong_monotonic_vs_opposing()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (6/6)")
 
 
 if __name__ == "__main__":

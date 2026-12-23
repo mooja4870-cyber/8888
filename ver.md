@@ -1,5 +1,35 @@
 # Version History
 
+## v1.42.1
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **1시간 정기 자율 점검·치유 사이클(9회차) 중 포착된 `M54/R33`·`M68`·`R18/R58`·`R34/R50`·`8402` SL 상한 충돌 일괄 수정**:
+  * **`M54 / R33_four_season_mode` 하락장 롱차단 해제 및 `8408` 슬롯 축소 재발 차단 ([core/profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `WINTER_BEAR` 국면에서 이미 활성화된 `BLOCK_COUNTER_TREND_LONG_IN_BEAR=True`를 펀딩비 중립만으로 `False`로 덮어쓰지 않도록(`8402·8405·8406·8410` 보호) 차단하고, `8402·8405·8406`의 `BLOCK_COUNTER_TREND_LONG_IN_BEAR=True`를 즉시 복원.
+    * `compute_winter_max_positions`에서 BEAR 롱 차단이 적용된 1h 봇(`8408`, 안전 2슬롯 가능 시드)이 30일 롤링 PF 0.90+에서 `MAX_POSITIONS: 2→1`로 축소되지 않도록 보완하고 `8408` `MAX_POSITIONS=2`·`COOLDOWN_HOURS=4.5` 복구.
+  * **`M68` 단조 상향(`UP/UP/UP`) 오탐 48시간 동결 버그 수정 및 플레이북 우선순위 정합화 ([core/structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `audit_watchdog_pingpong`이 24시간 내 서로 다른 규칙의 단조 상향(`UP/UP/UP`) 3회를 핑퐁으로 오판해 `COOLDOWN_HOURS`를 48시간 동결하던 조건(`len(ops)>=3`)을 실제 반대방향 전환(`UP`+`DOWN` 또는 불리언 반전, 과다 6회+)으로 교정하고 `8402·8403·8405·8406·8408`의 오탐 잠금·경보 정리.
+    * 실제 반대방향 충돌(`R18` vs `R58` `BE_GUARD_TRIGGER_PCT` on `8407`, `R34` vs `R50` `AUTO_COMPOUND_PCT` on `8404`)에 48시간 상호 존중 가드 추가.
+  * **`8402` `MAX_SL_PCT`·`DYNAMIC_SL_CAP_PCT` 및 `hourly_self_audit.py` 계약 수 표기 동기화 ([hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+    * `8402/config.json`의 `MAX_SL_PCT=0.025`·`DASHBOARD_META`(`sl_str`/`tp_str`)를 일치시켜 `R17`의 `0.035` 재상향 차단(`8405` `DASHBOARD_META` 병행 동기화), `tests_watchdog_contracts.py` 6/6 확장.
+
+### 수정 파일
+
+* core/profitability_phase4_auditor.py
+* core/structural_integrity_auditor.py
+* core/auto_remediator.py
+* hourly_self_audit.py
+* tests_watchdog_contracts.py
+* ver.md (`8402·8405·8406·8408/config.json` 복구 반영)
+
+### 비고
+
+* `8402·8405·8406·8408` 무포지션 상태에서 `bot_restart_locked` 안전 재기동 완료(보유 포지션 가동 중인 `8401`·`8409` 무중단 보존)
+* `tests_watchdog_contracts.py` 6/6, `hourly_self_audit.py`, `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.42.0
 
 Date: 2026-12-23

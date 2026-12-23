@@ -282,7 +282,10 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
     oscillating: Dict[str, List[Dict[str, Any]]] = {}
     for (bid, fld), ops in field_ops.items():
         dirs = {o[1] for o in ops}
-        if ("UP" in dirs and "DOWN" in dirs) or len(ops) >= 3:
+        has_numeric_flip = ("UP" in dirs and "DOWN" in dirs)
+        str_flips = {d for d in dirs if "->" in d}
+        has_bool_flip = len(str_flips) >= 2 and any(f"{b}->{a}" in str_flips for s in str_flips for a, b in [s.split("->", 1)])
+        if has_numeric_flip or has_bool_flip or len(ops) >= 6:
             oscillating.setdefault(bid, []).append({
                 "field": fld,
                 "count_24h": len(ops),

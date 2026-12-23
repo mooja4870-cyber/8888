@@ -2194,7 +2194,13 @@ def remediate_mae_mfe_exit_efficiency(
     premature = _safe_float(m36_info.get("premature_be_ratio"), 0.0)
     avg_eff = _safe_float(m36_info.get("avg_exit_efficiency"), 0.5)
 
-    if cfg.get("USE_BE_GUARD") and "BE_GUARD_TRIGGER_PCT" in cfg and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT"):
+    if (
+        cfg.get("USE_BE_GUARD")
+        and "BE_GUARD_TRIGGER_PCT" in cfg
+        and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
+        and not _is_action_blocked(bot_id, "R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT")
+        and not _has_recent_playbook_field(bot_id, ("R58_sudden_drawdown_guard",), "BE_GUARD_TRIGGER_PCT", hours=48.0)
+    ):
         cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.016)
         if cur_be < 0.025 and (premature >= 0.45 or avg_eff < 0.35):
             new_be = min(0.025, round(cur_be + 0.002, 4))
@@ -3424,6 +3430,8 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
         actions.append("USE_FUNDING_ENTRY_GATE: False→True (진입전 펀딩비 게이트 활성화)")
 
     desired_blk_long = bool(meta.get("desired_blk_long", cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)))
+    if season_code == "WINTER_BEAR" and bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)):
+        desired_blk_long = True
     desired_blk_short = bool(meta.get("desired_blk_short", cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)))
 
     if bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)) != desired_blk_long:
@@ -3564,7 +3572,13 @@ def remediate_monthly_meta_rebalance(alert: Dict[str, Any], bots: List[Any]) -> 
     actions: List[str] = []
 
     act_type = str(meta.get("action") or "")
-    if act_type == "boost" and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
+    _pa_r34 = load_proactive_alerts().get("active") or {}
+    _r34_carver_suppressed = (
+        f"{bid}:prof_m71_carver_pace" in _pa_r34
+        or _is_action_blocked(bid, "R50_m71_carver_pace:AUTO_COMPOUND_PCT")
+        or _has_recent_playbook_field(bid, ("R50_m71_carver_pace", "R20_cusum_decay", "R58_sudden_drawdown_guard"), "AUTO_COMPOUND_PCT", hours=48.0)
+    )
+    if act_type == "boost" and not _r34_carver_suppressed and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
         tgt_cmp = _safe_float(meta.get("target_cmp"), cur_cmp)
         if tgt_cmp > cur_cmp + 0.4:
@@ -4980,12 +4994,13 @@ def audit_and_remediate_sudden_drawdown(
                 cfg["AUTO_COMPOUND_PCT"] = new_cmp
                 actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{new_cmp:.1f}% (단기 급락 1회 손실폭 억제)")
 
-        # Tighten BE guard slightly only when R54 payoff-unclip is NOT actively defending BE_GUARD_TRIGGER_PCT
+        # Tighten BE guard slightly only when R54/R18/R3 payoff-unclip is NOT actively defending BE_GUARD_TRIGGER_PCT
         if (
             bool(cfg.get("USE_BE_GUARD", True))
             and not _is_action_blocked(bid, f"{pb}:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bid, "R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT")
-            and not _has_recent_playbook_field(bid, ("R54_m75_payoff_unclip",), "BE_GUARD_TRIGGER_PCT", hours=48.0)
+            and not _is_action_blocked(bid, "R18_mae_mfe_tune:BE_GUARD_TRIGGER_PCT")
+            and not _has_recent_playbook_field(bid, ("R54_m75_payoff_unclip", "R18_mae_mfe_tune", "R3_alpha_tune"), "BE_GUARD_TRIGGER_PCT", hours=48.0)
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
             be_floor = 0.018 if bid in ("8403", "8404", "8408") else 0.020
