@@ -132,25 +132,29 @@ def test_fleet_guard_caps_and_squeeze():
         ok, rsn = fleet_guard.check_fleet_entry_guard("8408", "SOL/USDT:USDT", "long", state_path=sp, now_ts=now)
         assert ok, f"3rd long SOL should be allowed: {ok}, {rsn}"
 
-        # 2) Active 1h squeeze freeze
-        json.dump(
-            {
-                "updated_ts": now,
-                "btc_ret_1h_pct": 2.45,
-                "squeeze_dir": "UP",
-                "freeze_until_ts": now + 1800,
-                "max_same_side_bots": 5,
-                "max_same_symbol_bots": 2,
-                "open_side_bots": {"long": [], "short": []},
-                "open_sym_bots": {},
-            },
-            open(sp, "w"),
+        # 2) M80 SURGE_BULL pivot: blocks SHORT (allows LONG even when macro BEAR)
+        fg_bull = fleet_guard.refresh_fleet_guard_state(
+            bots=[], btc_override=(48000.0, 2.45, 2.8, 3.2), state_path=sp
         )
-        ok, rsn = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "long", state_path=sp, now_ts=now)
-        assert not ok and "스퀴즈" in rsn, f"1h squeeze must block chase long: {ok}, {rsn}"
+        assert fg_bull["intraday_regime"] == "SURGE_BULL", f"Expected SURGE_BULL: {fg_bull}"
+        ok_long, _ = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "long", state_path=sp)
+        assert ok_long, "SURGE_BULL MUST allow LONG entries to ride rallies!"
+        ok_short, rsn_short = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "short", state_path=sp)
+        assert not ok_short and "SURGE_BULL" in rsn_short, f"SURGE_BULL must block counter SHORT: {ok_short}, {rsn_short}"
 
-        # 3) Stale state must fail open
-        ok, _ = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "long", state_path=sp, now_ts=now + 600)
+        # 3) M80 CRASH_BEAR pivot: blocks LONG (allows SHORT)
+        sp_crash = os.path.join(tmp, "fg_crash.json")
+        fg_crash = fleet_guard.refresh_fleet_guard_state(
+            bots=[], btc_override=(44000.0, -2.10, -2.50, -3.10), state_path=sp_crash
+        )
+        assert fg_crash["intraday_regime"] == "CRASH_BEAR", f"Expected CRASH_BEAR: {fg_crash}"
+        ok_c_short, _ = fleet_guard.check_fleet_entry_guard("8406", "DOT/USDT:USDT", "short", state_path=sp_crash)
+        assert ok_c_short, "CRASH_BEAR MUST allow SHORT entries!"
+        ok_c_long, rsn_c_long = fleet_guard.check_fleet_entry_guard("8406", "DOT/USDT:USDT", "long", state_path=sp_crash)
+        assert not ok_c_long and "CRASH_BEAR" in rsn_c_long, f"CRASH_BEAR must block counter LONG: {ok_c_long}, {rsn_c_long}"
+
+        # 4) Stale state must fail open
+        ok, _ = fleet_guard.check_fleet_entry_guard("8406", "FIL/USDT:USDT", "short", state_path=sp, now_ts=time.time() + 600)
         assert ok, "Stale state must fail open!"
 
 

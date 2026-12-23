@@ -1,5 +1,27 @@
 # Version History
 
+## v1.40.9
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **동적 급등·급락 방향 자율 전환(`M80/R59 Intraday Regime Pivot`) + 24시간 무인 1시간 자가 색출·복구 시스템 완결**:
+  * **M80 실시간 장세·방향 피벗 ([core/fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py), `8401·8402·8405·8407·8409/core/strategy.py`, `8403·8404·8406·8408·8410/core/regime_router.py`, 전 봇 `core/trader.py`)**:
+    * BTC `1h >= +1.5%` / `2h >= +2.2%` / `4h >= +2.5%` 시 즉시 **`SURGE_BULL`** 전환(2시간 히스테리시스) → `WINTER_BEAR`/`4h EMA200` 롱 족쇄를 동적 해제해 추세 롱 진입을 허용·배치하고 역추세 숏은 차단.
+    * BTC `1h <= -1.5%` / `2h <= -2.2%` / `4h <= -2.5%` 시 즉시 **`CRASH_BEAR`** 전환 → 숏 진입 적극 허용·역추세 롱 차단.
+    * 평시(`NORMAL`) 복귀 시 각 봇 원래 전략 설정 자동 유지, 동일방향 `5봇`(피벗 `6봇`)·동일종목 `2봇` 집중 상한 유지.
+  * **24시간 무인 1시간 자가 색출·자가 복구 루프 ([hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py), [watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+    * `watchdog_profitability.py`가 매 1시간(`cycle % 12 == 0`)마다 `run_hourly_cycle(auto_heal=True)`를 직접 실행해 ① 회귀 계약 4종, ② M80 장세 피벗 및 역방향 보유 포지션 긴급 압축, ③ 4대 워치독 데몬 생존/하트비트 자동 재기동, ④ 지연 재기동(`pending_restarts`)·스탈 코드 무포지션 봇 자동 안전 재기동, ⑤ 2h 급락 원인 추적 및 스코어카드 재산출, ⑥ `verify_all.py` 10/10 통과를 자동 확인·조치하고 디스코드 및 `hourly_self_audit.log`에 기록(에이전트 1시간 크론 `task-22004`와 2중 운용).
+
+### 수정 파일
+
+* `/Users/l/project/8888/core/fleet_guard.py`, `/Users/l/project/8888/hourly_self_audit.py`, `/Users/l/project/8888/tests_watchdog_contracts.py`, `/Users/l/project/8888/watchdog_profitability.py`, `/Users/l/project/8888/watchdog_entry.py`, `/Users/l/project/8888/ver.md`, `8401·8402·8405·8407·8409/core/strategy.py`, `8403·8404·8406·8408·8410/core/regime_router.py`, `8401~8410/core/trader.py`
+
+### 비고
+
+* 전 수정 파일 `py_compile` 통과, 회귀 계약 테스트(`M80 SURGE_BULL 롱 허용/숏 차단`, `CRASH_BEAR 숏 허용/롱 차단`) 4/4 PASS, `hourly_self_audit.py` 자율 점검·스탈코드 재기동 완결 및 `verify_all.py` 10/10 100% PASS
+
 ## v1.40.8
 
 Date: 2026-12-23

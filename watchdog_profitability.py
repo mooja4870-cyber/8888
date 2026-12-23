@@ -817,6 +817,13 @@ def main():
             run_once(run_alpha_suite=(cycle == 1 or cycle % 2 == 1))
         except Exception as exc:
             _log(f"❌ 점검 루프 예외: {exc}")
+        if cycle == 1 or cycle % 12 == 0:
+            try:
+                import hourly_self_audit
+                hres = hourly_self_audit.run_hourly_cycle(auto_heal=True, notify_on_action=True)
+                _log(f"🕒 [1시간 정기 자가점검] score={hres.get('score')} | healed={len(hres.get('healed') or [])} | issues={len(hres.get('issues') or [])}")
+            except Exception as hexc:
+                _log(f"⚠️ 1시간 정기 자가점검 예외: {hexc}")
         time.sleep(CHECK_INTERVAL_SEC)
 
 

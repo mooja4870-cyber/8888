@@ -1141,7 +1141,7 @@ def check_and_fix_bot(b: int, do_config_check: bool = True, do_flat_check: bool 
         logger.info(f"[{b}] 🛠 공유 락(flock) 기반 2-Step 안전 재부팅 시도...")
 
         restart_ok, restart_detail = bot_restart_locked(
-            str(b), cwd, source="watchdog_entry", reason=", ".join(action_taken) or "health_restart", cooldown_sec=120
+            str(b), cwd, source="watchdog_entry", reason=", ".join(action_taken) or "health_restart", cooldown_sec=(0 if not bot_alive else 120)
         )
         if not restart_ok:
             logger.info(f"[{b}] ⏭️ 재기동 생략/보류 ({restart_detail})")
