@@ -92,6 +92,7 @@ def run_33_point_audit(bot_id: int, cwd: str) -> list:
                         or "hover 차트 조회 실패" in line
                         or "tickers 일괄 조회 실패" in line
                         or "fetch_tickers" in low
+                        or "[entry lock timeout]" in low
                         or ("[maker]" in low and any(k in line for k in ("취소하고 신호 폐기", "미체결", "canceled", "rejected")))
                     ):
                         continue
@@ -108,7 +109,7 @@ def run_33_point_audit(bot_id: int, cwd: str) -> list:
             pass
             
     if rejects: anomalies.append(f"주문 거절/실패 발견 (B12/D23) - 최근 500줄 내 {len(rejects)}건")
-    if timeouts: anomalies.append(f"타임아웃 발생 (B13) - 최근 500줄 내 {len(timeouts)}건")
+    if len(timeouts) >= 3: anomalies.append(f"타임아웃 연속 발생 (B13) - 최근 500줄 내 {len(timeouts)}건")
     if errors: anomalies.append(f"크리티컬 에러 감지 (E31/E29) - {', '.join(set(errors))}")
     
     # 3. UI 리스닝 포트 응답 확인
@@ -153,30 +154,37 @@ def run_33_point_audit(bot_id: int, cwd: str) -> list:
                     stats["orders_today"] = 0
                     stats_changed = True
                     
-            # 5-3. 만료된 종목 쿨다운 방치 상태 검증 및 청소
+            # 5-3. 만료된 종목 쿨다운 정리 (자연 만료는 조용히 정리하고, 손상되거나 6시간+ 방치 시에만 재기동 경보)
             s_cd = stats.get("symbol_cooldown_until", {})
             if s_cd:
                 now = datetime.now()
                 cleaned_cd = {}
                 stale_found = False
+                corrupt_or_ancient = False
                 for sym, iso_str in s_cd.items():
                     try:
-                        dt = datetime.fromisoformat(iso_str)
+                        dt = datetime.fromisoformat(str(iso_str).split("+")[0])
                         if dt > now:
                             cleaned_cd[sym] = iso_str
                         else:
                             stale_found = True
-                    except:
+                            if (now - dt).total_seconds() > 21600:
+                                corrupt_or_ancient = True
+                    except Exception:
                         stale_found = True
-                
+                        corrupt_or_ancient = True
+
                 if stale_found:
-                    anomalies.append("만료된(혹은 오염된) 종목 쿨다운 방치 감지 -> 청소 완료")
                     stats["symbol_cooldown_until"] = cleaned_cd
                     stats_changed = True
+                    if corrupt_or_ancient:
+                        anomalies.append("만료된(혹은 오염된) 종목 쿨다운 장기 방치 감지 -> 청소 완료")
 
             if stats_changed:
-                with open(stats_file, "w") as f:
+                tmp_sf = stats_file + ".tmp"
+                with open(tmp_sf, "w") as f:
                     json.dump(stats, f, indent=4)
+                os.replace(tmp_sf, stats_file)
         except Exception as e:
             pass
 

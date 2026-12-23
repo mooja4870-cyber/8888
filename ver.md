@@ -1,5 +1,25 @@
 # Version History
 
+## v1.41.6
+
+Date: 2026-12-23
+
+### 변경 내용
+
+* **1시간 정기 자율 점검·치유 사이클(`task-22004`, 4회차) 중 적발한 `audit_33`·`AI 15대` 오탐 재기동 연쇄 루프 수정 ([core/audit_33.py](file:///Users/l/project/8888/core/audit_33.py), [core/autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py))**:
+  * **결함 ① (`audit_33 B13` 타임아웃 오탐)**: 엔진의 정상 자기보호 로그인 `[ENTRY LOCK TIMEOUT] ... 자동 해제`가 `"timeout"` 문자열 매칭으로 최근 500줄 내내 `B13` 이상으로 잡혀 `8401`에 2분마다 재기동 트리거를 걸던 문제를 예외 처리 및 연속 `>= 3건` 임계치로 개선.
+  * **결함 ② (`audit_33 5-3` 자연 만료 쿨다운 청소 시 강제 재기동 → `AI 15` 오탐 루프)**: `stats.json`의 종목 쿨다운이 자연 만료될 때마다 조용히 청소만 하지 않고 `anomalies`에 추가해 `8406·8410`을 재기동시키고, 그 결과 `AI 15대`가 이를 `동일 오류 반복 재기동(2회/60m)` `CRITICAL`로 오탐해 스코어카드를 `30→24점`으로 깎던 연쇄 루프를 차단(자연 만료는 무중단 원자적 청소, 손상·6h+ 방치 시에만 경보, `AI 15`는 해당 청소 시그니처 제외).
+
+### 수정 파일
+
+* core/audit_33.py
+* core/autonomous_auditor.py
+* ver.md
+
+### 비고
+
+* `8401` `audit_33` 정상(`[]`)·`8410` `AI 15` 정상(`False`) 확인, 허위 `ai_self_heal_loop` 경보 정리, `tests_watchdog_contracts.py` 4/4 & `verify_all.py` 10/10 PASS 후 배포
+
 ## v1.41.5
 
 Date: 2026-12-23
