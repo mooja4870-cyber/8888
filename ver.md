@@ -1,5 +1,26 @@
 # Version History
 
+## v1.43.1
+
+Date: 2026-12-24
+
+### 변경 내용
+
+* **`v1.43.0` 사후 전수 정밀 점검 잔여 누락 보완 (`8403` SL상한·UI 툴팁 동적 동기화)**:
+  * **`8403` 손절 상한 정합화**: [8403/config.json](file:///Users/l/project/8403/config.json)의 `DYNAMIC_SL_CAP_PCT`가 `0.015 (1.5%)`로 남아 `MR_SL_ATR_MULT=2.0`을 절단하던 누락을 `0.024 (2.4%)`로 상향해 메타(`캡2.4%`)와 일치.
+  * **UI 하드코딩 제거**: [8403/app.py](file:///Users/l/project/8403/app.py) (`RSI 30/70`·고정 복리·TS 미사용 툴팁), [8404/app.py](file:///Users/l/project/8404/app.py)·[8406/app.py](file:///Users/l/project/8406/app.py)·[8410/app.py](file:///Users/l/project/8410/app.py) 941번 줄 `(캡 1.5%)` 하드코딩을 실제 `DYNAMIC_SL_CAP_PCT`/`CFG` 값으로 동적화.
+  * **`8405` 메타 동기화**: `R54`가 상향한 `BE +3.1%`를 `8405/config.json` `DASHBOARD_META.tp_str`에도 동기화.
+
+### 수정 파일
+
+* ver.md
+* 8403/config.json, 8405/config.json
+* 8403/app.py, 8404/app.py, 8406/app.py, 8410/app.py
+
+### 비고
+
+* 무포지션 `8403·8404·8406·8410` 재기동, `tests_watchdog_contracts.py` `8/8`, `hourly_self_audit.py`, `verify_all.py` 10/10 PASS 확인 후 배포
+
 ## v1.43.0
 
 Date: 2026-12-24
