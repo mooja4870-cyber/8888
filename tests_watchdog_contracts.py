@@ -353,6 +353,25 @@ def test_r17_r58_be_pingpong_mutex():
             assert synced == [], f"Expected no sync while R58 active on 8409, got {synced}"
 
 
+def test_r41_r50_compound_pingpong_mutex():
+    with tempfile.TemporaryDirectory() as tmp:
+        b4 = os.path.join(tmp, "8404")
+        os.makedirs(b4, exist_ok=True)
+        json.dump(
+            {"USE_AUTO_COMPOUND": False, "AUTO_COMPOUND_PCT": 23.0},
+            open(os.path.join(b4, "config.json"), "w"),
+        )
+        alert = {"bot_id": "8404", "key": "prof_m60_dsr_psr", "severity": "INFO"}
+        suite = {"m57_m63_quant_alpha": {"m60_dsr_psr": {"per_bot": {"8404": {"stat_tier": "VERIFIED_ALPHA"}}}}}
+        with patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "load_proactive_alerts", return_value={"active": {"8404:prof_m71_carver_pace": {"severity": "WARN"}}}), \
+             patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
+             patch.object(auto_remediator, "_has_recent_playbook_field", return_value=False), \
+             patch.object(auto_remediator, "_apply_and_restart", side_effect=AssertionError("R41 must not re-enable compound while R50 pace alert active!")):
+            res = auto_remediator.remediate_quant_alpha_alert("8404", b4, alert, suite_report=suite)
+            assert not res.get("applied"), f"Expected R41 skip under M71 pace alert, got {res}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -363,7 +382,8 @@ def run_all():
     test_be_ts_ordering_guard()
     test_quant_alpha_gate_and_exchange_cap()
     test_r17_r58_be_pingpong_mutex()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (9/9)")
+    test_r41_r50_compound_pingpong_mutex()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (10/10)")
 
 
 if __name__ == "__main__":

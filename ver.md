@@ -1,5 +1,29 @@
 # Version History
 
+## v1.43.5
+
+Date: 2026-12-24
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 35) `R41`↔`R50` `USE_AUTO_COMPOUND` 자가핑퐁 근본 치유**:
+  * **원인**: `19:31:41` `8404` 봇에서 `R50_m71_carver_pace`가 14일 수익 `-4%` 이하 하락 방어로 `USE_AUTO_COMPOUND: True→False`로 차단했으나, 20분 뒤(`19:52:27`) `R41_m60_dsr_compound`가 `R50`·`alpha_decay`·`48h` 변경 이력을 확인하지 않고 30일 `VERIFIED_ALPHA` 기준으로 `USE_AUTO_COMPOUND: False→True`로 되돌려 `20:02:35` `M68` 48시간 동결을 유발.
+  * **수정 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `remediate_quant_alpha_alert` 내 `prof_m60_dsr_psr`(`R41`)가 `prof_m71_carver_pace`·`alpha_decay_early`·`prof_cusum_sprt_decay`·`8888:sudden_drawdown_8h` 활성 또는 `R50`/`R43`/`R20`/`R58`의 최근 48h `USE_AUTO_COMPOUND` 변경·차단 시 자동복리 승격(`True`)을 스킵하도록 상호배제 추가.
+    * `prof_m62_bandit_allocation`(`R43`)의 `has_decay`/`has_def_cut`에도 `prof_m71_carver_pace` 및 `R50`/`R41` 48h `USE_AUTO_COMPOUND` 상호배제 보강.
+  * **회귀 테스트 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py), [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py))**: `test_r41_r50_compound_pingpong_mutex` 추가 (`9/9` → `10/10 PASS`).
+
+### 수정 파일
+
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* ver.md
+
+### 비고
+
+* Iteration 35 정기 점검 중 적발·즉시 치유, `watchdog_profitability.py`·`watchdog_entry.py` 안전 재기동 후 `tests_watchdog_contracts.py` `10/10`, `hourly_self_audit.py`, `verify_all.py` `10/10 PASS` 확인 후 배포
+
 ## v1.43.4
 
 Date: 2026-12-24

@@ -4261,9 +4261,28 @@ def remediate_quant_alpha_alert(
     elif key == "prof_m60_dsr_psr":
         m60_bot = ((qa.get("m60_dsr_psr") or {}).get("per_bot") or {}).get(bot_id) or {}
         tier = m60_bot.get("stat_tier")
-        if tier == "VERIFIED_ALPHA" and not cfg.get("USE_AUTO_COMPOUND", False):
+        active_pa = load_proactive_alerts().get("active") or {}
+        has_pace_or_decay = (
+            "8888:sudden_drawdown_8h" in active_pa
+            or any(
+                f"{bot_id}:{ak}" in active_pa
+                for ak in ("prof_m71_carver_pace", "alpha_decay_early", "prof_cusum_sprt_decay")
+            )
+            or _is_action_blocked(bot_id, "R50_m71_carver_pace:USE_AUTO_COMPOUND")
+            or _has_recent_playbook_field(
+                bot_id,
+                ("R50_m71_carver_pace", "R43_m62_bandit_alloc", "R20_cusum_decay", "R58_sudden_drawdown_guard"),
+                "USE_AUTO_COMPOUND",
+                hours=48.0,
+            )
+        )
+        if tier == "VERIFIED_ALPHA" and not cfg.get("USE_AUTO_COMPOUND", False) and not has_pace_or_decay:
             _set_field("USE_AUTO_COMPOUND", True, "PSR/DSR 검증 진성 알파 자동복리 승격")
-        elif tier == "NEGATIVE_EDGE" and cfg.get("USE_AUTO_COMPOUND", False):
+        elif (
+            tier == "NEGATIVE_EDGE"
+            and cfg.get("USE_AUTO_COMPOUND", False)
+            and not _has_recent_playbook_field(bot_id, ("R43_m62_bandit_alloc",), "USE_AUTO_COMPOUND", hours=48.0)
+        ):
             _set_field("USE_AUTO_COMPOUND", False, "통계적 음의 기대값 복리 차단")
 
     elif key in ("prof_m61_vol_kelly", "prof_m62_bandit_allocation"):
@@ -4276,15 +4295,22 @@ def remediate_quant_alpha_alert(
                 (not is_ace_42)
                 or str((active_pa.get(f"{bot_id}:{ak}") or {}).get("severity") or "").upper() == "CRITICAL"
             )
-            for ak in ("alpha_decay_early", "prof_cusum_sprt_decay")
+            for ak in ("alpha_decay_early", "prof_cusum_sprt_decay", "prof_m71_carver_pace")
         )
         has_def_cut = (
             "8888:sudden_drawdown_8h" in active_pa
+            or _is_action_blocked(bot_id, "R50_m71_carver_pace:USE_AUTO_COMPOUND")
             or _has_recent_playbook_field(
                 bot_id,
                 ("R20_cusum_decay", "R3_alpha_tune", "R58_sudden_drawdown_guard", "R50_m71_carver_pace", "R2_safety_guard"),
                 "AUTO_COMPOUND_PCT",
                 hours=24.0,
+            )
+            or _has_recent_playbook_field(
+                bot_id,
+                ("R50_m71_carver_pace", "R41_m60_dsr_compound"),
+                "USE_AUTO_COMPOUND",
+                hours=48.0,
             )
         )
         if key == "prof_m61_vol_kelly":
