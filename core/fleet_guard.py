@@ -14,11 +14,13 @@ all bots (8401~8410) enforce:
   3) Cross-bot same-symbol concentration limit (max 2 bots in same symbol+side)
 """
 import csv
+import fcntl
 import json
 import os
 import tempfile
 import time
 import urllib.request
+from contextlib import contextmanager
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -26,6 +28,8 @@ BASE_8888 = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE_PROJECT = os.path.dirname(BASE_8888)
 DEFAULT_BOTS = ["8401", "8402", "8403", "8404", "8405", "8406", "8407", "8408", "8409", "8410"]
 STATE_PATH = os.path.join(BASE_8888, "data", "fleet_guard_state.json")
+CLAIMS_PATH = os.path.join(BASE_8888, "data", "fleet_entry_claims.json")
+DEFAULT_CLAIM_TTL_SEC = 120.0
 
 MAX_SAME_SIDE_BOTS = 5
 MAX_SAME_SIDE_PIVOT_BOTS = 6
@@ -124,6 +128,7 @@ def refresh_fleet_guard_state(
     btc_fetch_interval: float = 60.0,
     btc_override: Optional[Tuple[float, ...]] = None,
     state_path: str = STATE_PATH,
+    claims_path: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Scan open bot positions & BTC 1h/2h/4h move, updating M80 pivot & caps atomically."""
     now = time.time()
@@ -249,7 +254,128 @@ def refresh_fleet_guard_state(
         },
     }
     _atomic_write(state_path, doc)
+    cpath = _resolve_claims_path(state_path, claims_path)
+    try:
+        with _claims_lock(cpath):
+            claims = _load_json(cpath)
+            if claims:
+                kept: Dict[str, Any] = {}
+                changed = False
+                for key, rec in claims.items():
+                    if not isinstance(rec, dict) or float(rec.get("expires_ts") or 0.0) <= now:
+                        changed = True
+                        continue
+                    cbid = str(rec.get("bot_id") or "")
+                    csym = str(rec.get("symbol") or "")
+                    cdir = str(rec.get("direction") or "")
+                    if cbid in sym_sets.get(csym, {}).get(cdir, set()):
+                        changed = True
+                        continue
+                    kept[key] = rec
+                if changed:
+                    _atomic_write(cpath, kept)
+    except Exception:
+        pass
     return doc
+
+
+def _resolve_claims_path(state_path: str, claims_path: Optional[str]) -> str:
+    if claims_path:
+        return str(claims_path)
+    if os.path.abspath(state_path) == os.path.abspath(STATE_PATH):
+        return CLAIMS_PATH
+    sp_abs = os.path.abspath(state_path)
+    return os.path.join(os.path.dirname(sp_abs), f"{os.path.basename(sp_abs)}.claims.json")
+
+
+@contextmanager
+def _claims_lock(cpath: str):
+    os.makedirs(os.path.dirname(os.path.abspath(cpath)), exist_ok=True)
+    lock_path = f"{cpath}.lock"
+    with open(lock_path, "a+", encoding="utf-8") as lf:
+        fcntl.flock(lf.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lf.fileno(), fcntl.LOCK_UN)
+
+
+def _norm_direction(direction: str) -> str:
+    d_low = str(direction or "").lower()
+    if d_low in ("buy", "long"):
+        return "long"
+    if d_low in ("sell", "short"):
+        return "short"
+    return ""
+
+
+def _evaluate_guard_unlocked(
+    st: Dict[str, Any],
+    claims: Dict[str, Any],
+    bot_id: str,
+    symbol: str,
+    direction: str,
+    now: float,
+) -> Tuple[bool, str]:
+    d_norm = _norm_direction(direction)
+    if not d_norm:
+        return True, ""
+    bid = str(bot_id)
+    ex_id = _bot_exchange(bid)
+
+    state_fresh = bool(st) and ((now - float(st.get("updated_ts") or 0.0)) <= STATE_STALE_SEC)
+    if state_fresh:
+        regime = str(st.get("intraday_regime") or "NORMAL")
+        ov_until = float(st.get("override_until_ts") or st.get("freeze_until_ts") or 0.0)
+        if ov_until > now:
+            r1h = float(st.get("btc_ret_1h_pct") or 0.0)
+            r4h = float(st.get("btc_ret_4h_pct") or 0.0)
+            if regime == "SURGE_BULL" and d_norm == "short":
+                return False, f"BTC 급등 피벗(SURGE_BULL 1h {r1h:+.2f}% / 4h {r4h:+.2f}%) 역추세 SHORT 차단"
+            if regime == "CRASH_BEAR" and d_norm == "long":
+                return False, f"BTC 급락 피벗(CRASH_BEAR 1h {r1h:+.2f}% / 4h {r4h:+.2f}%) 역추세 LONG 차단"
+
+    side_others = set(
+        str(x) for x in ((st.get("open_side_bots") or {}).get(d_norm) or []) if str(x) != bid
+    ) if state_fresh else set()
+    sym_map = ((st.get("open_sym_bots") or {}).get(symbol) or {}) if state_fresh else {}
+    sym_others = set(str(x) for x in (sym_map.get(d_norm) or []) if str(x) != bid)
+    ex_sym_map = (((st.get("open_ex_sym_bots") or {}).get(ex_id) or {}).get(symbol) or {}) if state_fresh else {}
+    ex_others = set(str(x) for x in (ex_sym_map.get(d_norm) or []) if str(x) != bid)
+
+    has_active_claims = False
+    for rec in (claims or {}).values():
+        if not isinstance(rec, dict) or float(rec.get("expires_ts") or 0.0) <= now:
+            continue
+        cbid = str(rec.get("bot_id") or "")
+        if not cbid or cbid == bid:
+            continue
+        if str(rec.get("direction") or "") != d_norm:
+            continue
+        has_active_claims = True
+        side_others.add(cbid)
+        if str(rec.get("symbol") or "") == symbol:
+            sym_others.add(cbid)
+            cex = str(rec.get("exchange_id") or _bot_exchange(cbid)).lower()
+            if cex == ex_id:
+                ex_others.add(cbid)
+
+    if not state_fresh and not has_active_claims:
+        return True, ""
+
+    max_side = int((st.get("max_same_side_bots") if state_fresh else None) or MAX_SAME_SIDE_BOTS)
+    if len(side_others) >= max_side:
+        return False, f"플릿 동방향 쏠림 상한 도달 ({d_norm.upper()} {len(side_others)}/{max_side}봇)"
+
+    max_sym = int((st.get("max_same_symbol_bots") if state_fresh else None) or MAX_SAME_SYMBOL_BOTS)
+    if len(sym_others) >= max_sym:
+        return False, f"동시 동일종목 집중 상한 도달 ({symbol} {d_norm.upper()} {len(sym_others)}/{max_sym}봇)"
+
+    max_ex_sym = int((st.get("max_exchange_symbol_bots") if state_fresh else None) or MAX_EXCHANGE_SYMBOL_BOTS)
+    if len(ex_others) >= max_ex_sym:
+        return False, f"거래소별 동일종목 중복 진입 차단 ({ex_id.upper()} {symbol} {d_norm.upper()} {len(ex_others)}/{max_ex_sym}봇)"
+
+    return True, ""
 
 
 def check_fleet_entry_guard(
@@ -257,50 +383,76 @@ def check_fleet_entry_guard(
     symbol: str,
     direction: str,
     state_path: str = STATE_PATH,
+    claims_path: Optional[str] = None,
     now_ts: Optional[float] = None,
 ) -> Tuple[bool, str]:
-    """Return (allowed, block_reason). During SURGE_BULL blocks SHORT (allows LONG); during CRASH_BEAR blocks LONG (allows SHORT)."""
+    """Return (allowed, block_reason), including active in-flight entry claims."""
     now = float(now_ts if now_ts is not None else time.time())
     st = _load_json(state_path)
-    if not st:
-        return True, ""
-    upd = float(st.get("updated_ts") or 0.0)
-    if (now - upd) > STATE_STALE_SEC:
-        return True, ""
+    cpath = _resolve_claims_path(state_path, claims_path)
+    claims = _load_json(cpath)
+    return _evaluate_guard_unlocked(st, claims, bot_id, symbol, direction, now)
 
-    d_low = str(direction or "").lower()
-    d_norm = "long" if d_low in ("buy", "long") else ("short" if d_low in ("sell", "short") else "")
+
+def claim_fleet_entry(
+    bot_id: str,
+    symbol: str,
+    direction: str,
+    state_path: str = STATE_PATH,
+    claims_path: Optional[str] = None,
+    now_ts: Optional[float] = None,
+    ttl_sec: float = DEFAULT_CLAIM_TTL_SEC,
+) -> Tuple[bool, str]:
+    """Atomically verify fleet limits and reserve an in-flight entry slot across concurrent bots."""
+    d_norm = _norm_direction(direction)
     if not d_norm:
         return True, ""
+    now = float(now_ts if now_ts is not None else time.time())
     bid = str(bot_id)
-
-    regime = str(st.get("intraday_regime") or "NORMAL")
-    ov_until = float(st.get("override_until_ts") or st.get("freeze_until_ts") or 0.0)
-    if ov_until > now:
-        r1h = float(st.get("btc_ret_1h_pct") or 0.0)
-        r4h = float(st.get("btc_ret_4h_pct") or 0.0)
-        if regime == "SURGE_BULL" and d_norm == "short":
-            return False, f"BTC 급등 피벗(SURGE_BULL 1h {r1h:+.2f}% / 4h {r4h:+.2f}%) 역추세 SHORT 차단"
-        if regime == "CRASH_BEAR" and d_norm == "long":
-            return False, f"BTC 급락 피벗(CRASH_BEAR 1h {r1h:+.2f}% / 4h {r4h:+.2f}%) 역추세 LONG 차단"
-
-    side_map = st.get("open_side_bots") or {}
-    same_side = [str(x) for x in (side_map.get(d_norm) or []) if str(x) != bid]
-    max_side = int(st.get("max_same_side_bots") or MAX_SAME_SIDE_BOTS)
-    if len(same_side) >= max_side:
-        return False, f"플릿 동방향 쏠림 상한 도달 ({d_norm.upper()} {len(same_side)}/{max_side}봇)"
-
-    sym_map = (st.get("open_sym_bots") or {}).get(symbol) or {}
-    same_sym = [str(x) for x in (sym_map.get(d_norm) or []) if str(x) != bid]
-    max_sym = int(st.get("max_same_symbol_bots") or MAX_SAME_SYMBOL_BOTS)
-    if len(same_sym) >= max_sym:
-        return False, f"동시 동일종목 집중 상한 도달 ({symbol} {d_norm.upper()} {len(same_sym)}/{max_sym}봇)"
-
     ex_id = _bot_exchange(bid)
-    ex_sym_map = ((st.get("open_ex_sym_bots") or {}).get(ex_id) or {}).get(symbol) or {}
-    same_ex_sym = [str(x) for x in (ex_sym_map.get(d_norm) or []) if str(x) != bid]
-    max_ex_sym = int(st.get("max_exchange_symbol_bots") or MAX_EXCHANGE_SYMBOL_BOTS)
-    if len(same_ex_sym) >= max_ex_sym:
-        return False, f"거래소별 동일종목 중복 진입 차단 ({ex_id.upper()} {symbol} {d_norm.upper()} {len(same_ex_sym)}/{max_ex_sym}봇)"
+    cpath = _resolve_claims_path(state_path, claims_path)
 
-    return True, ""
+    with _claims_lock(cpath):
+        st = _load_json(state_path)
+        raw_claims = _load_json(cpath)
+        claims = {
+            k: v for k, v in raw_claims.items()
+            if isinstance(v, dict) and float(v.get("expires_ts") or 0.0) > now
+        }
+        pruned = len(claims) != len(raw_claims)
+
+        allowed, reason = _evaluate_guard_unlocked(st, claims, bid, symbol, d_norm, now)
+        if not allowed:
+            if pruned:
+                _atomic_write(cpath, claims)
+            return False, reason
+
+        claims[f"{bid}:{symbol}"] = {
+            "bot_id": bid,
+            "symbol": symbol,
+            "direction": d_norm,
+            "exchange_id": ex_id,
+            "claimed_ts": round(now, 2),
+            "expires_ts": round(now + max(10.0, float(ttl_sec)), 2),
+        }
+        _atomic_write(cpath, claims)
+        return True, ""
+
+
+def release_fleet_entry(
+    bot_id: str,
+    symbol: str,
+    state_path: str = STATE_PATH,
+    claims_path: Optional[str] = None,
+) -> None:
+    """Release an unused in-flight reservation when order placement aborts or fails."""
+    cpath = _resolve_claims_path(state_path, claims_path)
+    key = f"{str(bot_id)}:{symbol}"
+    try:
+        with _claims_lock(cpath):
+            claims = _load_json(cpath)
+            if key in claims:
+                claims.pop(key, None)
+                _atomic_write(cpath, claims)
+    except Exception:
+        pass

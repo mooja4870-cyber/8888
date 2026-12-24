@@ -55,7 +55,7 @@ def run_hourly_cycle(auto_heal: bool = True, notify_on_action: bool = True) -> d
     # 1. Watchdog regression contract suite
     try:
         tests_watchdog_contracts.run_all()
-        notes.append("contracts=10/10 PASS")
+        notes.append("contracts=11/11 PASS")
     except Exception as e:
         issues.append(f"contracts_fail:{e}")
 

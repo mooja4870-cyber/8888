@@ -372,6 +372,45 @@ def test_r41_r50_compound_pingpong_mutex():
             assert not res.get("applied"), f"Expected R41 skip under M71 pace alert, got {res}"
 
 
+def test_fleet_guard_atomic_concurrent_claims():
+    import concurrent.futures
+    with tempfile.TemporaryDirectory() as tmp:
+        sp = os.path.join(tmp, "fleet_guard_state.json")
+        cp = os.path.join(tmp, "fleet_entry_claims.json")
+        now = time.time()
+        json.dump(
+            {
+                "updated_ts": now,
+                "intraday_regime": "SURGE_BULL",
+                "override_until_ts": now + 3600,
+                "max_same_side_bots": 6,
+                "max_same_symbol_bots": 2,
+                "max_exchange_symbol_bots": 1,
+                "open_side_bots": {"long": [], "short": []},
+                "open_sym_bots": {},
+                "open_ex_sym_bots": {},
+            },
+            open(sp, "w"),
+        )
+
+        # Simulate concurrent Binance (8407/8408/8410) + OKX (8404) scans on XRP/USDT:USDT LONG
+        def _try_claim(bid):
+            return (bid, *fleet_guard.claim_fleet_entry(bid, "XRP/USDT:USDT", "long", state_path=sp, claims_path=cp, now_ts=now))
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+            results = dict((b, (ok, rsn)) for b, ok, rsn in ex.map(_try_claim, ["8407", "8408", "8410", "8404"]))
+
+        bn_wins = [b for b in ("8407", "8408", "8410") if results[b][0]]
+        assert len(bn_wins) == 1, f"Exactly 1 Binance bot must win XRP claim, got {results}"
+        assert results["8404"][0], f"OKX 8404 must be allowed on XRP alongside 1 Binance bot: {results}"
+
+        # Releasing the winning Binance claim frees the slot immediately for another Binance bot
+        loser_bn = [b for b in ("8407", "8408", "8410") if b != bn_wins[0]][0]
+        fleet_guard.release_fleet_entry(bn_wins[0], "XRP/USDT:USDT", state_path=sp, claims_path=cp)
+        ok_re, rsn_re = fleet_guard.claim_fleet_entry(loser_bn, "XRP/USDT:USDT", "long", state_path=sp, claims_path=cp, now_ts=now + 1)
+        assert ok_re, f"Slot should reopen after release_fleet_entry: {rsn_re}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -383,7 +422,8 @@ def run_all():
     test_quant_alpha_gate_and_exchange_cap()
     test_r17_r58_be_pingpong_mutex()
     test_r41_r50_compound_pingpong_mutex()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (10/10)")
+    test_fleet_guard_atomic_concurrent_claims()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (11/11)")
 
 
 if __name__ == "__main__":

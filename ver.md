@@ -1,5 +1,37 @@
 # Version History
 
+## v1.43.6
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 39 · `M80 SURGE_BULL`) 적발 3대 실전 결함 동시 근본 수정**:
+  1. **플릿 동시 진입 경합(`MAX_EXCHANGE_SYMBOL_BOTS=1` 레이스 컨디션) 원자적 차단 ([core/fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py), `8401~8410/core/trader.py`)**:
+     * **원인**: `00:12~00:15` 급등 돌파 중 `8407·8408·8410`이 `60s` 주기 `fleet_guard_state.json` 읽기 전용 체크만 거치다 동시에 `XRP/USDT:USDT LONG`에 진입(`BINANCE 3/1봇`, `OKX 8404` 포함 `4봇` 집중).
+     * **수정**: `fcntl.flock` 기반 원자적 진입 예약 레지스트리(`data/fleet_entry_claims.json`, TTL `120s`)와 `claim_fleet_entry()` / `release_fleet_entry()`를 신설해 주문 직전 선점·검증 후 실패/중단 시 즉시 반납하며, `refresh_fleet_guard_state()`가 거래소/로컬 포지션 편입을 확인하면 예약을 정리하도록 통합 (`8401~8410/core/trader.py` 전 봇 적용).
+  2. **바이낸스 `GTX(post-only)` `-5022` 구형 호가 반복 실패 제거 (`8407~8410/core/exchange.py`)**:
+     * **원인**: 급변장 호가 교차로 `-5022` 거절 시 `_execute_with_retry`가 동일 구형 호가로 `1s→1.5s→2.25s` 재시도하며 `[ERROR]` 및 `_consecutive_failures`를 누적하고 유효 돌파 신호(`8407 SUI/XLM`, `8410 XLM`)를 지연·유실.
+     * **수정**: `_execute_with_retry`에서 `-5022` 즉시 상향 전파, `place_order` 내 최대 3회 `0.25s` 간격 최신 BBO 재조회 + SL/TP 재계산(3회차 1틱 패시브 보정) 및 3회 교차 시 정상 폐기(`INFO` 로깅)로 전환.
+  3. **초기화 봇(`perf_start_time`) 이전 연패 누수 차단 (`8401~8410/core/regime_manager.py`)**:
+     * **원인**: `RegimeManager._get_recent_closed_trades()`가 `data/stats.json`의 `perf_start_time`을 무시하고 초기화 이전(`12-23`) 청산 손실까지 합산해 `8410`의 `XRP` 진입 시드를 `×0.5`(`$2.59 → $1.29→$1.73`)로 오작동 축소.
+     * **수정**: 전 봇 `regime_manager.py`에서 `perf_start_time` 이후 청산 이력만 연패 가드에 반영하도록 정규화·경계 필터 적용.
+  * **회귀 계약 테스트 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py), [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py))**: 4스레드 동시 `XRP` 선점 경합·즉시 반납을 검증하는 `test_fleet_guard_atomic_concurrent_claims` 추가 (`10/10` → `11/11 PASS`).
+
+### 수정 파일
+
+* core/fleet_guard.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* ver.md
+* (외부 봇 코어 동기화: `8401~8410/core/trader.py`, `8401~8410/core/regime_manager.py`, `8407~8410/core/exchange.py`)
+
+### 비고
+
+* 무포지션 봇(`8401·8402·8403·8405·8409`) 공유 락(`bot_restart_locked`) 즉시 재기동, 포지션 보유 봇(`8404·8406·8407·8408` + 기존 `8410`) `pending_restarts` 예약(청산 후 자동 무중단 반영), 워치독 데몬 재기동 후 `tests_watchdog_contracts.py` `11/11` · `hourly_self_audit.py` · `verify_all.py` `10/10 PASS` 확인 완료.
+
+---
+
 ## v1.43.5
 
 Date: 2026-12-24
