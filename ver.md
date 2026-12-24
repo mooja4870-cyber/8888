@@ -1,5 +1,32 @@
 # Version History
 
+## v1.43.8
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 47) `R41·R42·R43` ↔ `R11` 상호배제 보강 및 `R47` 비상 방어 브레이크 동결 면제**:
+  * **원인**: `08:11:20` `8404` 봇에서 과거 `R42/R43`(`AUTO_COMPOUND_PCT` 상향)와 `03:14` `R11_loss_streak_kill`(`23.0%→18.4%` 연패 킬선 축소) 간 `M68` 24시간 감지가 작동하면서 공격적 튜너(`R42·R43`)뿐 아니라 비상 방어 브레이크(`R11_loss_streak_kill`·`R58_sudden_drawdown_guard` 등)까지 48시간 동결 목록(`blocked_actions`)에 묶이는 구조적 결함 확인.
+  * **수정 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [core/structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py))**:
+    * `R41_m60_dsr_compound`, `R42_m61_vol_kelly`, `R43_m62_bandit_alloc`의 방어 감지(`has_decay`/`has_def_cut`)에 `loss_streak`·`fee_ratio` 경보 및 `R11_loss_streak_kill`·`R34_monthly_meta_rebalance`(48h 창)를 추가해 연패·손실 축소 직후 비중 상향 충돌을 원천 차단.
+    * `R47_m68_pingpong_freeze` 및 `audit_watchdog_pingpong`의 `already_frozen` 판정에서 비상 방어 플레이북(`R11_loss_streak_kill`·`R58_sudden_drawdown_guard`·`R50_m71_carver_pace`·`R2_safety_guard`)과 비(非)비상 플레이북이 충돌할 때 공격적 플레이북만 동결하고 비상 방어 브레이크는 영구 보존하도록 개선(기존 `blocked_actions` 잔존 비상 동결 13건 즉시 해제).
+  * **회귀 테스트 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py), [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py))**: `test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes` 추가 (`12/12` → `13/13 PASS`).
+
+### 수정 파일
+
+* core/auto_remediator.py
+* core/structural_integrity_auditor.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* ver.md
+
+### 비고
+
+* Iteration 47 정기 점검 중 적발·즉시 치유(`watchdog_profitability.py`·`watchdog_entry.py` 안전 재기동 완료), `tests_watchdog_contracts.py` `13/13` · `hourly_self_audit.py` · `verify_all.py` `10/10 PASS` 확인 후 배포
+
+---
+
 ## v1.43.7
 
 Date: 2026-12-25

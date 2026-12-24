@@ -4282,12 +4282,12 @@ def remediate_quant_alpha_alert(
             "8888:sudden_drawdown_8h" in active_pa
             or any(
                 f"{bot_id}:{ak}" in active_pa
-                for ak in ("prof_m71_carver_pace", "alpha_decay_early", "prof_cusum_sprt_decay")
+                for ak in ("prof_m71_carver_pace", "alpha_decay_early", "prof_cusum_sprt_decay", "loss_streak", "fee_ratio")
             )
             or _is_action_blocked(bot_id, "R50_m71_carver_pace:USE_AUTO_COMPOUND")
             or _has_recent_playbook_field(
                 bot_id,
-                ("R50_m71_carver_pace", "R43_m62_bandit_alloc", "R20_cusum_decay", "R58_sudden_drawdown_guard"),
+                ("R50_m71_carver_pace", "R43_m62_bandit_alloc", "R20_cusum_decay", "R58_sudden_drawdown_guard", "R11_loss_streak_kill"),
                 "USE_AUTO_COMPOUND",
                 hours=48.0,
             )
@@ -4311,16 +4311,20 @@ def remediate_quant_alpha_alert(
                 (not is_ace_42)
                 or str((active_pa.get(f"{bot_id}:{ak}") or {}).get("severity") or "").upper() == "CRITICAL"
             )
-            for ak in ("alpha_decay_early", "prof_cusum_sprt_decay", "prof_m71_carver_pace")
+            for ak in ("alpha_decay_early", "prof_cusum_sprt_decay", "prof_m71_carver_pace", "loss_streak", "fee_ratio")
         )
         has_def_cut = (
             "8888:sudden_drawdown_8h" in active_pa
             or _is_action_blocked(bot_id, "R50_m71_carver_pace:USE_AUTO_COMPOUND")
             or _has_recent_playbook_field(
                 bot_id,
-                ("R20_cusum_decay", "R3_alpha_tune", "R58_sudden_drawdown_guard", "R50_m71_carver_pace", "R2_safety_guard"),
+                (
+                    "R20_cusum_decay", "R3_alpha_tune", "R58_sudden_drawdown_guard",
+                    "R50_m71_carver_pace", "R2_safety_guard", "R11_loss_streak_kill",
+                    "R34_monthly_meta_rebalance",
+                ),
                 "AUTO_COMPOUND_PCT",
-                hours=24.0,
+                hours=48.0,
             )
             or _has_recent_playbook_field(
                 bot_id,
@@ -4415,11 +4419,15 @@ def remediate_structural_integrity_alert(
             try:
                 doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
                 blocked = doc.setdefault("blocked_actions", {})
-                target_sigs = [
-                    (f"{bot_id}:{conflict_pb}:{str(item.get('field') or '')}", f"{conflict_pb}:{str(item.get('field') or '')}")
-                    for item in osc_fields
-                    for conflict_pb in (item.get("playbooks") or [])
-                ]
+                _emerg_pbs = {"R11_loss_streak_kill", "R58_sudden_drawdown_guard", "R2_safety_guard", "R50_m71_carver_pace"}
+                target_sigs = []
+                for item in osc_fields:
+                    fld_name = str(item.get("field") or "")
+                    pbs_item = list(item.get("playbooks") or [])
+                    non_emerg = [p for p in pbs_item if p not in _emerg_pbs]
+                    freeze_pbs = non_emerg if non_emerg else pbs_item
+                    for conflict_pb in freeze_pbs:
+                        target_sigs.append((f"{bot_id}:{conflict_pb}:{fld_name}", f"{conflict_pb}:{fld_name}"))
                 if target_sigs and int(meta.get("restarts_2h", 0) or 0) < 3 and all(_safe_float(blocked.get(s), 0.0) > now_ts for s, _ in target_sigs):
                     skipped_already_frozen = True
                 else:

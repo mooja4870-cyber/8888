@@ -297,10 +297,13 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
         has_bool_flip = len(str_flips) >= 2 and any(f"{b}->{a}" in str_flips for s in str_flips for a, b in [s.split("->", 1)])
         if has_numeric_flip or has_bool_flip or len(ops) >= 6:
             pbs = sorted({o[2] for o in ops})
+            emerg_pbs = {"R11_loss_streak_kill", "R58_sudden_drawdown_guard", "R2_safety_guard", "R50_m71_carver_pace"}
+            non_emerg = [p for p in pbs if p not in emerg_pbs]
+            check_pbs = non_emerg if non_emerg else pbs
             max_op_ts = max(o[0] for o in ops)
             already_frozen = (
                 max_op_ts <= last_freeze_ts.get(bid, 0.0)
-                and all(_safe_float(blocked.get(f"{bid}:{op_pb}:{fld}"), 0.0) > now for op_pb in pbs)
+                and all(_safe_float(blocked.get(f"{bid}:{op_pb}:{fld}"), 0.0) > now for op_pb in check_pbs)
             )
             if already_frozen:
                 continue

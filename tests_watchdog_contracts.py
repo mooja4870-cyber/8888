@@ -443,6 +443,61 @@ def test_r3_r54_respect_r58_be_guard_mutex():
             assert mock_apply.call_count == 0
 
 
+def test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes():
+    with tempfile.TemporaryDirectory() as tmp:
+        b4 = os.path.join(tmp, "8404")
+        os.makedirs(b4, exist_ok=True)
+        cfg_p = os.path.join(b4, "config.json")
+        json.dump(
+            {
+                "USE_AUTO_COMPOUND": True,
+                "AUTO_COMPOUND_PCT": 18.4,
+                "MAX_POSITIONS": 2,
+            },
+            open(cfg_p, "w"),
+        )
+        suite = {
+            "m57_m63_quant_alpha": {
+                "m61_vol_kelly": {"per_bot": {"8404": {"target_compound_pct": 22.0}}},
+            }
+        }
+        with patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
+             patch.object(auto_remediator, "load_proactive_alerts", return_value={"active": {"8404:loss_streak": {"severity": "CRITICAL"}}}), \
+             patch.object(auto_remediator, "_has_recent_playbook_field", side_effect=lambda bid, pbs, fld, hours=24.0: "R11_loss_streak_kill" in pbs and fld == "AUTO_COMPOUND_PCT"), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_apply_and_restart", side_effect=AssertionError("R42/R43 must not override R11 loss_streak cut!")):
+            r42 = auto_remediator.remediate_quant_alpha_alert("8404", b4, {"bot_id": "8404", "key": "prof_m61_vol_kelly", "severity": "INFO"}, suite_report=suite)
+            assert not r42.get("applied"), f"R42 must skip under R11/loss_streak: {r42}"
+            r43 = auto_remediator.remediate_quant_alpha_alert("8404", b4, {"bot_id": "8404", "key": "prof_m62_bandit_allocation", "severity": "INFO", "meta": {"top_bots": ["8404"]}}, suite_report=suite)
+            assert not r43.get("applied"), f"R43 must skip under R11/loss_streak: {r43}"
+
+        hp = os.path.join(tmp, "hist.json")
+        hl = os.path.join(tmp, "hist.lock")
+        json.dump({"events": [], "blocked_actions": {}, "last_runs": {}, "pending_restarts": {}, "pre_defense_baseline": {}}, open(hp, "w"))
+        with patch.object(auto_remediator, "HISTORY_FILE", hp), \
+             patch.object(auto_remediator, "HISTORY_LOCK", hl), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_append_history_event"):
+            res = auto_remediator.remediate_structural_integrity_alert(
+                "8404", b4,
+                {
+                    "bot_id": "8404",
+                    "key": "prof_m68_watchdog_pingpong",
+                    "severity": "WARN",
+                    "meta": {
+                        "restarts_2h": 0,
+                        "oscillating_fields": [
+                            {"field": "AUTO_COMPOUND_PCT", "playbooks": ["R11_loss_streak_kill", "R42_m61_vol_kelly", "R43_m62_bandit_alloc"]},
+                        ],
+                    },
+                },
+            )
+        assert res.get("applied")
+        blk = json.load(open(hp))["blocked_actions"]
+        assert "8404:R11_loss_streak_kill:AUTO_COMPOUND_PCT" not in blk, f"Emergency R11 must stay active: {blk}"
+        assert "8404:R42_m61_vol_kelly:AUTO_COMPOUND_PCT" in blk and "8404:R43_m62_bandit_alloc:AUTO_COMPOUND_PCT" in blk
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -456,7 +511,8 @@ def run_all():
     test_r41_r50_compound_pingpong_mutex()
     test_fleet_guard_atomic_concurrent_claims()
     test_r3_r54_respect_r58_be_guard_mutex()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (12/12)")
+    test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (13/13)")
 
 
 if __name__ == "__main__":
