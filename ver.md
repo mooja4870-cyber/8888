@@ -1,5 +1,31 @@
 # Version History
 
+## v1.43.7
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(Iteration 43) `R3`·`R23`·`R54` ↔ `R58`·`R33` `BE_GUARD_TRIGGER_PCT` 자가핑퐁 상호배제 완성**:
+  * **원인**: `02:34:03` `8404` 봇에서 `R58_sudden_drawdown_guard`가 `BE_GUARD_TRIGGER_PCT: +2.20%→+1.90%`로 반등 휩쏘 본절 방어를 적용했으나, `03:52:41`(78분 뒤) `R3_alpha_tune`이 `R58`·`R33` 48시간 변경 이력을 확인하지 않고 `+1.9%→+2.2%`로 즉시 되돌려 `BE_GUARD_TRIGGER_PCT` 역전 핑퐁 위험 노출. (`R54_m75_payoff_unclip`·`R23_shadow_relax`에도 동일한 상호배제 누락 확인)
+  * **수정 ([core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * `remediate_fee_or_alpha_decay`(`R3`), `R23_shadow_relax`, `R54_m75_payoff_unclip`의 `BE_GUARD_TRIGGER_PCT` 상향 경로에 `_is_action_blocked(... "R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT" / "R33_four_season_mode:BE_GUARD_TRIGGER_PCT")` 및 `_has_recent_playbook_field(..., ("R58_sudden_drawdown_guard", "R33_four_season_mode"), "BE_GUARD_TRIGGER_PCT", hours=48.0)` 상호배제 추가.
+    * `R33_four_season_mode`의 `BE_GUARD_TRIGGER_PCT` 회피 목록에 `R3_alpha_tune`, `R23_shadow_relax`도 대칭 추가.
+  * **회귀 테스트 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py), [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py))**: `test_r3_r54_respect_r58_be_guard_mutex` 추가 (`11/11` → `12/12 PASS`).
+
+### 수정 파일
+
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* hourly_self_audit.py
+* ver.md
+
+### 비고
+
+* Iteration 43 정기 점검 중 적발·즉시 치유(`deferred_apply`로 `8404·8407·8408·8410` 청산 후 무중단 재기동 완료 확인, `8406`만 포지션 보유 대기), `watchdog_profitability.py`·`watchdog_entry.py` 안전 재기동 후 `tests_watchdog_contracts.py` `12/12` · `hourly_self_audit.py` · `verify_all.py` `10/10 PASS` 확인 완료.
+
+---
+
 ## v1.43.6
 
 Date: 2026-12-25

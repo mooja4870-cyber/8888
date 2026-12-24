@@ -411,6 +411,38 @@ def test_fleet_guard_atomic_concurrent_claims():
         assert ok_re, f"Slot should reopen after release_fleet_entry: {rsn_re}"
 
 
+def test_r3_r54_respect_r58_be_guard_mutex():
+    with tempfile.TemporaryDirectory() as tmp:
+        b4 = os.path.join(tmp, "8404")
+        os.makedirs(b4, exist_ok=True)
+        cfg_p = os.path.join(b4, "config.json")
+        json.dump(
+            {
+                "TIMEFRAME": "1h",
+                "USE_BE_GUARD": True,
+                "BE_GUARD_TRIGGER_PCT": 0.019,
+                "TRAILING_ACTIVATE_PCT": 0.030,
+                "COOLDOWN_HOURS": 6.0,
+                "MAX_POSITIONS": 2,
+                "USE_AUTO_COMPOUND": False,
+                "USE_AUTO_MODE_SWITCH": False,
+            },
+            open(cfg_p, "w"),
+        )
+        with patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
+             patch.object(auto_remediator, "_has_recent_playbook_field", side_effect=lambda bid, pbs, fld, hours=48.0: "R58_sudden_drawdown_guard" in pbs and fld == "BE_GUARD_TRIGGER_PCT"), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_compute_window_metrics", return_value={"trades": 10, "expectancy": 0.02, "pf": 1.5, "net_pnl": 2.0}), \
+             patch.object(auto_remediator, "_apply_and_restart") as mock_apply:
+            res_r3 = auto_remediator.remediate_fee_or_alpha_decay("8404", b4, "alpha_decay_early", 30)
+            assert not res_r3.get("applied"), f"R3 must skip BE raise while R58 cooldown active: {res_r3}"
+            res_r54 = auto_remediator.remediate_quant_alpha_alert(
+                "8404", b4, {"bot_id": "8404", "key": "prof_m75_payoff_clipping", "severity": "WARN"}
+            )
+            assert not res_r54.get("applied"), f"R54 must skip BE raise while R58 cooldown active: {res_r54}"
+            assert mock_apply.call_count == 0
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -423,7 +455,8 @@ def run_all():
     test_r17_r58_be_pingpong_mutex()
     test_r41_r50_compound_pingpong_mutex()
     test_fleet_guard_atomic_concurrent_claims()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (11/11)")
+    test_r3_r54_respect_r58_be_guard_mutex()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (12/12)")
 
 
 if __name__ == "__main__":

@@ -748,6 +748,14 @@ def remediate_fee_or_alpha_decay(
         and bool(cfg.get("USE_BE_GUARD", True))
         and cur_be < safe_be_cap - 1e-4
         and not _is_action_blocked(bot_id, "R3_alpha_tune:BE_GUARD_TRIGGER_PCT")
+        and not _is_action_blocked(bot_id, "R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT")
+        and not _is_action_blocked(bot_id, "R33_four_season_mode:BE_GUARD_TRIGGER_PCT")
+        and not _has_recent_playbook_field(
+            bot_id,
+            ("R58_sudden_drawdown_guard", "R33_four_season_mode"),
+            "BE_GUARD_TRIGGER_PCT",
+            hours=48.0,
+        )
     ):
         prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
         if "DASHBOARD_META" in orig_cfg:
@@ -2608,6 +2616,14 @@ def remediate_oi_crowding_or_shadow_filter(
             bool(cfg.get("USE_BE_GUARD", True))
             and meta.get("drift_hit")
             and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, "R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, "R33_four_season_mode:BE_GUARD_TRIGGER_PCT")
+            and not _has_recent_playbook_field(
+                bot_id,
+                ("R58_sudden_drawdown_guard", "R33_four_season_mode"),
+                "BE_GUARD_TRIGGER_PCT",
+                hours=48.0,
+            )
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
             if 0.005 <= cur_be < 0.025:
@@ -3205,7 +3221,7 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
             and not _is_action_blocked(bot_id, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT")
             and not _has_recent_playbook_field(
                 bot_id,
-                ("R17_peer_be_sync", "R18_mae_mfe_tune", "R54_m75_payoff_unclip", "R58_sudden_drawdown_guard"),
+                ("R17_peer_be_sync", "R18_mae_mfe_tune", "R54_m75_payoff_unclip", "R58_sudden_drawdown_guard", "R3_alpha_tune", "R23_shadow_relax"),
                 "BE_GUARD_TRIGGER_PCT",
                 hours=48.0,
             )
@@ -4728,7 +4744,15 @@ def remediate_monthly_alpha_edge_alert(
             and bool(cfg.get("USE_BE_GUARD", True))
             and not _is_action_blocked(bot_id, "R20_cusum_decay:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bot_id, "R3_alpha_tune:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, "R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT")
+            and not _is_action_blocked(bot_id, "R33_four_season_mode:BE_GUARD_TRIGGER_PCT")
             and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
+            and not _has_recent_playbook_field(
+                bot_id,
+                ("R58_sudden_drawdown_guard", "R33_four_season_mode"),
+                "BE_GUARD_TRIGGER_PCT",
+                hours=48.0,
+            )
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
             _ts_act54 = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0) if cfg.get("USE_TRAILING_STOP", True) else 0.0
