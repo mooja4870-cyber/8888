@@ -868,7 +868,10 @@ def read_bot_config(folder):
             "max_drawdown_pct": float(cfg.get("MAX_DRAWDOWN_PCT", 0.0) or 0.0),
             "daily_loss_limit_usdt": float(cfg.get("DAILY_LOSS_LIMIT_USDT", 0.0) or 0.0),
             "use_dynamic_regime": bool(cfg.get("USE_DYNAMIC_REGIME", False)),
-            "use_btc_trend_filter": bool(cfg.get("USE_BTC_TREND_FILTER", False)),
+            "use_btc_trend_filter": (False if folder in ("8404", "8406") else bool(cfg.get("USE_BTC_TREND_FILTER", True))),
+            "btc_golden_cross_mode": str(cfg.get("BTC_GOLDEN_CROSS_MODE") or "none").lower(),
+            "use_surge_long": cfg.get("USE_SURGE_LONG"),
+            "trailing_mode": str(cfg.get("TRAILING_MODE", "percent") or "percent").lower(),
             "allow_adx_counter": cfg.get("ALLOW_ADX_COUNTER"),
             "profit_reserve_usdt": float(cfg.get("PROFIT_RESERVE_USDT", 0.0) or 0.0),
             "withdrawn_total_usdt": float(cfg.get("WITHDRAWN_TOTAL_USDT", 0.0) or 0.0),
@@ -886,7 +889,8 @@ def read_bot_config(folder):
                                   "max_holding_hours", "USE_AUTO_COMPOUND", "AUTO_COMPOUND_PCT", "use_auto_mode_switch",
                                   "use_be_guard", "be_guard_trigger_pct", "risk_reward", "be_guard", "rr_and_be",
                                   "risk_per_trade_pct", "max_drawdown_pct", "daily_loss_limit_usdt",
-                                  "use_dynamic_regime", "use_btc_trend_filter", "allow_adx_counter"]}
+                                  "use_dynamic_regime", "use_btc_trend_filter", "btc_golden_cross_mode",
+                                  "use_surge_long", "trailing_mode", "allow_adx_counter"]}
 
 
 def parse_api_md_okx(folder):
@@ -1811,7 +1815,8 @@ def collect_bots(bot_tuples):
     for b in bots:
         bid = str(b.get("name") or "")
         _bl = _baselines.get(bid) or {}
-        b["rank_tier"] = int(_bl.get("approval_tier") or (1 if bid in ("8404", "8407") else (2 if bid in ("8402", "8403", "8408") else 3)))
+        _raw_tier = int(_bl.get("approval_tier") or (1 if bid in ("8404", "8407") else (2 if bid in ("8402", "8403", "8408") else 3)))
+        b["rank_tier"] = 3 if _raw_tier >= 3 else max(1, _raw_tier)
         _sl_rec = (_sentinel_bots or {}).get(bid) if isinstance(_sentinel_bots, dict) else {}
         _sl_pos = (_sl_rec or {}).get("positions") or []
         _live_pos = []

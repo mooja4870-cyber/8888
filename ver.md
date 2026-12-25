@@ -1,5 +1,26 @@
 # Version History
 
+## v1.50.2
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **`⚔️ 매매기법 비교` 표 실설정·메타·기준선 100% 정밀 동기화**:
+  1. **메타↔실설정 불일치 해소 (`8402·8403·8408/config.json`)**: `8402` `DASHBOARD_META` (`ATR×2.2→2.8`, `BE+2.6%/TS+3.4% → BE+3.2%/TS+3.6%·1.0%`), `8403` (`ATR×2.2→2.4`, `Vol×1.25→1.40`), `8408` (`Vol×1.25→1.40`) 실거래 값과 일치화.
+  2. **`BTC200EMA` 필터 & 등급 집계 버그 수정 (`app.py`, `dashboard.html`)**: `USE_BTC_TREND_FILTER` 키 누락 추세봇(`8403·8408`)을 실제 엔진 기본값(`True`)대로 `BTC200EMA + ER/RS` 표시로 정정하고, 비사용 Fusion 봇(`8404·8406`)은 `ER/RS 메타게이트`로 통일. `approval_tier=5`를 3순위로 클램프(`🥇3·🥈3·🥉4` 합계 10봇 정상화).
+  3. **신규 전략 가드 행 추가 & 표기 정비 (`dashboard.html`)**: 중복 `자동반전` 행을 **`BTC 4h 골든크로스 · 서지`** 행(`GC 롱예외` / `GC 롱전환+숏보류` / `Fusion 스퀴즈 숏방어·서지롱 OFF`)으로 교체, `마진$` 통일(`$X.XX (M4 · 기준Y%)` vs `$X.XX (복리 Y%)`), `최대보유시간` `h` 단위 추가.
+  4. **3년 최대연패 누락 보완 (`strategy_baselines.json`)**: 7개 봇(`8401:9, 8402:14, 8403:14, 8406:17, 8407:7, 8408:20, 8410:15`) `expected_max_loss_streak` 실측치 반영 및 `8402` 표기(`20sym(19데이터)`) 정비.
+
+### 수정 파일
+
+* `8402/config.json`, `8402/ver.md`, `8403/config.json`, `8403/ver.md`, `8408/config.json`, `8408/ver.md`
+* `8888/app.py`, `8888/dashboard.html`, `8888/strategy_baselines.json`, `8888/ver.md`
+
+### 비고
+
+* `8888/app.py` 재기동(HTTP 200) · `verify_all.py` 10/10 PASS · `tests_watchdog_contracts.py` 14/14 PASS · `hourly_self_audit.py` 100/100(S) 확인 완료
+
 ## v1.50.0
 
 Date: 2026-12-25
