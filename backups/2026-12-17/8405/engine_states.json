@@ -1,0 +1,18 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "APT/USDT:USDT": 0.3116
+  },
+  "prev_position_symbols": [
+    "APT/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {
+    "APT/USDT:USDT": true
+  },
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "APT/USDT:USDT": 0.3116
+  }
+}

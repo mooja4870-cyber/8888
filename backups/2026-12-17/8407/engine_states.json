@@ -1,0 +1,20 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "XLM/USDT:USDT": 0.11346684
+  },
+  "prev_position_symbols": [
+    "XLM/USDT:USDT"
+  ],
+  "be_guard_armed": {
+    "XLM/USDT:USDT": true
+  },
+  "tp_breakout_done": {
+    "XLM/USDT:USDT": true
+  },
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "XLM/USDT:USDT": 0.11346684
+  },
+  "recently_entered": {}
+}

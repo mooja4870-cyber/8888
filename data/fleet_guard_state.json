@@ -1,0 +1,42 @@
+{
+  "updated_ts": 1798193201.36,
+  "updated": "2026-12-25 19:06:41",
+  "btc_ts": 1798193181.21,
+  "btc_price": 50286.6,
+  "btc_ret_1h_pct": -0.14,
+  "btc_ret_2h_pct": 0.5,
+  "btc_ret_4h_pct": 1.16,
+  "intraday_regime": "NORMAL",
+  "override_until_ts": 0.0,
+  "override_until": "",
+  "squeeze_dir": "",
+  "freeze_until_ts": 0.0,
+  "freeze_until": "",
+  "max_same_side_bots": 4,
+  "max_same_symbol_bots": 2,
+  "max_exchange_symbol_bots": 1,
+  "open_side_bots": {
+    "long": [],
+    "short": [
+      "8409"
+    ]
+  },
+  "open_sym_bots": {
+    "TIA/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8409"
+      ]
+    }
+  },
+  "open_ex_sym_bots": {
+    "binance": {
+      "TIA/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8409"
+        ]
+      }
+    }
+  }
+}

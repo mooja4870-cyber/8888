@@ -1,0 +1,11 @@
+{
+  "DOT/USDT:USDT": {
+    "strategy_type": "Mean Reversion",
+    "atr_activation": 0.02341814616019816,
+    "atr_callback": 0.020295726672171742,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-10T16:12:01.889992",
+    "trade_mode": "순방향"
+  }
+}

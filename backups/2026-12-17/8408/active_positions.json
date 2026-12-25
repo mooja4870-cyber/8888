@@ -1,0 +1,11 @@
+{
+  "SOL/USDT:USDT": {
+    "strategy_type": "BBTS",
+    "atr_activation": 0.015725044610055652,
+    "atr_callback": 0.013628371995381564,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-17T00:01:03.541844",
+    "trade_mode": "순방향"
+  }
+}

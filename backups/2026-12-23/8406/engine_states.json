@@ -1,0 +1,19 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "UNI/USDT:USDT": 4.18,
+    "DOT/USDT:USDT": 0.5231
+  },
+  "prev_position_symbols": [
+    "UNI/USDT:USDT",
+    "DOT/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "UNI/USDT:USDT": 4.18,
+    "DOT/USDT:USDT": 0.5231
+  }
+}

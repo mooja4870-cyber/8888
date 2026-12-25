@@ -1,0 +1,11 @@
+{
+  "XLM/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.01802411008144698,
+    "atr_callback": 0.015620895403920716,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-10T23:15:08.331602",
+    "trade_mode": "순방향"
+  }
+}

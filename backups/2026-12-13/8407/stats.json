@@ -1,0 +1,26 @@
+{
+  "today_date": "2026-12-13",
+  "orders_today": 0,
+  "daily_pnl_usdt": 0.0,
+  "total_pnl_usdt": 1.255,
+  "total_trades": 62,
+  "total_wins": 34,
+  "total_losses": 28,
+  "seed_money": 10.0,
+  "peak_equity_usdt": 11.5473,
+  "perf_start_time": "2026-11-18 21:05:14",
+  "baseline_unrealized_pnl_usdt": 0.0,
+  "baseline_used_margin_usdt": 0.0,
+  "global_cooldown_until": null,
+  "symbol_cooldown_until": {},
+  "daily_consec_sl": 0,
+  "consec_sl_date": "2026-12-13",
+  "halted_by_consec_sl": false,
+  "symbol_loss_streak": {
+    "ORDI/USDT:USDT": 1,
+    "ADA/USDT:USDT": 1,
+    "MON/USDT:USDT": 1,
+    "BNB/USDT:USDT": 2,
+    "AR/USDT:USDT": 1
+  }
+}

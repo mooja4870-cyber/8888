@@ -1,0 +1,95 @@
+{
+  "updated": "2026-12-25 19:05:03",
+  "posteriors": {
+    "8401": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.014
+    },
+    "8402": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.01
+    },
+    "8403": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.028
+    },
+    "8404": {
+      "n": 76,
+      "post_mean_pct": 0.149,
+      "post_monthly_pct": 11.29,
+      "post_se_pct": 0.173,
+      "psr_0": 0.836,
+      "net_30d": 1.2217,
+      "bandit_win_prob": 0.758
+    },
+    "8405": {
+      "n": 33,
+      "post_mean_pct": -0.066,
+      "post_monthly_pct": -2.18,
+      "post_se_pct": 0.175,
+      "psr_0": 0.358,
+      "net_30d": -0.2314,
+      "bandit_win_prob": 0.098
+    },
+    "8406": {
+      "n": 2,
+      "post_mean_pct": -0.161,
+      "post_monthly_pct": -0.32,
+      "post_se_pct": 0.141,
+      "psr_0": 0.5,
+      "net_30d": -0.3733,
+      "bandit_win_prob": 0.0
+    },
+    "8407": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.03
+    },
+    "8408": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.026
+    },
+    "8409": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.016
+    },
+    "8410": {
+      "n": 0,
+      "post_mean_pct": 0.0,
+      "post_monthly_pct": 0.0,
+      "post_se_pct": 0.612,
+      "psr_0": 0.5,
+      "net_30d": 0,
+      "bandit_win_prob": 0.02
+    }
+  }
+}

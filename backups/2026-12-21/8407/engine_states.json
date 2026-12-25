@@ -1,0 +1,19 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "NEAR/USDT:USDT": 2.331,
+    "ONDO/USDT:USDT": 0.20698408
+  },
+  "prev_position_symbols": [
+    "NEAR/USDT:USDT",
+    "ONDO/USDT:USDT"
+  ],
+  "be_guard_armed": {},
+  "tp_breakout_done": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "NEAR/USDT:USDT": 2.331,
+    "ONDO/USDT:USDT": 0.20698408
+  },
+  "recently_entered": {}
+}

@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "DOT/USDT:USDT": 0.5232
+  },
+  "prev_position_symbols": [
+    "DOT/USDT:USDT"
+  ],
+  "be_guard_armed": {},
+  "tp_breakout_done": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "DOT/USDT:USDT": 0.5232
+  },
+  "recently_entered": {}
+}

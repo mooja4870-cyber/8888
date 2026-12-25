@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {},
+  "prev_position_symbols": [
+    "FIL/USDT:USDT"
+  ],
+  "be_guard_armed": {},
+  "tp_breakout_done": {},
+  "pos_stop_prices": {
+    "FIL/USDT:USDT": 0.42734360000000005
+  },
+  "pos_peak_prices": {
+    "FIL/USDT:USDT": 0.4202
+  },
+  "recently_entered": {}
+}

@@ -1,0 +1,30 @@
+{
+  "8407": {
+    "ts": 1798190760.248787,
+    "ipRestrict": true,
+    "enableWithdrawals": false,
+    "enableInternalTransfer": false,
+    "enableFutures": true
+  },
+  "8408": {
+    "ts": 1798190206.1696792,
+    "ipRestrict": true,
+    "enableWithdrawals": false,
+    "enableInternalTransfer": false,
+    "enableFutures": true
+  },
+  "8409": {
+    "ts": 1798190221.751727,
+    "ipRestrict": true,
+    "enableWithdrawals": false,
+    "enableInternalTransfer": false,
+    "enableFutures": true
+  },
+  "8410": {
+    "ts": 1798191172.064853,
+    "ipRestrict": true,
+    "enableWithdrawals": false,
+    "enableInternalTransfer": false,
+    "enableFutures": true
+  }
+}

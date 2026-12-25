@@ -1,0 +1,306 @@
+{
+  "updated": "2026-12-25 18:54:56",
+  "elapsed_sec": 0.08,
+  "modules": [
+    "M45",
+    "M46",
+    "M47",
+    "M48",
+    "M49",
+    "M50"
+  ],
+  "errors": {},
+  "m45_ui_health": {
+    "per_bot": {
+      "8401": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8402": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8403": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8404": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8405": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8406": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8407": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8408": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8409": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      },
+      "8410": {
+        "http_ok": true,
+        "http_code": 200,
+        "ui_log_err": false,
+        "passive_overwrite": false
+      }
+    },
+    "alerts": []
+  },
+  "m46_identity_symbols": {
+    "per_bot": {
+      "8401": {
+        "exchange": "okx",
+        "key_fp": "85b822e3e5",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8402": {
+        "exchange": "okx",
+        "key_fp": "acf136dcd3",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8403": {
+        "exchange": "okx",
+        "key_fp": "b7c1e1e27b",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8404": {
+        "exchange": "okx",
+        "key_fp": "e698b93c04",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8405": {
+        "exchange": "okx",
+        "key_fp": "81af0f9f8c",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8406": {
+        "exchange": "okx",
+        "key_fp": "f443b51b29",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8407": {
+        "exchange": "binance",
+        "key_fp": "8f7d457567",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8408": {
+        "exchange": "binance",
+        "key_fp": "8f7d457567",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8409": {
+        "exchange": "binance",
+        "key_fp": "8f7d457567",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      },
+      "8410": {
+        "exchange": "binance",
+        "key_fp": "8f7d457567",
+        "key_mismatch": false,
+        "cross_exchange_symbols": []
+      }
+    },
+    "duplicate_keys": {
+      "binance:8f7d457567": [
+        "8407",
+        "8408",
+        "8409",
+        "8410"
+      ]
+    },
+    "alerts": [
+      {
+        "bot_id": "8888",
+        "key": "hist_duplicate_api_key",
+        "severity": "INFO",
+        "title": "M46 복수 봇 간 동일 API 키 중복 감지 (8407, 8408, 8409, 8410)",
+        "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
+        "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)"
+      }
+    ]
+  },
+  "m47_registry_peak": {
+    "missing_registry": [],
+    "seed_issues": [],
+    "peak_lag": {},
+    "epoch_drift": {},
+    "alerts": []
+  },
+  "m48_config_hazards": {
+    "per_bot": {
+      "8401": {
+        "balance": 9.63,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8402": {
+        "balance": 9.47,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8403": {
+        "balance": 9.66,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8404": {
+        "balance": 10.9,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8405": {
+        "balance": 9.55,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8406": {
+        "balance": 28.61,
+        "eq_scale": 0.8,
+        "hazards": []
+      },
+      "8407": {
+        "balance": 10.92,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8408": {
+        "balance": 9.65,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8409": {
+        "balance": 9.27,
+        "eq_scale": 1.0,
+        "hazards": []
+      },
+      "8410": {
+        "balance": 16.8,
+        "eq_scale": 1.0,
+        "hazards": []
+      }
+    },
+    "alerts": []
+  },
+  "m49_scanner_drop": {
+    "per_bot": {
+      "8401": {
+        "wl_n": 17,
+        "scan_n": 17,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8402": {
+        "wl_n": 25,
+        "scan_n": 25,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8403": {
+        "wl_n": 17,
+        "scan_n": 17,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8404": {
+        "wl_n": 13,
+        "scan_n": 13,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8405": {
+        "wl_n": 16,
+        "scan_n": 16,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8406": {
+        "wl_n": 17,
+        "scan_n": 17,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8407": {
+        "wl_n": 13,
+        "scan_n": 13,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8408": {
+        "wl_n": 16,
+        "scan_n": 16,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8409": {
+        "wl_n": 19,
+        "scan_n": 19,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
+      "8410": {
+        "wl_n": 17,
+        "scan_n": 17,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      }
+    },
+    "alerts": []
+  },
+  "m50_8888_liveness": {
+    "http_ok": true,
+    "app_pids": [
+      "81216"
+    ],
+    "stale_files": [],
+    "last_discord_age_sec": 281.2,
+    "alerts": []
+  },
+  "alerts": [
+    {
+      "bot_id": "8888",
+      "key": "hist_duplicate_api_key",
+      "severity": "INFO",
+      "title": "M46 복수 봇 간 동일 API 키 중복 감지 (8407, 8408, 8409, 8410)",
+      "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
+      "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)"
+    }
+  ]
+}

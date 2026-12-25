@@ -1,0 +1,9 @@
+{
+  "ENA/USDT:USDT": {
+    "strategy_type": "DualBB",
+    "atr_activation": 0.015,
+    "atr_callback": 0.008,
+    "exit_profile": "SL/TP",
+    "open_time": "2026-12-14T12:07:10.112089"
+  }
+}

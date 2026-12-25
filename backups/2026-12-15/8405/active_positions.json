@@ -1,0 +1,11 @@
+{
+  "XRP/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.03791741329850818,
+    "atr_callback": 0.03,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-12T01:02:26.983713",
+    "trade_mode": "순방향"
+  }
+}

@@ -1,0 +1,9 @@
+{
+    "ENA/USDT:USDT": {
+        "strategy_type": "Mean Reversion",
+        "atr_activation": 0.01947865156226453,
+        "atr_callback": 0.01688149802062926,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    }
+}

@@ -1,0 +1,168 @@
+{
+  "updated": "2026-12-25 18:54:55",
+  "include_listings": true,
+  "m17_maintenance_listings": {
+    "okx_maintenance": [],
+    "delisting_or_missing": [],
+    "leverage_tier_issues": [],
+    "spec_changes": [],
+    "checked_listings": true
+  },
+  "m18_clock_latency_429": {
+    "venues": {
+      "okx": {
+        "ok": true,
+        "rtt_ms": 79.0,
+        "clock_drift_ms": -15.2
+      },
+      "binance": {
+        "ok": true,
+        "rtt_ms": 76.6,
+        "clock_drift_ms": -16.4
+      }
+    },
+    "rate_limit_5m": {
+      "8404": 1,
+      "8408": 1,
+      "8409": 1
+    }
+  },
+  "m20_funding_rates": {
+    "positions": [
+      {
+        "bot": "8409",
+        "symbol": "TIA/USDT:USDT",
+        "side": "short",
+        "rate_pct": 0.005,
+        "adverse_pct": -0.005,
+        "interval_h": 8.0
+      }
+    ]
+  },
+  "m23_api_auth_lifecycle": {
+    "auth_hits": {},
+    "expiry_status": {}
+  },
+  "m24_host_resources": {
+    "disk_used_pct": 35.6,
+    "rotated_logs": [],
+    "high_rss": [],
+    "orphan_helpers": [],
+    "high_fds": {}
+  },
+  "m64_feed_idempotency": {
+    "8401": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 212.2,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8402": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 188.9,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8403": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 205.0,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8404": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 111.4,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8405": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 97.2,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8406": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 290.3,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8407": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 196.4,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8408": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 165.8,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8409": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 272.0,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    },
+    "8410": {
+      "scanner_on": true,
+      "scan_interval_sec": 300.0,
+      "feed_age_sec": 69.5,
+      "stale_limit_sec": 900.0,
+      "order_timeout_hits_30m": 0
+    }
+  },
+  "m65_bot_clock_sync": {
+    "8401": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8402": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8403": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8404": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8405": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8406": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8407": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8408": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8409": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    },
+    "8410": {
+      "adjustForTimeDifference": true,
+      "clock_errors_30m": 0
+    }
+  },
+  "alert_count": 0
+}

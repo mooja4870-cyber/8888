@@ -1,0 +1,16 @@
+{
+    "UNI/USDT:USDT": {
+        "strategy_type": "ROC16_Momentum",
+        "atr_activation": 0.018,
+        "atr_callback": 0.012,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    },
+    "DOT/USDT:USDT": {
+        "strategy_type": "ROC16_Momentum",
+        "atr_activation": 0.018,
+        "atr_callback": 0.012,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    }
+}

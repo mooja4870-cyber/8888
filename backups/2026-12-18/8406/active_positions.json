@@ -1,0 +1,9 @@
+{
+    "AAVE/USDT:USDT": {
+        "strategy_type": "Decoupled_Surge_Long",
+        "atr_activation": 0.018,
+        "atr_callback": 0.012,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "NEAR/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.024381670070345,
+    "atr_callback": 0.02113078072763233,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-18T09:05:18.457582",
+    "trade_mode": "순방향"
+  }
+}

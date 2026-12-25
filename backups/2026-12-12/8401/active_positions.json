@@ -1,0 +1,10 @@
+{
+    "AVAX/USDT:USDT": {
+        "strategy_type": "EMA_PullbackV2",
+        "atr_activation": 0.05,
+        "atr_callback": 0.03,
+        "exit_profile": "SL/TP",
+        "partial_done": false,
+        "scaleout_stage": 0
+    }
+}

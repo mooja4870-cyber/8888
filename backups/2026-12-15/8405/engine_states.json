@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "XRP/USDT:USDT": 0.7631
+  },
+  "prev_position_symbols": [
+    "XRP/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "XRP/USDT:USDT": 0.7631
+  }
+}

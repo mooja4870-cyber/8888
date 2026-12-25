@@ -1,0 +1,18 @@
+{
+  "trailing_highs": {
+    "AAVE/USDT:USDT": 94.22
+  },
+  "trailing_lows": {},
+  "prev_position_symbols": [
+    "AAVE/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {
+    "AAVE/USDT:USDT": 93.08936
+  },
+  "pos_peak_prices": {
+    "AAVE/USDT:USDT": 94.22
+  }
+}

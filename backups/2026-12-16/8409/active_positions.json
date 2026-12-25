@@ -1,0 +1,10 @@
+{
+    "SOL/USDT:USDT": {
+        "strategy_type": "EMA_PullbackV2",
+        "atr_activation": 0.02974384644218219,
+        "atr_callback": 0.02974384644218219,
+        "exit_profile": "SL/TP",
+        "partial_done": false,
+        "scaleout_stage": 0
+    }
+}

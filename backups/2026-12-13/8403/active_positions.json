@@ -1,0 +1,11 @@
+{
+  "TRX/USDT:USDT": {
+    "strategy_type": "Mean Reversion",
+    "atr_activation": 0.01,
+    "atr_callback": 0.008,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-12T21:09:48.797001",
+    "trade_mode": "순방향"
+  }
+}

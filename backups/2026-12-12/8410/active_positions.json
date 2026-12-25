@@ -1,0 +1,11 @@
+{
+  "DASH/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.01827513958647275,
+    "atr_callback": 0.015838454308276385,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-11T16:09:04.777195",
+    "trade_mode": "순방향"
+  }
+}

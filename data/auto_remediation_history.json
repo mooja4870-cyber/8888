@@ -1,0 +1,3992 @@
+{
+  "last_runs": {
+    "8404:R3_alpha_tune": 1798138361.0619662,
+    "8408:R3_alpha_tune": 1798080143.8096771,
+    "8401:R3_alpha_tune": 1797519400.782342,
+    "8402:R3_alpha_tune": 1797993669.948436,
+    "8403:R2_mdd_warn": 1795849377.2829928,
+    "8403:R3_alpha_tune": 1797993683.126736,
+    "8405:R3_alpha_tune": 1798080130.642514,
+    "8408:R2_mdd_warn": 1795762942.1023302,
+    "8403:R10_symbol_prune": 1795790467.791234,
+    "8407:R3_alpha_tune": 1796393757.4083211,
+    "8401:R20_cusum_decay": 1795852668.133117,
+    "8405:R20_cusum_decay": 1796026194.27988,
+    "8407:R20_cusum_decay": 1796146185.807082,
+    "8410:R20_cusum_decay": 1795852682.219502,
+    "8403:R21_prof_session_seasonality": 1797993721.878259,
+    "8404:R21_prof_session_seasonality": 1797607755.4876,
+    "8408:R21_prof_session_seasonality": 1797993736.410663,
+    "8401:R21_dir_skew": 1795852686.587269,
+    "8402:R21_dir_skew": 1795852686.948786,
+    "8405:R21_dir_skew": 1795852687.45587,
+    "8403:R23_shadow_relax": 1796262686.7288718,
+    "8404:R23_shadow_relax": 1795852688.32244,
+    "8405:R23_shadow_relax": 1795852688.755597,
+    "8407:R23_shadow_relax": 1795852689.1433,
+    "8407:R11_loss_streak_warn": 1795852694.080367,
+    "8405:deferred_apply": 1798193159.2210681,
+    "8404:R18_mae_mfe_tune": 1798021468.75689,
+    "8408:R18_mae_mfe_tune": 1796399216.352523,
+    "8401:R19_spread_prune": 1797775247.523208,
+    "8402:R19_spread_prune": 1797775260.711086,
+    "8403:R19_spread_prune": 1797233098.8746428,
+    "8404:R19_spread_prune": 1797233099.307043,
+    "8405:R19_spread_prune": 1797233099.732747,
+    "8407:R19_spread_prune": 1797775284.424521,
+    "8409:R19_spread_prune": 1797949718.31357,
+    "8410:R19_spread_prune": 1797775310.8700318,
+    "8404:R20_cusum_decay": 1798108923.118346,
+    "8407:R27_config_hazard_fix": 1795859004.8475552,
+    "8407:R18_mae_mfe_tune": 1797972349.9420118,
+    "8408:R19_spread_prune": 1797120952.4960861,
+    "8404:R9_recovery_scale_up": 1797527990.0730062,
+    "8404:deferred_apply": 1798138153.568001,
+    "8403:R27_config_hazard_fix": 1795943192.992641,
+    "8402:R27_config_hazard_fix": 1795918482.095561,
+    "8410:R27_config_hazard_fix": 1795969374.349111,
+    "8403:deferred_apply": 1797993802.00871,
+    "8401:deferred_apply": 1798185369.428642,
+    "8409:deferred_apply": 1798099281.850712,
+    "8408:deferred_apply": 1798170261.097698,
+    "8402:R9_recovery_scale_up": 1796512491.878158,
+    "8405:R21_prof_session_seasonality": 1797993722.217023,
+    "8405:R27_config_hazard_fix": 1795980387.069014,
+    "8401:R27_config_hazard_fix": 1795987970.553472,
+    "8409:R27_config_hazard_fix": 1796092080.175779,
+    "8410:deferred_apply": 1798170274.3853388,
+    "8404:R7_emergency_close": 1797832275.1150699,
+    "8409:R1_sizing": 1795997326.2774558,
+    "8404:R27_config_hazard_fix": 1795997358.982463,
+    "8408:R16_ai_self_heal": 1798168592.763299,
+    "8410:R23_shadow_relax": 1796177245.833097,
+    "8410:R16_ai_self_heal": 1798154207.3644311,
+    "8407:deferred_apply": 1798175307.311075,
+    "8402:deferred_apply": 1797993788.824445,
+    "8402:R8_auto_rollback": 1796080212.9086359,
+    "8402:R17_peer_be_sync": 1796166894.2327812,
+    "8404:R32_profit_harvest_lock": 1796571106.9264781,
+    "8409:R33_four_season_mode": 1798185153.7355762,
+    "8410:R33_four_season_mode": 1798008229.409178,
+    "8404:R33_four_season_mode": 1798169851.8136399,
+    "8402:R16_ai_self_heal": 1797981835.568634,
+    "8401:R33_four_season_mode": 1798185153.269801,
+    "8402:R33_four_season_mode": 1798038069.178705,
+    "8403:R33_four_season_mode": 1798170216.420743,
+    "8405:R33_four_season_mode": 1798038082.527015,
+    "8407:R33_four_season_mode": 1798185776.4802518,
+    "8404:R34_monthly_meta_rebalance": 1797954611.832642,
+    "8888:R34_monthly_scorecard": 1796139016.9565282,
+    "8405:R34_monthly_meta_rebalance": 1796139098.8495722,
+    "8401:R8_auto_rollback": 1796300591.4111192,
+    "8401:R17_peer_be_sync": 1798020543.299843,
+    "8410:R24_ui_only_restart": 1797824063.766912,
+    "8407:R9_recovery_scale_up": 1796684908.814792,
+    "8407:R32_profit_harvest_lock": 1796429841.009299,
+    "8888:R14_market_regime_shock": 1797977717.191301,
+    "8401:R30_vol_spacing_adapt": 1797449921.445392,
+    "8402:R30_vol_spacing_adapt": 1797449921.8375869,
+    "8403:R30_vol_spacing_adapt": 1797449935.3548212,
+    "8404:R30_vol_spacing_adapt": 1797449936.1095831,
+    "8405:R30_vol_spacing_adapt": 1797449936.5182579,
+    "8407:R30_vol_spacing_adapt": 1797449938.137641,
+    "8408:R30_vol_spacing_adapt": 1797449938.5571892,
+    "8409:R30_vol_spacing_adapt": 1797449939.018087,
+    "8410:R30_vol_spacing_adapt": 1797449939.483346,
+    "8410:R18_mae_mfe_tune": 1797822796.449086,
+    "8403:R16_ai_self_heal": 1798126451.335008,
+    "8402:R18_mae_mfe_tune": 1796594176.03697,
+    "8410:R8_auto_rollback": 1797139950.4183009,
+    "8410:R3_alpha_tune": 1796372723.197899,
+    "8410:R17_peer_be_sync": 1796372733.927468,
+    "8402:R7_emergency_close": 1797976516.9556952,
+    "8405:R9_recovery_scale_up": 1796930764.716795,
+    "8405:R18_mae_mfe_tune": 1796592923.318194,
+    "8410:R34_monthly_meta_rebalance": 1797823437.6036139,
+    "8405:R16_ai_self_heal": 1797981890.7831712,
+    "8888:R31_range_breakout_reset": 1796429840.062818,
+    "8404:R16_ai_self_heal": 1798168538.76753,
+    "8406:R30_vol_spacing_adapt": 1797449936.912831,
+    "8406:R33_four_season_mode": 1798169861.9812858,
+    "8406:R32_profit_harvest_lock": 1796496284.0467389,
+    "8406:deferred_apply": 1798140746.018236,
+    "8401:R23_shadow_relax": 1796912081.048369,
+    "8409:R17_peer_be_sync": 1798050665.5657752,
+    "8408:R8_auto_rollback": 1796658601.247405,
+    "8404:R8_auto_rollback": 1796982559.59459,
+    "8409:R23_shadow_relax": 1796689454.605808,
+    "8410:R38_m57_fee_gate": 1796837848.526142,
+    "8403:R40_m59_exec_leak": 1796751006.465913,
+    "8405:R40_m59_exec_leak": 1796866014.425092,
+    "8407:R41_m60_dsr_compound": 1796751020.450145,
+    "8404:R42_m61_vol_kelly": 1798076443.7925582,
+    "8404:R43_m62_bandit_alloc": 1798077064.293719,
+    "8410:R44_m63_starvation": 1798170217.1910248,
+    "8403:R43_m62_bandit_alloc": 1796751469.188478,
+    "8408:R43_m62_bandit_alloc": 1798036215.2866318,
+    "8405:R44_m63_starvation": 1797245938.033795,
+    "8403:R39_m58_vpin_guard": 1798187020.307866,
+    "8404:R39_m58_vpin_guard": 1797673000.983161,
+    "8406:R39_m58_vpin_guard": 1797843859.527143,
+    "8407:R8_auto_rollback": 1797693520.727112,
+    "8408:R39_m58_vpin_guard": 1798038095.9012532,
+    "8402:R44_m63_starvation": 1796789510.228758,
+    "8401:R44_m63_starvation": 1798185790.250858,
+    "8409:R38_m57_fee_gate": 1796909550.315903,
+    "8407:R21_prof_session_seasonality": 1797993735.996162,
+    "8406:R38_m57_fee_gate": 1797484716.5261052,
+    "8408:R24_ui_only_restart": 1796973184.343895,
+    "8409:R24_ui_only_restart": 1796973198.80924,
+    "8410:R35_boss_autonomous_opt_v125": 1796866064.2364779,
+    "8408:R40_m59_exec_leak": 1798021466.6255848,
+    "8409:R3_alpha_tune": 1797469705.6142762,
+    "8402:R24_ui_only_restart": 1796973169.625294,
+    "8405:R8_auto_rollback": 1797017418.016201,
+    "8406:R19_spread_prune": 1797775271.0760078,
+    "8403:R18_mae_mfe_tune": 1797139335.040097,
+    "8888:R00_boss_rescue_v1260": 1797140052.156223,
+    "8404:R47_m68_pingpong_freeze": 1798153880.832312,
+    "8888:R48_m69_fleet_concentration": 1798125676.504875,
+    "8402:R52_m73_sl_outlier_guard": 1797154673.868008,
+    "8405:R52_m73_sl_outlier_guard": 1797154674.290014,
+    "8405:R54_m75_payoff_unclip": 1798193117.448048,
+    "8409:R54_m75_payoff_unclip": 1798101583.201659,
+    "8404:R55_m76_capital_shifter": 1797742233.900016,
+    "8407:R55_m76_capital_shifter": 1797705497.681695,
+    "8407:R47_m68_pingpong_freeze": 1798155480.998763,
+    "8888:R29_8888_app_restart": 1798038244.5945501,
+    "8407:R44_m63_starvation": 1797231861.848685,
+    "8407:R16_ai_self_heal": 1798168579.8781881,
+    "8408:R9_recovery_scale_up": 1797625211.0472388,
+    "8408:R33_four_season_mode": 1798170216.855347,
+    "8408:R47_m68_pingpong_freeze": 1797995078.934619,
+    "8401:R9_recovery_scale_up": 1797542076.555031,
+    "8406:R40_m59_exec_leak": 1797283265.700237,
+    "8401:R47_m68_pingpong_freeze": 1798186400.5497139,
+    "8406:R47_m68_pingpong_freeze": 1798012503.270022,
+    "8403:R35_checkpoint_verdict": 1797346918.5372758,
+    "8405:R35_checkpoint_verdict": 1797346918.964963,
+    "8408:R35_checkpoint_verdict": 1797346919.312317,
+    "8402:R54_m75_payoff_unclip": 1797481034.19563,
+    "8401:R55_m76_capital_shifter": 1797447474.3007889,
+    "8402:R47_m68_pingpong_freeze": 1797994464.282058,
+    "8403:R47_m68_pingpong_freeze": 1798015350.740609,
+    "8405:R47_m68_pingpong_freeze": 1798015960.2959092,
+    "8409:R47_m68_pingpong_freeze": 1798100961.331876,
+    "8410:R47_m68_pingpong_freeze": 1798170832.6599538,
+    "8410:R58_sudden_drawdown_guard": 1798133643.54708,
+    "8404:R58_sudden_drawdown_guard": 1798155473.2137432,
+    "8408:R58_sudden_drawdown_guard": 1798133642.235609,
+    "8402:R58_sudden_drawdown_guard": 1797971413.85752,
+    "8409:R58_sudden_drawdown_guard": 1798145936.897813,
+    "8404:R46_m67_config_invariant": 1798021467.199146,
+    "8408:R46_m67_config_invariant": 1797497705.7117429,
+    "8405:R58_sudden_drawdown_guard": 1797485667.3811011,
+    "8401:R58_sudden_drawdown_guard": 1798020542.500854,
+    "8409:R9_recovery_scale_up": 1797469368.527453,
+    "8404:R38_m57_fee_gate": 1797729378.271046,
+    "8403:R58_sudden_drawdown_guard": 1797477349.463866,
+    "8406:R52_m73_sl_outlier_guard": 1797485338.638284,
+    "8406:R54_m75_payoff_unclip": 1797797927.256628,
+    "8406:R58_sudden_drawdown_guard": 1798160067.1152918,
+    "8402:R21_prof_session_seasonality": 1797993721.554941,
+    "8401:R16_ai_self_heal": 1797981816.91808,
+    "8401:R52_m73_sl_outlier_guard": 1797519411.449134,
+    "8406:R45_m66_revenge_guard": 1797608395.3901188,
+    "8407:R34_monthly_meta_rebalance": 1797608371.947479,
+    "8404:R45_m66_revenge_guard": 1797608385.364236,
+    "8404:R50_m71_carver_pace": 1798154857.363296,
+    "8410:R50_m71_carver_pace": 1797772792.271764,
+    "8403:R44_m63_starvation": 1797743469.987648,
+    "8410:R35_checkpoint_verdict": 1797824064.1413739,
+    "8408:R41_m60_dsr_compound": 1797833946.604641,
+    "8410:R32_profit_harvest_lock": 1797917300.5493388,
+    "8401:R48_m47_epoch_perf_sync": 1798184977.65628,
+    "8402:R48_m47_epoch_perf_sync": 1798038241.555014,
+    "8409:R48_m47_epoch_perf_sync": 1797862878.971738,
+    "8406:R9_recovery_scale_up": 1797916666.036255,
+    "8406:R34_monthly_meta_rebalance": 1797916678.814568,
+    "8407:R58_sudden_drawdown_guard": 1798155459.97777,
+    "8406:R3_alpha_tune": 1797974187.932471,
+    "8406:R18_mae_mfe_tune": 1797974202.9171278,
+    "8406:R27_config_hazard_fix": 1797974526.674592,
+    "8406:R21_prof_session_seasonality": 1797974825.403538,
+    "8406:R24_ui_only_restart": 1797976068.8763719,
+    "8406:R35_checkpoint_verdict": 1797976069.2789152,
+    "8406:R16_ai_self_heal": 1797981910.529137,
+    "8406:R7_emergency_close": 1797988234.275956,
+    "8409:R45_m66_revenge_guard": 1798100335.08371,
+    "8404:R11_loss_streak_warn": 1798014651.112031,
+    "8405:R21_prof_funding_carry_drain": 1798014670.456487,
+    "8402:R17_exec_parity": 1798014830.015869,
+    "8403:R46_m67_config_invariant": 1798021789.263613,
+    "8410:R39_m58_vpin_guard": 1798137312.508872,
+    "8403:R48_m47_epoch_perf_sync": 1798038241.926274,
+    "8406:R48_m47_epoch_perf_sync": 1798038242.2791622,
+    "8410:R48_m47_epoch_perf_sync": 1798038242.6374478,
+    "8402:R39_m58_vpin_guard": 1798137952.053175,
+    "8407:R43_m62_bandit_alloc": 1798079517.2129338,
+    "8401:R38_m57_fee_gate": 1798080155.075393,
+    "8409:R52_m73_sl_outlier_guard": 1798099714.025567,
+    "8401:R54_m75_payoff_unclip": 1798144115.8993971,
+    "8404:R41_m60_dsr_compound": 1798109547.997443,
+    "8410:R23_oi_crowding": 1798125676.139481,
+    "8404:R11_loss_streak_kill": 1798136082.205993,
+    "8408:R20_cusum_decay": 1798137938.445861,
+    "8409:R16_ai_self_heal": 1798152337.8938398,
+    "8407:R48_m47_epoch_perf_sync": 1798184978.100252,
+    "8409:R7_emergency_close": 1798193096.8970618,
+    "8409:R44_m63_starvation": 1798193116.978508
+  },
+  "events": [
+    {
+      "ts": 1797975513.839547,
+      "ts_str": "2026-12-23 06:38:33",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797975537.968617,
+      "ts_str": "2026-12-23 06:38:57",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797976068.8763719,
+      "ts_str": "2026-12-23 06:47:48",
+      "bot_id": "8406",
+      "playbook": "R24_ui_only_restart",
+      "severity": "WARN",
+      "title": "M45 개별 봇 UI 단독 복구",
+      "actions": [
+        "Streamlit UI 단독 재기동 완료 (PID 15230, 포트 8406, bot.py 무중단)"
+      ],
+      "reason": "R35 8404->8406",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797976069.2789152,
+      "ts_str": "2026-12-23 06:47:49",
+      "bot_id": "8406",
+      "playbook": "R35_checkpoint_verdict",
+      "severity": "CRITICAL",
+      "title": "M56 불합격 → R35 승자(8404) 자율 전략 교체 완료",
+      "actions": [
+        "쉽게 설명: 기존 전략이 계속 마이너스(N=20건, PF=0.79, $-0.93)여서, 잘 벌고 있는 8404번 봇의 전략으로 자동 교체했습니다(조기 손절 후 자동 교체).",
+        "새 전략: 유형2+유형3 퓨전 (MR+BBTS) (1h) (1h) | 경과일수 0일차·기준시드 $29.73 리셋 | 다음 확인일=2027-01-22",
+        "재기동: 봇엔진=완료, 화면UI=완료"
+      ],
+      "reason": "기준일 2026-12-06 03:01:24 이후 17.2일차 N=20건에서 승률=70.0% · PF=0.79(<0.80) · 순손익=$-0.9311로 부진이 굳어져 예정일(2027-01-05) 전 조기 교체합니다.",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797976500.147603,
+      "ts_str": "2026-12-23 06:55:00",
+      "bot_id": "8402",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797976516.9556952,
+      "ts_str": "2026-12-23 06:55:16",
+      "bot_id": "8402",
+      "playbook": "R7_emergency_close",
+      "severity": "CRITICAL",
+      "title": "파국적 리스크 긴급 자율 강제청산 완료",
+      "actions": [
+        "시장가 청산: PENGU/USDT:USDT(short: SL/TP 재무장 불가 무방비)"
+      ],
+      "reason": "청산 임박 / 비인가 포지션 / 보호주문 재무장 불가로 계좌 생존 우선 청산"
+    },
+    {
+      "ts": 1797976532.688593,
+      "ts_str": "2026-12-23 06:55:32",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797976572.089313,
+      "ts_str": "2026-12-23 06:56:12",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797976590.71712,
+      "ts_str": "2026-12-23 06:56:30",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797976658.4722528,
+      "ts_str": "2026-12-23 06:57:38",
+      "bot_id": "8402",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R58_sudden_drawdown_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 18497 | ✅ 2026-12-23 06:57:36,190 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797977554.3257961,
+      "ts_str": "2026-12-23 07:12:34",
+      "bot_id": "8402",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797977588.827143,
+      "ts_str": "2026-12-23 07:13:08",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797977627.853471,
+      "ts_str": "2026-12-23 07:13:47",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797977647.321109,
+      "ts_str": "2026-12-23 07:14:07",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797977717.191301,
+      "ts_str": "2026-12-23 07:15:17",
+      "bot_id": "8888",
+      "playbook": "R14_market_regime_shock",
+      "severity": "CRITICAL",
+      "title": "전 계좌 시스템 방어 자율 발동 (market_regime_shock)",
+      "actions": [
+        "8404(CMP 27.0%→21.6% / 재기동예약)",
+        "8406(MP 2→1, CMP 27.0%→21.6% / 재기동예약)",
+        "8407(CMP 28.0%→22.4% / 재기동완료)"
+      ],
+      "reason": "BTC=$48,648, 변동성 배율 2.12x",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797978630.532424,
+      "ts_str": "2026-12-23 07:30:30",
+      "bot_id": "8402",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797978666.2581,
+      "ts_str": "2026-12-23 07:31:06",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797978703.133609,
+      "ts_str": "2026-12-23 07:31:43",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797978724.0265222,
+      "ts_str": "2026-12-23 07:32:04",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979658.863161,
+      "ts_str": "2026-12-23 07:47:38",
+      "bot_id": "8401",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979677.584335,
+      "ts_str": "2026-12-23 07:47:57",
+      "bot_id": "8402",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979710.6375859,
+      "ts_str": "2026-12-23 07:48:30",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979722.7166321,
+      "ts_str": "2026-12-23 07:48:42",
+      "bot_id": "8405",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979742.0103512,
+      "ts_str": "2026-12-23 07:49:02",
+      "bot_id": "8406",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979752.50049,
+      "ts_str": "2026-12-23 07:49:12",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979778.2494779,
+      "ts_str": "2026-12-23 07:49:38",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797979814.056878,
+      "ts_str": "2026-12-23 07:50:14",
+      "bot_id": "8410",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980259.565933,
+      "ts_str": "2026-12-23 07:57:39",
+      "bot_id": "8408",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R41_m60_dsr_compound)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 37722 | ✅ 2026-12-23 07:57:37,430 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M60 통계 검증 기반 복리 게이트",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797980361.7182982,
+      "ts_str": "2026-12-23 07:59:21",
+      "bot_id": "8404",
+      "playbook": "R50_m71_carver_pace",
+      "severity": "WARN",
+      "title": "M71 월 4% 궤도 이탈 Carver 자산곡선 감속 방어",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 21.6%→18.0% (Carver 낙폭 감속 방어)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 38412 | ✅ 2026-12-23 07:59:18,987 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 14.0일 N=22건: 순손익=$-0.262(-2.6%), PF=0.80 → 연환산 -5.6%/월",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 21.6
+      },
+      "baseline_metrics": {
+        "trades": 9,
+        "wins": 0,
+        "losses": 9,
+        "win_rate": 0.0,
+        "gross_pnl": -0.68,
+        "fees": 0.0311,
+        "net_pnl": -0.7111,
+        "pf": 0.0,
+        "expectancy": -0.079
+      },
+      "activated_ts": 1797980361.718297
+    },
+    {
+      "ts": 1797980743.451082,
+      "ts_str": "2026-12-23 08:05:43",
+      "bot_id": "8401",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980763.008288,
+      "ts_str": "2026-12-23 08:06:03",
+      "bot_id": "8402",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980798.270064,
+      "ts_str": "2026-12-23 08:06:38",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980817.6352232,
+      "ts_str": "2026-12-23 08:06:57",
+      "bot_id": "8405",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980847.523496,
+      "ts_str": "2026-12-23 08:07:27",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980874.644159,
+      "ts_str": "2026-12-23 08:07:54",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797980970.481483,
+      "ts_str": "2026-12-23 08:09:30",
+      "bot_id": "8404",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R34_monthly_meta_rebalance:AUTO_COMPOUND_PCT, R50_m71_carver_pace:AUTO_COMPOUND_PCT"
+      ],
+      "reason": "설정 핑퐁: AUTO_COMPOUND_PCT(UP/DOWN, R34_monthly_meta_rebalance·R50_m71_carver_pace)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797981816.91808,
+      "ts_str": "2026-12-23 08:23:36",
+      "bot_id": "8401",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981835.568634,
+      "ts_str": "2026-12-23 08:23:55",
+      "bot_id": "8402",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981867.4518762,
+      "ts_str": "2026-12-23 08:24:27",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981890.7831712,
+      "ts_str": "2026-12-23 08:24:50",
+      "bot_id": "8405",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981910.529137,
+      "ts_str": "2026-12-23 08:25:10",
+      "bot_id": "8406",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981921.561425,
+      "ts_str": "2026-12-23 08:25:21",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981940.583262,
+      "ts_str": "2026-12-23 08:25:40",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제, DOGE/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797981982.153065,
+      "ts_str": "2026-12-23 08:26:22",
+      "bot_id": "8410",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797986564.794795,
+      "ts_str": "2026-12-23 09:42:44",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "PUMP/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1797988234.275956,
+      "ts_str": "2026-12-23 10:10:34",
+      "bot_id": "8406",
+      "playbook": "R7_emergency_close",
+      "severity": "CRITICAL",
+      "title": "파국적 리스크 긴급 자율 강제청산 완료",
+      "actions": [
+        "시장가 청산: BNB/USDT:USDT(long: SL/TP 재무장 불가 무방비)"
+      ],
+      "reason": "청산 임박 / 비인가 포지션 / 보호주문 재무장 불가로 계좌 생존 우선 청산"
+    },
+    {
+      "ts": 1797988299.545536,
+      "ts_str": "2026-12-23 10:11:39",
+      "bot_id": "8406",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R14_market_regime_shock)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 81175 | ✅ 2026-12-23 10:11:36,778 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "R14 긴급 방어(market_regime_shock)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797989321.5140412,
+      "ts_str": "2026-12-23 10:28:41",
+      "bot_id": "8410",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 22.0%→19.0% (단기 급락 1회 손실폭 억제)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -3.04% / 8410봇 -2.04% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 22.0
+      },
+      "baseline_metrics": {
+        "trades": 5,
+        "wins": 3,
+        "losses": 2,
+        "win_rate": 60.0,
+        "gross_pnl": 0.2257,
+        "fees": 0.0294,
+        "net_pnl": 0.1963,
+        "pf": 1.777,
+        "expectancy": 0.0393
+      },
+      "activated_ts": 1797991620.6541
+    },
+    {
+      "ts": 1797990895.87804,
+      "ts_str": "2026-12-23 10:54:55",
+      "bot_id": "8406",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 7.0h→8.0h (LONG 100% 동시쏠림 과열 완충)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 96676 | ✅ 2026-12-23 10:54:53,331 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "8h 플릿 -2.99% / 8406봇 -8.74% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 7.0
+      },
+      "baseline_metrics": {
+        "trades": 3,
+        "wins": 0,
+        "losses": 3,
+        "win_rate": 0.0,
+        "gross_pnl": -0.7127,
+        "fees": 0.0325,
+        "net_pnl": -0.7452,
+        "pf": 0.0,
+        "expectancy": -0.2484
+      },
+      "activated_ts": 1797990895.878038
+    },
+    {
+      "ts": 1797991235.121189,
+      "ts_str": "2026-12-23 11:00:35",
+      "bot_id": "8888",
+      "playbook": "R29_8888_app_restart",
+      "severity": "WARN",
+      "title": "M50 8888 관제앱·디스코드 루프 자율 복구",
+      "actions": [
+        "8888/app.py 안전 재기동 완료 (PID 98896, 사유: app_8888_stale_code)"
+      ],
+      "reason": "소스 수정(app.py) 이후 8888/app.py 미재기동 상태",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797991620.659792,
+      "ts_str": "2026-12-23 11:07:00",
+      "bot_id": "8410",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R58_sudden_drawdown_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 959 | ✅ 2026-12-23 11:06:58,043 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797993049.589037,
+      "ts_str": "2026-12-23 11:30:49",
+      "bot_id": "8407",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 22.4%→19.4% (단기 급락 1회 손실폭 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 9128 | ✅ 2026-12-23 11:30:47,006 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "8h 플릿 -2.66% / 8407봇 -2.04% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 22.4
+      },
+      "baseline_metrics": {
+        "trades": 14,
+        "wins": 7,
+        "losses": 7,
+        "win_rate": 50.0,
+        "gross_pnl": 0.0954,
+        "fees": 0.0532,
+        "net_pnl": 0.0422,
+        "pf": 1.115,
+        "expectancy": 0.003
+      },
+      "activated_ts": 1797993049.589036
+    },
+    {
+      "ts": 1797993669.948436,
+      "ts_str": "2026-12-23 11:41:09",
+      "bot_id": "8402",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (수수료적자(Gross<=0 적자))",
+      "actions": [
+        "COOLDOWN_HOURS: 5.5h→6.0h (연패 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 15200 | ✅ 2026-12-23 11:41:07,035 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "수수료적자(Gross<=0 적자) (청산 28건 / 25.0일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.5
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 11,
+        "losses": 8,
+        "win_rate": 55.0,
+        "gross_pnl": -0.074,
+        "fees": 0.0665,
+        "net_pnl": -0.1405,
+        "pf": 0.953,
+        "expectancy": -0.007
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1797993669.9484348
+    },
+    {
+      "ts": 1797993683.126736,
+      "ts_str": "2026-12-23 11:41:23",
+      "bot_id": "8403",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (수수료적자(228%))",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→6.0h (연패 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 15508 | ✅ 2026-12-23 11:41:20,259 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "수수료적자(228%) (청산 110건 / 37.5일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 12,
+        "losses": 8,
+        "win_rate": 60.0,
+        "gross_pnl": 0.4564,
+        "fees": 0.0657,
+        "net_pnl": 0.3907,
+        "pf": 1.831,
+        "expectancy": 0.0195
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1797993683.1267352
+    },
+    {
+      "ts": 1797993696.428395,
+      "ts_str": "2026-12-23 11:41:36",
+      "bot_id": "8405",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (수수료적자(Gross<=0 적자))",
+      "actions": [
+        "COOLDOWN_HOURS: 5.5h→6.0h (연패 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 15845 | ✅ 2026-12-23 11:41:33,442 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "수수료적자(Gross<=0 적자) (청산 64건 / 37.5일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.5
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 14,
+        "losses": 6,
+        "win_rate": 70.0,
+        "gross_pnl": 0.1134,
+        "fees": 0.044,
+        "net_pnl": 0.0694,
+        "pf": 1.139,
+        "expectancy": 0.0035
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1797993696.428394
+    },
+    {
+      "ts": 1797993709.596986,
+      "ts_str": "2026-12-23 11:41:49",
+      "bot_id": "8408",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (수수료주의(누적 96%))",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→6.0h (연패 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 16137 | ✅ 2026-12-23 11:41:46,731 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "수수료주의(누적 96%) (청산 122건 / 0.0일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 12,
+        "losses": 8,
+        "win_rate": 60.0,
+        "gross_pnl": 1.0092,
+        "fees": 0.0948,
+        "net_pnl": 0.9144,
+        "pf": 2.434,
+        "expectancy": 0.0457
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1797993709.596986
+    },
+    {
+      "ts": 1797993721.554941,
+      "ts_str": "2026-12-23 11:42:01",
+      "bot_id": "8402",
+      "playbook": "R21_prof_session_seasonality",
+      "severity": "WARN",
+      "title": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→8.0h (prof_session_seasonality 재진입 억제)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_8s_by_aegis_v8_R3_alpha_tune)"
+      ],
+      "reason": "30일 세션 분해 손실 구간: WEEKDAY(N=17, PF=0.64, $-0.60)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      }
+    },
+    {
+      "ts": 1797993721.878259,
+      "ts_str": "2026-12-23 11:42:01",
+      "bot_id": "8403",
+      "playbook": "R21_prof_session_seasonality",
+      "severity": "WARN",
+      "title": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→8.0h (prof_session_seasonality 재진입 억제)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_21s_by_aegis_v8_R3_alpha_tune)"
+      ],
+      "reason": "30일 세션 분해 손실 구간: ASIA_00_08(N=18, PF=0.56, $-0.39)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      }
+    },
+    {
+      "ts": 1797993722.217023,
+      "ts_str": "2026-12-23 11:42:02",
+      "bot_id": "8405",
+      "playbook": "R21_prof_session_seasonality",
+      "severity": "WARN",
+      "title": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→8.0h (prof_session_seasonality 재진입 억제)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_34s_by_aegis_v8_R3_alpha_tune)"
+      ],
+      "reason": "30일 세션 분해 손실 구간: US_OPEN_13_20(N=24, PF=0.35, $-0.69)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      }
+    },
+    {
+      "ts": 1797993735.996162,
+      "ts_str": "2026-12-23 11:42:15",
+      "bot_id": "8407",
+      "playbook": "R21_prof_session_seasonality",
+      "severity": "WARN",
+      "title": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→6.0h (prof_session_seasonality 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 16511 | ✅ 2026-12-23 11:42:13,165 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "30일 세션 분해 손실 구간: ASIA_00_08(N=15, PF=0.37, $-0.94)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      },
+      "activated_ts": 1797993735.99616
+    },
+    {
+      "ts": 1797993736.410663,
+      "ts_str": "2026-12-23 11:42:16",
+      "bot_id": "8408",
+      "playbook": "R21_prof_session_seasonality",
+      "severity": "WARN",
+      "title": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→8.0h (prof_session_seasonality 재진입 억제)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_33s_by_aegis_v8_R3_alpha_tune)"
+      ],
+      "reason": "30일 세션 분해 손실 구간: ASIA_00_08(N=28, PF=0.70, $-0.57), WEEKEND(N=19, PF=0.67, $-0.39)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      }
+    },
+    {
+      "ts": 1797993746.504246,
+      "ts_str": "2026-12-23 11:42:26",
+      "bot_id": "8406",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "COOLDOWN_HOURS: 5.0h→6.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 16606 | ✅ 2026-12-23 11:42:23,732 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0117% | 변경: 겨울현금방어 MP 2→1, 겨울쿨다운 5.0h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2,
+        "COOLDOWN_HOURS": 5.0
+      },
+      "activated_ts": 1797993746.5042439
+    },
+    {
+      "ts": 1797993759.683695,
+      "ts_str": "2026-12-23 11:42:39",
+      "bot_id": "8409",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "COOLDOWN_HOURS: 4.0h→6.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 16964 | ✅ 2026-12-23 11:42:36,777 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0117% | 변경: 겨울쿨다운 4.0h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.0
+      },
+      "activated_ts": 1797993759.6836941
+    },
+    {
+      "ts": 1797993772.943619,
+      "ts_str": "2026-12-23 11:42:52",
+      "bot_id": "8410",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "COOLDOWN_HOURS: 4.5h→6.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 17272 | ✅ 2026-12-23 11:42:49,969 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0117% | 변경: 겨울현금방어 MP 2→1, 겨울쿨다운 4.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2,
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1797993772.943618
+    },
+    {
+      "ts": 1797993788.824445,
+      "ts_str": "2026-12-23 11:43:08",
+      "bot_id": "8402",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R21_prof_session_seasonality)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 17652 | ✅ 2026-12-23 11:43:05,853 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797993802.00871,
+      "ts_str": "2026-12-23 11:43:22",
+      "bot_id": "8403",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R21_prof_session_seasonality)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 17953 | ✅ 2026-12-23 11:43:19,074 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797993815.405647,
+      "ts_str": "2026-12-23 11:43:35",
+      "bot_id": "8405",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R21_prof_session_seasonality)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 18258 | ✅ 2026-12-23 11:43:32,469 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797993828.595689,
+      "ts_str": "2026-12-23 11:43:48",
+      "bot_id": "8408",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R21_prof_session_seasonality)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 18625 | ✅ 2026-12-23 11:43:45,677 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "펀딩/세션/방향 비대칭 자율 보정 (prof_session_seasonality)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797994450.63604,
+      "ts_str": "2026-12-23 11:54:10",
+      "bot_id": "8408",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 22947 | ✅ 2026-12-23 11:54:07,958 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0113% | 변경: 겨울현금방어 MP 2→1",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      },
+      "activated_ts": 1797994450.6360362
+    },
+    {
+      "ts": 1797994463.933119,
+      "ts_str": "2026-12-23 11:54:23",
+      "bot_id": "8409",
+      "playbook": "R45_m66_revenge_guard",
+      "severity": "WARN",
+      "title": "M66 손절 후 재진입 쿨다운·코드 방어선 자율 복구",
+      "actions": [
+        "REENTRY_BLOCK_MIN: 90→240분 (손절 후 뇌동 재진입 차단 강화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 23250 | ✅ 2026-12-23 11:54:21,338 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "REENTRY_BLOCK_MIN=90분(<120분) 취약",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "REENTRY_BLOCK_MIN": 90.0
+      },
+      "activated_ts": 1797994463.933117
+    },
+    {
+      "ts": 1797994464.282058,
+      "ts_str": "2026-12-23 11:54:24",
+      "bot_id": "8402",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R21_prof_session_seasonality:COOLDOWN_HOURS, R3_alpha_tune:COOLDOWN_HOURS, R58_sudden_drawdown_guard:COOLDOWN_HOURS"
+      ],
+      "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/UP, R21_prof_session_seasonality·R3_alpha_tune·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797995018.992963,
+      "ts_str": "2026-12-23 12:03:38",
+      "bot_id": "8888",
+      "playbook": "R29_8888_app_restart",
+      "severity": "WARN",
+      "title": "M50 8888 관제앱·디스코드 루프 자율 복구",
+      "actions": [
+        "8888/app.py 안전 재기동 완료 (PID 26242, 사유: app_8888_stale_code)"
+      ],
+      "reason": "소스 수정(app.py) 이후 8888/app.py 미재기동 상태",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1797995078.934619,
+      "ts_str": "2026-12-23 12:04:38",
+      "bot_id": "8408",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "2시간 내 과다 재기동(3회) 경보 기록 및 진정"
+      ],
+      "reason": "2시간 내 과다 재기동 3회",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798008229.409178,
+      "ts_str": "2026-12-23 15:43:49",
+      "bot_id": "8410",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→5.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 94730 | ✅ 2026-12-23 15:43:46,798 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0051% | 변경: 겨울쿨다운 4.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1798008229.409177
+    },
+    {
+      "ts": 1798012503.270022,
+      "ts_str": "2026-12-23 16:55:03",
+      "bot_id": "8406",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R21_prof_session_seasonality:COOLDOWN_HOURS, R33_four_season_mode:COOLDOWN_HOURS, R58_sudden_drawdown_guard:COOLDOWN_HOURS"
+      ],
+      "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/UP/UP, R21_prof_session_seasonality·R33_four_season_mode·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798014651.112031,
+      "ts_str": "2026-12-23 17:30:51",
+      "bot_id": "8404",
+      "playbook": "R11_loss_streak_warn",
+      "severity": "WARN",
+      "title": "연패 주의 구간 자율 방어 (10연패주의)",
+      "actions": [
+        "COOLDOWN_HOURS: 5.5h→6.0h (연패 과매매 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 29673 | ✅ 2026-12-23 17:30:48,284 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "10연패주의 감지에 따른 R11 자율 리스크 축소",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.5
+      },
+      "activated_ts": 1798014651.112028
+    },
+    {
+      "ts": 1798014670.456487,
+      "ts_str": "2026-12-23 17:31:10",
+      "bot_id": "8405",
+      "playbook": "R21_prof_funding_carry_drain",
+      "severity": "WARN",
+      "title": "펀딩/세션/방향 비대칭 자율 보정 (prof_funding_carry_drain)",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→5.5h (prof_funding_carry_drain 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 30126 | ✅ 2026-12-23 17:31:07,639 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "30일 펀딩 정산 93회 통과: 가격PnL $-0.310, 추정펀딩PnL $+0.059, 정산±5분 승률 50.0%",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      },
+      "activated_ts": 1798014670.456485
+    },
+    {
+      "ts": 1798014683.766651,
+      "ts_str": "2026-12-23 17:31:23",
+      "bot_id": "8402",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR: True→False",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 30490 | ✅ 2026-12-23 17:31:20,915 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0030% | 변경: BEAR롱차단→False, 겨울쿨다운 5.0h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR": true
+      },
+      "activated_ts": 1798014683.766649
+    },
+    {
+      "ts": 1798014697.016475,
+      "ts_str": "2026-12-23 17:31:37",
+      "bot_id": "8403",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→5.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 30831 | ✅ 2026-12-23 17:31:34,159 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0030% | 변경: 겨울쿨다운 4.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1798014697.016473
+    },
+    {
+      "ts": 1798014707.021021,
+      "ts_str": "2026-12-23 17:31:47",
+      "bot_id": "8406",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR: True→False",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 30939 | ✅ 2026-12-23 17:31:44,138 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0030% | 변경: BEAR롱차단→False, 겨울쿨다운 5.0h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR": true
+      },
+      "activated_ts": 1798014707.021013
+    },
+    {
+      "ts": 1798014720.5202482,
+      "ts_str": "2026-12-23 17:32:00",
+      "bot_id": "8408",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "COOLDOWN_HOURS: 4.5h→5.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 31256 | ✅ 2026-12-23 17:31:57,708 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0030% | 변경: 겨울현금방어 MP 2→1, 겨울쿨다운 4.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2,
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1798014720.520246
+    },
+    {
+      "ts": 1798014830.015869,
+      "ts_str": "2026-12-23 17:33:50",
+      "bot_id": "8402",
+      "playbook": "R17_exec_parity",
+      "severity": "WARN",
+      "title": "실행 정합성(SL_CAP) 불일치 자율 보정",
+      "actions": [
+        "DYNAMIC_SL_CAP_PCT: 0.025→0.035 (설계 SL 상한 일치)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 32110 | ✅ 2026-12-23 17:33:47,131 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "DYNAMIC_SL_CAP_PCT(0.025) < MAX_SL_PCT(0.035) 불일치",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "DYNAMIC_SL_CAP_PCT": 0.025
+      },
+      "activated_ts": 1798014830.015868
+    },
+    {
+      "ts": 1798015350.328635,
+      "ts_str": "2026-12-23 17:42:30",
+      "bot_id": "8405",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR: True→False",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 34909 | ✅ 2026-12-23 17:42:27,488 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0026% | 변경: BEAR롱차단→False, 겨울쿨다운 5.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "BLOCK_COUNTER_TREND_LONG_IN_BEAR": true
+      },
+      "activated_ts": 1798015350.328631
+    },
+    {
+      "ts": 1798015350.740609,
+      "ts_str": "2026-12-23 17:42:30",
+      "bot_id": "8403",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R21_prof_session_seasonality:COOLDOWN_HOURS, R33_four_season_mode:COOLDOWN_HOURS, R3_alpha_tune:COOLDOWN_HOURS"
+      ],
+      "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/UP, R21_prof_session_seasonality·R33_four_season_mode·R3_alpha_tune)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798015960.2959092,
+      "ts_str": "2026-12-23 17:52:40",
+      "bot_id": "8405",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R21_prof_funding_carry_drain:COOLDOWN_HOURS, R21_prof_session_seasonality:COOLDOWN_HOURS, R3_alpha_tune:COOLDOWN_HOURS"
+      ],
+      "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/UP, R21_prof_funding_carry_drain·R21_prof_session_seasonality·R3_alpha_tune)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798016573.312893,
+      "ts_str": "2026-12-23 18:02:53",
+      "bot_id": "8407",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R18_mae_mfe_tune:BE_GUARD_TRIGGER_PCT, R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT"
+      ],
+      "reason": "설정 핑퐁: BE_GUARD_TRIGGER_PCT(DOWN/UP, R18_mae_mfe_tune·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798020542.500854,
+      "ts_str": "2026-12-23 19:09:02",
+      "bot_id": "8401",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +2.80%→+2.50% (반등 휩쏘 본절 방어)",
+        "COOLDOWN_HOURS: 6.0h→6.5h (SHORT 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.23% / 8401봇 -2.51% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.028,
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 5,
+        "wins": 3,
+        "losses": 2,
+        "win_rate": 60.0,
+        "gross_pnl": -0.0041,
+        "fees": 0.0191,
+        "net_pnl": -0.0232,
+        "pf": 0.989,
+        "expectancy": -0.0046
+      },
+      "activated_ts": 1798099848.1983302
+    },
+    {
+      "ts": 1798020543.299843,
+      "ts_str": "2026-12-23 19:09:03",
+      "bot_id": "8401",
+      "playbook": "R17_peer_be_sync",
+      "severity": "INFO",
+      "title": "동일 전략군(EMA_PullbackV2_4h_M4) BE가드 자율 동기화",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +2.5%→+2.8% (피어 기준 일치)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "동일 전략군(EMA_PullbackV2_4h_M4/4h) 피어 봇 BE가드 기준(+2.8%) 정렬",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.025,
+        "DASHBOARD_META": {
+          "strategy": "EMA 추세 눌림목 V2 (4h)",
+          "timeframe": "4h",
+          "indicators": "EMA(20/50/200)+ADX(20)+RSI(42~62/38~58)+BTC 4h EMA200",
+          "sl_str": "ATR×2.0 (1.0~5.0%)",
+          "tp_str": "ATR×4.5 (BE +2.5% / TS +3.0%)",
+          "auto_switch": false
+        }
+      }
+    },
+    {
+      "ts": 1798020851.700393,
+      "ts_str": "2026-12-23 19:14:11",
+      "bot_id": "8401",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R17_peer_be_sync:BE_GUARD_TRIGGER_PCT, R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT"
+      ],
+      "reason": "설정 핑퐁: BE_GUARD_TRIGGER_PCT(DOWN/UP, R17_peer_be_sync·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798021789.263613,
+      "ts_str": "2026-12-23 19:29:49",
+      "bot_id": "8403",
+      "playbook": "R46_m67_config_invariant",
+      "severity": "WARN",
+      "title": "M67 설정 불변식 위반 자율 교정",
+      "actions": [
+        "TRAILING_ACTIVATE_PCT: 0.015→0.028 (BE≥TS 역전 자동 교정)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 69032 | ✅ 2026-12-23 19:29:46,289 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BE(2.2%) >= TS(1.5%) 본절 선행무장 역전",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "TRAILING_ACTIVATE_PCT": 0.015
+      },
+      "activated_ts": 1798021789.263606
+    },
+    {
+      "ts": 1798021803.037215,
+      "ts_str": "2026-12-23 19:30:03",
+      "bot_id": "8408",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R40_m59_exec_leak)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 69386 | ✅ 2026-12-23 19:30:00,189 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M59 실행 알파 누수 개선 보정",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798024247.666541,
+      "ts_str": "2026-12-23 20:10:47",
+      "bot_id": "8404",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R34_monthly_meta_rebalance:AUTO_COMPOUND_PCT, R50_m71_carver_pace:AUTO_COMPOUND_PCT"
+      ],
+      "reason": "설정 핑퐁: AUTO_COMPOUND_PCT(UP/DOWN, R34_monthly_meta_rebalance·R50_m71_carver_pace)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798029145.96657,
+      "ts_str": "2026-12-23 21:32:25",
+      "bot_id": "8406",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→5.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 2667 | ✅ 2026-12-23 21:32:23,423 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0065% | 변경: 겨울쿨다운 4.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1798029145.966568
+    },
+    {
+      "ts": 1798029159.501749,
+      "ts_str": "2026-12-23 21:32:39",
+      "bot_id": "8408",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→5.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 2985 | ✅ 2026-12-23 21:32:37,101 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0065% | 변경: 겨울쿨다운 4.5h→6.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1798029159.501747
+    },
+    {
+      "ts": 1798032536.7688131,
+      "ts_str": "2026-12-23 22:28:56",
+      "bot_id": "8403",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "MR_SL_ATR_MULT: 2.5→2.7 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 19789 | ✅ 2026-12-23 22:28:53,847 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.62,OBI=+0.47), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.14) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "MR_SL_ATR_MULT": 2.5
+      },
+      "baseline_metrics": {
+        "trades": 3,
+        "wins": 0,
+        "losses": 3,
+        "win_rate": 0.0,
+        "gross_pnl": -0.2325,
+        "fees": 0.0109,
+        "net_pnl": -0.2434,
+        "pf": 0.0,
+        "expectancy": -0.0811
+      },
+      "block_sigs": [
+        "MR_SL_ATR_MULT"
+      ],
+      "activated_ts": 1798032536.768812
+    },
+    {
+      "ts": 1798036215.2866318,
+      "ts_str": "2026-12-23 23:30:15",
+      "bot_id": "8408",
+      "playbook": "R43_m62_bandit_alloc",
+      "severity": "WARN",
+      "title": "M62 Bandit 승자 예산 집중",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (Bandit 부진 봇 최소 1슬롯 탐색 제한)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 36392 | ✅ 2026-12-23 23:30:12,346 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "Thompson Sampling 승률 1.0% · 30일 순손익 $-0.63 — 복리 해제 및 1슬롯 탐색 유지",
+      "eval_status": "pending",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      },
+      "baseline_metrics": {
+        "trades": 3,
+        "wins": 1,
+        "losses": 2,
+        "win_rate": 33.3,
+        "gross_pnl": -0.17,
+        "fees": 0.014,
+        "net_pnl": -0.184,
+        "pf": 0.022,
+        "expectancy": -0.0613
+      },
+      "block_sigs": [
+        "MAX_POSITIONS"
+      ],
+      "activated_ts": 1798036215.2866309
+    },
+    {
+      "ts": 1798038069.178705,
+      "ts_str": "2026-12-24 00:01:09",
+      "bot_id": "8402",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 47856 | ✅ 2026-12-24 00:01:06,280 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0068% | 변경: 겨울현금방어 MP 2→1",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      },
+      "activated_ts": 1798038069.1787038
+    },
+    {
+      "ts": 1798038082.527015,
+      "ts_str": "2026-12-24 00:01:22",
+      "bot_id": "8405",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 48179 | ✅ 2026-12-24 00:01:19,622 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0068% | 변경: 겨울현금방어 MP 2→1",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      },
+      "activated_ts": 1798038082.5270138
+    },
+    {
+      "ts": 1798038095.9012532,
+      "ts_str": "2026-12-24 00:01:35",
+      "bot_id": "8408",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (독성 흐름 구간 동시 포지션 1개 방어)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 48722 | ✅ 2026-12-24 00:01:33,094 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=-0.00), XRP/USDT:USDT(VPIN=0.64,OBI=-0.26) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      },
+      "baseline_metrics": {
+        "trades": 3,
+        "wins": 1,
+        "losses": 2,
+        "win_rate": 33.3,
+        "gross_pnl": -0.17,
+        "fees": 0.0126,
+        "net_pnl": -0.1826,
+        "pf": 0.022,
+        "expectancy": -0.0609
+      },
+      "block_sigs": [
+        "MAX_POSITIONS"
+      ],
+      "activated_ts": 1798038095.9012532
+    },
+    {
+      "ts": 1798038109.4421482,
+      "ts_str": "2026-12-24 00:01:49",
+      "bot_id": "8410",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "SL_ATR_MULT: 2.0→2.2 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 49059 | ✅ 2026-12-24 00:01:46,799 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=-0.00), XRP/USDT:USDT(VPIN=0.64,OBI=-0.26) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "SL_ATR_MULT": 2.0
+      },
+      "baseline_metrics": {
+        "trades": 6,
+        "wins": 3,
+        "losses": 3,
+        "win_rate": 50.0,
+        "gross_pnl": 0.0873,
+        "fees": 0.0339,
+        "net_pnl": 0.0534,
+        "pf": 1.204,
+        "expectancy": 0.0089
+      },
+      "block_sigs": [
+        "SL_ATR_MULT"
+      ],
+      "activated_ts": 1798038109.442147
+    },
+    {
+      "ts": 1798038241.555014,
+      "ts_str": "2026-12-24 00:04:01",
+      "bot_id": "8402",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-11-28 11:52:00→2026-12-24 00:01:02",
+        "기준 시드 역산 동기화: $9.8091→$9.4712 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8402] strategy_effective_since=2026-12-24 00:01:02 vs stats.perf_start_time=2026-11-28 11:52:00 (괴리 612.2h)",
+      "prev_values": {
+        "perf_start_time": "2026-11-28 11:52:00",
+        "seed_money": 9.8091
+      },
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798038241.926274,
+      "ts_str": "2026-12-24 00:04:01",
+      "bot_id": "8403",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-11-15 23:04:28→2026-12-24 00:01:02",
+        "기준 시드 역산 동기화: $10.0000→$9.7066 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8403] strategy_effective_since=2026-12-24 00:01:02 vs stats.perf_start_time=2026-11-15 23:04:28 (괴리 912.9h)",
+      "prev_values": {
+        "perf_start_time": "2026-11-15 23:04:28",
+        "seed_money": 10.0
+      },
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798038242.2791622,
+      "ts_str": "2026-12-24 00:04:02",
+      "bot_id": "8406",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-12-23 06:47:37→2026-12-24 00:01:02",
+        "기준 시드 역산 동기화: $29.7318→$28.9838 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8406] strategy_effective_since=2026-12-24 00:01:02 vs stats.perf_start_time=2026-12-23 06:47:37 (괴리 17.2h)",
+      "prev_values": {
+        "perf_start_time": "2026-12-23 06:47:37",
+        "seed_money": 29.7318
+      },
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798038242.6374478,
+      "ts_str": "2026-12-24 00:04:02",
+      "bot_id": "8410",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-12-21 12:34:10→2026-12-24 00:01:02",
+        "기준 시드 역산 동기화: $17.0703→$17.1226 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8410] strategy_effective_since=2026-12-24 00:01:02 vs stats.perf_start_time=2026-12-21 12:34:10 (괴리 59.4h)",
+      "prev_values": {
+        "perf_start_time": "2026-12-21 12:34:10",
+        "seed_money": 17.0703
+      },
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798038244.5945501,
+      "ts_str": "2026-12-24 00:04:04",
+      "bot_id": "8888",
+      "playbook": "R29_8888_app_restart",
+      "severity": "WARN",
+      "title": "M50 8888 관제앱·디스코드 루프 자율 복구",
+      "actions": [
+        "8888/app.py 안전 재기동 완료 (PID 51623, 사유: app_8888_stale_code)"
+      ],
+      "reason": "소스 수정(app.py) 이후 8888/app.py 미재기동 상태",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798038440.388528,
+      "ts_str": "2026-12-24 00:07:20",
+      "bot_id": "8405",
+      "playbook": "R54_m75_payoff_unclip",
+      "severity": "WARN",
+      "title": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: 2.80%→3.10% (조기 본절 익절 잘림 완화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 54418 | ✅ 2026-12-24 00:07:17,484 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "30일 40건: 평균익절 $+0.0616 vs 평균손절 $-0.1043 (필요손익분기 승률 63%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.19) 정체",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.028
+      },
+      "baseline_metrics": {
+        "trades": 5,
+        "wins": 3,
+        "losses": 2,
+        "win_rate": 60.0,
+        "gross_pnl": -0.1809,
+        "fees": 0.0105,
+        "net_pnl": -0.1914,
+        "pf": 0.318,
+        "expectancy": -0.0383
+      },
+      "activated_ts": 1798038440.388525
+    },
+    {
+      "ts": 1798039068.290571,
+      "ts_str": "2026-12-24 00:17:48",
+      "bot_id": "8402",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "BBTS_SL_ATR_MULT: 2.2→2.4 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 58703 | ✅ 2026-12-24 00:17:46,114 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.61,OBI=-0.97), SOL/USDT:USDT(VPIN=0.64,OBI=+0.01) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "BBTS_SL_ATR_MULT": 2.2
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "BBTS_SL_ATR_MULT"
+      ],
+      "activated_ts": 1798039068.290569
+    },
+    {
+      "ts": 1798043957.155044,
+      "ts_str": "2026-12-24 01:39:17",
+      "bot_id": "8406",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→5.0h (하락장 신중 진입)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 81476 | ✅ 2026-12-24 01:39:14,408 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=42.3, 30d=-21.6%) | 평균펀딩비=+0.0079% | 변경: 겨울쿨다운 4.5h→5.0h",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "activated_ts": 1798043957.155042
+    },
+    {
+      "ts": 1798050658.171296,
+      "ts_str": "2026-12-24 03:30:58",
+      "bot_id": "8409",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +2.90%→+2.60% (반등 휩쏘 본절 방어)",
+        "COOLDOWN_HOURS: 4.0h→5.0h (SHORT 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.43% / 8409봇 -1.50% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.029,
+        "COOLDOWN_HOURS": 4.0
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate": 100.0,
+        "gross_pnl": 0.009,
+        "fees": 0.0039,
+        "net_pnl": 0.0051,
+        "pf": 9.99,
+        "expectancy": 0.0051
+      },
+      "activated_ts": 1798099281.8448708
+    },
+    {
+      "ts": 1798050665.5657752,
+      "ts_str": "2026-12-24 03:31:05",
+      "bot_id": "8409",
+      "playbook": "R17_peer_be_sync",
+      "severity": "INFO",
+      "title": "동일 전략군(EMA_PullbackV2_4h_M4) BE가드 자율 동기화",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +2.6%→+2.8% (피어 기준 일치)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "동일 전략군(EMA_PullbackV2_4h_M4/4h) 피어 봇 BE가드 기준(+2.8%) 정렬",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.026,
+        "DASHBOARD_META": {
+          "strategy": "EMA 추세 눌림목 V2 (4h)",
+          "timeframe": "4h",
+          "indicators": "EMA(20/50/200)+ADX(20)+RS+Carver(1.5%)+BTC 4h EMA200",
+          "sl_str": "ATR×2.0 (1.0~5.0%)",
+          "tp_str": "ATR×4.5 (BE +2.6% / TS +3.5%)",
+          "auto_switch": false
+        }
+      }
+    },
+    {
+      "ts": 1798051277.3443682,
+      "ts_str": "2026-12-24 03:41:17",
+      "bot_id": "8409",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R17_peer_be_sync:BE_GUARD_TRIGGER_PCT, R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT"
+      ],
+      "reason": "설정 핑퐁: BE_GUARD_TRIGGER_PCT(DOWN/UP, R17_peer_be_sync·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798064507.1171288,
+      "ts_str": "2026-12-24 07:21:47",
+      "bot_id": "8401",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R17_peer_be_sync:BE_GUARD_TRIGGER_PCT, R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT"
+      ],
+      "reason": "설정 핑퐁: BE_GUARD_TRIGGER_PCT(DOWN/UP, R17_peer_be_sync·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798072458.250916,
+      "ts_str": "2026-12-24 09:34:18",
+      "bot_id": "8409",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→6.0h (SHORT 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.39% / 8409봇 -1.78% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 1,
+        "losses": 0,
+        "win_rate": 100.0,
+        "gross_pnl": 0.009,
+        "fees": 0.0039,
+        "net_pnl": 0.0051,
+        "pf": 9.99,
+        "expectancy": 0.0051
+      },
+      "activated_ts": 1798099281.8448708
+    },
+    {
+      "ts": 1798076443.7925582,
+      "ts_str": "2026-12-24 10:40:43",
+      "bot_id": "8404",
+      "playbook": "R42_m61_vol_kelly",
+      "severity": "INFO",
+      "title": "M61 변동성 관리 Fractional Kelly 보정",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 18.0→21.0 (M61 1/σ² Fractional Kelly 비중 조정)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 44307 | ✅ 2026-12-24 10:40:41,039 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "안정적 분산비(0.01x) + 0.25-Kelly=25.0% — 월 4%+ 가속 적합",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 18.0
+      },
+      "baseline_metrics": {
+        "trades": 7,
+        "wins": 0,
+        "losses": 7,
+        "win_rate": 0.0,
+        "gross_pnl": -0.3981,
+        "fees": 0.0191,
+        "net_pnl": -0.4172,
+        "pf": 0.0,
+        "expectancy": -0.0596
+      },
+      "block_sigs": [
+        "AUTO_COMPOUND_PCT"
+      ],
+      "activated_ts": 1798076443.792553
+    },
+    {
+      "ts": 1798077064.293719,
+      "ts_str": "2026-12-24 10:51:04",
+      "bot_id": "8404",
+      "playbook": "R43_m62_bandit_alloc",
+      "severity": "INFO",
+      "title": "M62 Bandit 승자 예산 집중",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 21.0→23.0 (Bandit 승자 기본 예산 집중)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 47273 | ✅ 2026-12-24 10:51:01,366 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "Thompson Sampling 500회 추출 승률 상위(55%) | 하위 탐색군: 없음",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 21.0
+      },
+      "baseline_metrics": {
+        "trades": 7,
+        "wins": 0,
+        "losses": 7,
+        "win_rate": 0.0,
+        "gross_pnl": -0.3981,
+        "fees": 0.0191,
+        "net_pnl": -0.4172,
+        "pf": 0.0,
+        "expectancy": -0.0596
+      },
+      "block_sigs": [
+        "AUTO_COMPOUND_PCT"
+      ],
+      "activated_ts": 1798077064.293715
+    },
+    {
+      "ts": 1798079517.2129338,
+      "ts_str": "2026-12-24 11:31:57",
+      "bot_id": "8407",
+      "playbook": "R43_m62_bandit_alloc",
+      "severity": "INFO",
+      "title": "M62 Bandit 승자 예산 집중",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 19.4→21.4 (Bandit 승자 기본 예산 집중)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 58285 | ✅ 2026-12-24 11:31:54,484 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "Thompson Sampling 500회 추출 승률 상위(25%) | 하위 탐색군: 8405",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 19.4
+      },
+      "baseline_metrics": {
+        "trades": 11,
+        "wins": 5,
+        "losses": 6,
+        "win_rate": 45.5,
+        "gross_pnl": -0.0558,
+        "fees": 0.0433,
+        "net_pnl": -0.0991,
+        "pf": 0.923,
+        "expectancy": -0.009
+      },
+      "block_sigs": [
+        "AUTO_COMPOUND_PCT"
+      ],
+      "activated_ts": 1798079517.21293
+    },
+    {
+      "ts": 1798080130.642514,
+      "ts_str": "2026-12-24 11:42:10",
+      "bot_id": "8405",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (수수료적자(Gross<=0 적자))",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→6.0h (연패 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 61202 | ✅ 2026-12-24 11:42:07,674 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "수수료적자(Gross<=0 적자) (청산 64건 / 38.5일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 14,
+        "losses": 6,
+        "win_rate": 70.0,
+        "gross_pnl": 0.1134,
+        "fees": 0.044,
+        "net_pnl": 0.0694,
+        "pf": 1.139,
+        "expectancy": 0.0035
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1798080130.6425118
+    },
+    {
+      "ts": 1798080143.8096771,
+      "ts_str": "2026-12-24 11:42:23",
+      "bot_id": "8408",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (수수료주의(누적 96%))",
+      "actions": [
+        "COOLDOWN_HOURS: 4.5h→6.0h (연패 재진입 억제)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 61522 | ✅ 2026-12-24 11:42:20,971 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "수수료주의(누적 96%) (청산 122건 / 0.0일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 4.5
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 12,
+        "losses": 8,
+        "win_rate": 60.0,
+        "gross_pnl": 1.0092,
+        "fees": 0.0948,
+        "net_pnl": 0.9144,
+        "pf": 2.434,
+        "expectancy": 0.0457
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1798080143.809675
+    },
+    {
+      "ts": 1798080155.075393,
+      "ts_str": "2026-12-24 11:42:35",
+      "bot_id": "8401",
+      "playbook": "R38_m57_fee_gate",
+      "severity": "WARN",
+      "title": "M57 수수료·메이커 비중 자율 보정",
+      "actions": [
+        "COOLDOWN_HOURS: 6.5→8.0 (적자 빈도 억제)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "최근 15건: 왕복수수료 7.0bps | Cost/WinEdge=0.05 | Taker비중=0% | 반올림과대비율=0% | Net=$-0.0182",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.5
+      },
+      "baseline_metrics": {
+        "trades": 5,
+        "wins": 2,
+        "losses": 3,
+        "win_rate": 40.0,
+        "gross_pnl": -0.3242,
+        "fees": 0.0184,
+        "net_pnl": -0.3426,
+        "pf": 0.498,
+        "expectancy": -0.0685
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1798099848.1983302
+    },
+    {
+      "ts": 1798081994.0621262,
+      "ts_str": "2026-12-24 12:13:14",
+      "bot_id": "8405",
+      "playbook": "R54_m75_payoff_unclip",
+      "severity": "WARN",
+      "title": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: 3.10%→3.20% (조기 본절 익절 잘림 완화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 69960 | ✅ 2026-12-24 12:13:11,143 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "30일 37건: 평균익절 $+0.0616 vs 평균손절 $-0.1269 (필요손익분기 승률 67%). 본절(BE=3.1%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.17) 정체",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.031
+      },
+      "baseline_metrics": {
+        "trades": 3,
+        "wins": 2,
+        "losses": 1,
+        "win_rate": 66.7,
+        "gross_pnl": -0.1049,
+        "fees": 0.0067,
+        "net_pnl": -0.1116,
+        "pf": 0.039,
+        "expectancy": -0.0372
+      },
+      "activated_ts": 1798081994.062124
+    },
+    {
+      "ts": 1798092371.705538,
+      "ts_str": "2026-12-24 15:06:11",
+      "bot_id": "8402",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "BBTS_SL_ATR_MULT: 2.4→2.6 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 16390 | ✅ 2026-12-24 15:06:08,776 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.62,OBI=-0.17), SOL/USDT:USDT(VPIN=0.63,OBI=-0.34) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "BBTS_SL_ATR_MULT": 2.4
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "BBTS_SL_ATR_MULT"
+      ],
+      "activated_ts": 1798092371.705535
+    },
+    {
+      "ts": 1798092992.3893728,
+      "ts_str": "2026-12-24 15:16:32",
+      "bot_id": "8410",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "SL_ATR_MULT: 2.2→2.4 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 19301 | ✅ 2026-12-24 15:16:29,694 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=+0.01), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.23) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "SL_ATR_MULT": 2.2
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "SL_ATR_MULT"
+      ],
+      "activated_ts": 1798092992.389368
+    },
+    {
+      "ts": 1798099281.850712,
+      "ts_str": "2026-12-24 17:01:21",
+      "bot_id": "8409",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R58_sudden_drawdown_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 47031 | ✅ 2026-12-24 17:01:19,158 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798099714.025567,
+      "ts_str": "2026-12-24 17:08:34",
+      "bot_id": "8409",
+      "playbook": "R52_m73_sl_outlier_guard",
+      "severity": "WARN",
+      "title": "M73 과대 슬리피지 손절 방어 강화",
+      "actions": [
+        "MAX_SPREAD_PCT: 0.30%→0.20% (과대 슬리피지 손절 방어)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 49059 | ✅ 2026-12-24 17:08:31,269 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 72h 과대손절(-13.7%): AVAX/USDT:USDT",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_SPREAD_PCT": 0.3
+      },
+      "activated_ts": 1798099714.025565
+    },
+    {
+      "ts": 1798099848.2027142,
+      "ts_str": "2026-12-24 17:10:48",
+      "bot_id": "8401",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R38_m57_fee_gate)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 49941 | ✅ 2026-12-24 17:10:45,112 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M57 수수료·메이커 비중 자율 보정",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798100335.08371,
+      "ts_str": "2026-12-24 17:18:55",
+      "bot_id": "8409",
+      "playbook": "R45_m66_revenge_guard",
+      "severity": "WARN",
+      "title": "M66 손절 후 재진입 쿨다운·코드 방어선 자율 복구",
+      "actions": [
+        "REENTRY_BLOCK_MIN: 90→240분 (손절 후 뇌동 재진입 차단 강화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 52285 | ✅ 2026-12-24 17:18:52,429 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "REENTRY_BLOCK_MIN=90분(<120분) 취약",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "REENTRY_BLOCK_MIN": 90.0
+      },
+      "activated_ts": 1798100335.0837078
+    },
+    {
+      "ts": 1798100348.502187,
+      "ts_str": "2026-12-24 17:19:08",
+      "bot_id": "8401",
+      "playbook": "R54_m75_payoff_unclip",
+      "severity": "WARN",
+      "title": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "actions": [
+        "DON_TP_ATR_MULT: 3.00→3.30 (손익비 확대)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 52651 | ✅ 2026-12-24 17:19:05,403 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "30일 18건: 평균익절 $+0.1096 vs 평균손절 $-0.2438 (필요손익분기 승률 69%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.15) 정체",
+      "eval_status": "pending",
+      "prev_values": {
+        "DON_TP_ATR_MULT": 3.0
+      },
+      "baseline_metrics": {
+        "trades": 6,
+        "wins": 2,
+        "losses": 4,
+        "win_rate": 33.3,
+        "gross_pnl": -0.5942,
+        "fees": 0.0212,
+        "net_pnl": -0.6154,
+        "pf": 0.351,
+        "expectancy": -0.1026
+      },
+      "activated_ts": 1798100348.502184
+    },
+    {
+      "ts": 1798100961.331876,
+      "ts_str": "2026-12-24 17:29:21",
+      "bot_id": "8409",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "2시간 내 과다 재기동(3회) 경보 기록 및 진정"
+      ],
+      "reason": "2시간 내 과다 재기동 3회",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798101583.201659,
+      "ts_str": "2026-12-24 17:39:43",
+      "bot_id": "8409",
+      "playbook": "R54_m75_payoff_unclip",
+      "severity": "WARN",
+      "title": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: 2.80%→3.10% (조기 본절 익절 잘림 완화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 58292 | ✅ 2026-12-24 17:39:40,491 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "30일 14건: 평균익절 $+0.1339 vs 평균손절 $-0.2388 (필요손익분기 승률 64%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($+0.01) 정체",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.028
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate": 0.0,
+        "gross_pnl": -0.258,
+        "fees": 0.0041,
+        "net_pnl": -0.2621,
+        "pf": 0.0,
+        "expectancy": -0.2621
+      },
+      "activated_ts": 1798101583.201657
+    },
+    {
+      "ts": 1798108301.905489,
+      "ts_str": "2026-12-24 19:31:41",
+      "bot_id": "8404",
+      "playbook": "R50_m71_carver_pace",
+      "severity": "WARN",
+      "title": "M71 월 4% 궤도 이탈 Carver 자산곡선 감속 방어",
+      "actions": [
+        "USE_AUTO_COMPOUND: True→False (14일 -4% 이하 감속 복리 차단)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 88470 | ✅ 2026-12-24 19:31:38,972 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 14.0일 N=20건: 순손익=$-0.470(-4.7%), PF=0.65 → 연환산 -10.1%/월",
+      "eval_status": "pending",
+      "prev_values": {
+        "USE_AUTO_COMPOUND": true
+      },
+      "baseline_metrics": {
+        "trades": 4,
+        "wins": 0,
+        "losses": 4,
+        "win_rate": 0.0,
+        "gross_pnl": -0.219,
+        "fees": 0.0108,
+        "net_pnl": -0.2298,
+        "pf": 0.0,
+        "expectancy": -0.0575
+      },
+      "activated_ts": 1798108301.905484
+    },
+    {
+      "ts": 1798108923.118346,
+      "ts_str": "2026-12-24 19:42:03",
+      "bot_id": "8404",
+      "playbook": "R20_cusum_decay",
+      "severity": "WARN",
+      "title": "M38 CUSUM/SPRT 알파 감쇠 선제 방어 (WARN)",
+      "actions": [
+        "RISK_PER_TRADE_PCT: 1.30%→0.97% (M4 알파감쇠 선제 감축)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 91543 | ✅ 2026-12-24 19:42:00,215 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 40건 변화점 탐지: CUSUM=11.19 (경계 3.5/5.0), SPRT=2.60 (경계 2.89), 실전 PF=1.47 (기대 0.87)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "RISK_PER_TRADE_PCT": 0.013
+      },
+      "activated_ts": 1798108923.118342
+    },
+    {
+      "ts": 1798109547.997443,
+      "ts_str": "2026-12-24 19:52:27",
+      "bot_id": "8404",
+      "playbook": "R41_m60_dsr_compound",
+      "severity": "INFO",
+      "title": "M60 통계 검증 기반 복리 게이트",
+      "actions": [
+        "USE_AUTO_COMPOUND: False→True (PSR/DSR 검증 진성 알파 자동복리 승격)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 94519 | ✅ 2026-12-24 19:52:25,102 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "N=78건 다중검정·왜도(+1.69)·첨도(7.0) 보정 통과 (월4%달성확률 83%)",
+      "eval_status": "pending",
+      "prev_values": {
+        "USE_AUTO_COMPOUND": false
+      },
+      "baseline_metrics": {
+        "trades": 4,
+        "wins": 0,
+        "losses": 4,
+        "win_rate": 0.0,
+        "gross_pnl": -0.219,
+        "fees": 0.0108,
+        "net_pnl": -0.2298,
+        "pf": 0.0,
+        "expectancy": -0.0575
+      },
+      "block_sigs": [
+        "USE_AUTO_COMPOUND"
+      ],
+      "activated_ts": 1798109547.99744
+    },
+    {
+      "ts": 1798110155.843688,
+      "ts_str": "2026-12-24 20:02:35",
+      "bot_id": "8404",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R41_m60_dsr_compound:USE_AUTO_COMPOUND, R50_m71_carver_pace:USE_AUTO_COMPOUND"
+      ],
+      "reason": "설정 핑퐁: USE_AUTO_COMPOUND(True->False/False->True, R41_m60_dsr_compound·R50_m71_carver_pace) | 2시간 내 과다 재기동 3회",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798125676.139481,
+      "ts_str": "2026-12-25 00:21:16",
+      "bot_id": "8410",
+      "playbook": "R23_oi_crowding",
+      "severity": "WARN",
+      "title": "OI 과열/섀도우 알파 기회비용 보정 (prof_oi_basis_crowding)",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→6.0h (OI/베이시스 과열 추격 억제)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "OI/베이시스 과열 구간 보유: XRP/USDT:USDT(basis=-1.5bps, OI_Z=+6.1)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      }
+    },
+    {
+      "ts": 1798125676.504875,
+      "ts_str": "2026-12-25 00:21:16",
+      "bot_id": "8888",
+      "playbook": "R48_m69_fleet_concentration",
+      "severity": "WARN",
+      "title": "M69 전 플릿 단일방향·종목 쏠림 경보 (SHORT 79%)",
+      "actions": [
+        "플릿 구조 점검: 7일 방향쏠림: LONG 15건 vs SHORT 56건 (SHORT 79%), 시장효율(ER)=0.307 | 3봇+ 동일종목 동시보유: XRP/USDT:USDT(8404,8407,8408,8410)"
+      ],
+      "reason": "7일 방향쏠림: LONG 15건 vs SHORT 56건 (SHORT 79%), 시장효율(ER)=0.307 | 3봇+ 동일종목 동시보유: XRP/USDT:USDT(8404,8407,8408,8410)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798126300.803391,
+      "ts_str": "2026-12-25 00:31:40",
+      "bot_id": "8403",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "MR_SL_ATR_MULT: 2.0→2.2 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 70611 | ✅ 2026-12-25 00:31:37,859 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.68,OBI=-0.13), DOGE/USDT:USDT(VPIN=0.63,OBI=-0.48) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "MR_SL_ATR_MULT": 2.0
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate": 0.0,
+        "gross_pnl": -0.0477,
+        "fees": 0.0025,
+        "net_pnl": -0.0502,
+        "pf": 0.0,
+        "expectancy": -0.0502
+      },
+      "block_sigs": [
+        "MR_SL_ATR_MULT"
+      ],
+      "activated_ts": 1798126300.8033879
+    },
+    {
+      "ts": 1798126451.335008,
+      "ts_str": "2026-12-25 00:34:11",
+      "bot_id": "8403",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798133642.235609,
+      "ts_str": "2026-12-25 02:34:02",
+      "bot_id": "8408",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +2.20%→+1.90% (반등 휩쏘 본절 방어)",
+        "COOLDOWN_HOURS: 6.0h→6.5h (LONG 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.73% / 8408봇 -2.61% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.022,
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 2,
+        "wins": 0,
+        "losses": 2,
+        "win_rate": 0.0,
+        "gross_pnl": -0.151,
+        "fees": 0.0114,
+        "net_pnl": -0.1624,
+        "pf": 0.0,
+        "expectancy": -0.0812
+      },
+      "activated_ts": 1798137758.095118
+    },
+    {
+      "ts": 1798133642.7696488,
+      "ts_str": "2026-12-25 02:34:02",
+      "bot_id": "8407",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→6.5h (LONG 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.73% / 8407봇 -1.76% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 10,
+        "wins": 5,
+        "losses": 5,
+        "win_rate": 50.0,
+        "gross_pnl": 0.0164,
+        "fees": 0.0416,
+        "net_pnl": -0.0252,
+        "pf": 1.025,
+        "expectancy": -0.0025
+      },
+      "activated_ts": 1798137956.596949
+    },
+    {
+      "ts": 1798133643.140616,
+      "ts_str": "2026-12-25 02:34:03",
+      "bot_id": "8404",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +2.20%→+1.90% (반등 휩쏘 본절 방어)",
+        "COOLDOWN_HOURS: 5.0h→6.0h (LONG 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.73% / 8404봇 -1.33% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.022,
+        "COOLDOWN_HOURS": 5.0
+      },
+      "baseline_metrics": {
+        "trades": 5,
+        "wins": 0,
+        "losses": 5,
+        "win_rate": 0.0,
+        "gross_pnl": -0.268,
+        "fees": 0.0151,
+        "net_pnl": -0.2831,
+        "pf": 0.0,
+        "expectancy": -0.0566
+      },
+      "activated_ts": 1798138153.560555
+    },
+    {
+      "ts": 1798133643.54708,
+      "ts_str": "2026-12-25 02:34:03",
+      "bot_id": "8410",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→6.5h (LONG 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -0.73% / 8410봇 -1.18% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate": 0.0,
+        "gross_pnl": -0.0675,
+        "fees": 0.006,
+        "net_pnl": -0.0735,
+        "pf": 0.0,
+        "expectancy": -0.0735
+      },
+      "activated_ts": 1798139487.325438
+    },
+    {
+      "ts": 1798136082.205993,
+      "ts_str": "2026-12-25 03:14:42",
+      "bot_id": "8404",
+      "playbook": "R11_loss_streak_kill",
+      "severity": "CRITICAL",
+      "title": "최대 연패 임계 방어 자율 조치 (12연패임계초과)",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 23.0%→18.4% (연패 킬선 비중 감축)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "12연패임계초과 감지에 따른 R11 자율 리스크 축소",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 23.0
+      }
+    },
+    {
+      "ts": 1798137312.508872,
+      "ts_str": "2026-12-25 03:35:12",
+      "bot_id": "8410",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "SL_ATR_MULT: 2.4→2.6 (독성 급변 휩쏘 방어 여유)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.64,OBI=+0.27) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "SL_ATR_MULT": 2.4
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate": 0.0,
+        "gross_pnl": -0.0675,
+        "fees": 0.006,
+        "net_pnl": -0.0735,
+        "pf": 0.0,
+        "expectancy": -0.0735
+      },
+      "block_sigs": [
+        "SL_ATR_MULT"
+      ],
+      "activated_ts": 1798139487.325438
+    },
+    {
+      "ts": 1798137758.107599,
+      "ts_str": "2026-12-25 03:42:38",
+      "bot_id": "8408",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R58_sudden_drawdown_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 25399 | ✅ 2026-12-25 03:42:35,153 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798137938.445861,
+      "ts_str": "2026-12-25 03:45:38",
+      "bot_id": "8408",
+      "playbook": "R20_cusum_decay",
+      "severity": "WARN",
+      "title": "M38 CUSUM/SPRT 알파 감쇠 선제 방어 (WARN)",
+      "actions": [
+        "RISK_PER_TRADE_PCT: 1.30%→0.97% (M4 알파감쇠 선제 감축)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 26401 | ✅ 2026-12-25 03:45:35,506 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 40건 변화점 탐지: CUSUM=5.22 (경계 3.5/5.0), SPRT=1.98 (경계 2.89), 실전 PF=1.17 (기대 0.87)",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "RISK_PER_TRADE_PCT": 0.013
+      },
+      "activated_ts": 1798137938.445859
+    },
+    {
+      "ts": 1798137952.053175,
+      "ts_str": "2026-12-25 03:45:52",
+      "bot_id": "8402",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "BBTS_SL_ATR_MULT: 2.6→2.8 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 26887 | ✅ 2026-12-25 03:45:49,092 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.67,OBI=-0.08), ETH/USDT:USDT(VPIN=0.59,OBI=+0.91) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "BBTS_SL_ATR_MULT": 2.6
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "BBTS_SL_ATR_MULT"
+      ],
+      "activated_ts": 1798137952.053173
+    },
+    {
+      "ts": 1798137956.603775,
+      "ts_str": "2026-12-25 03:45:56",
+      "bot_id": "8407",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R58_sudden_drawdown_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 26941 | ✅ 2026-12-25 03:45:53,773 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798138153.568001,
+      "ts_str": "2026-12-25 03:49:13",
+      "bot_id": "8404",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R11_loss_streak_kill)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 28040 | ✅ 2026-12-25 03:49:10,574 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최대 연패 임계 방어 자율 조치 (12연패임계초과)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798138253.770627,
+      "ts_str": "2026-12-25 03:50:53",
+      "bot_id": "8406",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 5.0h→6.0h (LONG 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -1.20% / 8406봇 -1.04% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 5.0
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate": 0.0,
+        "gross_pnl": -0.102,
+        "fees": 0.005,
+        "net_pnl": -0.107,
+        "pf": 0.0,
+        "expectancy": -0.107
+      },
+      "activated_ts": 1798140746.0081458
+    },
+    {
+      "ts": 1798138361.0619662,
+      "ts_str": "2026-12-25 03:52:41",
+      "bot_id": "8404",
+      "playbook": "R3_alpha_tune",
+      "severity": "WARN",
+      "title": "수익성/수수료 방어 자율 튜닝 (M22조기알파감쇠(WARN))",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: +1.9%→+2.2% (미세 본절청산 방지)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 29139 | ✅ 2026-12-25 03:52:38,129 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M22조기알파감쇠(WARN) (청산 30건 / 0.0일)",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.019,
+        "DASHBOARD_META": {
+          "strategy": "유형2+유형3 퓨전 (MR+BBTS) (1h)",
+          "timeframe": "1h",
+          "indicators": "BB(40/2.5)+ADX(22)+ER≥0.22+RS+Carver(1.3%)+BE(+1.9%)+TS(+3.0%)",
+          "sl_str": "ATR×1.5/2.8 (캡2.4%)",
+          "tp_str": "MR 1.5R+ / BBTS 4.5ATR",
+          "auto_switch": false
+        }
+      },
+      "baseline_metrics": {
+        "trades": 20,
+        "wins": 5,
+        "losses": 15,
+        "win_rate": 25.0,
+        "gross_pnl": -0.3607,
+        "fees": 0.0806,
+        "net_pnl": -0.4413,
+        "pf": 0.711,
+        "expectancy": -0.0221
+      },
+      "block_sigs": [
+        "BE_GUARD_TRIGGER_PCT"
+      ],
+      "activated_ts": 1798138361.061963
+    },
+    {
+      "ts": 1798139487.3298821,
+      "ts_str": "2026-12-25 04:11:27",
+      "bot_id": "8410",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R39_m58_vpin_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 34175 | ✅ 2026-12-25 04:11:24,503 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M58 독성흐름 역추세 방어 보정",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798140746.018236,
+      "ts_str": "2026-12-25 04:32:26",
+      "bot_id": "8406",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R58_sudden_drawdown_guard)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 40515 | ✅ 2026-12-25 04:32:23,228 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798143122.263568,
+      "ts_str": "2026-12-25 05:12:02",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "APT/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798144115.8993971,
+      "ts_str": "2026-12-25 05:28:35",
+      "bot_id": "8401",
+      "playbook": "R54_m75_payoff_unclip",
+      "severity": "WARN",
+      "title": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "actions": [
+        "DON_TP_ATR_MULT: 3.30→3.60 (손익비 확대)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "30일 18건: 평균익절 $+0.1096 vs 평균손절 $-0.2438 (필요손익분기 승률 69%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.15) 정체",
+      "eval_status": "pending",
+      "prev_values": {
+        "DON_TP_ATR_MULT": 3.3
+      },
+      "baseline_metrics": {
+        "trades": 5,
+        "wins": 2,
+        "losses": 3,
+        "win_rate": 40.0,
+        "gross_pnl": -0.3256,
+        "fees": 0.018,
+        "net_pnl": -0.3436,
+        "pf": 0.497,
+        "expectancy": -0.0687
+      },
+      "activated_ts": 1798185130.415413
+    },
+    {
+      "ts": 1798144985.40678,
+      "ts_str": "2026-12-25 05:43:05",
+      "bot_id": "8410",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XRP/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798145936.897813,
+      "ts_str": "2026-12-25 05:58:56",
+      "bot_id": "8409",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→6.5h (SHORT 100% 동시쏠림 과열 완충)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -1.42% / 8409봇 -1.03% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 1,
+        "wins": 0,
+        "losses": 1,
+        "win_rate": 0.0,
+        "gross_pnl": -0.258,
+        "fees": 0.0063,
+        "net_pnl": -0.2643,
+        "pf": 0.0,
+        "expectancy": -0.2643
+      },
+      "activated_ts": 1798193116.972995
+    },
+    {
+      "ts": 1798146755.691227,
+      "ts_str": "2026-12-25 06:12:35",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "SOL/USDT:USDT 만료 쿨다운 청소, XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798146795.856218,
+      "ts_str": "2026-12-25 06:13:15",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798146808.436726,
+      "ts_str": "2026-12-25 06:13:28",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798150484.826327,
+      "ts_str": "2026-12-25 07:14:44",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "APT/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798152337.8938398,
+      "ts_str": "2026-12-25 07:45:37",
+      "bot_id": "8409",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소, SOL/USDT:USDT 만료 쿨다운 청소, APT/USDT:USDT 만료 쿨다운 청소, XRP/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798152351.965579,
+      "ts_str": "2026-12-25 07:45:51",
+      "bot_id": "8410",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XRP/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798153880.832312,
+      "ts_str": "2026-12-25 08:11:20",
+      "bot_id": "8404",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R11_loss_streak_kill:AUTO_COMPOUND_PCT, R42_m61_vol_kelly:AUTO_COMPOUND_PCT, R43_m62_bandit_alloc:AUTO_COMPOUND_PCT, R3_alpha_tune:BE_GUARD_TRIGGER_PCT, R58_sudden_drawdown_guard:BE_GUARD_TRIGGER_PCT"
+      ],
+      "reason": "설정 핑퐁: AUTO_COMPOUND_PCT(UP/UP/DOWN, R11_loss_streak_kill·R42_m61_vol_kelly·R43_m62_bandit_alloc), BE_GUARD_TRIGGER_PCT(DOWN/UP, R3_alpha_tune·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798154126.206292,
+      "ts_str": "2026-12-25 08:15:26",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "SOL/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798154207.3644311,
+      "ts_str": "2026-12-25 08:16:47",
+      "bot_id": "8410",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798154857.363296,
+      "ts_str": "2026-12-25 08:27:37",
+      "bot_id": "8404",
+      "playbook": "R50_m71_carver_pace",
+      "severity": "WARN",
+      "title": "M71 월 4% 궤도 이탈 Carver 자산곡선 감속 방어",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 18.4%→18.0% (Carver 낙폭 감속 방어)",
+        "USE_AUTO_COMPOUND: True→False (14일 -4% 이하 감속 복리 차단)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 5649 | ✅ 2026-12-25 08:27:34,440 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 14.0일 N=23건: 순손익=$-0.700(-7.0%), PF=0.55 → 연환산 -15.0%/월",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 18.4,
+        "USE_AUTO_COMPOUND": true
+      },
+      "baseline_metrics": {
+        "trades": 7,
+        "wins": 0,
+        "losses": 7,
+        "win_rate": 0.0,
+        "gross_pnl": -0.4391,
+        "fees": 0.0183,
+        "net_pnl": -0.4574,
+        "pf": 0.0,
+        "expectancy": -0.0653
+      },
+      "activated_ts": 1798154857.363295
+    },
+    {
+      "ts": 1798155459.97777,
+      "ts_str": "2026-12-25 08:37:39",
+      "bot_id": "8407",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "AUTO_COMPOUND_PCT: 21.4%→18.4% (단기 급락 1회 손실폭 억제)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "8h 플릿 -1.56% / 8407봇 -4.40% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "AUTO_COMPOUND_PCT": 21.4
+      },
+      "baseline_metrics": {
+        "trades": 12,
+        "wins": 5,
+        "losses": 7,
+        "win_rate": 41.7,
+        "gross_pnl": -0.2669,
+        "fees": 0.0511,
+        "net_pnl": -0.318,
+        "pf": 0.714,
+        "expectancy": -0.0265
+      },
+      "activated_ts": 1798175307.303034
+    },
+    {
+      "ts": 1798155473.2137432,
+      "ts_str": "2026-12-25 08:37:53",
+      "bot_id": "8404",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→6.5h (SHORT 100% 동시쏠림 과열 완충)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 8786 | ✅ 2026-12-25 08:37:50,253 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "8h 플릿 -1.56% / 8404봇 -1.37% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 7,
+        "wins": 0,
+        "losses": 7,
+        "win_rate": 0.0,
+        "gross_pnl": -0.4391,
+        "fees": 0.0183,
+        "net_pnl": -0.4574,
+        "pf": 0.0,
+        "expectancy": -0.0653
+      },
+      "activated_ts": 1798155473.213742
+    },
+    {
+      "ts": 1798155480.998763,
+      "ts_str": "2026-12-25 08:38:00",
+      "bot_id": "8407",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R43_m62_bandit_alloc:AUTO_COMPOUND_PCT"
+      ],
+      "reason": "설정 핑퐁: AUTO_COMPOUND_PCT(UP/DOWN, R43_m62_bandit_alloc·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798159306.2702,
+      "ts_str": "2026-12-25 09:41:46",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "APT/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798159359.330252,
+      "ts_str": "2026-12-25 09:42:39",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XRP/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798160067.1152918,
+      "ts_str": "2026-12-25 09:54:27",
+      "bot_id": "8406",
+      "playbook": "R58_sudden_drawdown_guard",
+      "severity": "WARN",
+      "title": "M79 야간·단기 급락(-1.5%+) 선제 방어 조치",
+      "actions": [
+        "COOLDOWN_HOURS: 6.0h→6.5h (SHORT 100% 동시쏠림 과열 완충)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 29699 | ✅ 2026-12-25 09:54:24,477 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "8h 플릿 -1.38% / 8406봇 -1.14% 하락 대응",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.0
+      },
+      "baseline_metrics": {
+        "trades": 2,
+        "wins": 0,
+        "losses": 2,
+        "win_rate": 0.0,
+        "gross_pnl": -0.363,
+        "fees": 0.0103,
+        "net_pnl": -0.3733,
+        "pf": 0.0,
+        "expectancy": -0.1867
+      },
+      "activated_ts": 1798160067.1152902
+    },
+    {
+      "ts": 1798166673.670877,
+      "ts_str": "2026-12-25 11:44:33",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "APT/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798166726.197061,
+      "ts_str": "2026-12-25 11:45:26",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XRP/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798168538.76753,
+      "ts_str": "2026-12-25 12:15:38",
+      "bot_id": "8404",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798168579.8781881,
+      "ts_str": "2026-12-25 12:16:19",
+      "bot_id": "8407",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798168592.763299,
+      "ts_str": "2026-12-25 12:16:32",
+      "bot_id": "8408",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "XLM/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
+    },
+    {
+      "ts": 1798169851.8136399,
+      "ts_str": "2026-12-25 12:37:31",
+      "bot_id": "8404",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "DON_VOL_MULT: 1.10→1.40 (겨울 가짜돌파 차단)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 75586 | ✅ 2026-12-25 12:37:28,886 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0085% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "DON_VOL_MULT": 1.1
+      },
+      "activated_ts": 1798169851.813639
+    },
+    {
+      "ts": 1798169861.9812858,
+      "ts_str": "2026-12-25 12:37:41",
+      "bot_id": "8406",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "DON_VOL_MULT: 1.10→1.40 (겨울 가짜돌파 차단)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 75699 | ✅ 2026-12-25 12:37:39,281 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0085% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "DON_VOL_MULT": 1.1
+      },
+      "activated_ts": 1798169861.981285
+    },
+    {
+      "ts": 1798170216.420743,
+      "ts_str": "2026-12-25 12:43:36",
+      "bot_id": "8403",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "DON_VOL_MULT: 1.25→1.40 (겨울 가짜돌파 차단)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 81567 | ✅ 2026-12-25 12:43:33,594 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0085% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "DON_VOL_MULT": 1.25
+      },
+      "activated_ts": 1798170216.4207418
+    },
+    {
+      "ts": 1798170216.855347,
+      "ts_str": "2026-12-25 12:43:36",
+      "bot_id": "8408",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "DON_VOL_MULT: 1.25→1.40 (겨울 가짜돌파 차단)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_25s_by_v1.44.0_deploy)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0085% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "DON_VOL_MULT": 1.25
+      }
+    },
+    {
+      "ts": 1798170217.1910248,
+      "ts_str": "2026-12-25 12:43:37",
+      "bot_id": "8410",
+      "playbook": "R44_m63_starvation",
+      "severity": "CRITICAL",
+      "title": "M63 기회 기근 과도필터 완화",
+      "actions": [
+        "COOLDOWN_HOURS: 6.5→4.5 (과도 쿨다운 2h 완화)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_38s_by_v1.44.0_deploy)"
+      ],
+      "reason": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=120m | 제외=7종목",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.5
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1798170274.3809652
+    },
+    {
+      "ts": 1798170261.097698,
+      "ts_str": "2026-12-25 12:44:21",
+      "bot_id": "8408",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R33_four_season_mode)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 82594 | ✅ 2026-12-25 12:44:18,308 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798170274.3853388,
+      "ts_str": "2026-12-25 12:44:34",
+      "bot_id": "8410",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R44_m63_starvation)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 83002 | ✅ 2026-12-25 12:44:31,703 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M63 기회 기근 과도필터 완화",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798170832.6599538,
+      "ts_str": "2026-12-25 12:53:52",
+      "bot_id": "8410",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R23_oi_crowding:COOLDOWN_HOURS, R44_m63_starvation:COOLDOWN_HOURS"
+      ],
+      "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN, R23_oi_crowding·R44_m63_starvation·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798175307.311075,
+      "ts_str": "2026-12-25 14:08:27",
+      "bot_id": "8407",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (v1.44.0_deploy)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 6364 | ✅ 2026-12-25 14:08:24,658 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "Queued restart after open pos ['DOT/USDT:USDT'] closes",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798184977.65628,
+      "ts_str": "2026-12-25 16:49:37",
+      "bot_id": "8401",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-11-28 11:52:00→2026-12-25 16:49:12",
+        "기준 시드 역산 동기화: $9.8866→$9.7410 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8401] strategy_effective_since=2026-12-25 16:49:12 vs stats.perf_start_time=2026-11-28 11:52:00 (괴리 653.0h)",
+      "prev_values": {
+        "perf_start_time": "2026-11-28 11:52:00",
+        "seed_money": 9.8866
+      },
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798184978.100252,
+      "ts_str": "2026-12-25 16:49:38",
+      "bot_id": "8407",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-11-18 21:05:14→2026-12-25 16:49:12",
+        "기준 시드 역산 동기화: $10.0000→$10.9215 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8407] strategy_effective_since=2026-12-25 16:49:12 vs stats.perf_start_time=2026-11-18 21:05:14 (괴리 883.7h)",
+      "prev_values": {
+        "perf_start_time": "2026-11-18 21:05:14",
+        "seed_money": 10.0
+      },
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798185130.4203799,
+      "ts_str": "2026-12-25 16:52:10",
+      "bot_id": "8401",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (v1.45.0_deploy)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 54865 | ✅ 2026-12-25 16:52:07,677 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "v1.45.0 Don10_EMA_4h queued until SUI closes",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798185153.269801,
+      "ts_str": "2026-12-25 16:52:33",
+      "bot_id": "8401",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_37s_by_aegis_v8_deferred_apply)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0077% | 변경: 겨울현금방어 MP 2→1",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      }
+    },
+    {
+      "ts": 1798185153.7355762,
+      "ts_str": "2026-12-25 16:52:33",
+      "bot_id": "8409",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0077% | 변경: 겨울현금방어 MP 2→1",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      }
+    },
+    {
+      "ts": 1798185369.428642,
+      "ts_str": "2026-12-25 16:56:09",
+      "bot_id": "8401",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R33_four_season_mode)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 56947 | ✅ 2026-12-25 16:56:06,436 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798185776.4802518,
+      "ts_str": "2026-12-25 17:02:56",
+      "bot_id": "8407",
+      "playbook": "R33_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금방어 (WINTER_BEAR)",
+      "actions": [
+        "MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 58896 | ✅ 2026-12-25 17:02:53,887 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0075% | 변경: 겨울현금방어 MP 2→1",
+      "eval_status": "skipped_na",
+      "prev_values": {
+        "MAX_POSITIONS": 2
+      },
+      "activated_ts": 1798185776.4802501
+    },
+    {
+      "ts": 1798185790.250858,
+      "ts_str": "2026-12-25 17:03:10",
+      "bot_id": "8401",
+      "playbook": "R44_m63_starvation",
+      "severity": "CRITICAL",
+      "title": "M63 기회 기근 과도필터 완화",
+      "actions": [
+        "COOLDOWN_HOURS: 8.0→6.0 (과도 쿨다운 2h 완화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 59239 | ✅ 2026-12-25 17:03:07,275 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=8.0h | 재진입차단=180m | 제외=7종목",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 8.0
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1798185790.2508569
+    },
+    {
+      "ts": 1798186400.5497139,
+      "ts_str": "2026-12-25 17:13:20",
+      "bot_id": "8401",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "2시간 내 과다 재기동(3회) 경보 기록 및 진정"
+      ],
+      "reason": "2시간 내 과다 재기동 3회",
+      "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798187020.307866,
+      "ts_str": "2026-12-25 17:23:40",
+      "bot_id": "8403",
+      "playbook": "R39_m58_vpin_guard",
+      "severity": "WARN",
+      "title": "M58 독성흐름 역추세 방어 보정",
+      "actions": [
+        "BBTS_SL_ATR_MULT: 2.2→2.4 (독성 급변 휩쏘 방어 여유)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 64847 | ✅ 2026-12-25 17:23:37,630 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "세력 일방향 쏠림 감지: AAVE/USDT:USDT(VPIN=0.62,OBI=+0.15), BNB/USDT:USDT(VPIN=0.70,OBI=+0.57) — 역추세 지정가 역선택(물림) 주의",
+      "eval_status": "pending",
+      "prev_values": {
+        "BBTS_SL_ATR_MULT": 2.2
+      },
+      "baseline_metrics": {
+        "trades": 0,
+        "wins": 0,
+        "losses": 0,
+        "win_rate": 0.0,
+        "gross_pnl": 0.0,
+        "fees": 0.0,
+        "net_pnl": 0.0,
+        "pf": 0.0,
+        "expectancy": 0.0
+      },
+      "block_sigs": [
+        "BBTS_SL_ATR_MULT"
+      ],
+      "activated_ts": 1798187020.3078651
+    },
+    {
+      "ts": 1798193096.8970618,
+      "ts_str": "2026-12-25 19:04:56",
+      "bot_id": "8409",
+      "playbook": "R7_emergency_close",
+      "severity": "CRITICAL",
+      "title": "파국적 리스크 긴급 자율 강제청산 완료",
+      "actions": [
+        "시장가 청산: TIA/USDT:USDT(short: 비인가 종목)"
+      ],
+      "reason": "청산 임박 / 비인가 포지션 / 보호주문 재무장 불가로 계좌 생존 우선 청산"
+    },
+    {
+      "ts": 1798193116.978508,
+      "ts_str": "2026-12-25 19:05:16",
+      "bot_id": "8409",
+      "playbook": "R44_m63_starvation",
+      "severity": "CRITICAL",
+      "title": "M63 기회 기근 과도필터 완화",
+      "actions": [
+        "COOLDOWN_HOURS: 6.5→4.5 (과도 쿨다운 2h 완화)",
+        "엔진 안전 재기동 완료 (→ 엔진 PID: 98524 | ✅ 2026-12-25 19:05:14,690 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=240m | 제외=7종목",
+      "eval_status": "pending",
+      "prev_values": {
+        "COOLDOWN_HOURS": 6.5
+      },
+      "baseline_metrics": {
+        "trades": 2,
+        "wins": 0,
+        "losses": 2,
+        "win_rate": 0.0,
+        "gross_pnl": -0.5326,
+        "fees": 0.0092,
+        "net_pnl": -0.5418,
+        "pf": 0.0,
+        "expectancy": -0.2709
+      },
+      "block_sigs": [
+        "COOLDOWN_HOURS"
+      ],
+      "activated_ts": 1798193116.978504
+    },
+    {
+      "ts": 1798193117.448048,
+      "ts_str": "2026-12-25 19:05:17",
+      "bot_id": "8405",
+      "playbook": "R54_m75_payoff_unclip",
+      "severity": "WARN",
+      "title": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "actions": [
+        "BE_GUARD_TRIGGER_PCT: 3.00%→3.20% (조기 본절 익절 잘림 완화)",
+        "설정 디스크 반영 완료 (재기동 보류: global_cooldown_25s_by_v1.46.0_deploy)"
+      ],
+      "reason": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.0%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
+      "eval_status": "pending",
+      "prev_values": {
+        "BE_GUARD_TRIGGER_PCT": 0.03
+      },
+      "baseline_metrics": {
+        "trades": 3,
+        "wins": 2,
+        "losses": 1,
+        "win_rate": 66.7,
+        "gross_pnl": -0.1049,
+        "fees": 0.0067,
+        "net_pnl": -0.1116,
+        "pf": 0.039,
+        "expectancy": -0.0372
+      },
+      "activated_ts": 1798193159.2158332
+    },
+    {
+      "ts": 1798193159.2210681,
+      "ts_str": "2026-12-25 19:05:59",
+      "bot_id": "8405",
+      "playbook": "deferred_apply",
+      "severity": "INFO",
+      "title": "🔄 지연 설정 자동 반영 완료 (R54_m75_payoff_unclip)",
+      "actions": [
+        "포지션 청산 확인 → 안전 재기동 완료 (→ 엔진 PID: 99583 | ✅ 2026-12-25 19:05:56,392 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
+      ],
+      "reason": "M75 손익비 개선(조기 익절 잘림 완화)",
+      "eval_status": "skipped_na"
+    }
+  ],
+  "updated": "2026-12-25 19:05:59",
+  "pre_defense_baseline": {
+    "8403": {
+      "AUTO_COMPOUND_PCT": 35.0,
+      "MAX_POSITIONS": 1
+    },
+    "8405": {
+      "AUTO_COMPOUND_PCT": 35.0,
+      "RISK_PER_TRADE_PCT": 0.01
+    },
+    "8402": {
+      "MAX_POSITIONS": 2,
+      "AUTO_COMPOUND_PCT": 25.0
+    },
+    "8410": {
+      "AUTO_COMPOUND_PCT": 25.0
+    },
+    "8406": {
+      "AUTO_COMPOUND_PCT": 24.0,
+      "MAX_POSITIONS": 2,
+      "AUTO_TRADING": true
+    },
+    "8407": {
+      "AUTO_COMPOUND_PCT": 28.0,
+      "MAX_POSITIONS": 1,
+      "AUTO_TRADING": true
+    }
+  },
+  "pending_restarts": {},
+  "blocked_actions": {
+    "8401:R3_alpha_tune:BE_GUARD_TRIGGER_PCT": 1796824148.729717,
+    "8410:R23_shadow_relax:BE_GUARD_TRIGGER_PCT": 1796977509.17093,
+    "8407:R18_mae_mfe_tune:TRAILING_ACTIVATE_PCT": 1798298307.838339,
+    "8410:R18_mae_mfe_tune:TRAILING_ACTIVATE_PCT": 1797744737.052167,
+    "8406:R39_m58_vpin_guard:SL_ATR_MULT": 1797519108.391079,
+    "8406:R40_m59_exec_leak:SL_ATR_MULT": 1797519108.391079,
+    "8401:R17_peer_be_sync:BE_GUARD_TRIGGER_PCT": 1798237307.108664,
+    "8404:R30_vol_spacing_adapt:BBTS_TP_ATR_MULT": 1797675890.141868,
+    "8407:R30_vol_spacing_adapt:BBTS_SL_ATR_MULT": 1797693436.254884,
+    "8407:R30_vol_spacing_adapt:BBTS_TP_ATR_MULT": 1797693436.254884,
+    "8402:R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT": 1797710586.078893,
+    "8405:R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT": 1797710586.571897,
+    "8406:R54_m75_payoff_unclip:BE_GUARD_TRIGGER_PCT": 1797710586.971189,
+    "8408:R3_alpha_tune:AUTO_COMPOUND_PCT": 1797867256.681561,
+    "8408:R9_recovery_scale_up:AUTO_COMPOUND_PCT": 1797867256.681561,
+    "8407:R33_four_season_mode:MAX_POSITIONS": 1797922378.797675,
+    "8407:R55_m76_capital_shifter:MAX_POSITIONS": 1797922378.797675,
+    "8404:R39_m58_vpin_guard:MAX_POSITIONS": 1797915646.200254,
+    "8404:R55_m76_capital_shifter:MAX_POSITIONS": 1797915646.200254,
+    "8410:R18_mae_mfe_tune:BE_GUARD_TRIGGER_PCT": 1798041816.296638,
+    "8410:R33_four_season_mode:COOLDOWN_HOURS": 1798085190.557739,
+    "8410:R34_monthly_meta_rebalance:COOLDOWN_HOURS": 1798041816.296638,
+    "8410:R44_m63_starvation:COOLDOWN_HOURS": 1798343632.6517918,
+    "8406:R34_monthly_meta_rebalance:AUTO_COMPOUND_PCT": 1798142081.333457,
+    "8406:R9_recovery_scale_up:AUTO_COMPOUND_PCT": 1798142081.333457,
+    "8407:R18_mae_mfe_tune:BE_GUARD_TRIGGER_PCT": 1798189373.304398,
+    "8404:R34_monthly_meta_rebalance:AUTO_COMPOUND_PCT": 1798197047.6591449,
+    "8409:R17_peer_be_sync:BE_GUARD_TRIGGER_PCT": 1798224077.334978,
+    "8404:R41_m60_dsr_compound:USE_AUTO_COMPOUND": 1798282955.8358212,
+    "8404:R42_m61_vol_kelly:AUTO_COMPOUND_PCT": 1798326680.8247511,
+    "8404:R43_m62_bandit_alloc:AUTO_COMPOUND_PCT": 1798326680.8247511,
+    "8404:R3_alpha_tune:BE_GUARD_TRIGGER_PCT": 1798326680.8247511,
+    "8407:R43_m62_bandit_alloc:AUTO_COMPOUND_PCT": 1798328280.9904242,
+    "8410:R23_oi_crowding:COOLDOWN_HOURS": 1798343632.6517918
+  },
+  "cooldowns": {}
+}

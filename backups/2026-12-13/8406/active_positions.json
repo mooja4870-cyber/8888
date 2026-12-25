@@ -1,0 +1,9 @@
+{
+    "SUI/USDT:USDT": {
+        "strategy_type": "EMA_PullbackV2",
+        "atr_activation": 0.03,
+        "atr_callback": 0.012,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    }
+}

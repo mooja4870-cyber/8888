@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "TRX/USDT:USDT": 0.28011
+  },
+  "prev_position_symbols": [
+    "TRX/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "TRX/USDT:USDT": 0.28011
+  }
+}

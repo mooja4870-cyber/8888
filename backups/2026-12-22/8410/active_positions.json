@@ -1,0 +1,11 @@
+{
+  "AVAX/USDT:USDT": {
+    "strategy_type": "BBTS",
+    "atr_activation": 0.01538527840027577,
+    "atr_callback": 0.013333907946905667,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-21T18:03:28.125633",
+    "trade_mode": "순방향"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "SUI/USDT:USDT": 0.5625
+  },
+  "prev_position_symbols": [
+    "SUI/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "SUI/USDT:USDT": 0.5625
+  }
+}

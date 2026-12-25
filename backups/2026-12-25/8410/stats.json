@@ -1,0 +1,30 @@
+{
+  "today_date": "2026-12-25",
+  "orders_today": 1,
+  "daily_pnl_usdt": 0.0,
+  "total_pnl_usdt": 0.0,
+  "total_trades": 1,
+  "total_wins": 0,
+  "total_losses": 0,
+  "seed_money": 17.1226,
+  "peak_equity_usdt": 17.7081,
+  "perf_start_time": "2026-12-24 00:01:02",
+  "baseline_unrealized_pnl_usdt": 0.0,
+  "baseline_used_margin_usdt": 0,
+  "global_cooldown_until": null,
+  "symbol_cooldown_until": {},
+  "daily_consec_sl": 0,
+  "consec_sl_count": 0,
+  "consec_sl_date": "2026-12-25",
+  "halted_by_consec_sl": false,
+  "symbol_loss_streak": {
+    "TRX/USDT:USDT": 1,
+    "AVAX/USDT:USDT": 1,
+    "SOL/USDT:USDT": 1
+  },
+  "m79_shield_until": {},
+  "m79_recent_shield_ts": {
+    "DOT/USDT:USDT": 1797993417.0507069,
+    "BNB/USDT:USDT": 1797993417.0507069
+  }
+}

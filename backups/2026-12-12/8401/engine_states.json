@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {},
+  "prev_position_symbols": [
+    "AVAX/USDT:USDT"
+  ],
+  "be_guard_armed": [
+    "AVAX/USDT:USDT"
+  ],
+  "tp_breakout_done": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "AVAX/USDT:USDT": 5.527
+  },
+  "recently_entered": {}
+}

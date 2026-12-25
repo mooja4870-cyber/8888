@@ -1,0 +1,11 @@
+{
+  "FIL/USDT:USDT": {
+    "strategy_type": "BBTS",
+    "atr_activation": 0.021127467380394793,
+    "atr_callback": 0.01831047172967549,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-22T15:05:06.226388",
+    "trade_mode": "순방향"
+  }
+}

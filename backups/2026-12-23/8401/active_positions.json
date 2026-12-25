@@ -1,0 +1,10 @@
+{
+    "OKB/USDT:USDT": {
+        "strategy_type": "EMA_PullbackV2",
+        "atr_activation": 0.028891439661920086,
+        "atr_callback": 0.028891439661920086,
+        "exit_profile": "SL/TP",
+        "partial_done": false,
+        "scaleout_stage": 0
+    }
+}

@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "SOL/USDT:USDT": 54.77
+  },
+  "prev_position_symbols": [
+    "SOL/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "SOL/USDT:USDT": 54.77
+  }
+}

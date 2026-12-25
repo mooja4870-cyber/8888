@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {
+    "ENA/USDT:USDT": 0.10163
+  },
+  "prev_position_symbols": [
+    "ENA/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "ENA/USDT:USDT": 0.10163
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "TRX/USDT:USDT": {
+        "strategy_type": "BBTS",
+        "atr_activation": 0.01,
+        "atr_callback": 0.008,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    },
+    "BNB/USDT:USDT": {
+        "strategy_type": "BBTS",
+        "atr_activation": 0.012427357345204386,
+        "atr_callback": 0.010770376365843803,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    }
+}

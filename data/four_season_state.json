@@ -1,0 +1,527 @@
+{
+  "vol_regime": "NORMAL",
+  "anchor_btc_price": 45474.3,
+  "anchor_set_ts": 1796122065.940203,
+  "harvest_state": {
+    "8401": {
+      "watermark": 10.0,
+      "last_month": ""
+    },
+    "8402": {
+      "watermark": 10.0,
+      "last_month": ""
+    },
+    "8403": {
+      "watermark": 10.0,
+      "last_month": ""
+    },
+    "8404": {
+      "watermark": 12.42,
+      "last_month": "2026-12",
+      "last_harvest_ts": 1796571106.91026
+    },
+    "8405": {
+      "watermark": 10.0,
+      "last_month": ""
+    },
+    "8407": {
+      "watermark": 11.1,
+      "last_month": "2026-12",
+      "last_harvest_ts": 1796429841.00242
+    },
+    "8408": {
+      "watermark": 10.0,
+      "last_month": ""
+    },
+    "8409": {
+      "watermark": 10.0,
+      "last_month": ""
+    },
+    "8410": {
+      "watermark": 17.22,
+      "last_month": "2026-12",
+      "last_harvest_ts": 1797917287.740187
+    },
+    "8406": {
+      "watermark": 31.19,
+      "last_month": "2026-12",
+      "last_harvest_ts": 1796496284.040142
+    }
+  },
+  "updated": "2026-12-25 19:05:01",
+  "season_code": "WINTER_BEAR",
+  "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
+  "atr_pct_rank": 37.5,
+  "yz_vol_pct": 1.724,
+  "vol_of_vol": 0.025,
+  "hurst": 0.656,
+  "er": 0.242,
+  "macro_event_active": false,
+  "macro_event_name": null,
+  "btc_regime": "BEAR",
+  "btc_adx": 37.81,
+  "avg_funding_pct": 0.00697,
+  "total_reserved_usdt": 3.36,
+  "range_60d_high": 81953.7,
+  "range_60d_low": 40797.1,
+  "vault_per_bot": {
+    "8401": {
+      "seed": 9.63,
+      "live_bal": 9.63,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 9.63,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8402": {
+      "seed": 9.47,
+      "live_bal": 9.47,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 9.47,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8403": {
+      "seed": 9.66,
+      "live_bal": 9.66,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 9.66,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8404": {
+      "seed": 10.0,
+      "live_bal": 10.9,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.97,
+      "effective_seed": 10.9,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 9.7,
+      "sweep_perm": "active_ok"
+    },
+    "8405": {
+      "seed": 10.0,
+      "live_bal": 9.55,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 9.55,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8406": {
+      "seed": 28.98,
+      "live_bal": 28.61,
+      "reserve_usdt": 0.21,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 28.4,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.7,
+      "sweep_perm": "ready"
+    },
+    "8407": {
+      "seed": 10.92,
+      "live_bal": 10.92,
+      "reserve_usdt": 0.44,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 10.48,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 4.0,
+      "sweep_perm": "ready"
+    },
+    "8408": {
+      "seed": 9.65,
+      "live_bal": 9.65,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 9.65,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8409": {
+      "seed": 9.75,
+      "live_bal": 9.26,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 9.26,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8410": {
+      "seed": 16.8,
+      "live_bal": 16.8,
+      "reserve_usdt": 2.71,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 14.28,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 16.1,
+      "sweep_perm": "permission_needed"
+    }
+  },
+  "winter_baselines": {
+    "8409": {
+      "MAX_POSITIONS": 2,
+      "PB_ADX_MIN": 20.0,
+      "DON_VOL_MULT": 1.2,
+      "COOLDOWN_HOURS": 4.0
+    },
+    "8410": {
+      "MAX_POSITIONS": 2,
+      "ROC_ADX_MIN": 22.0,
+      "DON_VOL_MULT": 1.2,
+      "COOLDOWN_HOURS": 5.0
+    },
+    "8404": {
+      "MAX_POSITIONS": 2,
+      "DON_VOL_MULT": 1.1
+    },
+    "8401": {
+      "PB_ADX_MIN": 20.0,
+      "DON_VOL_MULT": 1.2,
+      "MAX_POSITIONS": 2
+    },
+    "8402": {
+      "ROC_ADX_MIN": 22.0,
+      "DON_VOL_MULT": 1.2,
+      "MAX_POSITIONS": 2
+    },
+    "8403": {
+      "MR_MAX_ADX": 30.0,
+      "COOLDOWN_HOURS": 4.5,
+      "DON_VOL_MULT": 1.25
+    },
+    "8405": {
+      "DON_VOL_MULT": 1.2,
+      "MR_MAX_ADX": 30.0,
+      "MAX_POSITIONS": 2
+    },
+    "8407": {
+      "DON_VOL_MULT": 1.2,
+      "MR_MAX_ADX": 30.0,
+      "MAX_POSITIONS": 2
+    },
+    "8406": {
+      "EQUITY_SCALE_FACTOR": 1.0,
+      "PB_ADX_MIN": 20.0,
+      "ROC_ADX_MIN": 22.0,
+      "COOLDOWN_HOURS": 4.0,
+      "MAX_POSITIONS": 2,
+      "DON_VOL_MULT": 1.1
+    },
+    "8408": {
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 4.5,
+      "DON_VOL_MULT": 1.25
+    }
+  },
+  "withdrawn_by_bot": {
+    "8401": 0.0,
+    "8402": 0.0,
+    "8403": 0.0,
+    "8404": 0.97,
+    "8405": 0.0,
+    "8407": 0.0,
+    "8408": 0.0,
+    "8409": 0.0,
+    "8410": 0.0,
+    "8406": 0.0
+  },
+  "sweep_perm_status": {
+    "8404": "active_ok",
+    "8410": "permission_needed"
+  },
+  "med_spread_bps": 0.0,
+  "total_withdrawn_usdt": 0.97,
+  "m55_monthly_scorecard": {
+    "fleet_ret_30d_pct": 0.49,
+    "tot_30d_net_usdt": 0.617,
+    "per_bot": {
+      "8401": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      },
+      "8402": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      },
+      "8403": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      },
+      "8404": {
+        "n_30d": 76,
+        "wr_pct": 42.1,
+        "pf_30d": 1.32,
+        "net_30d_usdt": 1.2217,
+        "ret_30d_pct": 12.22,
+        "fee_30d_usdt": 0.3319,
+        "fee_ratio_pct": 21.4,
+        "tier": "WINNER"
+      },
+      "8405": {
+        "n_30d": 33,
+        "wr_pct": 63.6,
+        "pf_30d": 0.84,
+        "net_30d_usdt": -0.2314,
+        "ret_30d_pct": -2.31,
+        "fee_30d_usdt": 0.0715,
+        "fee_ratio_pct": 999.0,
+        "tier": "NEUTRAL"
+      },
+      "8406": {
+        "n_30d": 2,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": -0.3733,
+        "ret_30d_pct": -1.29,
+        "fee_30d_usdt": 0.0103,
+        "fee_ratio_pct": 999.0,
+        "tier": "NEUTRAL"
+      },
+      "8407": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      },
+      "8408": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      },
+      "8409": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      },
+      "8410": {
+        "n_30d": 0,
+        "wr_pct": 0.0,
+        "pf_30d": 0.0,
+        "net_30d_usdt": 0,
+        "ret_30d_pct": 0.0,
+        "fee_30d_usdt": 0,
+        "fee_ratio_pct": 0.0,
+        "tier": "NEUTRAL"
+      }
+    }
+  },
+  "monthly_report_ym": "2026-12",
+  "m56_checkpoints": {
+    "8401": {
+      "label": "v1.45.0 Don10_EMA_4h 30일 검증",
+      "since": "2026-12-25 16:49:12",
+      "eval_date": "2027-01-24",
+      "min_trades": 20,
+      "pass_pf": 1.0,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 0.1,
+      "days_left": 29.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8402": {
+      "label": "v1.43.0 BBTS20_Trend_4h 30일 검증",
+      "since": "2026-12-24 00:01:02",
+      "eval_date": "2027-01-23",
+      "min_trades": 15,
+      "pass_pf": 1.0,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 1.8,
+      "days_left": 28.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8403": {
+      "label": "v1.44.0 BBTS20_Trend_2h 30일 검증",
+      "since": "2026-12-25 12:39:28",
+      "eval_date": "2027-01-24",
+      "min_trades": 10,
+      "pass_pf": 1.0,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 0.3,
+      "days_left": 29.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8404": {
+      "label": "승자 전략 30일 유지 검증",
+      "since": "2026-11-30 11:00:00",
+      "eval_date": "2026-12-30",
+      "min_trades": 15,
+      "pass_pf": 1.05,
+      "n": 46,
+      "wins": 17,
+      "wr_pct": 37.0,
+      "pf": 1.45,
+      "net_usdt": 1.077,
+      "fee_usdt": 0.1917,
+      "days_elapsed": 25.3,
+      "days_left": 4.2,
+      "status": "OBSERVING",
+      "on_fail": "defend_and_alert"
+    },
+    "8405": {
+      "label": "11/30 MON제외·방어강화 2주 재판정",
+      "since": "2026-11-30 11:00:00",
+      "eval_date": "2026-12-16",
+      "min_trades": 8,
+      "pass_pf": 1.0,
+      "n": 26,
+      "wins": 18,
+      "wr_pct": 69.2,
+      "pf": 1.1,
+      "net_usdt": 0.1016,
+      "fee_usdt": 0.0563,
+      "days_elapsed": 25.3,
+      "days_left": 0.0,
+      "status": "PASSED",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8406": {
+      "label": "v1.43.0 FUSION_2h 30일 검증",
+      "since": "2026-12-24 00:01:02",
+      "eval_date": "2027-01-23",
+      "min_trades": 15,
+      "pass_pf": 1.0,
+      "n": 2,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": -0.3733,
+      "fee_usdt": 0.0103,
+      "days_elapsed": 1.8,
+      "days_left": 28.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8407": {
+      "label": "v1.46.0 Donchian20_4h 30일 검증",
+      "since": "2026-12-25 19:03:30",
+      "eval_date": "2027-01-24",
+      "min_trades": 15,
+      "pass_pf": 1.05,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 0.0,
+      "days_left": 29.2,
+      "status": "OBSERVING",
+      "on_fail": "defend_and_alert"
+    },
+    "8408": {
+      "label": "v1.44.0 KC_SQZ_4h 30일 검증",
+      "since": "2026-12-25 12:39:28",
+      "eval_date": "2027-01-24",
+      "min_trades": 10,
+      "pass_pf": 1.0,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 0.3,
+      "days_left": 29.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8409": {
+      "label": "v1.46.0 Don10_EMA_4h BNC 30일 검증",
+      "since": "2026-12-25 19:03:30",
+      "eval_date": "2026-12-28",
+      "min_trades": 20,
+      "pass_pf": 1.0,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 0.0,
+      "days_left": 2.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    },
+    "8410": {
+      "label": "v1.44.0 BB30_TrendOnly_2h 30일 검증",
+      "since": "2026-12-25 12:39:28",
+      "eval_date": "2027-01-24",
+      "min_trades": 20,
+      "pass_pf": 1.0,
+      "n": 0,
+      "wins": 0,
+      "wr_pct": 0.0,
+      "pf": 0.0,
+      "net_usdt": 0,
+      "fee_usdt": 0,
+      "days_elapsed": 0.3,
+      "days_left": 29.2,
+      "status": "OBSERVING",
+      "on_fail": "transplant_best_compatible"
+    }
+  },
+  "vol_baselines": {},
+  "last_range_reset_ts": 1796429840.0425339,
+  "last_range_reset_at": "2026-12-05 09:17:20",
+  "harvest_protect_until": "2026-12-07 09:17:20",
+  "btc_price": 49185.3
+}

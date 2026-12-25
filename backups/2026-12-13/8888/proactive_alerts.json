@@ -1,0 +1,1669 @@
+{
+  "active": {
+    "8403:fee_ratio": {
+      "key": "8403:fee_ratio",
+      "bot_id": "8403",
+      "alert_key": "fee_ratio",
+      "severity": "WARN",
+      "title": "수수료 비중 주의 (누적 95%)",
+      "details": "수수료 비중 주의 (누적 95% | 7d 6.7% Fee $0.03 / 누적 94.8% Fee $0.50)",
+      "recommendation": "Level 2+ R11/R3 자율 감시 유지 (no_further_safe_tuning)",
+      "first_seen": "2026-11-21 12:03:40",
+      "last_seen": "2026-12-13 00:06:10",
+      "last_notified_ts": 1797085528.755595,
+      "escalation_count": 6
+    },
+    "8408:fee_ratio": {
+      "key": "8408:fee_ratio",
+      "bot_id": "8408",
+      "alert_key": "fee_ratio",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (200%)",
+      "details": "누적 수수료 비중 200.0% (누적 Gross $+0.25/Fee $0.51, 7d 7.4% Gross $+0.31/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "first_seen": "2026-11-25 00:20:22",
+      "last_seen": "2026-12-13 00:06:10",
+      "last_notified_ts": 1797077900.0639622,
+      "escalation_count": 6
+    },
+    "8401:fee_ratio": {
+      "key": "8401:fee_ratio",
+      "bot_id": "8401",
+      "alert_key": "fee_ratio",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (111%)",
+      "details": "누적 수수료 비중 111.1% (누적 Gross $+0.09/Fee $0.10, 7d 33.3% Gross $+0.01/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "first_seen": "2026-11-27 03:31:41",
+      "last_seen": "2026-12-13 00:06:10",
+      "last_notified_ts": 1797086140.217626,
+      "escalation_count": 6
+    },
+    "8404:prof_funding_carry_drain": {
+      "key": "8404:prof_funding_carry_drain",
+      "bot_id": "8404",
+      "alert_key": "prof_funding_carry_drain",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.571 (비중 19.2%) / 정산±5분 진입 PF 0.29 (N=5))",
+      "details": "30일 펀딩 정산 136회 통과: 가격PnL $+2.968, 추정펀딩PnL $-0.571, 정산±5분 승률 20.0%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-11-28 17:01:44",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019560.546803,
+      "escalation_count": 0
+    },
+    "8403:prof_session_seasonality": {
+      "key": "8403:prof_session_seasonality",
+      "bot_id": "8403",
+      "alert_key": "prof_session_seasonality",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (2구간)",
+      "details": "30일 세션 분해 손실 구간: ASIA_00_08(N=31, PF=0.45, $-0.75), WEEKEND(N=22, PF=0.28, $-0.69)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-11-28 17:01:45",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019561.02162,
+      "escalation_count": 0
+    },
+    "8408:prof_session_seasonality": {
+      "key": "8408:prof_session_seasonality",
+      "bot_id": "8408",
+      "alert_key": "prof_session_seasonality",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (2구간)",
+      "details": "30일 세션 분해 손실 구간: ASIA_00_08(N=37, PF=0.67, $-0.74), WEEKEND(N=22, PF=0.60, $-0.57)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-11-28 17:01:47",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019562.939853,
+      "escalation_count": 0
+    },
+    "8888:hist_duplicate_api_key": {
+      "key": "8888:hist_duplicate_api_key",
+      "bot_id": "8888",
+      "alert_key": "hist_duplicate_api_key",
+      "severity": "INFO",
+      "title": "M46 복수 봇 간 동일 API 키 중복 감지 (8407, 8408, 8409, 8410)",
+      "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
+      "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)",
+      "first_seen": "2026-11-28 18:43:25",
+      "last_seen": "2026-12-12 23:55:48",
+      "last_notified_ts": 1796544546.7323,
+      "escalation_count": 0
+    },
+    "8403:prof_dir_expectancy_skew": {
+      "key": "8403:prof_dir_expectancy_skew",
+      "bot_id": "8403",
+      "alert_key": "prof_dir_expectancy_skew",
+      "severity": "WARN",
+      "title": "M43 방향성 비대칭 기대값 경고 (LONG 편향 손실(PF 0.66 vs SHORT 1.70))",
+      "details": "60일 방향 분해: LONG N=62 PF=0.66 ($-0.93) | SHORT N=40 PF=1.70 ($+0.97) | BTC 4h 추세=-1",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-11-30 10:53:15",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019563.3444312,
+      "escalation_count": 0
+    },
+    "8408:prof_dir_expectancy_skew": {
+      "key": "8408:prof_dir_expectancy_skew",
+      "bot_id": "8408",
+      "alert_key": "prof_dir_expectancy_skew",
+      "severity": "WARN",
+      "title": "M43 방향성 비대칭 기대값 경고 (LONG 편향 손실(PF 0.48 vs SHORT 1.29))",
+      "details": "60일 방향 분해: LONG N=41 PF=0.48 ($-1.24) | SHORT N=73 PF=1.29 ($+1.00) | BTC 4h 추세=-1",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-11-30 10:53:16",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019563.785344,
+      "escalation_count": 0
+    },
+    "8404:season_monthly_meta_rebalance": {
+      "key": "8404:season_monthly_meta_rebalance",
+      "bot_id": "8404",
+      "alert_key": "season_monthly_meta_rebalance",
+      "severity": "INFO",
+      "title": "M55 월간 성과 우수 봇 리스크 예산 증액 (PF 1.47, +24.2%)",
+      "details": "최근 30일 N=129건, PF=1.47, 순손익=$+2.42, 수수료비중=18.4% → 복리비중 +2% 상향 검토",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_261181.3s)",
+      "first_seen": "2026-12-02 00:30:20",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 0.0,
+      "escalation_count": 0
+    },
+    "8404:prof_session_seasonality": {
+      "key": "8404:prof_session_seasonality",
+      "bot_id": "8404",
+      "alert_key": "prof_session_seasonality",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (1구간)",
+      "details": "30일 세션 분해 손실 구간: WEEKEND(N=28, PF=0.77, $-0.29)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-12-05 11:19:35",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019561.6258051,
+      "escalation_count": 0
+    },
+    "8405:fee_ratio": {
+      "key": "8405:fee_ratio",
+      "bot_id": "8405",
+      "alert_key": "fee_ratio",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.20/Fee $0.13, 7d 적자(Gross<=0) Gross $-0.47/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "first_seen": "2026-12-06 02:26:23",
+      "last_seen": "2026-12-13 00:06:10",
+      "last_notified_ts": 1797087061.291609,
+      "escalation_count": 6
+    },
+    "8405:prof_session_seasonality": {
+      "key": "8405:prof_session_seasonality",
+      "bot_id": "8405",
+      "alert_key": "prof_session_seasonality",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (1구간)",
+      "details": "30일 세션 분해 손실 구간: US_OPEN_13_20(N=27, PF=0.56, $-0.43)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-12-06 02:26:35",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019562.016758,
+      "escalation_count": 0
+    },
+    "8407:prof_session_seasonality": {
+      "key": "8407:prof_session_seasonality",
+      "bot_id": "8407",
+      "alert_key": "prof_session_seasonality",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (1구간)",
+      "details": "30일 세션 분해 손실 구간: ASIA_00_08(N=16, PF=0.67, $-0.42)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-12-10 04:30:43",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019562.5009658,
+      "escalation_count": 0
+    },
+    "8401:prof_m63_zero_trade_starvation": {
+      "key": "8401:prof_m63_zero_trade_starvation",
+      "bot_id": "8401",
+      "alert_key": "prof_m63_zero_trade_starvation",
+      "severity": "WARN",
+      "title": "M63 기회 기근(과도 필터링) 감지 (119h 무진입, 차단률 0%)",
+      "details": "최근 진입 경과 119.1h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.0h | 재진입차단=180m | 제외=7종목",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "first_seen": "2026-12-10 04:30:48",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797019564.3649092,
+      "escalation_count": 0
+    },
+    "8408:prof_m59_shadow_exec_leakage": {
+      "key": "8408:prof_m59_shadow_exec_leakage",
+      "bot_id": "8408",
+      "alert_key": "prof_m59_shadow_exec_leakage",
+      "severity": "WARN",
+      "title": "M59 실행 알파 누수 감지 (이론 $+0.25 vs 실전 $-0.25)",
+      "details": "수수료+슬리피지 누수 $0.50 | IS=+0.0bps | Post-Only 거절 1회",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "first_seen": "2026-12-11 00:16:06",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797031777.038185,
+      "escalation_count": 0
+    },
+    "8406:prof_shadow_opp_cost": {
+      "key": "8406:prof_shadow_opp_cost",
+      "bot_id": "8406",
+      "alert_key": "prof_shadow_opp_cost",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 11.60>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 135건 (가상승률 74.1% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "first_seen": "2026-12-11 05:52:54",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797082484.009603,
+      "escalation_count": 0
+    },
+    "8409:fee_ratio": {
+      "key": "8409:fee_ratio",
+      "bot_id": "8409",
+      "alert_key": "fee_ratio",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 적자(Gross<=0) Gross $-0.18/Fee $0.01)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "first_seen": "2026-12-11 13:17:56",
+      "last_seen": "2026-12-13 00:06:11",
+      "last_notified_ts": 1797071793.972275,
+      "escalation_count": 6
+    },
+    "8401:prof_funding_carry_drain": {
+      "key": "8401:prof_funding_carry_drain",
+      "bot_id": "8401",
+      "alert_key": "prof_funding_carry_drain",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.075 (비중 53.7%))",
+      "details": "30일 펀딩 정산 24회 통과: 가격PnL $+0.140, 추정펀딩PnL $-0.075, 정산±5분 승률 100.0%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-12-12 10:01:11",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797037271.3925,
+      "escalation_count": 0
+    },
+    "8402:prof_funding_carry_drain": {
+      "key": "8402:prof_funding_carry_drain",
+      "bot_id": "8402",
+      "alert_key": "prof_funding_carry_drain",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.271 (비중 69.0%))",
+      "details": "30일 펀딩 정산 69회 통과: 가격PnL $+0.393, 추정펀딩PnL $-0.271, 정산±5분 승률 66.7%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "first_seen": "2026-12-12 10:21:32",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797038492.873798,
+      "escalation_count": 0
+    },
+    "8409:prof_shadow_opp_cost": {
+      "key": "8409:prof_shadow_opp_cost",
+      "bot_id": "8409",
+      "alert_key": "prof_shadow_opp_cost",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 6.01>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 246건 (가상승률 71.5% vs 실전PF 0.93), 청산후표류 10건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "first_seen": "2026-12-12 14:15:42",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797081874.5271628,
+      "escalation_count": 0
+    },
+    "8402:fee_ratio": {
+      "key": "8402:fee_ratio",
+      "bot_id": "8402",
+      "alert_key": "fee_ratio",
+      "severity": "WARN",
+      "title": "수수료 비중 주의 (누적 53%)",
+      "details": "수수료 비중 주의 (누적 53% | 7d 적자(Gross<=0) Fee $0.02 / 누적 53.4% Fee $0.15)",
+      "recommendation": "Level 2+ R11/R3 자율 감시 유지 (cooldown_51894.2s)",
+      "first_seen": "2026-12-12 14:31:05",
+      "last_seen": "2026-12-13 00:06:10",
+      "last_notified_ts": 1797075147.458741,
+      "escalation_count": 0
+    },
+    "8401:prof_shadow_opp_cost": {
+      "key": "8401:prof_shadow_opp_cost",
+      "bot_id": "8401",
+      "alert_key": "prof_shadow_opp_cost",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 16.70>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 272건 (가상승률 78.3% vs 실전PF 0.95), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "first_seen": "2026-12-12 22:44:56",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797083096.4753978,
+      "escalation_count": 0
+    },
+    "8407:prof_oi_basis_crowding": {
+      "key": "8407:prof_oi_basis_crowding",
+      "bot_id": "8407",
+      "alert_key": "prof_oi_basis_crowding",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=-9.4bps, OI_Z=+26.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "first_seen": "2026-12-13 00:06:22",
+      "last_seen": "2026-12-13 00:06:22",
+      "last_notified_ts": 1797087982.305917,
+      "escalation_count": 0
+    }
+  },
+  "history": [
+    {
+      "ts": "2026-12-11 08:15:29",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M57 수수료·반올림 기대값 잠식 (Cost/Gross 999%, Taker 0%)",
+      "details": "최근 8건: 왕복수수료 6.9bps | Cost/WinEdge=0.06 | Taker비중=0% | 반올림과대비율=12% | Net=$-0.3493",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_57008.7s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 08:15:30",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "M57 수수료·반올림 기대값 잠식 (Cost/Gross 999%, Taker 0%)",
+      "details": "최근 10건: 왕복수수료 7.0bps | Cost/WinEdge=0.04 | Taker비중=0% | 반올림과대비율=0% | Net=$-0.0561",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_51421.0s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 08:15:30",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "M59 실행 알파 누수 감지 (이론 $+0.35 vs 실전 $-0.12)",
+      "details": "수수료+슬리피지 누수 $0.47 | IS=+0.0bps | Post-Only 거절 0회",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 08:15:30",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M59 실행 알파 누수 감지 (이론 $+0.08 vs 실전 $-0.04)",
+      "details": "수수료+슬리피지 누수 $0.12 | IS=+0.0bps | Post-Only 거절 2회",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_7885.1s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 08:25:43",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "M59 실행 알파 누수 감지 (이론 $+0.16 vs 실전 $-0.34)",
+      "details": "수수료+슬리피지 누수 $0.49 | IS=+0.0bps | Post-Only 거절 0회",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_57022.3s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 09:03:19",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M38 순차 알파 감쇠 조기경보 (CUSUM 5.31 / SPRT 0.67)",
+      "details": "최근 40건 변화점 탐지: CUSUM=5.31 (경계 3.5/5.0), SPRT=0.67 (경계 2.89), 실전 PF=0.79 (기대 1.19)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_at_defensive_floor)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 09:08:20",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (317%)",
+      "details": "누적 수수료 비중 317.4% (누적 Gross $+0.16/Fee $0.49, 7d 11.4% Gross $+0.28/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_4694.7s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 09:13:30",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.52,OBI=+0.86) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_12788.7s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 09:54:13",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 2921.56>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 130건 (가상승률 99.2% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 09:56:31",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "FIL/USDT:USDT(adl=4/4, basis=0.083%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 10:24:47",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.43,OBI=+0.88) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_8511.4s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 10:24:48",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.43,OBI=+0.88) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: BBTS_SL_ATR_MULT: 1.5→1.7 (독성 급변 휩쏘 방어 여유), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:05:30",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.33,OBI=-0.75) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_6068.5s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:05:30",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.33,OBI=-0.75) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_40757.2s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:15:31",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (140%)",
+      "details": "누적 수수료 비중 139.7% (누적 Gross $+0.35/Fee $0.49, 7d 6.1% Gross $+0.32/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:25:40",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (122%)",
+      "details": "누적 수수료 비중 122.4% (누적 Gross $+0.08/Fee $0.10, 7d 1.9% Gross $+0.24/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_42213.8s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:25:53",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 23.27>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 341건 (가상승률 82.4% vs 실전PF 0.94), 청산후표류 10건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:36:02",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.49,OBI=-0.75) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_4236.4s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:36:02",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.49,OBI=-0.75) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_38925.0s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 11:41:03",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (154%)",
+      "details": "누적 수수료 비중 153.7% (누적 Gross $+0.08/Fee $0.12, 7d 4.7% Gross $+0.56/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_60602.3s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 12:26:58",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.49,OBI=-0.84) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_35868.9s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 13:07:41",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M38 순차 알파 감쇠 조기경보 (CUSUM 5.31 / SPRT 0.67)",
+      "details": "최근 40건 변화점 탐지: CUSUM=5.31 (경계 3.5/5.0), SPRT=0.67 (경계 2.89), 실전 PF=0.79 (기대 1.19)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_at_defensive_floor)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 13:13:06",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "보호주문 수량·방향·청산가 내측 정합 이상",
+      "details": "XLM/USDT:USDT: TP만 존재하고 SL 손절주문 누락",
+      "recommendation": "포지션 전량 보호 및 SL 가격이 청산가 안쪽에 있는지 즉시 확인 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 13:17:56",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 5.9% Gross $+0.31/Fee $0.02)",
+      "recommendation": "자율 튜닝 완료: AUTO_COMPOUND_PCT: 25.0%→22.0% (적자 방어 비중 축소), 엔진 안전 재기동 완료 (→ 엔진 PID: 40114 | ✅ 2026-12-11 13:17:53,192 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 13:22:30",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "진입 주문 이상 감지 (NOTIONAL_MIN_ERROR)",
+      "details": "진입 주문 장애 감지 (2회 발생: 최소 주문 명목가치(Notional < 5 USDT) 미달 거절)",
+      "recommendation": "NOTIONAL_MIN_ERROR 감지 (margin=3.5, lev=3.0, risk=0.006, skip=already_safe)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 13:28:17",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M36 MAE/MFE 청산효율 저하 (청산효율 -0.02<0.35)",
+      "details": "최근 8건 경로 분석: Avg MAE 5.09% / Avg MFE 5.53% | E-Ratio 1.09 | 청산효율 -0.02 | 승자 MAE 85% 분위 10.14%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_tuned_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 13:58:47",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 14.70>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 115건 (가상승률 93.9% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 14:09:00",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.47,OBI=-0.90) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_29747.0s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 14:24:34",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "진입 주문 이상 감지 (NOTIONAL_MIN_ERROR)",
+      "details": "진입 주문 장애 감지 (0회 발생: 최소 주문 명목가치(Notional < 5 USDT) 미달 거절)",
+      "recommendation": "NOTIONAL_MIN_ERROR 감지 (margin=3.5, lev=3.0, risk=0.006, skip=already_safe)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 14:59:53",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.33,OBI=-0.75) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_26694.0s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 15:09:54",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (317%)",
+      "details": "누적 수수료 비중 317.4% (누적 Gross $+0.16/Fee $0.49, 7d 11.4% Gross $+0.28/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 15:11:06",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "AI 자율감사 이상 감지",
+      "details": "최근 시그널 게이트/수량 차단 (2026-12-11 15:06:51,595 [INFO] [SKIP] AAVE/USDT:USDT 계산된 수량(0.058744)이 최소 주문 단위(0.1) 미만 (필요증거금 $2.94)",
+      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 15:20:07",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 25.2% Gross $+0.06/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_79068.5s)",
+      "escalated": true
+    },
+    {
+      "ts": "2026-12-11 15:42:15",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "AI 선제 자폭/오염 긴급 경보",
+      "details": "동일 오류 반복 재기동 감지: 진입주문장애감지회발생주문반복거절실패 (2회/60m)",
+      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 16:11:09",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.37,OBI=+0.95) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_22417.6s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 16:49:55",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.112%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 16:50:42",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.095%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 16:59:05",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.104%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:11:12",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.109%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:12:13",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: XPL/USDT:USDT(basis=-19.7bps, OI_Z=+3.8)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:17:13",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (103%)",
+      "details": "누적 수수료 비중 102.7% (누적 Gross $+0.48/Fee $0.49, 7d 5.5% Gross $+0.45/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:22:14",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 25.2% Gross $+0.06/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_71740.9s)",
+      "escalated": true
+    },
+    {
+      "ts": "2026-12-11 17:27:24",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (122%)",
+      "details": "누적 수수료 비중 122.4% (누적 Gross $+0.08/Fee $0.10, 7d 1.9% Gross $+0.24/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_20510.0s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:42:37",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.04/Fee $0.13, 7d 7.0% Gross $+0.38/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_38908.1s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:42:59",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.70,OBI=-0.14), DOGE/USDT:USDT(VPIN=0.62,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: BBTS_SL_ATR_MULT: 2.2→2.4 (독성 급변 휩쏘 방어 여유), 엔진 안전 재기동 완료 (→ 엔진 PID: 10379 | ✅ 2026-12-11 17:42:56,228 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:43:00",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.70,OBI=-0.14), DOGE/USDT:USDT(VPIN=0.62,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_16907.8s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 17:43:00",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.65,OBI=+0.03) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: SL_ATR_MULT: 2.2→2.4 (독성 급변 휩쏘 방어 여유), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 18:00:29",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.102%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 18:03:22",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 28.29>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 172건 (가상승률 93.0% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 18:03:23",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.63,OBI=+0.04) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_41976.7s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 18:06:32",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.016%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 18:11:53",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.103%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 18:42:25",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "보호주문 수량·방향·청산가 내측 정합 이상",
+      "details": "DASH/USDT:USDT: TP만 존재하고 SL 손절주문 누락",
+      "recommendation": "포지션 전량 보호 및 SL 가격이 청산가 안쪽에 있는지 즉시 확인 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 19:24:54",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 25.2% Gross $+0.06/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_64380.8s)",
+      "escalated": true
+    },
+    {
+      "ts": "2026-12-11 21:11:52",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (724%)",
+      "details": "누적 수수료 비중 724.5% (누적 Gross $+0.07/Fee $0.50, 7d 19.1% Gross $+0.20/Fee $0.04)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 21:27:06",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 25.2% Gross $+0.06/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_57049.7s)",
+      "escalated": true
+    },
+    {
+      "ts": "2026-12-11 22:08:12",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 28.29>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 172건 (가상승률 93.0% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:09:15",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.087 (비중 15.3%))",
+      "details": "30일 펀딩 정산 68회 통과: 가격PnL $+0.568, 추정펀딩PnL $-0.087, 정산±5분 승률 66.7%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:19:16",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (103%)",
+      "details": "누적 수수료 비중 102.7% (누적 Gross $+0.48/Fee $0.49, 7d 5.5% Gross $+0.45/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:19:27",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.63,OBI=-0.11) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_23011.7s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:29:28",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (122%)",
+      "details": "누적 수수료 비중 122.4% (누적 Gross $+0.08/Fee $0.10, 7d 1.9% Gross $+0.24/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:29:29",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 25.2% Gross $+0.06/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_49706.5s)",
+      "escalated": true
+    },
+    {
+      "ts": "2026-12-11 23:30:04",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.088 (비중 15.5%))",
+      "details": "30일 펀딩 정산 68회 통과: 가격PnL $+0.568, 추정펀딩PnL $-0.088, 정산±5분 승률 66.7%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:30:04",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.62,OBI=+0.12), DOGE/USDT:USDT(VPIN=0.63,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_22401.5s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:30:05",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.62,OBI=+0.12), DOGE/USDT:USDT(VPIN=0.63,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: BBTS_SL_ATR_MULT: 1.7→1.9 (독성 급변 휩쏘 방어 여유), 엔진 안전 재기동 완료 (→ 엔진 PID: 98172 | ✅ 2026-12-11 23:29:48,044 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:30:05",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.64,OBI=+0.13), DOGE/USDT:USDT(VPIN=0.64,OBI=+0.12) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: BBTS_SL_ATR_MULT: 1.5→1.7 (독성 급변 휩쏘 방어 여유), 엔진 안전 재기동 완료 (→ 엔진 PID: 98487 | ✅ 2026-12-11 23:30:01,759 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:39:42",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.0%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:42:03",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.061%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:45:18",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.20/Fee $0.13, 7d 14.1% Gross $+0.22/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_17146.7s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:50:27",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DASH/USDT:USDT(basis=-0.8bps, OI_Z=+2.6)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:50:27",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DASH/USDT:USDT(basis=-0.8bps, OI_Z=+2.6)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:50:28",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
+      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=+0.13), XRP/USDT:USDT(VPIN=0.69,OBI=-0.11), DOGE/USDT:USDT(VPIN=0.63,OBI=-0.13) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_21151.4s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-11 23:50:28",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
+      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=+0.13), XRP/USDT:USDT(VPIN=0.69,OBI=-0.11), DOGE/USDT:USDT(VPIN=0.63,OBI=-0.13) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_41962.9s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 00:41:22",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.62,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_18097.1s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 00:46:17",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.033%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:01:43",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.62,OBI=+0.16) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_16876.4s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:30:06",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.174%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:32:04",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 23.6% Gross $+0.06/Fee $0.01)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_42350.8s)",
+      "escalated": true
+    },
+    {
+      "ts": "2026-12-12 01:32:13",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.64,OBI=-0.12), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.04) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_15045.2s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:32:14",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.64,OBI=-0.12), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.04) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_35856.6s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:32:14",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.64,OBI=-0.12), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.04) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_15045.6s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:32:15",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.65,OBI=-0.24), DOGE/USDT:USDT(VPIN=0.63,OBI=+0.16) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_35869.8s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 01:38:42",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.06%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 02:02:48",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: PEPE/USDT:USDT(basis=+0.0bps, OI_Z=+2.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 02:12:59",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 26.99>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 160건 (가상승률 92.5% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 02:25:10",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "DASH/USDT:USDT(adl=4/4, basis=0.147%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 03:13:54",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (724%)",
+      "details": "누적 수수료 비중 724.5% (누적 Gross $+0.07/Fee $0.50, 7d 19.1% Gross $+0.20/Fee $0.04)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 03:54:44",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DASH/USDT:USDT(basis=+0.4bps, OI_Z=+2.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 03:54:44",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DASH/USDT:USDT(basis=+0.4bps, OI_Z=+2.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 04:45:39",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: XRP/USDT:USDT(basis=-6.0bps, OI_Z=+2.5)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:00",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (정산±5분 진입 PF 0.29 (N=5))",
+      "details": "30일 펀딩 정산 136회 통과: 가격PnL $+2.928, 추정펀딩PnL $+0.135, 정산±5분 승률 20.0%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:01",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (2구간)",
+      "details": "30일 세션 분해 손실 구간: ASIA_00_08(N=29, PF=0.38, $-0.79), WEEKEND(N=20, PF=0.16, $-0.73)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:01",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (1구간)",
+      "details": "30일 세션 분해 손실 구간: WEEKEND(N=26, PF=0.73, $-0.32)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:02",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (1구간)",
+      "details": "30일 세션 분해 손실 구간: US_OPEN_13_20(N=27, PF=0.56, $-0.43)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:02",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (1구간)",
+      "details": "30일 세션 분해 손실 구간: ASIA_00_08(N=15, PF=0.75, $-0.28)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:02",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M40 시간대·주말 유동성 손실 구간 감지 (2구간)",
+      "details": "30일 세션 분해 손실 구간: ASIA_00_08(N=36, PF=0.58, $-0.92), WEEKEND(N=21, PF=0.47, $-0.75)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:03",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M43 방향성 비대칭 기대값 경고 (LONG 편향 손실(PF 0.66 vs SHORT 1.71))",
+      "details": "60일 방향 분해: LONG N=62 PF=0.66 ($-0.93) | SHORT N=38 PF=1.71 ($+0.93) | BTC 4h 추세=-1",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:03",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M43 방향성 비대칭 기대값 경고 (LONG 편향 손실(PF 0.48 vs SHORT 1.24))",
+      "details": "60일 방향 분해: LONG N=41 PF=0.48 ($-1.24) | SHORT N=72 PF=1.24 ($+0.82) | BTC 4h 추세=-1",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:04",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M63 기회 기근(과도 필터링) 감지 (100h 무진입, 차단률 0%)",
+      "details": "최근 진입 경과 100.1h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.0h | 재진입차단=180m | 제외=7종목",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:06:04",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M63 기회 기근(과도 필터링) 감지 (136h 무진입, 차단률 0%)",
+      "details": "최근 진입 경과 135.9h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.0h | 재진입차단=180m | 제외=7종목",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:21:13",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (103%)",
+      "details": "누적 수수료 비중 102.7% (누적 Gross $+0.48/Fee $0.49, 7d 5.5% Gross $+0.45/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:31:26",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (111%)",
+      "details": "누적 수수료 비중 111.1% (누적 Gross $+0.09/Fee $0.10, 7d 2.4% Gross $+0.25/Fee $0.01)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 05:46:35",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.20/Fee $0.13, 7d 36.6% Gross $+0.07/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 06:17:17",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 17.61>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 147건 (가상승률 83.7% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 06:47:51",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.63,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: SL_ATR_MULT: 2.4→2.6 (독성 급변 휩쏘 방어 여유), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 07:33:34",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 적자(Gross<=0) Gross $-0.18/Fee $0.01)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: cooldown_20661.1s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 08:29:37",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M59 실행 알파 누수 감지 (이론 $+0.07 vs 실전 $-0.43)",
+      "details": "수수료+슬리피지 누수 $0.50 | IS=+0.0bps | Post-Only 거절 0회",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 09:15:21",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (724%)",
+      "details": "누적 수수료 비중 724.5% (누적 Gross $+0.07/Fee $0.50, 7d 246.6% Gross $+0.01/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 10:01:11",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.064 (비중 45.9%))",
+      "details": "30일 펀딩 정산 24회 통과: 가격PnL $+0.140, 추정펀딩PnL $-0.064, 정산±5분 승률 100.0%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 10:21:32",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.113 (비중 19.8%))",
+      "details": "30일 펀딩 정산 68회 통과: 가격PnL $+0.568, 추정펀딩PnL $-0.113, 정산±5분 승률 66.7%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 10:21:33",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 12.93>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 169건 (가상승률 78.7% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 10:31:46",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.052 (비중 26.6%))",
+      "details": "30일 펀딩 정산 92회 통과: 가격PnL $-0.195, 추정펀딩PnL $-0.052, 정산±5분 승률 55.6%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 11:22:28",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (103%)",
+      "details": "누적 수수료 비중 102.7% (누적 Gross $+0.48/Fee $0.49, 7d 5.5% Gross $+0.45/Fee $0.03)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 11:32:38",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (111%)",
+      "details": "누적 수수료 비중 111.1% (누적 Gross $+0.09/Fee $0.10, 7d 33.3% Gross $+0.01/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 11:47:59",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.20/Fee $0.13, 7d 적자(Gross<=0) Gross $-0.41/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 12:13:32",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (누적 펀딩 유출 $-0.073 (비중 15.2%))",
+      "details": "30일 펀딩 정산 162회 통과: 가격PnL $+0.481, 추정펀딩PnL $-0.073, 정산±5분 승률 80.0%",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_hardened_or_no_safe_change)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 13:04:40",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "ENA/USDT:USDT(adl=4/4, basis=0.08%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 13:09:24",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "Peak-MDD 주의 구간 (-14.0%)",
+      "details": "전고점($11.04) 대비 현재자산 $9.49 (-14.00% / 주의 -14.0%, 킬선 -22.0%)",
+      "recommendation": "자율 방어 이미 적용됨/대기(already_hardened)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 13:14:36",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M59 실행 알파 누수 감지 (이론 $+0.40 vs 실전 $-0.08)",
+      "details": "수수료+슬리피지 누수 $0.49 | IS=+0.0bps | Post-Only 거절 2회",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 13:16:55",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "ADL(자동 디레버리징) 우선순위 고위험",
+      "details": "ENA/USDT:USDT(adl=4/4, basis=0.167%)",
+      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 13:34:47",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 적자(Gross<=0) Gross $-0.18/Fee $0.01)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 14:15:42",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 6.49>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 270건 (가상승률 73.0% vs 실전PF 0.93), 청산후표류 10건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 14:25:51",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 12.93>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 169건 (가상승률 78.7% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 14:31:05",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "수수료 비중 주의 (누적 53%)",
+      "details": "수수료 비중 주의 (누적 53% | 7d 적자(Gross<=0) Fee $0.03 / 누적 52.7% Fee $0.15)",
+      "recommendation": "Level 2+ R11/R3 자율 튜닝 완료: AUTO_COMPOUND_PCT: 21.6%→18.4% (적자 방어 비중 축소), 엔진 안전 재기동 완료 (→ 엔진 PID: 30352 | ✅ 2026-12-12 14:31:02,088 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 14:36:18",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.62,OBI=+0.40) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_15093.2s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 15:16:48",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (199%)",
+      "details": "누적 수수료 비중 199.4% (누적 Gross $+0.25/Fee $0.50, 7d 7.2% Gross $+0.31/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 17:09:06",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.67,OBI=+0.01), DOGE/USDT:USDT(VPIN=0.64,OBI=+0.03) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: BBTS_SL_ATR_MULT: 1.7→1.9 (독성 급변 휩쏘 방어 여유), 엔진 안전 재기동 완료 (→ 엔진 PID: 69848 | ✅ 2026-12-12 17:09:03,229 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 17:24:18",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "수수료 비중 주의 (누적 95%)",
+      "details": "수수료 비중 주의 (누적 95% | 7d 6.4% Fee $0.03 / 누적 94.6% Fee $0.50)",
+      "recommendation": "Level 2+ R11/R3 자율 감시 유지 (no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 17:34:27",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (111%)",
+      "details": "누적 수수료 비중 111.1% (누적 Gross $+0.09/Fee $0.10, 7d 33.3% Gross $+0.01/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 17:49:40",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.20/Fee $0.13, 7d 적자(Gross<=0) Gross $-0.47/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 18:20:21",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 6.49>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 270건 (가상승률 73.0% vs 실전PF 0.93), 청산후표류 10건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 18:30:30",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 12.93>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 169건 (가상승률 78.7% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 19:07:32",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "HTTP 429/RateLimit 반복 (3회/5분)",
+      "details": "최근 5분 내 Rate Limit 로그 3회 관측",
+      "recommendation": "거래소 API 가중치 여유분 추이 확인 권고",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 19:36:33",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.14/Fee $0.08, 7d 적자(Gross<=0) Gross $-0.18/Fee $0.01)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 20:32:27",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "수수료 비중 주의 (누적 53%)",
+      "details": "수수료 비중 주의 (누적 53% | 7d 26.1% Fee $0.02 / 누적 53.4% Fee $0.15)",
+      "recommendation": "Level 2+ R11/R3 자율 감시 유지 (cooldown_64717.5s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 21:13:19",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.52,OBI=+0.87) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: BBTS_SL_ATR_MULT: 2.4→2.6 (독성 급변 휩쏘 방어 여유), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 21:18:20",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (200%)",
+      "details": "누적 수수료 비중 200.0% (누적 Gross $+0.25/Fee $0.51, 7d 7.4% Gross $+0.31/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 21:43:52",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.54,OBI=+0.81) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_26713.4s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 22:24:34",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 6.38>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 261건 (가상승률 72.8% vs 실전PF 0.93), 청산후표류 10건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 22:34:44",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 11.60>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 135건 (가상승률 74.1% vs 실전PF 0.79), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 22:34:44",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.34,OBI=-0.74) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_38315.0s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 22:44:56",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 16.70>1.35 (주원인: ADX))",
+      "details": "섀도우 표본 272건 (가상승률 78.3% vs 실전PF 0.95), 청산후표류 8건",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 22:44:56",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.35,OBI=+0.91) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_23049.6s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 23:15:27",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.62,OBI=+0.02) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 조치 완료: SL_ATR_MULT: 2.6→2.8 (독성 급변 휩쏘 방어 여유), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 23:25:28",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "수수료 비중 주의 (누적 95%)",
+      "details": "수수료 비중 주의 (누적 95% | 7d 6.7% Fee $0.03 / 누적 94.8% Fee $0.50)",
+      "recommendation": "Level 2+ R11/R3 자율 감시 유지 (no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 23:35:40",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (111%)",
+      "details": "누적 수수료 비중 111.1% (누적 Gross $+0.09/Fee $0.10, 7d 33.3% Gross $+0.01/Fee $0.00)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 23:35:48",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: TRX/USDT:USDT(VPIN=0.34,OBI=+0.80) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_34650.4s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 23:46:00",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: SUI/USDT:USDT(VPIN=0.64,OBI=+0.07) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_41366.8s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-12 23:51:01",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "누적 수수료 적자 (Gross<=0 적자)",
+      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.20/Fee $0.13, 7d 적자(Gross<=0) Gross $-0.47/Fee $0.02)",
+      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-13 00:06:22",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=-9.4bps, OI_Z=+26.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    }
+  ],
+  "updated": "2026-12-13 00:06:22"
+}

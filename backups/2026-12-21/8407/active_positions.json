@@ -1,0 +1,20 @@
+{
+  "NEAR/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.02198977429677976,
+    "atr_callback": 0.01905780439054246,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-21T00:04:15.173732",
+    "trade_mode": "순방향"
+  },
+  "ONDO/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.02365772140534203,
+    "atr_callback": 0.020503358551296424,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-21T00:04:38.266325",
+    "trade_mode": "순방향"
+  }
+}

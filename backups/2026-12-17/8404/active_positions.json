@@ -1,0 +1,9 @@
+{
+    "NEAR/USDT:USDT": {
+        "strategy_type": "BBTS",
+        "atr_activation": 0.026254202650141764,
+        "atr_callback": 0.02275364229678953,
+        "exit_profile": "SL/TP",
+        "partial_done": false
+    }
+}

@@ -1,0 +1,11 @@
+{
+  "SOL/USDT:USDT": {
+    "strategy_type": "Mean Reversion",
+    "atr_activation": 0.011337311337311353,
+    "atr_callback": 0.00982566982566984,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-25T00:01:56.938265",
+    "trade_mode": "순방향"
+  }
+}

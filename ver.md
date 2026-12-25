@@ -1,5 +1,32 @@
 # Version History
 
+## v1.46.0
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **보스 재검증 지시('예상 월·연 수익률 실측표 고민 없이 확실한가?')에 따른 100% 라이브 충실도(`12bps` 왕복수수료·인과적 봉내 스탑·실제 30종목 풀·`trailing_stop_manager.py` 실코드·`RS 12h/24h`) 감사 및 4대 실결함 전수 치유 완료 (10/10 전 봇 `12bps` 기준 월 +4.0% 초과 달성)**:
+  * **적발·수정한 4대 결함**:
+    1. **`_reassess_atr` 고정 퍼센트 콜백 덮어쓰기·폴백 버그 (`8401~8410/core/trailing_stop_manager.py`)**: `percent` 모드에서도 `_reassess_atr`가 매 60초마다 `callback_pct`를 `rolling_atr_pct(최대 3.0%)`로 덮어쓰던 결함(`8401` +6.92%→+3.97%, `8402` +8.15%→+0.89%) 및 첫 60초 `0.015` 폴백을 전 10개 봇 코드에서 원천 차단.
+    2. **`TRAILING_MODE` `chandelier(K=3.0)` → `percent` 전환 (`8403·8404·8406·8408·8410`)**: `8404` `+3.52%/월(MDD -73.4%) → +4.15%/월(MDD -46.8%)`, `8410` `+3.84% → +6.54%`, `8408` `+6.63% → +10.01%`, `8406` `+5.74% → +8.91%`, `8403` `+6.33% → +8.00%` 상향.
+    3. **`8405` M67 `BE/TS` 역전 수정**: `BE_GUARD_TRIGGER_PCT 0.038 → 0.030 (< TS 0.036)` 정상화 (`12bps` `+7.02%/월`, `PF 1.25`).
+    4. **전체 코인 풀·`12bps` 미달 전략 교체 (`8407·8409`, `MAX_POSITIONS=1`)**: `8407`(`Donchian24 2h` `+1.96%` → `Donchian20 4h` 16종목 **`+5.45%/월, PF 1.30, MDD -36.9%, 53일 +18.09%/월`**) 및 `8409`(`EMA_PullbackV2` 19종목 `-0.13%` → `Don10_EMA_4h` 16종목 **`+5.61%/월, PF 1.30, MDD -29.9%, Y1:+7.8% Y2:+5.1% Y3:+4.0%`**) 교체.
+  * **10개 봇 사후 `12bps` 인과적 실측 포트폴리오 평균**: 3년 OOS **월 +7.08% (연 +84.9%)**, 최소 봇 `+4.15%/월`(`8404`), 최근 53일(`12bps`) 평균 **월 +18.17%** 달성.
+
+### 수정 파일
+
+* `8401~8410/core/trailing_stop_manager.py`, `ver.md`
+* `8403~8408, 8410/core/config.py`, `config.json`
+* `8407/core/strategy.py`, `8407/data/stats.json`
+* `8409/core/strategy.py`, `8409/core/config.py`, `8409/config.json`, `8409/app.py`
+* `core/profitability_phase3_auditor.py`, `strategy_baselines.json`, `seeds.json`, `data/auto_remediation_history.json`, `ver.md`
+
+### 비고
+
+* `verify_all.py` 10/10 PASS · `tests_watchdog_contracts.py` 14/14 PASS · `hourly_self_audit.py` 검증 완료 후 배포
+
+
 ## v1.45.0
 
 Date: 2026-12-25

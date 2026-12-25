@@ -1,0 +1,10 @@
+{
+    "SUI/USDT:USDT": {
+        "strategy_type": "ROC16_Momentum",
+        "atr_activation": 0.038999048466074944,
+        "atr_callback": 0.03,
+        "exit_profile": "SL/TP",
+        "partial_done": false,
+        "scaleout_stage": 0
+    }
+}

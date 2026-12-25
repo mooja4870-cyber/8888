@@ -1,0 +1,11 @@
+{
+  "SUI/USDT:USDT": {
+    "strategy_type": "DualBB",
+    "atr_activation": 0.039,
+    "atr_callback": 0.012,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-14T11:16:08.519939",
+    "trade_mode": ""
+  }
+}

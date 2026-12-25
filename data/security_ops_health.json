@@ -1,0 +1,98 @@
+{
+  "updated": "2026-12-25 18:54:55",
+  "m28_usdt_peg": {
+    "usdt_usd_avg": 0.99957,
+    "sources": {
+      "binance": 0.99957,
+      "okx": 0.99956
+    },
+    "max_dev_pct": 0.044
+  },
+  "m29_env_perms": {
+    "8401": "600",
+    "8402": "600",
+    "8403": "600",
+    "8404": "600",
+    "8405": "600",
+    "8406": "600",
+    "8407": "600",
+    "8408": "600",
+    "8409": "600",
+    "8410": "600"
+  },
+  "m32_feed_freeze": {
+    "8401": {
+      "age_sec": 210.7,
+      "pairs": 17,
+      "frozen_streak": 0
+    },
+    "8402": {
+      "age_sec": 187.4,
+      "pairs": 25,
+      "frozen_streak": 0
+    },
+    "8403": {
+      "age_sec": 203.5,
+      "pairs": 17,
+      "frozen_streak": 0
+    },
+    "8404": {
+      "age_sec": 109.9,
+      "pairs": 13,
+      "frozen_streak": 0
+    },
+    "8405": {
+      "age_sec": 95.7,
+      "pairs": 16,
+      "frozen_streak": 0
+    },
+    "8406": {
+      "age_sec": 288.8,
+      "pairs": 17,
+      "frozen_streak": 0
+    },
+    "8407": {
+      "age_sec": 194.9,
+      "pairs": 13,
+      "frozen_streak": 0
+    },
+    "8408": {
+      "age_sec": 164.3,
+      "pairs": 16,
+      "frozen_streak": 0
+    },
+    "8409": {
+      "age_sec": 270.5,
+      "pairs": 19,
+      "frozen_streak": 0
+    },
+    "8410": {
+      "age_sec": 68.0,
+      "pairs": 17,
+      "frozen_streak": 0
+    }
+  },
+  "m33_host_ops": {
+    "ext_network_ok": true,
+    "okx_ok": true,
+    "binance_ok": true,
+    "public_ip": "222.120.190.228",
+    "ac_sleep": 0
+  },
+  "m34_canary_ledger_backup": {
+    "canary": {
+      "checked": true,
+      "discord_ok": true,
+      "proactive_discord_ok": true
+    },
+    "corrupted_json": {},
+    "truncated_csv": {},
+    "daily_backup": {
+      "date": "2026-12-25",
+      "ran_now": false,
+      "copied_files": 0,
+      "pruned_dirs": []
+    }
+  },
+  "alert_count": 0
+}

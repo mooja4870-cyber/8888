@@ -1,0 +1,222 @@
+{
+  "okx:AVAX/USDT:USDT": {
+    "vpin": 0.52,
+    "obi": 0.152,
+    "ts": 1797004289.6269782
+  },
+  "okx:UNI/USDT:USDT": {
+    "vpin": 0.394,
+    "obi": 0.065,
+    "ts": 1798193102.983742
+  },
+  "binance:DASH/USDT:USDT": {
+    "vpin": 0.424,
+    "obi": 0.049,
+    "ts": 1797033607.177213
+  },
+  "binance:PUMP/USDT:USDT": {
+    "vpin": 0.471,
+    "obi": 0.301,
+    "ts": 1797971726.928302
+  },
+  "okx:ETH/USDT:USDT": {
+    "vpin": 0.373,
+    "obi": -0.512,
+    "ts": 1798193102.233142
+  },
+  "okx:SOL/USDT:USDT": {
+    "vpin": 0.417,
+    "obi": 0.173,
+    "ts": 1798193101.525908
+  },
+  "okx:XRP/USDT:USDT": {
+    "vpin": 0.434,
+    "obi": 0.306,
+    "ts": 1798193101.730975
+  },
+  "okx:DOGE/USDT:USDT": {
+    "vpin": 0.414,
+    "obi": 0.011,
+    "ts": 1798193102.03465
+  },
+  "binance:SOL/USDT:USDT": {
+    "vpin": 0.384,
+    "obi": 0.024,
+    "ts": 1798193103.121866
+  },
+  "binance:XRP/USDT:USDT": {
+    "vpin": 0.431,
+    "obi": 0.062,
+    "ts": 1798193103.254142
+  },
+  "binance:DOGE/USDT:USDT": {
+    "vpin": 0.347,
+    "obi": -0.192,
+    "ts": 1798142281.384013
+  },
+  "binance:NEAR/USDT:USDT": {
+    "vpin": 0.53,
+    "obi": -0.032,
+    "ts": 1797815395.960433
+  },
+  "okx:DOT/USDT:USDT": {
+    "vpin": 0.519,
+    "obi": -0.052,
+    "ts": 1798099698.628078
+  },
+  "binance:ETH/USDT:USDT": {
+    "vpin": 0.629,
+    "obi": -0.965,
+    "ts": 1796846480.8391411
+  },
+  "okx:FIL/USDT:USDT": {
+    "vpin": 0.407,
+    "obi": -0.323,
+    "ts": 1797982190.5330229
+  },
+  "okx:BNB/USDT:USDT": {
+    "vpin": 0.403,
+    "obi": -0.352,
+    "ts": 1798193102.782877
+  },
+  "okx:TRX/USDT:USDT": {
+    "vpin": 0.587,
+    "obi": -0.102,
+    "ts": 1797979732.826018
+  },
+  "binance:FIL/USDT:USDT": {
+    "vpin": 0.517,
+    "obi": 0.102,
+    "ts": 1798154842.184428
+  },
+  "binance:DOT/USDT:USDT": {
+    "vpin": 0.522,
+    "obi": 0.14,
+    "ts": 1798175094.376252
+  },
+  "binance:XLM/USDT:USDT": {
+    "vpin": 0.59,
+    "obi": -0.377,
+    "ts": 1798139170.5290701
+  },
+  "okx:XLM/USDT:USDT": {
+    "vpin": 0.495,
+    "obi": -0.337,
+    "ts": 1798140403.834338
+  },
+  "okx:SUI/USDT:USDT": {
+    "vpin": 0.502,
+    "obi": 0.13,
+    "ts": 1798184842.522398
+  },
+  "okx:XPL/USDT:USDT": {
+    "vpin": 0.444,
+    "obi": 0.01,
+    "ts": 1797916054.082696
+  },
+  "okx:PENGU/USDT:USDT": {
+    "vpin": 0.311,
+    "obi": 0.152,
+    "ts": 1798136088.035796
+  },
+  "okx:PEPE/USDT:USDT": {
+    "vpin": 0.569,
+    "obi": 0.929,
+    "ts": 1797053149.778782
+  },
+  "binance:SUI/USDT:USDT": {
+    "vpin": 0.361,
+    "obi": -0.01,
+    "ts": 1798191278.183002
+  },
+  "binance:APT/USDT:USDT": {
+    "vpin": 0.448,
+    "obi": -0.267,
+    "ts": 1798135479.8539908
+  },
+  "okx:ENA/USDT:USDT": {
+    "vpin": 0.353,
+    "obi": -0.362,
+    "ts": 1797495853.8432949
+  },
+  "binance:ENA/USDT:USDT": {
+    "vpin": 0.469,
+    "obi": -0.324,
+    "ts": 1797928304.599005
+  },
+  "binance:TRX/USDT:USDT": {
+    "vpin": 0.547,
+    "obi": -0.476,
+    "ts": 1797979733.388344
+  },
+  "binance:UNI/USDT:USDT": {
+    "vpin": 0.344,
+    "obi": 0.222,
+    "ts": 1797163244.014142
+  },
+  "binance:ONDO/USDT:USDT": {
+    "vpin": 0.501,
+    "obi": -0.043,
+    "ts": 1797822154.155589
+  },
+  "okx:LINK/USDT:USDT": {
+    "vpin": 0.473,
+    "obi": 0.216,
+    "ts": 1797446834.983149
+  },
+  "okx:NEAR/USDT:USDT": {
+    "vpin": 0.471,
+    "obi": -0.084,
+    "ts": 1797577003.330966
+  },
+  "okx:APT/USDT:USDT": {
+    "vpin": 0.392,
+    "obi": -0.047,
+    "ts": 1798183624.2832499
+  },
+  "binance:BNB/USDT:USDT": {
+    "vpin": 0.414,
+    "obi": -0.263,
+    "ts": 1797991211.638505
+  },
+  "okx:PUMP/USDT:USDT": {
+    "vpin": 0.457,
+    "obi": -0.086,
+    "ts": 1797479196.5295072
+  },
+  "okx:AAVE/USDT:USDT": {
+    "vpin": 0.501,
+    "obi": 0.199,
+    "ts": 1798193102.424653
+  },
+  "okx:TRUMP/USDT:USDT": {
+    "vpin": 0.546,
+    "obi": -0.41,
+    "ts": 1797554953.284988
+  },
+  "binance:ARB/USDT:USDT": {
+    "vpin": 0.387,
+    "obi": -0.004,
+    "ts": 1797726293.881471
+  },
+  "binance:AVAX/USDT:USDT": {
+    "vpin": 0.471,
+    "obi": 0.082,
+    "ts": 1798099087.304331
+  },
+  "okx:OKB/USDT:USDT": {
+    "vpin": 0.406,
+    "obi": -0.043,
+    "ts": 1797960721.483635
+  },
+  "binance:TIA/USDT:USDT": {
+    "vpin": 0.445,
+    "obi": 0.177,
+    "ts": 1798192494.926938
+  },
+  "okx:ARB/USDT:USDT": {
+    "vpin": 0.555,
+    "obi": -0.031,
+    "ts": 1798193102.628217
+  }
+}
