@@ -2439,7 +2439,7 @@ def remediate_funding_seasonality_or_skew(
         m43_bot = (((suite_report or {}).get("m43_dir_skew") or {}).get("per_bot") or {}).get(str(bot_id)) or {}
         weak_side = m43_bot.get("weak_side")
         btc_trend = int(_safe_float(m43_bot.get("btc_4h_ema200_trend"), 0))
-        is_trend_bot = str(bot_id) in ("8401", "8402", "8405", "8406", "8407", "8409", "8410")
+        is_trend_bot = str(bot_id) in ("8401", "8402", "8403", "8405", "8407", "8408", "8409", "8410")
         if weak_side == "short" and (not is_trend_bot) and not _is_action_blocked(bot_id, f"{pb}:ASYMMETRIC_SHORT_TP"):
             cur_asym = _safe_float(cfg.get("ASYMMETRIC_SHORT_TP"), 1.0)
             if cur_asym > 0.85:
@@ -3192,7 +3192,7 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     actions.append(f"VOL_REGIME_MODE: {prev_mode}→{target_mode}")
 
     if target_mode == "ULTRA_LOW":
-        if str(bot_id) in ("8403", "8404", "8408") and bb_keys:
+        if str(bot_id) in ("8404", "8406") and bb_keys:
             for bk in bb_keys:
                 if _is_action_blocked(bot_id, f"{pb}:{bk}"):
                     continue

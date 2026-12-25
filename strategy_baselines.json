@@ -41,7 +41,7 @@
       "previous_strategy_id": "EMA_PullbackV2_4h_M4",
       "strategy_effective_since": "2026-12-25 23:46:59",
       "checkpoint": {
-        "label": "v1.45.0 Don10_EMA_4h 30일 검증",
+        "label": "v1.50 Don10_EMA_4h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -55,7 +55,7 @@
           "8405",
           "8402"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20"
     },
@@ -92,7 +92,7 @@
       "previous_strategy_id": "ROC16_Momentum_4h_M4",
       "strategy_effective_since": "2026-12-25 23:46:59",
       "checkpoint": {
-        "label": "v1.43.0 BBTS20_Trend_4h 30일 검증",
+        "label": "v1.50 BBTS20_Trend_4h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -106,7 +106,7 @@
           "8407",
           "8401"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20"
     },
@@ -141,7 +141,7 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "v1.44.0 BBTS20_Trend_2h 30일 검증",
+        "label": "v1.50 BBTS20_Trend_2h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 5,
@@ -155,7 +155,7 @@
           "8407",
           "8401"
         ],
-        "status": "PENDING",
+        "status": "OBSERVING",
         "resolved_at": "2026-12-16 00:01:58",
         "resolved_for_since": "2026-11-30 11:00:00",
         "verdict_metrics": {
@@ -202,7 +202,7 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "v1.48.0 FUSION_Hybrid_4h 30일 검증",
+        "label": "v1.50 FUSION_Hybrid_4h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -215,7 +215,7 @@
           "8407",
           "8401"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-25 19:40:40",
       "strategy_effective_since": "2026-12-25 23:46:59"
@@ -257,7 +257,7 @@
       },
       "previous_strategy_id": "BB_MR_15m",
       "checkpoint": {
-        "label": "v1.48.0 Donchian20_4h 30일 검증",
+        "label": "v1.50 Donchian20_4h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -270,7 +270,7 @@
           "8404",
           "8401"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
       "strategy_effective_since": "2026-12-25 23:46:59"
@@ -307,7 +307,7 @@
       },
       "strategy_effective_since": "2026-12-25 23:46:59",
       "checkpoint": {
-        "label": "v1.43.0 FUSION_2h 30일 검증",
+        "label": "v1.50 FUSION_Hybrid_2h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -321,7 +321,7 @@
           "8405",
           "8401"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "previous_strategy_id": "FUSION_1h_OKX_TRANSPLANT_8404"
     },
@@ -358,7 +358,7 @@
       },
       "previous_strategy_id": "Donchian24_Vol1.35_ADX22_2h_M4",
       "checkpoint": {
-        "label": "v1.46.0 Donchian20_4h 30일 검증",
+        "label": "v1.50 Donchian20_4h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -371,7 +371,7 @@
           "8404",
           "8401"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
       "strategy_effective_since": "2026-12-25 23:46:59"
@@ -407,7 +407,7 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "v1.44.0 KC_SQZ_4h 30일 검증",
+        "label": "v1.50 KC_SQZ_4h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 5,
@@ -421,7 +421,7 @@
           "8410",
           "8409"
         ],
-        "status": "PENDING",
+        "status": "OBSERVING",
         "resolved_at": "2026-12-16 00:01:59",
         "resolved_for_since": "2026-11-30 11:00:00",
         "verdict_metrics": {
@@ -473,7 +473,7 @@
       "previous_strategy_id": "EMA_PullbackV2_4h_M4",
       "strategy_effective_since": "2026-12-25 23:46:59",
       "checkpoint": {
-        "label": "v1.46.0 Don10_EMA_4h BNC 30일 검증",
+        "label": "v1.50 Don10_EMA_4h BNC 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -487,7 +487,7 @@
           "8405",
           "8410"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20"
     },
@@ -524,7 +524,7 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "v1.44.0 BB30_TrendOnly_2h 30일 검증",
+        "label": "v1.50 BB30_TrendOnly_2h 30일 검증",
         "since": "2026-12-25 23:46:59",
         "eval_date": "2027-01-24",
         "grace_days": 7,
@@ -538,7 +538,7 @@
           "8405",
           "8401"
         ],
-        "status": "PENDING"
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-10 10:23:43"
     }

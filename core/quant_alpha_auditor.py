@@ -311,7 +311,9 @@ def audit_vpin_obi_toxic_flow(bots: List[str]) -> Dict[str, Any]:
     per_bot: Dict[str, Any] = {}
     alerts: List[Dict[str, Any]] = []
     for bid, info in bot_info.items():
-        is_mr = any(k in info["strategy"].lower() for k in ("mean", "mr", "bb", "퓨전", "fusion", "ensemble"))
+        _s_low = info["strategy"].lower()
+        _is_pure_trend = any(k in _s_low for k in ("bbts", "trend", "추세", "don", "kc", "sqz"))
+        is_mr = (not _is_pure_trend) and any(k in _s_low for k in ("mean", "mr", "퓨전", "fusion", "ensemble"))
         bot_toxic = [x for x in toxic_symbols if x["exchange"] == info["exchange"] and x["symbol"] in info["watch"]]
         held_toxic = [x for x in bot_toxic if x["symbol"] in info["held"]]
         per_bot[bid] = {

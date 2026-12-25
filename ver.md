@@ -1,5 +1,28 @@
 # Version History
 
+## v1.50.3
+
+Date: 2026-12-26
+
+### 변경 내용
+
+* **`8888` 전 31개 관제·퀀트감사·워치독 자율조치 모듈(`M36~M78`, `R1~R58`) 전략 분류 100% 정합화**:
+  1. **`M58` VPIN 독성 주문흐름 오분류 결함 제거 (`core/quant_alpha_auditor.py`)**: `"bb"` 키워드 매칭으로 순추세 돌파 봇(`8402·8403·8410`)이 역추세(`is_mean_reversion=True`)로 오판되어 발생하던 `[8402] M58` 거짓 경보를 제거하고 `8404·8406` Fusion만 MR/하이브리드로 분리.
+  2. **`M41`·`M54`·`M67`·`R21/R30` 봇 역할 정합화 (`profitability_phase3_auditor.py`, `profitability_phase4_auditor.py`, `structural_integrity_auditor.py`, `auto_remediator.py`)**:
+     * `8403`(BBTS20 2h)·`8408`(KC_SQZ 4h)·`8410`(BB30 2h)을 추세돌파(`breakout`)로 상향 정렬하고, `M54` `USE_BTC_TREND_FILTER` 판정(`8404·8406` 제외 기본 `True`)·`PB_ADX_MIN/ROC_ADX_MIN/MR_MAX_ADX` 겨울 필터 대상을 실제 전략명 기준으로 한정.
+     * `R21`(`is_trend_bot`)·`R30`(`bb_keys`)·`M67`(`is_fusion_or_mr`) 대상에서 `8403·8408` 오분류 및 `8406` 혼입 제거.
+  3. **`winter_baselines` 유령키 정화 & 체크포인트·UI 라벨 동기화 (`four_season_state.json`, `strategy_baselines.json`, `app.py`, `dashboard.html`)**: `8402/8403/8406` 구전략 키(`ROC_ADX_MIN`, `MR_MAX_ADX`, `PB_ADX_MIN`) 정리, 전 10봇 체크포인트 `v1.50 ... OBSERVING` 동기화, `봇별 총자산 추이` 전략 계열 색상/주석 및 `qaSimCard` 1순위 봇(`8407·8409·8410`) 동적 표기 적용.
+
+### 수정 파일
+
+* `core/quant_alpha_auditor.py`, `core/profitability_phase3_auditor.py`, `core/profitability_phase4_auditor.py`
+* `core/structural_integrity_auditor.py`, `core/auto_remediator.py`, `app.py`, `dashboard.html`
+* `strategy_baselines.json`, `data/four_season_state.json`, `ver.md`
+
+### 비고
+
+* `8888/app.py`·`watchdog_profitability.py` 재기동(HTTP 200 · 오류 0건) · `tests_watchdog_contracts.py` 14/14 PASS · `hourly_self_audit.py` score=96(S) · `verify_all.py` 10/10 PASS 완료
+
 ## v1.50.2
 
 Date: 2026-12-25

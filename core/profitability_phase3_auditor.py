@@ -40,8 +40,8 @@ OI_HISTORY_FILE = os.path.join(BASE_8888, "data", "alpha_oi_history.json")
 SHADOW_TRACKER_FILE = os.path.join(BASE_8888, "data", "alpha_shadow_tracker.json")
 SNAPSHOTS_PATH = os.path.join(BASE_8888, "snapshots.json")
 
-_BREAKOUT_BOTS = {"8401", "8402", "8405", "8407", "8409", "8410"}
-_MEAN_REV_BOTS = {"8403"}
+_BREAKOUT_BOTS = {"8401", "8402", "8403", "8405", "8407", "8408", "8409", "8410"}
+_MEAN_REV_BOTS: set = set()
 
 _BLOCKED_SIG_RE = re.compile(
     r"^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}).*?([A-Z0-9]{2,15}/USDT:USDT).*?"

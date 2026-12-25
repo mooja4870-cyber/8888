@@ -2035,18 +2035,18 @@ function renderBotAssetSection(d, force = false) {
         _selectedBotForAsset = tabs[0] || (_tabSortMode === 'bot' ? '8401' : '8404');
     }
     
-    // 매매전략 유형별 폰트 색상 (유형1-노랑, 유형2-빨강, 유형3-파랑, 적응형올인원-보라, Total-에메랄드)
+    // 매매전략 계열별 폰트 색상 (Don10×EMA 노랑, Donchian20 빨강, BB/KC 추세돌파 파랑, FUSION 보라, Total 에메랄드)
     const typeColors = {
-        '8401': '#ffd21e', // 유형1 QVT 눌림목 스나이퍼 (노랑)
-        '8402': '#ffd21e',
-        '8409': '#ffd21e',
-        '8410': '#ffd21e',
-        '8403': '#ff5252', // 유형2 BB MR 평균회귀 / Donchian 돌파 (빨강)
-        '8405': '#ff5252',
-        '8407': '#ff5252',
-        '8404': '#4da6ff', // 유형3 Various Fusion (파랑)
-        '8408': '#4da6ff',
-        '8406': '#a78bfa', // 적응형 올인원 앙상블 (보라)
+        '8401': '#ffd21e', // Don10×EMA 4h (노랑)
+        '8409': '#ffd21e', // Don10×EMA 4h BNC (노랑)
+        '8405': '#ff5252', // Donchian20 4h (빨강)
+        '8407': '#ff5252', // Donchian20 4h BNC (빨강)
+        '8402': '#4da6ff', // BBTS20 추세돌파 4h (파랑)
+        '8403': '#4da6ff', // BBTS20 추세돌파 2h (파랑)
+        '8408': '#4da6ff', // Keltner 스퀴즈 확장 4h (파랑)
+        '8410': '#4da6ff', // BB30 순수 추세돌파 2h (파랑)
+        '8404': '#a78bfa', // FUSION 하이브리드 4h (보라)
+        '8406': '#a78bfa', // FUSION 하이브리드 2h (보라)
         'Total': '#2dbd85' // 전체 봇 합산 (에메랄드)
     };
 
@@ -3054,10 +3054,11 @@ function _renderQaSimPanel(d, ar) {
     const m76 = (ar.m74_m78_monthly_alpha_edge && ar.m74_m78_monthly_alpha_edge.m76_monthly_4pct_shifter) || {};
     const m76Bots = m76.per_bot || {};
 
+    const _t1Names = bots.filter(b => Number(b.rank_tier || 3) === 1).map(b => b.name).join('·') || '8407·8409·8410';
     const presets = [
         { name: '현행 유지 (1.0x)', mult: { 1: 1.0, 2: 1.0, 3: 1.0 }, desc: '현재 설정 그대로 운용' },
         { name: '1·2순위 강화 (1.5x/0.7x)', mult: { 1: 1.5, 2: 1.2, 3: 0.7 }, desc: '에이스·유망 봇 비중 50% 상향' },
-        { name: '에이스 집중 (2.2x/0.4x)', mult: { 1: 2.2, 2: 1.3, 3: 0.4 }, desc: '1순위 8404·8407에 자본 집중' }
+        { name: '에이스 집중 (2.2x/0.4x)', mult: { 1: 2.2, 2: 1.3, 3: 0.4 }, desc: '1순위 ' + _t1Names + '에 자본 집중' }
     ];
     const pres = presets[_qaSimPreset] || presets[0];
 

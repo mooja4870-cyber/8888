@@ -72,7 +72,7 @@ SEASON_LABELS_KR: Dict[str, str] = {
     "WINTER_BEAR": "❄️ 겨울 (하락·고변동 현금방어)",
 }
 
-_MR_OR_FUSION_BOTS = {"8403", "8404", "8406", "8408", "8410"}
+_MR_OR_FUSION_BOTS = {"8404", "8406"}
 
 
 def _fetch_btc_bars(interval: str, limit: int, budget_box: List[int]) -> List[Dict[str, float]]:
@@ -742,7 +742,7 @@ def audit_funding_and_four_season_balance(
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         cur_eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
 
-        has_btc_4h_filter = bool(cfg.get("USE_BTC_TREND_FILTER", False))
+        has_btc_4h_filter = False if bid in ("8404", "8406") else bool(cfg.get("USE_BTC_TREND_FILTER", True))
         extreme_pos_funding = avg_fr >= 0.00040
         extreme_neg_funding = avg_fr <= -0.00040
 
@@ -780,13 +780,14 @@ def audit_funding_and_four_season_balance(
                 reasons.append(f"겨울현금비중 Scale {cur_eq_scale:.2f}→0.80")
             # Signal selectivity boost so MAX_POSITIONS=1 bots ALSO increase Time-in-Cash safely
             saved_w = winter_baselines.get(bid) or {}
-            if "PB_ADX_MIN" in cfg and "PB_ADX_MIN" not in saved_w and _safe_float(cfg.get("PB_ADX_MIN"), 20.0) < 23.0:
+            _sname_w = str(cfg.get("STRATEGY_NAME") or (cfg.get("DASHBOARD_META") or {}).get("strategy") or "")
+            if "Pullback" in _sname_w and "PB_ADX_MIN" in cfg and "PB_ADX_MIN" not in saved_w and _safe_float(cfg.get("PB_ADX_MIN"), 20.0) < 23.0:
                 reasons.append("겨울선별강화 PB_ADX_MIN↑")
-            if "ROC_ADX_MIN" in cfg and "ROC_ADX_MIN" not in saved_w and _safe_float(cfg.get("ROC_ADX_MIN"), 22.0) < 25.0:
+            if "ROC" in _sname_w and "ROC_ADX_MIN" in cfg and "ROC_ADX_MIN" not in saved_w and _safe_float(cfg.get("ROC_ADX_MIN"), 22.0) < 25.0:
                 reasons.append("겨울선별강화 ROC_ADX_MIN↑")
             if "DON_VOL_MULT" in cfg and "DON_VOL_MULT" not in saved_w and _safe_float(cfg.get("DON_VOL_MULT"), 1.2) < 1.40:
                 reasons.append("겨울선별강화 DON_VOL_MULT↑")
-            if "MR_MAX_ADX" in cfg and "MR_MAX_ADX" not in saved_w and _safe_float(cfg.get("MR_MAX_ADX"), 30.0) > 26.0:
+            if bid in _MR_OR_FUSION_BOTS and "MR_MAX_ADX" in cfg and "MR_MAX_ADX" not in saved_w and _safe_float(cfg.get("MR_MAX_ADX"), 30.0) > 26.0:
                 reasons.append("겨울선별강화 MR_MAX_ADX↓")
         else:
             saved_w = winter_baselines.get(bid) or {}

@@ -191,7 +191,7 @@ def audit_config_and_baseline_invariants(
             and be_trig >= ts_act - 0.0005
         )
         # BE must arm strictly before Trailing Stop activates so BE (+0.5% lock) protects before trailing takes over
-        is_fusion_or_mr = ("퓨전" in strat or "BB MR" in strat or (cfg.get("BBTS_SL_ATR_MULT") is not None and not cfg.get("DON_LEN")))
+        is_fusion_or_mr = ("퓨전" in strat or "fusion" in strat.lower() or "bb mr" in strat.lower())
         if ts_be_inverted and is_fusion_or_mr:
             issues.append(f"BE({be_trig*100:.1f}%) >= TS({ts_act*100:.1f}%) 본절 선행무장 역전")
 

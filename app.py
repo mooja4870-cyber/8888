@@ -1815,7 +1815,7 @@ def collect_bots(bot_tuples):
     for b in bots:
         bid = str(b.get("name") or "")
         _bl = _baselines.get(bid) or {}
-        _raw_tier = int(_bl.get("approval_tier") or (1 if bid in ("8404", "8407") else (2 if bid in ("8402", "8403", "8408") else 3)))
+        _raw_tier = int(_bl.get("approval_tier") or (1 if bid in ("8407", "8409", "8410") else (2 if bid in ("8404", "8406", "8408") else 3)))
         b["rank_tier"] = 3 if _raw_tier >= 3 else max(1, _raw_tier)
         _sl_rec = (_sentinel_bots or {}).get(bid) if isinstance(_sentinel_bots, dict) else {}
         _sl_pos = (_sl_rec or {}).get("positions") or []
