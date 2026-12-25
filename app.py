@@ -825,9 +825,9 @@ def read_bot_config(folder):
                 _sl_m = float(cfg.get("BBTS_SL_ATR_MULT", cfg.get("SL_ATR_MULT", 2.2)) or 2.2)
                 _tp_m = float(cfg.get("BBTS_TP_ATR_MULT", cfg.get("TP_ATR_MULT", 5.2)) or 5.2)
             else:
-                _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
-                _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
-            _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.25
+                _sl_m = float(cfg.get("SL_ATR_MULT", 2.1) or 2.1)
+                _tp_m = float(cfg.get("TP_ATR_MULT", 5.2) or 5.2)
+            _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.48
             rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})"
         elif "SMA" in tp_str or "BB Mid" in tp_str:
             rr_str = "SMA(동적)"
@@ -1810,7 +1810,8 @@ def collect_bots(bot_tuples):
 
     for b in bots:
         bid = str(b.get("name") or "")
-        b["rank_tier"] = 1 if bid in ("8404", "8407") else (2 if bid in ("8402", "8403", "8408") else 3)
+        _bl = _baselines.get(bid) or {}
+        b["rank_tier"] = int(_bl.get("approval_tier") or (1 if bid in ("8404", "8407") else (2 if bid in ("8402", "8403", "8408") else 3)))
         _sl_rec = (_sentinel_bots or {}).get(bid) if isinstance(_sentinel_bots, dict) else {}
         _sl_pos = (_sl_rec or {}).get("positions") or []
         _live_pos = []

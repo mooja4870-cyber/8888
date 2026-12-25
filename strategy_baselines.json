@@ -15,11 +15,13 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 688,
-        "net_pf": 1.36,
-        "net_ret_pct": 249.1,
-        "expected_mdd_pct": 24.5,
-        "note": "v1.46.0 Don10_EMA_4h 17sym (_reassess_atr bug fixed): 14d +23.65% | 53d +15.54%/m PF2.01 | 3Y 12bps +6.92%/m (+83.0%/yr) PF1.36 MDD-24.5%"
+        "trades": 661,
+        "net_pf": 1.46,
+        "net_ret_pct": 306.4,
+        "expected_mdd_pct": 14.8,
+        "note": "v1.48.0 Don10_EMA_4h 15sym: 14d +23.65% | 53d +11.96%/m PF1.68 | 3Y 12bps +8.51%/m (+102.1%/yr) PF1.46 MDD-14.8% Y:+12.4/+7.1/+6.0%",
+        "win_rate_pct": 41.9,
+        "fee_ratio_pct": 14.5
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -32,7 +34,8 @@
         "review_target_days": 60,
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
       "previous_strategy_id": "EMA_PullbackV2_4h_M4",
       "strategy_effective_since": "2026-12-25 16:49:12",
@@ -63,12 +66,13 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 1378,
-        "win_rate_pct": 51.7,
-        "net_pf": 1.23,
-        "net_ret_pct": 293.4,
-        "expected_mdd_pct": 35.9,
-        "note": "v1.46.0 BBTS20_Trend_4h 24sym (_reassess_atr bug fixed): 53d +24.79%/m PF1.92 | 3Y 12bps +8.15%/m (+97.8%/yr) PF1.23 MDD-35.9%"
+        "trades": 1240,
+        "win_rate_pct": 41.6,
+        "net_pf": 1.3,
+        "net_ret_pct": 348.0,
+        "expected_mdd_pct": 25.6,
+        "note": "v1.48.0 BBTS20_Trend_4h 19sym: 14d -8.43% | 53d +19.27%/m PF1.73 | 3Y 12bps +9.67%/m (+116.0%/yr) PF1.30 MDD-25.6% Y:+12.8/+13.0/+3.3%",
+        "fee_ratio_pct": 20.3
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -112,12 +116,13 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 1516,
-        "win_rate_pct": 48.9,
-        "net_pf": 1.25,
-        "net_ret_pct": 288.0,
-        "expected_mdd_pct": 49.8,
-        "note": "v1.46.0 BBTS20_Trend_2h 17sym (PCT 1.0%): 53d +25.80%/m PF1.86 | 3Y 12bps +8.00%/m (+96.0%/yr) PF1.25 MDD-49.8%"
+        "trades": 1415,
+        "win_rate_pct": 46.8,
+        "net_pf": 1.27,
+        "net_ret_pct": 292.6,
+        "expected_mdd_pct": 30.5,
+        "note": "v1.48.0 BBTS20_Trend_2h 15sym: 14d -0.03% | 53d +21.85%/m PF1.73 | 3Y 12bps +8.13%/m (+97.5%/yr) PF1.27 MDD-30.5% Y:+13.2/+8.8/+2.4%",
+        "fee_ratio_pct": 24.4
       },
       "thresholds": {
         "peak_mdd_warn_pct": 12.0,
@@ -169,16 +174,16 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 880,
-        "win_rate_pct": 45.4,
-        "net_pf": 1.32,
-        "net_ret_pct": 233.3,
-        "expected_mdd_pct": 29.4,
+        "trades": 844,
+        "win_rate_pct": 44.4,
+        "net_pf": 1.38,
+        "net_ret_pct": 261.7,
+        "expected_mdd_pct": 20.9,
         "expected_max_loss_streak": 8,
-        "fee_ratio_pct": 861.0,
+        "fee_ratio_pct": 17.7,
         "static_5y_pf": 0.9,
         "static_5y_mdd_pct": 97.5,
-        "note": "v1.47.0 FUSION_Hybrid_4h 13sym (ATR_EWM, ER>=0.22, ADX>=22, Vol>=1.1, Risk 1.3%, PCT 1.0%, BE+3.2%/0.6%, TS+3.8%): 53d +25.23%/m PF3.12 | 3Y 12bps +6.48%/m PF1.32 MDD-29.4% Y:+5.5/+7.3/+6.7%"
+        "note": "v1.48.0 FUSION_Hybrid_4h 12sym: 14d +2.25% | 53d +27.72%/m PF3.32 | 3Y 12bps +7.27%/m (+87.2%/yr) PF1.38 MDD-20.9% Y:+6.2/+7.1/+8.5%"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -194,9 +199,9 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "승자 전략 30일 유지 검증",
-        "since": "2026-11-30 11:00:00",
-        "eval_date": "2026-12-30",
+        "label": "v1.48.0 FUSION_Hybrid_4h 30일 검증",
+        "since": "2026-12-25 22:27:32",
+        "eval_date": "2027-01-24",
         "grace_days": 7,
         "min_trades": 15,
         "pass_pf": 1.05,
@@ -207,9 +212,10 @@
           "8407",
           "8401"
         ],
-        "status": "MONITORING_WINNER"
+        "status": "PENDING"
       },
-      "last_range_reanchor": "2026-12-25 19:40:40"
+      "last_range_reanchor": "2026-12-25 19:40:40",
+      "strategy_effective_since": "2026-12-25 22:27:32"
     },
     "8405": {
       "strategy_id": "Donchian20_Vol1.2_BTC200EMA_4h_M4",
@@ -220,18 +226,18 @@
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
         "trades": 1154,
-        "win_rate_pct": 68.6,
+        "win_rate_pct": 41.9,
         "net_pf": 1.31,
-        "net_ret_pct": 329.8,
+        "net_ret_pct": 329.9,
         "expected_mdd_pct": 34.6,
         "expected_max_loss_streak": 8,
-        "fee_ratio_pct": 33.0,
+        "fee_ratio_pct": 20.6,
         "corr_vs_8401": 0.072,
         "corr_vs_8404": 0.065,
         "okx_3y_wl_pf": 1.07,
         "okx_3y_wl_ret_pct": 24.7,
         "okx_3y_wl_mdd_pct": 21.7,
-        "note": "v1.47.0 Donchian20_4h 16sym (ER>=0.22, ADX>=22, Vol>=1.35, Risk 1.4%, BE+3.0%/0.8%, TS+3.6%/1.0%, un-gated BE bug fixed): 53d +9.61%/m PF1.34 | 3Y 12bps +9.16%/m PF1.31 MDD-34.6% Y:+12.1/+13.3/+2.1%"
+        "note": "v1.48.0 Donchian_Breakout_4h 16sym: 14d -8.48% | 53d +9.61%/m PF1.34 | 3Y 12bps +9.16%/m (+110.0%/yr) PF1.31 MDD-34.6% Y:+12.1/+13.3/+2.1%"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -248,31 +254,23 @@
       },
       "previous_strategy_id": "BB_MR_15m",
       "checkpoint": {
-        "label": "11/30 MON제외·방어강화 2주 재판정",
-        "since": "2026-11-30 11:00:00",
-        "eval_date": "2026-12-16",
+        "label": "v1.48.0 Donchian20_4h 30일 검증",
+        "since": "2026-12-25 22:27:32",
+        "eval_date": "2027-01-24",
         "grace_days": 7,
-        "min_trades": 8,
-        "pass_pf": 1.0,
+        "min_trades": 15,
+        "pass_pf": 1.05,
         "pass_min_net_usdt": 0.0,
         "on_fail": "transplant_best_compatible",
         "candidate_sources": [
           "8407",
           "8404",
-          "8401",
-          "8402"
+          "8401"
         ],
-        "status": "PASSED",
-        "resolved_at": "2026-12-16 00:01:58",
-        "resolved_for_since": "2026-11-30 11:00:00",
-        "verdict_metrics": {
-          "n": 21,
-          "pf": 1.4,
-          "net_usdt": 0.2937,
-          "wr_pct": 76.2
-        }
+        "status": "PENDING"
       },
-      "last_range_reanchor": "2026-12-05 09:17:20"
+      "last_range_reanchor": "2026-12-05 09:17:20",
+      "strategy_effective_since": "2026-12-25 22:27:32"
     },
     "8406": {
       "strategy_id": "FUSION_Hybrid_2h",
@@ -282,12 +280,13 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 1544,
-        "win_rate_pct": 48.8,
-        "net_pf": 1.27,
-        "net_ret_pct": 320.8,
-        "expected_mdd_pct": 31.8,
-        "note": "v1.46.0 FUSION_Hybrid_2h 17sym (PCT 0.8%): 14d +9.02% | 53d +20.36%/m PF1.76 | 3Y 12bps +8.91%/m (+106.9%/yr) PF1.27 MDD-31.8%"
+        "trades": 1545,
+        "win_rate_pct": 47.2,
+        "net_pf": 1.26,
+        "net_ret_pct": 311.7,
+        "expected_mdd_pct": 33.0,
+        "note": "v1.48.0 FUSION_Hybrid_2h 17sym: 14d +9.02% | 53d +20.35%/m PF1.76 | 3Y 12bps +8.66%/m (+103.9%/yr) PF1.26 MDD-33.0% Y:+9.5/+11.1/+5.3%",
+        "fee_ratio_pct": 25.7
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -330,11 +329,13 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 674,
-        "net_pf": 1.3,
-        "net_ret_pct": 196.2,
-        "expected_mdd_pct": 36.9,
-        "note": "v1.46.0 Donchian20_4h 16sym MAX_POS=1: 14d +20.91% | 53d +18.09%/m PF2.42 | 3Y 12bps +5.45%/m (+65.4%/yr) PF1.30 MDD-36.9%"
+        "trades": 653,
+        "net_pf": 1.37,
+        "net_ret_pct": 232.3,
+        "expected_mdd_pct": 37.0,
+        "note": "v1.48.0 Donchian_Breakout_4h 14sym: 14d +20.57% | 53d +15.63%/m PF2.13 | 3Y 12bps +6.45%/m (+77.4%/yr) PF1.37 MDD-37.0% Y:+6.2/+5.0/+8.2%",
+        "win_rate_pct": 43.8,
+        "fee_ratio_pct": 17.3
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -347,7 +348,8 @@
         "review_target_days": 60,
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
       "previous_strategy_id": "Donchian24_Vol1.35_ADX22_2h_M4",
       "checkpoint": {
@@ -378,11 +380,12 @@
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
         "trades": 1305,
-        "win_rate_pct": 52.1,
+        "win_rate_pct": 42.8,
         "net_pf": 1.33,
         "net_ret_pct": 360.4,
         "expected_mdd_pct": 23.8,
-        "note": "v1.46.0 KC_SQZ_4h 16sym (PCT 1.0%): 14d +9.34% | 53d +20.80%/m PF1.77 | 3Y 12bps +10.01%/m (+120.1%/yr) PF1.33 MDD-23.8%"
+        "note": "v1.48.0 KC_SQZ_4h 16sym: 14d +9.34% | 53d +20.80%/m PF1.77 | 3Y 12bps +10.01%/m (+120.1%/yr) PF1.33 MDD-23.8% Y:+14.4/+9.6/+6.0%",
+        "fee_ratio_pct": 18.9
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -434,18 +437,18 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 675,
-        "win_rate_pct": 68.6,
-        "net_pf": 1.3,
-        "net_ret_pct": 202.0,
-        "expected_mdd_pct": 29.9,
+        "trades": 637,
+        "win_rate_pct": 42.7,
+        "net_pf": 1.4,
+        "net_ret_pct": 249.6,
+        "expected_mdd_pct": 24.6,
         "expected_max_loss_streak": 6,
-        "fee_ratio_pct": 35.0,
+        "fee_ratio_pct": 16.8,
         "stress_16bps_pf": 1.13,
         "stress_16bps_ret_pct": 52.8,
         "corr_vs_8405": 0.237,
         "corr_vs_roc16": 0.11,
-        "note": "v1.46.0 Don10_EMA_4h BNC 16sym MAX_POS=1: 14d +23.64% | 53d +16.11%/m PF2.27 | 3Y 12bps +5.61%/m (+67.3%/yr) PF1.30 MDD-29.9%"
+        "note": "v1.48.0 Don10_EMA_4h 14sym: 14d +16.46% | 53d +12.93%/m PF1.95 | 3Y 12bps +6.93%/m (+83.2%/yr) PF1.40 MDD-24.6% Y:+10.1/+6.8/+3.9%"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -458,7 +461,8 @@
         "review_target_days": 60,
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
       "previous_strategy_id": "EMA_PullbackV2_4h_M4",
       "strategy_effective_since": "2026-12-25 19:03:30",
@@ -491,12 +495,13 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 1644,
-        "win_rate_pct": 51.8,
-        "net_pf": 1.18,
-        "net_ret_pct": 235.4,
-        "expected_mdd_pct": 42.7,
-        "note": "v1.46.0 BB30_TrendOnly_2h 17sym (PCT 1.0%): 14d +1.50% | 53d +23.15%/m PF1.75 | 3Y 12bps +6.54%/m (+78.5%/yr) PF1.18 MDD-42.7%"
+        "trades": 1498,
+        "win_rate_pct": 45.7,
+        "net_pf": 1.25,
+        "net_ret_pct": 292.9,
+        "expected_mdd_pct": 32.1,
+        "note": "v1.48.0 BB30_TrendOnly_2h 15sym: 14d +1.50% | 53d +21.35%/m PF1.69 | 3Y 12bps +8.14%/m (+97.6%/yr) PF1.25 MDD-32.1% Y:+14.1/+7.9/+2.4%",
+        "fee_ratio_pct": 26.6
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,

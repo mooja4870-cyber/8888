@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-25 19:28:02",
-  "score": 77,
-  "grade": "B (주의)",
+  "updated": "2026-12-25 22:30:39",
+  "score": 90,
+  "grade": "A (양호)",
   "breakdown": {
-    "process_and_sync_30": 24,
+    "process_and_sync_30": 30,
     "protection_and_margin_25": 25,
     "infra_and_clock_15": 15,
     "portfolio_exposure_15": 13,
-    "alpha_and_tca_15": 0
+    "alpha_and_tca_15": 7
   },
-  "active_critical": 3,
-  "active_warn": 15,
+  "active_critical": 0,
+  "active_warn": 5,
   "last_briefing_date": "2026-12-25",
   "briefed_now": false,
   "portfolio": {
@@ -49,15 +49,15 @@
         "dust_positions": 0
       },
       "8404": {
-        "sample_n": 20,
-        "est_rt_fee_bps": 0.82,
+        "sample_n": 0,
+        "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       },
       "8405": {
-        "sample_n": 20,
-        "est_rt_fee_bps": 0.68,
+        "sample_n": 0,
+        "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
@@ -113,20 +113,12 @@
           "status": "insufficient_sample"
         },
         "8404": {
-          "sample_n": 30,
-          "win_rate_30_pct": 26.7,
-          "baseline_win_rate_pct": 45.4,
-          "z_score": -2.06,
-          "profit_factor_30": 0.68,
-          "expectancy_usdt": -0.0185
+          "sample_n": 0,
+          "status": "insufficient_sample"
         },
         "8405": {
-          "sample_n": 30,
-          "win_rate_30_pct": 70.0,
-          "baseline_win_rate_pct": 68.6,
-          "z_score": 0.17,
-          "profit_factor_30": 0.99,
-          "expectancy_usdt": -0.0002
+          "sample_n": 0,
+          "status": "insufficient_sample"
         },
         "8406": {
           "sample_n": 2,
@@ -151,12 +143,12 @@
       },
       "btc_regime": {
         "ok": true,
-        "price": 50477.3,
-        "ret_1h_pct": 0.24,
-        "ret_2h_pct": 0.88,
-        "ret_4h_pct": 1.54,
-        "ret_24h_pct": 4.71,
-        "vol_ratio_6h_vs_48h": 0.86
+        "price": 49598.1,
+        "ret_1h_pct": -1.29,
+        "ret_2h_pct": -1.42,
+        "ret_4h_pct": -1.51,
+        "ret_24h_pct": 2.14,
+        "vol_ratio_6h_vs_48h": 1.16
       }
     },
     "m30_otr": {
@@ -234,13 +226,13 @@
         "maker_attempts_24h": 0,
         "maker_fills_24h": 0,
         "maker_fill_ratio_pct": null,
-        "adverse_selection_5m_pct": 5.0
+        "adverse_selection_5m_pct": null
       },
       "8405": {
         "maker_attempts_24h": 0,
         "maker_fills_24h": 0,
         "maker_fill_ratio_pct": null,
-        "adverse_selection_5m_pct": 0.0
+        "adverse_selection_5m_pct": null
       },
       "8406": {
         "maker_attempts_24h": 0,

@@ -4572,7 +4572,7 @@ def remediate_structural_integrity_alert(
         actions = []
         if meta.get("ts_be_inverted") and bool(cfg.get("USE_BE_GUARD", True)):
             be_t = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.016)
-            new_ts = min(0.032, max(0.024, round(be_t + 0.006, 4)))
+            new_ts = min(0.055, max(0.024, round(be_t + 0.006, 4)))
             prev_values["TRAILING_ACTIVATE_PCT"] = orig_cfg.get("TRAILING_ACTIVATE_PCT")
             cfg["TRAILING_ACTIVATE_PCT"] = new_ts
             actions.append(f"TRAILING_ACTIVATE_PCT: {orig_cfg.get('TRAILING_ACTIVATE_PCT')}→{new_ts} (BE≥TS 역전 자동 교정)")
@@ -4763,11 +4763,14 @@ def remediate_monthly_alpha_edge_alert(
                 hours=48.0,
             )
         ):
+            _bl54_doc = (_load_json(os.path.join(BASE_8888, "strategy_baselines.json"), {}) or {}).get("bots", {}).get(str(bot_id)) or {}
+            _eff54 = _parse_local_dt(str(_bl54_doc.get("strategy_effective_since") or ""))
+            _eff54_age_d = ((dt.datetime.now() - _eff54).total_seconds() / 86400.0) if _eff54 else 99.0
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.015)
             _ts_act54 = _safe_float(cfg.get("TRAILING_ACTIVATE_PCT"), 0.0) if cfg.get("USE_TRAILING_STOP", True) else 0.0
-            _be_ceil54 = min(0.032, round(_ts_act54 - 0.002, 4)) if _ts_act54 > 0.004 else 0.032
+            _be_ceil54 = min(0.036, round(_ts_act54 - 0.002, 4)) if _ts_act54 > 0.004 else 0.036
             new_be = min(_be_ceil54, round(cur_be + 0.003, 4))
-            if new_be > cur_be + 0.0005:
+            if _eff54_age_d >= 7.0 and new_be > cur_be + 0.0005:
                 prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
                 cfg["BE_GUARD_TRIGGER_PCT"] = new_be
                 _sync_meta_be(cfg, new_be)
@@ -4819,11 +4822,13 @@ def remediate_monthly_alpha_edge_alert(
             or _is_action_blocked(bot_id, "R3_alpha_tune:MAX_POSITIONS")
             or _is_action_blocked(bot_id, "R33_four_season_mode:MAX_POSITIONS")
         )
+        _bl55_th = ((_load_json(os.path.join(BASE_8888, "strategy_baselines.json"), {}) or {}).get("bots", {}).get(str(bot_id)) or {}).get("thresholds") or {}
+        _mp55_cap = int(float(_bl55_th.get("max_positions_cap") or 99))
         if key == "prof_m76_winner_scale_up":
             _use_cmp = bool(cfg.get("USE_AUTO_COMPOUND", False))
             _cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
             _safe_2slot = (_cur_cmp <= 28.0) if _use_cmp else ((cur_margin * 2.0) <= (bal * 0.85))
-            if not mp_blocked and cur_mp == 1 and bal >= 10.0 and _safe_2slot:
+            if not mp_blocked and _mp55_cap >= 2 and cur_mp == 1 and bal >= 10.0 and _safe_2slot:
                 prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
                 cfg["MAX_POSITIONS"] = 2
                 actions.append(f"MAX_POSITIONS: 1→2 (검증 에이스 승자 자본가동률 상향, 잔고 ${bal:.2f})")

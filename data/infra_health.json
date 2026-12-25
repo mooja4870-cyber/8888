@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 19:27:26",
+  "updated": "2026-12-25 22:21:48",
   "include_listings": false,
   "m17_maintenance_listings": {
     "okx_maintenance": [],
@@ -12,13 +12,13 @@
     "venues": {
       "okx": {
         "ok": true,
-        "rtt_ms": 95.0,
-        "clock_drift_ms": -31.2
+        "rtt_ms": 84.9,
+        "clock_drift_ms": -11.3
       },
       "binance": {
         "ok": true,
-        "rtt_ms": 101.5,
-        "clock_drift_ms": -36.9
+        "rtt_ms": 80.3,
+        "clock_drift_ms": -12.6
       }
     },
     "rate_limit_5m": {}
@@ -41,70 +41,70 @@
     "8401": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 170.9,
+      "feed_age_sec": 53.7,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8402": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 138.4,
+      "feed_age_sec": 238.9,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8403": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 142.9,
+      "feed_age_sec": 5.4,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8404": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 139.8,
+      "feed_age_sec": 55.6,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8405": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 44.3,
+      "feed_age_sec": 1.6,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8406": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 107.1,
+      "feed_age_sec": 284.1,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8407": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 84.2,
+      "feed_age_sec": 203.2,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8408": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 71.2,
+      "feed_age_sec": 184.9,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8409": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 67.7,
+      "feed_age_sec": 243.1,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     },
     "8410": {
       "scanner_on": true,
       "scan_interval_sec": 300.0,
-      "feed_age_sec": 43.1,
+      "feed_age_sec": 148.1,
       "stale_limit_sec": 900.0,
       "order_timeout_hits_30m": 0
     }

@@ -1,46 +1,46 @@
 {
-  "ts": 1798194942.585475,
+  "ts": 1798205249.748199,
   "symbols": {
     "BTC/USDT:USDT": {
-      "basis_bps": -2.92,
-      "oi": 116318.83,
-      "oi_zscore": 0.66,
-      "oi_24h_chg_pct": 0.94,
+      "basis_bps": -0.69,
+      "oi": 116797.69,
+      "oi_zscore": 1.28,
+      "oi_24h_chg_pct": -0.25,
       "crowded": false
     },
     "ETH/USDT:USDT": {
-      "basis_bps": 0.07,
-      "oi": 2773565.81,
-      "oi_zscore": -0.03,
-      "oi_24h_chg_pct": -2.87,
+      "basis_bps": -1.35,
+      "oi": 2804988.39,
+      "oi_zscore": 0.82,
+      "oi_24h_chg_pct": -1.94,
       "crowded": false
     },
     "SOL/USDT:USDT": {
-      "basis_bps": -5.22,
-      "oi": 9850865.66,
-      "oi_zscore": 3.38,
-      "oi_24h_chg_pct": 2.12,
+      "basis_bps": -1.21,
+      "oi": 9836759.74,
+      "oi_zscore": 2.67,
+      "oi_24h_chg_pct": 2.82,
       "crowded": true
     },
     "XRP/USDT:USDT": {
-      "basis_bps": -2.64,
-      "oi": 258557518.8,
-      "oi_zscore": 1.63,
-      "oi_24h_chg_pct": 3.68,
+      "basis_bps": -2.03,
+      "oi": 260779552.9,
+      "oi_zscore": 1.71,
+      "oi_24h_chg_pct": -1.16,
       "crowded": false
     },
     "DOGE/USDT:USDT": {
-      "basis_bps": 3.3,
-      "oi": 2161886979.0,
-      "oi_zscore": 0.6,
-      "oi_24h_chg_pct": -1.32,
+      "basis_bps": 1.46,
+      "oi": 2167791855.0,
+      "oi_zscore": 0.67,
+      "oi_24h_chg_pct": -1.01,
       "crowded": false
     },
     "BNB/USDT:USDT": {
-      "basis_bps": 7.02,
-      "oi": 541844.88,
-      "oi_zscore": 2.55,
-      "oi_24h_chg_pct": 2.6,
+      "basis_bps": 9.18,
+      "oi": 547304.71,
+      "oi_zscore": 3.0,
+      "oi_24h_chg_pct": 1.96,
       "crowded": true
     }
   }
