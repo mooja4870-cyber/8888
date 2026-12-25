@@ -44,7 +44,7 @@
       "last_month": ""
     }
   },
-  "updated": "2026-12-25 23:44:21",
+  "updated": "2026-12-25 23:50:26",
   "season_code": "WINTER_BEAR",
   "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
   "atr_pct_rank": 37.0,
@@ -56,8 +56,8 @@
   "macro_event_name": null,
   "btc_regime": "BEAR",
   "btc_adx": 37.81,
-  "avg_funding_pct": 0.01056,
-  "total_reserved_usdt": 3.36,
+  "avg_funding_pct": 0.0106,
+  "total_reserved_usdt": 0.0,
   "range_60d_high": 81953.7,
   "range_60d_low": 40797.1,
   "vault_per_bot": {
@@ -65,10 +65,10 @@
       "seed": 15.95,
       "live_bal": 15.95,
       "reserve_usdt": 0.0,
-      "withdrawn_usdt": 11.86,
+      "withdrawn_usdt": 0.0,
       "effective_seed": 15.95,
-      "unharvested_profit": 11.86,
-      "principal_recovered_pct": 74.3,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
       "sweep_perm": "active_ok"
     },
     "8402": {
@@ -114,21 +114,21 @@
     "8406": {
       "seed": 10.0,
       "live_bal": 10.0,
-      "reserve_usdt": 0.21,
+      "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 9.79,
+      "effective_seed": 10.0,
       "unharvested_profit": 0.0,
-      "principal_recovered_pct": 2.1,
+      "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
     },
     "8407": {
       "seed": 10.0,
       "live_bal": 10.0,
-      "reserve_usdt": 0.44,
+      "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 9.56,
+      "effective_seed": 10.0,
       "unharvested_profit": 0.0,
-      "principal_recovered_pct": 4.4,
+      "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
     },
     "8408": {
@@ -154,17 +154,59 @@
     "8410": {
       "seed": 16.63,
       "live_bal": 16.63,
-      "reserve_usdt": 2.71,
+      "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 14.13,
+      "effective_seed": 16.63,
       "unharvested_profit": 0.0,
-      "principal_recovered_pct": 16.3,
+      "principal_recovered_pct": 0.0,
       "sweep_perm": "permission_needed"
     }
   },
-  "winter_baselines": {},
+  "winter_baselines": {
+    "8401": {
+      "PB_ADX_MIN": 23.0,
+      "DON_VOL_MULT": 1.3
+    },
+    "8402": {
+      "ROC_ADX_MIN": 22.0,
+      "DON_VOL_MULT": 1.2
+    },
+    "8403": {
+      "DON_VOL_MULT": 1.4,
+      "MR_MAX_ADX": 23.0
+    },
+    "8404": {
+      "DON_VOL_MULT": 1.1,
+      "MR_MAX_ADX": 20.0
+    },
+    "8405": {
+      "DON_VOL_MULT": 1.35,
+      "MR_MAX_ADX": 26.0
+    },
+    "8406": {
+      "PB_ADX_MIN": 23.0,
+      "ROC_ADX_MIN": 25.0,
+      "DON_VOL_MULT": 1.4,
+      "MR_MAX_ADX": 20.0
+    },
+    "8407": {
+      "DON_VOL_MULT": 1.35,
+      "MR_MAX_ADX": 26.0
+    },
+    "8408": {
+      "DON_VOL_MULT": 1.4
+    },
+    "8409": {
+      "PB_ADX_MIN": 23.0,
+      "DON_VOL_MULT": 1.3
+    },
+    "8410": {
+      "DON_VOL_MULT": 1.15,
+      "MR_MAX_ADX": 26.0
+    }
+  },
   "withdrawn_by_bot": {
-    "8401": 11.86,
+    "8401": 0.0,
     "8402": 0.0,
     "8403": 0.0,
     "8404": 0.0,
@@ -181,7 +223,7 @@
     "8401": "active_ok"
   },
   "med_spread_bps": 0.0,
-  "total_withdrawn_usdt": 11.86,
+  "total_withdrawn_usdt": 0.0,
   "m55_monthly_scorecard": {
     "fleet_ret_30d_pct": 0.0,
     "tot_30d_net_usdt": 0.0,
@@ -292,7 +334,7 @@
   "m56_checkpoints": {
     "8401": {
       "label": "v1.45.0 Don10_EMA_4h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 20,
       "pass_pf": 1.0,
@@ -309,7 +351,7 @@
     },
     "8402": {
       "label": "v1.43.0 BBTS20_Trend_4h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
       "pass_pf": 1.0,
@@ -326,7 +368,7 @@
     },
     "8403": {
       "label": "v1.44.0 BBTS20_Trend_2h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 10,
       "pass_pf": 1.0,
@@ -343,7 +385,7 @@
     },
     "8404": {
       "label": "v1.48.0 FUSION_Hybrid_4h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
       "pass_pf": 1.05,
@@ -360,7 +402,7 @@
     },
     "8405": {
       "label": "v1.48.0 Donchian20_4h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
       "pass_pf": 1.05,
@@ -377,7 +419,7 @@
     },
     "8406": {
       "label": "v1.43.0 FUSION_2h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
       "pass_pf": 1.0,
@@ -394,7 +436,7 @@
     },
     "8407": {
       "label": "v1.46.0 Donchian20_4h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
       "pass_pf": 1.05,
@@ -411,7 +453,7 @@
     },
     "8408": {
       "label": "v1.44.0 KC_SQZ_4h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 10,
       "pass_pf": 1.0,
@@ -428,7 +470,7 @@
     },
     "8409": {
       "label": "v1.46.0 Don10_EMA_4h BNC 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 20,
       "pass_pf": 1.0,
@@ -445,7 +487,7 @@
     },
     "8410": {
       "label": "v1.44.0 BB30_TrendOnly_2h 30일 검증",
-      "since": "2026-12-25 23:44:03",
+      "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 20,
       "pass_pf": 1.0,

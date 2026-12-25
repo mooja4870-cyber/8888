@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-25 23:34:43",
-  "elapsed_sec": 5.0,
+  "updated": "2026-12-25 23:45:31",
+  "elapsed_sec": 3.7,
   "modules": [
     "M36",
     "M37",
@@ -87,11 +87,11 @@
         "premature_be_ratio": 0.0
       },
       "8406": {
-        "evaluated_n": 2,
-        "avg_mae_pct": 2.73,
-        "avg_mfe_pct": 0.67,
-        "e_ratio": 0.24,
-        "avg_exit_efficiency": -1.0,
+        "evaluated_n": 0,
+        "avg_mae_pct": 0.0,
+        "avg_mfe_pct": 0.0,
+        "e_ratio": 0.0,
+        "avg_exit_efficiency": 0.0,
         "winner_mae_p85_pct": 0.0,
         "premature_be_ratio": 0.0
       },
@@ -137,19 +137,19 @@
   "m37_slippage_spread": {
     "per_bot": {
       "8401": {
-        "avg_spread_bps": 2.24,
+        "avg_spread_bps": 2.25,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8402": {
-        "avg_spread_bps": 1.66,
+        "avg_spread_bps": 1.67,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8403": {
-        "avg_spread_bps": 1.71,
+        "avg_spread_bps": 1.72,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -161,37 +161,37 @@
         "avg_is_bps": 0.0
       },
       "8405": {
-        "avg_spread_bps": 1.86,
+        "avg_spread_bps": 1.87,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8406": {
-        "avg_spread_bps": 1.88,
+        "avg_spread_bps": 1.89,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8407": {
-        "avg_spread_bps": 2.06,
+        "avg_spread_bps": 2.07,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8408": {
-        "avg_spread_bps": 2.02,
+        "avg_spread_bps": 2.03,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8409": {
-        "avg_spread_bps": 1.99,
+        "avg_spread_bps": 2.0,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8410": {
-        "avg_spread_bps": 2.09,
+        "avg_spread_bps": 2.1,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -232,7 +232,7 @@
         "status": "collecting"
       },
       "8406": {
-        "n": 2,
+        "n": 0,
         "cusum": 0.0,
         "sprt": 0.0,
         "status": "collecting"
@@ -317,12 +317,12 @@
         "settlement_wr_pct": 0.0
       },
       "8406": {
-        "trades_30d": 2,
-        "funding_crossings": 1,
-        "gross_price_pnl": -0.363,
-        "est_funding_pnl": -0.0,
+        "trades_30d": 0,
+        "funding_crossings": 0,
+        "gross_price_pnl": 0.0,
+        "est_funding_pnl": 0.0,
         "funding_drag_pct": 0.0,
-        "settlement_window_n": 1,
+        "settlement_window_n": 0,
         "settlement_pf": 0.0,
         "settlement_wr_pct": 0.0
       },
@@ -633,11 +633,11 @@
             "avg_r": 0.0
           },
           "US_OPEN_13_20": {
-            "n": 2,
+            "n": 0,
             "wr_pct": 0.0,
             "pf": 0.0,
-            "net_pnl": -0.3733,
-            "avg_r": -1.0
+            "net_pnl": 0.0,
+            "avg_r": 0.0
           },
           "LATE_US_20_24": {
             "n": 0,
@@ -649,11 +649,11 @@
         },
         "day_types": {
           "WEEKDAY": {
-            "n": 2,
+            "n": 0,
             "wr_pct": 0.0,
             "pf": 0.0,
-            "net_pnl": -0.3733,
-            "avg_r": -1.0
+            "net_pnl": 0.0,
+            "avg_r": 0.0
           },
           "WEEKEND": {
             "n": 0,
@@ -867,51 +867,49 @@
   "m41_oi_crowding": {
     "symbols": {
       "BTC/USDT:USDT": {
-        "basis_bps": -4.63,
-        "oi": 116386.11,
-        "oi_zscore": 0.81,
-        "oi_24h_chg_pct": -1.13,
+        "basis_bps": -0.93,
+        "oi": 116542.99,
+        "oi_zscore": 0.99,
+        "oi_24h_chg_pct": -1.22,
         "crowded": false
       },
       "ETH/USDT:USDT": {
-        "basis_bps": -5.16,
-        "oi": 2801995.13,
-        "oi_zscore": 0.73,
-        "oi_24h_chg_pct": -1.64,
+        "basis_bps": -3.18,
+        "oi": 2804217.39,
+        "oi_zscore": 0.78,
+        "oi_24h_chg_pct": -1.76,
         "crowded": false
       },
       "SOL/USDT:USDT": {
-        "basis_bps": -4.41,
-        "oi": 9822492.29,
-        "oi_zscore": 2.43,
-        "oi_24h_chg_pct": 2.74,
+        "basis_bps": -3.08,
+        "oi": 9828594.06,
+        "oi_zscore": 2.48,
+        "oi_24h_chg_pct": 2.92,
         "crowded": false
       },
       "XRP/USDT:USDT": {
-        "basis_bps": -3.53,
-        "oi": 258788145.7,
-        "oi_zscore": 1.47,
-        "oi_24h_chg_pct": -2.12,
+        "basis_bps": -6.24,
+        "oi": 258299497.9,
+        "oi_zscore": 1.41,
+        "oi_24h_chg_pct": -2.49,
         "crowded": false
       },
       "DOGE/USDT:USDT": {
-        "basis_bps": 0.18,
-        "oi": 2152903470.0,
-        "oi_zscore": 0.34,
-        "oi_24h_chg_pct": -1.3,
+        "basis_bps": 0.16,
+        "oi": 2155446377.0,
+        "oi_zscore": 0.39,
+        "oi_24h_chg_pct": -2.16,
         "crowded": false
       },
       "BNB/USDT:USDT": {
-        "basis_bps": 5.47,
-        "oi": 548180.4,
-        "oi_zscore": 2.95,
-        "oi_24h_chg_pct": 2.27,
-        "crowded": true
+        "basis_bps": 3.34,
+        "oi": 542757.31,
+        "oi_zscore": 2.11,
+        "oi_24h_chg_pct": 1.48,
+        "crowded": false
       }
     },
-    "crowded_symbols": [
-      "BNB/USDT:USDT"
-    ],
+    "crowded_symbols": [],
     "per_bot": {
       "8401": {
         "role": "breakout",
@@ -926,7 +924,7 @@
       "8403": {
         "role": "mean_rev",
         "held_crowded": [],
-        "favorable_crowding_mr": true
+        "favorable_crowding_mr": false
       },
       "8404": {
         "role": "hybrid",
@@ -967,7 +965,7 @@
     "alerts": []
   },
   "m42_corr_hrp": {
-    "common_days": 1,
+    "common_days": 0,
     "avg_corr": 0.0,
     "hrp_weights": {
       "8401": 0.1,
@@ -1100,13 +1098,13 @@
       "8406": {
         "btc_4h_ema200_trend": -1,
         "long": {
-          "n": 2,
+          "n": 0,
           "wr_pct": 0.0,
           "pf": 0.0,
           "avg_win": 0.0,
-          "avg_loss": 0.1866,
-          "net_pnl": -0.3733,
-          "avg_hold_h": 3.17
+          "avg_loss": 0.0,
+          "net_pnl": 0.0,
+          "avg_hold_h": 0.0
         },
         "short": {
           "n": 0,
@@ -1311,7 +1309,7 @@
     "anchor_set_ts": 1796122065.940203,
     "harvest_state": {
       "8401": {
-        "watermark": 10.0,
+        "watermark": 15.9518,
         "last_month": ""
       },
       "8402": {
@@ -1323,18 +1321,20 @@
         "last_month": ""
       },
       "8404": {
-        "watermark": 12.42,
-        "last_month": "2026-12",
-        "last_harvest_ts": 1796571106.91026
+        "watermark": 10.0,
+        "last_month": ""
       },
       "8405": {
         "watermark": 10.0,
         "last_month": ""
       },
+      "8406": {
+        "watermark": 10.0,
+        "last_month": ""
+      },
       "8407": {
-        "watermark": 11.1,
-        "last_month": "2026-12",
-        "last_harvest_ts": 1796429841.00242
+        "watermark": 10.0,
+        "last_month": ""
       },
       "8408": {
         "watermark": 10.0,
@@ -1345,17 +1345,11 @@
         "last_month": ""
       },
       "8410": {
-        "watermark": 17.22,
-        "last_month": "2026-12",
-        "last_harvest_ts": 1797917287.740187
-      },
-      "8406": {
-        "watermark": 31.19,
-        "last_month": "2026-12",
-        "last_harvest_ts": 1796496284.040142
+        "watermark": 16.6285,
+        "last_month": ""
       }
     },
-    "updated": "2026-12-25 23:34:40",
+    "updated": "2026-12-25 23:45:28",
     "season_code": "WINTER_BEAR",
     "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
     "atr_pct_rank": 37.0,
@@ -1367,189 +1361,135 @@
     "macro_event_name": null,
     "btc_regime": "BEAR",
     "btc_adx": 37.81,
-    "avg_funding_pct": 0.01056,
+    "avg_funding_pct": 0.0106,
     "total_reserved_usdt": 3.36,
     "range_60d_high": 81953.7,
     "range_60d_low": 40797.1,
     "vault_per_bot": {
       "8401": {
-        "seed": 9.63,
-        "live_bal": 39.65,
+        "seed": 15.95,
+        "live_bal": 15.95,
         "reserve_usdt": 0.0,
-        "withdrawn_usdt": 0.0,
-        "effective_seed": 39.65,
-        "unharvested_profit": 29.65,
-        "principal_recovered_pct": 0.0,
-        "sweep_perm": "ready"
+        "withdrawn_usdt": 11.86,
+        "effective_seed": 15.95,
+        "unharvested_profit": 11.86,
+        "principal_recovered_pct": 74.3,
+        "sweep_perm": "active_ok"
       },
       "8402": {
-        "seed": 9.47,
-        "live_bal": 0.0,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 9.47,
+        "effective_seed": 10.0,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
       "8403": {
-        "seed": 9.66,
-        "live_bal": 0.0,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 9.66,
+        "effective_seed": 10.0,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
       "8404": {
-        "seed": 10.9,
-        "live_bal": 0.0,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.0,
-        "withdrawn_usdt": 0.97,
-        "effective_seed": 10.9,
+        "withdrawn_usdt": 0.0,
+        "effective_seed": 10.0,
         "unharvested_profit": 0.0,
-        "principal_recovered_pct": 8.9,
+        "principal_recovered_pct": 0.0,
         "sweep_perm": "active_ok"
       },
       "8405": {
-        "seed": 9.55,
-        "live_bal": 9.55,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 9.55,
+        "effective_seed": 10.0,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
       "8406": {
-        "seed": 28.98,
-        "live_bal": 28.61,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.21,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 28.4,
+        "effective_seed": 9.79,
         "unharvested_profit": 0.0,
-        "principal_recovered_pct": 0.7,
+        "principal_recovered_pct": 2.1,
         "sweep_perm": "ready"
       },
       "8407": {
-        "seed": 10.92,
-        "live_bal": 10.92,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.44,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 10.48,
+        "effective_seed": 9.56,
         "unharvested_profit": 0.0,
-        "principal_recovered_pct": 4.0,
+        "principal_recovered_pct": 4.4,
         "sweep_perm": "ready"
       },
       "8408": {
-        "seed": 9.65,
-        "live_bal": 9.65,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 9.65,
+        "effective_seed": 10.0,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
       "8409": {
-        "seed": 9.25,
-        "live_bal": 9.25,
+        "seed": 10.0,
+        "live_bal": 10.0,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 9.25,
+        "effective_seed": 10.0,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
       "8410": {
-        "seed": 16.8,
-        "live_bal": 16.8,
+        "seed": 16.63,
+        "live_bal": 16.63,
         "reserve_usdt": 2.71,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 14.28,
+        "effective_seed": 14.13,
         "unharvested_profit": 0.0,
-        "principal_recovered_pct": 16.1,
+        "principal_recovered_pct": 16.3,
         "sweep_perm": "permission_needed"
       }
     },
-    "winter_baselines": {
-      "8409": {
-        "MAX_POSITIONS": 2,
-        "PB_ADX_MIN": 20.0,
-        "DON_VOL_MULT": 1.2,
-        "COOLDOWN_HOURS": 4.0
-      },
-      "8410": {
-        "MAX_POSITIONS": 2,
-        "ROC_ADX_MIN": 22.0,
-        "DON_VOL_MULT": 1.2,
-        "COOLDOWN_HOURS": 5.0
-      },
-      "8404": {
-        "MAX_POSITIONS": 2,
-        "DON_VOL_MULT": 1.1
-      },
-      "8401": {
-        "PB_ADX_MIN": 20.0,
-        "DON_VOL_MULT": 1.2,
-        "MAX_POSITIONS": 2
-      },
-      "8402": {
-        "ROC_ADX_MIN": 22.0,
-        "DON_VOL_MULT": 1.2,
-        "MAX_POSITIONS": 2
-      },
-      "8403": {
-        "MR_MAX_ADX": 30.0,
-        "COOLDOWN_HOURS": 4.5,
-        "DON_VOL_MULT": 1.25
-      },
-      "8405": {
-        "DON_VOL_MULT": 1.2,
-        "MR_MAX_ADX": 30.0,
-        "MAX_POSITIONS": 2
-      },
-      "8407": {
-        "DON_VOL_MULT": 1.2,
-        "MR_MAX_ADX": 30.0,
-        "MAX_POSITIONS": 2
-      },
-      "8406": {
-        "EQUITY_SCALE_FACTOR": 1.0,
-        "PB_ADX_MIN": 20.0,
-        "ROC_ADX_MIN": 22.0,
-        "COOLDOWN_HOURS": 4.0,
-        "MAX_POSITIONS": 2,
-        "DON_VOL_MULT": 1.1
-      },
-      "8408": {
-        "MAX_POSITIONS": 2,
-        "COOLDOWN_HOURS": 4.5,
-        "DON_VOL_MULT": 1.25
-      }
-    },
+    "winter_baselines": {},
     "withdrawn_by_bot": {
-      "8401": 0.0,
+      "8401": 11.86,
       "8402": 0.0,
       "8403": 0.0,
-      "8404": 0.97,
+      "8404": 0.0,
       "8405": 0.0,
+      "8406": 0.0,
       "8407": 0.0,
       "8408": 0.0,
       "8409": 0.0,
-      "8410": 0.0,
-      "8406": 0.0
+      "8410": 0.0
     },
     "sweep_perm_status": {
       "8404": "active_ok",
-      "8410": "permission_needed"
+      "8410": "permission_needed",
+      "8401": "active_ok"
     },
     "med_spread_bps": 0.0,
-    "total_withdrawn_usdt": 0.97,
+    "total_withdrawn_usdt": 11.86,
     "m55_monthly_scorecard": {
-      "fleet_ret_30d_pct": -0.3,
-      "tot_30d_net_usdt": -0.3733,
+      "fleet_ret_30d_pct": 0.0,
+      "tot_30d_net_usdt": 0.0,
       "per_bot": {
         "8401": {
           "n_30d": 0,
@@ -1602,13 +1542,13 @@
           "tier": "NEUTRAL"
         },
         "8406": {
-          "n_30d": 2,
+          "n_30d": 0,
           "wr_pct": 0.0,
           "pf_30d": 0.0,
-          "net_30d_usdt": -0.3733,
-          "ret_30d_pct": -1.29,
-          "fee_30d_usdt": 0.0103,
-          "fee_ratio_pct": 999.0,
+          "net_30d_usdt": 0,
+          "ret_30d_pct": 0.0,
+          "fee_30d_usdt": 0,
+          "fee_ratio_pct": 0.0,
           "tier": "NEUTRAL"
         },
         "8407": {
@@ -1657,7 +1597,7 @@
     "m56_checkpoints": {
       "8401": {
         "label": "v1.45.0 Don10_EMA_4h 30일 검증",
-        "since": "2026-12-25 16:49:12",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 20,
         "pass_pf": 1.0,
@@ -1667,15 +1607,15 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.3,
+        "days_elapsed": 0.0,
         "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
       },
       "8402": {
         "label": "v1.43.0 BBTS20_Trend_4h 30일 검증",
-        "since": "2026-12-24 00:01:02",
-        "eval_date": "2027-01-23",
+        "since": "2026-12-25 23:44:03",
+        "eval_date": "2027-01-24",
         "min_trades": 15,
         "pass_pf": 1.0,
         "n": 0,
@@ -1684,14 +1624,14 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 2.0,
-        "days_left": 28.0,
+        "days_elapsed": 0.0,
+        "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
       },
       "8403": {
         "label": "v1.44.0 BBTS20_Trend_2h 30일 검증",
-        "since": "2026-12-25 12:39:28",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 10,
         "pass_pf": 1.0,
@@ -1701,14 +1641,14 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.5,
+        "days_elapsed": 0.0,
         "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
       },
       "8404": {
         "label": "v1.48.0 FUSION_Hybrid_4h 30일 검증",
-        "since": "2026-12-25 22:27:32",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 15,
         "pass_pf": 1.05,
@@ -1725,7 +1665,7 @@
       },
       "8405": {
         "label": "v1.48.0 Donchian20_4h 30일 검증",
-        "since": "2026-12-25 22:27:32",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 15,
         "pass_pf": 1.05,
@@ -1742,24 +1682,24 @@
       },
       "8406": {
         "label": "v1.43.0 FUSION_2h 30일 검증",
-        "since": "2026-12-24 00:01:02",
-        "eval_date": "2027-01-23",
+        "since": "2026-12-25 23:44:03",
+        "eval_date": "2027-01-24",
         "min_trades": 15,
         "pass_pf": 1.0,
-        "n": 2,
+        "n": 0,
         "wins": 0,
         "wr_pct": 0.0,
         "pf": 0.0,
-        "net_usdt": -0.3733,
-        "fee_usdt": 0.0103,
-        "days_elapsed": 2.0,
-        "days_left": 28.0,
+        "net_usdt": 0,
+        "fee_usdt": 0,
+        "days_elapsed": 0.0,
+        "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
       },
       "8407": {
         "label": "v1.46.0 Donchian20_4h 30일 검증",
-        "since": "2026-12-25 19:03:30",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 15,
         "pass_pf": 1.05,
@@ -1769,14 +1709,14 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.2,
+        "days_elapsed": 0.0,
         "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "defend_and_alert"
       },
       "8408": {
         "label": "v1.44.0 KC_SQZ_4h 30일 검증",
-        "since": "2026-12-25 12:39:28",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 10,
         "pass_pf": 1.0,
@@ -1786,31 +1726,14 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.5,
+        "days_elapsed": 0.0,
         "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
       },
       "8409": {
         "label": "v1.46.0 Don10_EMA_4h BNC 30일 검증",
-        "since": "2026-12-25 19:03:30",
-        "eval_date": "2026-12-28",
-        "min_trades": 20,
-        "pass_pf": 1.0,
-        "n": 0,
-        "wins": 0,
-        "wr_pct": 0.0,
-        "pf": 0.0,
-        "net_usdt": 0,
-        "fee_usdt": 0,
-        "days_elapsed": 0.2,
-        "days_left": 2.0,
-        "status": "OBSERVING",
-        "on_fail": "transplant_best_compatible"
-      },
-      "8410": {
-        "label": "v1.44.0 BB30_TrendOnly_2h 30일 검증",
-        "since": "2026-12-25 12:39:28",
+        "since": "2026-12-25 23:44:03",
         "eval_date": "2027-01-24",
         "min_trades": 20,
         "pass_pf": 1.0,
@@ -1820,7 +1743,24 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.5,
+        "days_elapsed": 0.0,
+        "days_left": 29.0,
+        "status": "OBSERVING",
+        "on_fail": "transplant_best_compatible"
+      },
+      "8410": {
+        "label": "v1.44.0 BB30_TrendOnly_2h 30일 검증",
+        "since": "2026-12-25 23:44:03",
+        "eval_date": "2027-01-24",
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "n": 0,
+        "wins": 0,
+        "wr_pct": 0.0,
+        "pf": 0.0,
+        "net_usdt": 0,
+        "fee_usdt": 0,
+        "days_elapsed": 0.0,
         "days_left": 29.0,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
@@ -1856,15 +1796,8 @@
           "prefer_maker": true
         },
         "8406": {
-          "n": 2,
-          "prefer_maker": true,
-          "taker_fill_ratio": 0.0,
-          "avg_roundtrip_fee_bps": 7.05,
-          "cost_to_win_edge": 9.99,
-          "fee_to_gross_edge": 9.99,
-          "rounding_amp_rate": 0.0,
-          "avg_notional_vs_target": 0.85,
-          "net_20": -0.3733
+          "n": 0,
+          "prefer_maker": true
         },
         "8407": {
           "n": 0,
@@ -1959,7 +1892,7 @@
           "n": 0
         },
         "8406": {
-          "n": 2
+          "n": 0
         },
         "8407": {
           "n": 0
@@ -2039,16 +1972,16 @@
           "net_30d": 0
         },
         "8406": {
-          "n": 2,
-          "sr_trade": -1.6135,
-          "skew": -0.0,
-          "kurtosis": 1.0,
+          "n": 0,
+          "sr_trade": 0.0,
+          "skew": 0.0,
+          "kurtosis": 3.0,
           "psr_0": 0.5,
           "psr_4pct": 0.5,
           "dsr": 0.5,
           "dsr_threshold_sr": 0.1575,
           "stat_tier": "INSUFFICIENT_OR_FLAT",
-          "net_30d": -0.3733
+          "net_30d": 0
         },
         "8407": {
           "n": 0,
@@ -2130,7 +2063,7 @@
           "frac_kelly_pct": null
         },
         "8406": {
-          "n": 2,
+          "n": 0,
           "vol_scale": 1.0,
           "frac_kelly_pct": null
         },
@@ -2166,7 +2099,7 @@
           "post_se_pct": 0.612,
           "psr_0": 0.5,
           "net_30d": 0,
-          "bandit_win_prob": 0.104
+          "bandit_win_prob": 0.1
         },
         "8402": {
           "n": 0,
@@ -2175,27 +2108,9 @@
           "post_se_pct": 0.612,
           "psr_0": 0.5,
           "net_30d": 0,
-          "bandit_win_prob": 0.112
+          "bandit_win_prob": 0.088
         },
         "8403": {
-          "n": 0,
-          "post_mean_pct": 0.0,
-          "post_monthly_pct": 0.0,
-          "post_se_pct": 0.612,
-          "psr_0": 0.5,
-          "net_30d": 0,
-          "bandit_win_prob": 0.122
-        },
-        "8404": {
-          "n": 0,
-          "post_mean_pct": 0.0,
-          "post_monthly_pct": 0.0,
-          "post_se_pct": 0.612,
-          "psr_0": 0.5,
-          "net_30d": 0,
-          "bandit_win_prob": 0.128
-        },
-        "8405": {
           "n": 0,
           "post_mean_pct": 0.0,
           "post_monthly_pct": 0.0,
@@ -2204,14 +2119,32 @@
           "net_30d": 0,
           "bandit_win_prob": 0.108
         },
-        "8406": {
-          "n": 2,
-          "post_mean_pct": -0.161,
-          "post_monthly_pct": -0.32,
-          "post_se_pct": 0.141,
+        "8404": {
+          "n": 0,
+          "post_mean_pct": 0.0,
+          "post_monthly_pct": 0.0,
+          "post_se_pct": 0.612,
           "psr_0": 0.5,
-          "net_30d": -0.3733,
-          "bandit_win_prob": 0.002
+          "net_30d": 0,
+          "bandit_win_prob": 0.116
+        },
+        "8405": {
+          "n": 0,
+          "post_mean_pct": 0.0,
+          "post_monthly_pct": 0.0,
+          "post_se_pct": 0.612,
+          "psr_0": 0.5,
+          "net_30d": 0,
+          "bandit_win_prob": 0.094
+        },
+        "8406": {
+          "n": 0,
+          "post_mean_pct": 0.0,
+          "post_monthly_pct": 0.0,
+          "post_se_pct": 0.612,
+          "psr_0": 0.5,
+          "net_30d": 0,
+          "bandit_win_prob": 0.112
         },
         "8407": {
           "n": 0,
@@ -2220,7 +2153,7 @@
           "post_se_pct": 0.612,
           "psr_0": 0.5,
           "net_30d": 0,
-          "bandit_win_prob": 0.118
+          "bandit_win_prob": 0.104
         },
         "8408": {
           "n": 0,
@@ -2229,7 +2162,7 @@
           "post_se_pct": 0.612,
           "psr_0": 0.5,
           "net_30d": 0,
-          "bandit_win_prob": 0.122
+          "bandit_win_prob": 0.106
         },
         "8409": {
           "n": 0,
@@ -2238,7 +2171,7 @@
           "post_se_pct": 0.612,
           "psr_0": 0.5,
           "net_30d": 0,
-          "bandit_win_prob": 0.098
+          "bandit_win_prob": 0.088
         },
         "8410": {
           "n": 0,
@@ -2247,20 +2180,20 @@
           "post_se_pct": 0.612,
           "psr_0": 0.5,
           "net_30d": 0,
-          "bandit_win_prob": 0.086
+          "bandit_win_prob": 0.084
         }
       },
       "win_probs": {
-        "8401": 0.104,
-        "8402": 0.112,
-        "8403": 0.122,
-        "8404": 0.128,
-        "8405": 0.108,
-        "8406": 0.002,
-        "8407": 0.118,
-        "8408": 0.122,
-        "8409": 0.098,
-        "8410": 0.086
+        "8401": 0.1,
+        "8402": 0.088,
+        "8403": 0.108,
+        "8404": 0.116,
+        "8405": 0.094,
+        "8406": 0.112,
+        "8407": 0.104,
+        "8408": 0.106,
+        "8409": 0.088,
+        "8410": 0.084
       },
       "top_bots": [],
       "weak_bots": [],
@@ -2269,19 +2202,19 @@
     "m63_zero_trade_starvation": {
       "per_bot": {
         "8401": {
-          "idle_hours": 6.7,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
-          "log_blocks_recent": 0,
-          "block_rate": 0.0,
+          "log_blocks_recent": 1,
+          "block_rate": 1.0,
           "cooldown_hours": 6.0,
           "reentry_block_min": 180.0,
           "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8402": {
-          "idle_hours": 47.6,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2293,7 +2226,7 @@
           "top_block_reasons": []
         },
         "8403": {
-          "idle_hours": 10.9,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2305,19 +2238,19 @@
           "top_block_reasons": []
         },
         "8404": {
-          "idle_hours": 1.1,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
-          "log_blocks_recent": 0,
-          "block_rate": 0.0,
+          "log_blocks_recent": 1,
+          "block_rate": 1.0,
           "cooldown_hours": 6.5,
           "reentry_block_min": 180.0,
           "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8405": {
-          "idle_hours": 1.1,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2329,31 +2262,31 @@
           "top_block_reasons": []
         },
         "8406": {
-          "idle_hours": 22.6,
-          "trades_30d": 2,
+          "idle_hours": 0.0,
+          "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
-          "log_blocks_recent": 0,
-          "block_rate": 0.0,
+          "log_blocks_recent": 1,
+          "block_rate": 1.0,
           "cooldown_hours": 6.5,
           "reentry_block_min": 120.0,
           "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8407": {
-          "idle_hours": 4.5,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
-          "log_blocks_recent": 0,
-          "block_rate": 0.0,
+          "log_blocks_recent": 1,
+          "block_rate": 1.0,
           "cooldown_hours": 6.5,
           "reentry_block_min": 120.0,
           "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8408": {
-          "idle_hours": 10.9,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2365,19 +2298,19 @@
           "top_block_reasons": []
         },
         "8409": {
-          "idle_hours": 4.5,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
-          "log_blocks_recent": 0,
-          "block_rate": 0.0,
+          "log_blocks_recent": 1,
+          "block_rate": 1.0,
           "cooldown_hours": 5.0,
           "reentry_block_min": 240.0,
           "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8410": {
-          "idle_hours": 10.9,
+          "idle_hours": 0.0,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2550,7 +2483,7 @@
       "per_bot": {
         "8401": {
           "oscillating_fields": [],
-          "restarts_2h": 0
+          "restarts_2h": 1
         },
         "8402": {
           "oscillating_fields": [],
@@ -2562,7 +2495,7 @@
         },
         "8404": {
           "oscillating_fields": [],
-          "restarts_2h": 0
+          "restarts_2h": 1
         },
         "8405": {
           "oscillating_fields": [],
@@ -2570,11 +2503,11 @@
         },
         "8406": {
           "oscillating_fields": [],
-          "restarts_2h": 0
+          "restarts_2h": 1
         },
         "8407": {
           "oscillating_fields": [],
-          "restarts_2h": 0
+          "restarts_2h": 1
         },
         "8408": {
           "oscillating_fields": [],
@@ -2677,7 +2610,7 @@
         },
         "8402": {
           "n_14d": 0,
-          "active_days_14": 2.0,
+          "active_days_14": 1.0,
           "net_14d_usdt": 0,
           "ret_14d_pct": 0.0,
           "pf_14d": 0.0,
@@ -2712,12 +2645,12 @@
           "tier": "NEUTRAL_BUILDING"
         },
         "8406": {
-          "n_14d": 2,
-          "active_days_14": 2.0,
-          "net_14d_usdt": -0.3733,
-          "ret_14d_pct": -1.29,
+          "n_14d": 0,
+          "active_days_14": 1.0,
+          "net_14d_usdt": 0,
+          "ret_14d_pct": 0.0,
           "pf_14d": 0.0,
-          "pace_30d_pct": -19.5,
+          "pace_30d_pct": 0.0,
           "tier": "NEUTRAL_BUILDING"
         },
         "8407": {
@@ -2982,14 +2915,14 @@
           "winner_clipping": false
         },
         "8406": {
-          "trades_30d": 2,
+          "trades_30d": 0,
           "win_rate_pct": 0.0,
           "avg_win": 0.0,
-          "avg_loss": 0.1866,
+          "avg_loss": 0.0,
           "payoff_ratio": 0.0,
           "profit_factor": 0.0,
           "breakeven_wr_pct": 100.0,
-          "net_30d": -0.3733,
+          "net_30d": 0,
           "winner_clipping": false
         },
         "8407": {
@@ -3040,15 +2973,13 @@
       "alerts": []
     },
     "m76_monthly_4pct_shifter": {
-      "fleet_total_balance": 124.44,
-      "fleet_projected_monthly_pct": -1.27,
-      "heavy_drags": [
-        "8406($28.61, -1.3%)"
-      ],
+      "fleet_total_balance": 112.58,
+      "fleet_projected_monthly_pct": 0.0,
+      "heavy_drags": [],
       "per_bot": {
         "8401": {
-          "balance": 9.63,
-          "seed": 9.63,
+          "balance": 15.95,
+          "seed": 15.95,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3060,8 +2991,8 @@
           "tier": "NEUTRAL"
         },
         "8402": {
-          "balance": 9.47,
-          "seed": 9.47,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3073,8 +3004,8 @@
           "tier": "NEUTRAL"
         },
         "8403": {
-          "balance": 9.66,
-          "seed": 9.66,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3086,21 +3017,21 @@
           "tier": "NEUTRAL"
         },
         "8404": {
-          "balance": 10.9,
-          "seed": 10.9,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
           "profit_factor": 0.0,
           "psr_0": 0.5,
-          "max_positions": 2,
+          "max_positions": 1,
           "margin_usdt": 2.86,
           "leverage": 3,
           "tier": "NEUTRAL"
         },
         "8405": {
-          "balance": 9.55,
-          "seed": 9.55,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3112,21 +3043,21 @@
           "tier": "NEUTRAL"
         },
         "8406": {
-          "balance": 28.61,
-          "seed": 28.98,
-          "trades_30d": 2,
-          "ret_30d_pct": -1.29,
-          "pace_30d_pct": -5.52,
+          "balance": 10.0,
+          "seed": 10.0,
+          "trades_30d": 0,
+          "ret_30d_pct": 0.0,
+          "pace_30d_pct": 0.0,
           "profit_factor": 0.0,
           "psr_0": 0.5,
-          "max_positions": 2,
+          "max_positions": 1,
           "margin_usdt": 2.86,
           "leverage": 3,
           "tier": "NEUTRAL"
         },
         "8407": {
-          "balance": 10.92,
-          "seed": 10.92,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3138,8 +3069,8 @@
           "tier": "NEUTRAL"
         },
         "8408": {
-          "balance": 9.65,
-          "seed": 9.65,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3151,8 +3082,8 @@
           "tier": "NEUTRAL"
         },
         "8409": {
-          "balance": 9.25,
-          "seed": 9.25,
+          "balance": 10.0,
+          "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3164,8 +3095,8 @@
           "tier": "NEUTRAL"
         },
         "8410": {
-          "balance": 16.8,
-          "seed": 16.8,
+          "balance": 16.63,
+          "seed": 16.63,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3177,22 +3108,7 @@
           "tier": "NEUTRAL"
         }
       },
-      "alerts": [
-        {
-          "bot_id": "8888",
-          "key": "prof_m76_fleet_capital_drag",
-          "severity": "INFO",
-          "title": "M76 플릿 자본배분 효율 진단 (현재 월간 페이스 -1.27% < +4.0%)",
-          "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
-          "recommendation": "Level 2+ 자율 감시 유지 (수익성 1위 에이스 중심 슬롯 우대 적용 중)",
-          "meta": {
-            "fleet_proj_pct": -1.27,
-            "heavy_drags": [
-              "8406($28.61, -1.3%)"
-            ]
-          }
-        }
-      ]
+      "alerts": []
     },
     "m77_liq_cascade": {
       "cascade_symbols": [],
@@ -3245,10 +3161,10 @@
     "m78_ledger_r7_integrity": {
       "per_bot": {
         "8401": {
-          "seed": 9.63,
-          "live_balance": 9.63,
-          "expected_equity": 9.6255,
-          "flat_ledger_drift": 0.0045,
+          "seed": 15.95,
+          "live_balance": 15.95,
+          "expected_equity": 4.0918,
+          "flat_ledger_drift": 11.8582,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3256,10 +3172,10 @@
           "ghost_zero_qty_syms": []
         },
         "8402": {
-          "seed": 9.47,
-          "live_balance": 9.47,
-          "expected_equity": 9.4712,
-          "flat_ledger_drift": -0.0012,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3267,10 +3183,10 @@
           "ghost_zero_qty_syms": []
         },
         "8403": {
-          "seed": 9.66,
-          "live_balance": 9.66,
-          "expected_equity": 9.6564,
-          "flat_ledger_drift": 0.0036,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3278,10 +3194,10 @@
           "ghost_zero_qty_syms": []
         },
         "8404": {
-          "seed": 10.9,
-          "live_balance": 10.9,
-          "expected_equity": 10.8988,
-          "flat_ledger_drift": 0.0012,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3289,10 +3205,10 @@
           "ghost_zero_qty_syms": []
         },
         "8405": {
-          "seed": 9.55,
-          "live_balance": 9.55,
-          "expected_equity": 9.5496,
-          "flat_ledger_drift": 0.0004,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3300,10 +3216,10 @@
           "ghost_zero_qty_syms": []
         },
         "8406": {
-          "seed": 28.98,
-          "live_balance": 28.61,
-          "expected_equity": 28.6105,
-          "flat_ledger_drift": -0.0005,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3311,10 +3227,10 @@
           "ghost_zero_qty_syms": []
         },
         "8407": {
-          "seed": 10.92,
-          "live_balance": 10.92,
-          "expected_equity": 10.9215,
-          "flat_ledger_drift": -0.0015,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3322,10 +3238,10 @@
           "ghost_zero_qty_syms": []
         },
         "8408": {
-          "seed": 9.65,
-          "live_balance": 9.65,
-          "expected_equity": 9.6512,
-          "flat_ledger_drift": -0.0012,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3333,10 +3249,10 @@
           "ghost_zero_qty_syms": []
         },
         "8409": {
-          "seed": 9.25,
-          "live_balance": 9.25,
-          "expected_equity": 9.2542,
-          "flat_ledger_drift": -0.0042,
+          "seed": 10.0,
+          "live_balance": 10.0,
+          "expected_equity": 10.0,
+          "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 1,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3344,10 +3260,10 @@
           "ghost_zero_qty_syms": []
         },
         "8410": {
-          "seed": 16.8,
-          "live_balance": 16.8,
-          "expected_equity": 16.8016,
-          "flat_ledger_drift": -0.0016,
+          "seed": 16.63,
+          "live_balance": 16.63,
+          "expected_equity": 16.6285,
+          "flat_ledger_drift": 0.0015,
           "r7_emergency_48h": 0,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3355,21 +3271,46 @@
           "ghost_zero_qty_syms": []
         }
       },
-      "alerts": []
+      "alerts": [
+        {
+          "bot_id": "8401",
+          "key": "prof_m78_ledger_r7_integrity",
+          "severity": "WARN",
+          "title": "M78 실전장부·보호주문 안정성 점검 (8401봇)",
+          "details": "무포지션 장부-잔고 괴리 $+11.858 (기대 $4.09 vs 실잔고 $15.95)",
+          "recommendation": "R57 유령포지션 청소 및 보호주문/API 안정화 점검",
+          "meta": {
+            "seed": 15.95,
+            "live_balance": 15.95,
+            "expected_equity": 4.0918,
+            "flat_ledger_drift": 11.8582,
+            "r7_emergency_48h": 0,
+            "r6_rearm_48h": 0,
+            "timeout_24h": 0,
+            "timestamp_err_24h": 0,
+            "ghost_zero_qty_syms": []
+          }
+        }
+      ]
     },
     "alerts": [
       {
-        "bot_id": "8888",
-        "key": "prof_m76_fleet_capital_drag",
-        "severity": "INFO",
-        "title": "M76 플릿 자본배분 효율 진단 (현재 월간 페이스 -1.27% < +4.0%)",
-        "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
-        "recommendation": "Level 2+ 자율 감시 유지 (수익성 1위 에이스 중심 슬롯 우대 적용 중)",
+        "bot_id": "8401",
+        "key": "prof_m78_ledger_r7_integrity",
+        "severity": "WARN",
+        "title": "M78 실전장부·보호주문 안정성 점검 (8401봇)",
+        "details": "무포지션 장부-잔고 괴리 $+11.858 (기대 $4.09 vs 실잔고 $15.95)",
+        "recommendation": "R57 유령포지션 청소 및 보호주문/API 안정화 점검",
         "meta": {
-          "fleet_proj_pct": -1.27,
-          "heavy_drags": [
-            "8406($28.61, -1.3%)"
-          ]
+          "seed": 15.95,
+          "live_balance": 15.95,
+          "expected_equity": 4.0918,
+          "flat_ledger_drift": 11.8582,
+          "r7_emergency_48h": 0,
+          "r6_rearm_48h": 0,
+          "timeout_24h": 0,
+          "timestamp_err_24h": 0,
+          "ghost_zero_qty_syms": []
         }
       }
     ]
@@ -3386,7 +3327,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.24,
+        "avg_spread_bps": 2.25,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -3532,15 +3473,15 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.104
+        "bandit_win_prob": 0.1
       },
       "m63": {
-        "idle_hours": 6.7,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
-        "log_blocks_recent": 0,
-        "block_rate": 0.0,
+        "log_blocks_recent": 1,
+        "block_rate": 1.0,
         "cooldown_hours": 6.0,
         "reentry_block_min": 180.0,
         "symbol_blacklist_count": 0,
@@ -3563,8 +3504,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.63,
-        "seed": 9.63,
+        "balance": 15.95,
+        "seed": 15.95,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -3580,10 +3521,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.63,
-        "live_balance": 9.63,
-        "expected_equity": 9.6255,
-        "flat_ledger_drift": 0.0045,
+        "seed": 15.95,
+        "live_balance": 15.95,
+        "expected_equity": 4.0918,
+        "flat_ledger_drift": 11.8582,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -3602,7 +3543,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.66,
+        "avg_spread_bps": 1.67,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -3748,10 +3689,10 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.112
+        "bandit_win_prob": 0.088
       },
       "m63": {
-        "idle_hours": 47.6,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -3779,8 +3720,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.47,
-        "seed": 9.47,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -3796,10 +3737,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.47,
-        "live_balance": 9.47,
-        "expected_equity": 9.4712,
-        "flat_ledger_drift": -0.0012,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -3818,7 +3759,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.71,
+        "avg_spread_bps": 1.72,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -3891,7 +3832,7 @@
       "m41": {
         "role": "mean_rev",
         "held_crowded": [],
-        "favorable_crowding_mr": true
+        "favorable_crowding_mr": false
       },
       "m42": {
         "hrp_weight": 0.1,
@@ -3964,10 +3905,10 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.122
+        "bandit_win_prob": 0.108
       },
       "m63": {
-        "idle_hours": 10.9,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -3995,8 +3936,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.66,
-        "seed": 9.66,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -4012,10 +3953,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.66,
-        "live_balance": 9.66,
-        "expected_equity": 9.6564,
-        "flat_ledger_drift": 0.0036,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -4180,15 +4121,15 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.128
+        "bandit_win_prob": 0.116
       },
       "m63": {
-        "idle_hours": 1.1,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
-        "log_blocks_recent": 0,
-        "block_rate": 0.0,
+        "log_blocks_recent": 1,
+        "block_rate": 1.0,
         "cooldown_hours": 6.5,
         "reentry_block_min": 180.0,
         "symbol_blacklist_count": 0,
@@ -4211,14 +4152,14 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 10.9,
-        "seed": 10.9,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
         "profit_factor": 0.0,
         "psr_0": 0.5,
-        "max_positions": 2,
+        "max_positions": 1,
         "margin_usdt": 2.86,
         "leverage": 3,
         "tier": "NEUTRAL"
@@ -4228,10 +4169,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 10.9,
-        "live_balance": 10.9,
-        "expected_equity": 10.8988,
-        "flat_ledger_drift": 0.0012,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -4250,7 +4191,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.86,
+        "avg_spread_bps": 1.87,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4396,10 +4337,10 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.108
+        "bandit_win_prob": 0.094
       },
       "m63": {
-        "idle_hours": 1.1,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4427,8 +4368,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.55,
-        "seed": 9.55,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -4444,10 +4385,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.55,
-        "live_balance": 9.55,
-        "expected_equity": 9.5496,
-        "flat_ledger_drift": 0.0004,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -4457,33 +4398,33 @@
     },
     "8406": {
       "m36": {
-        "evaluated_n": 2,
-        "avg_mae_pct": 2.73,
-        "avg_mfe_pct": 0.67,
-        "e_ratio": 0.24,
-        "avg_exit_efficiency": -1.0,
+        "evaluated_n": 0,
+        "avg_mae_pct": 0.0,
+        "avg_mfe_pct": 0.0,
+        "e_ratio": 0.0,
+        "avg_exit_efficiency": 0.0,
         "winner_mae_p85_pct": 0.0,
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.88,
+        "avg_spread_bps": 1.89,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "m38": {
-        "n": 2,
+        "n": 0,
         "cusum": 0.0,
         "sprt": 0.0,
         "status": "collecting"
       },
       "m39": {
-        "trades_30d": 2,
-        "funding_crossings": 1,
-        "gross_price_pnl": -0.363,
-        "est_funding_pnl": -0.0,
+        "trades_30d": 0,
+        "funding_crossings": 0,
+        "gross_price_pnl": 0.0,
+        "est_funding_pnl": 0.0,
         "funding_drag_pct": 0.0,
-        "settlement_window_n": 1,
+        "settlement_window_n": 0,
         "settlement_pf": 0.0,
         "settlement_wr_pct": 0.0
       },
@@ -4504,11 +4445,11 @@
             "avg_r": 0.0
           },
           "US_OPEN_13_20": {
-            "n": 2,
+            "n": 0,
             "wr_pct": 0.0,
             "pf": 0.0,
-            "net_pnl": -0.3733,
-            "avg_r": -1.0
+            "net_pnl": 0.0,
+            "avg_r": 0.0
           },
           "LATE_US_20_24": {
             "n": 0,
@@ -4520,11 +4461,11 @@
         },
         "day_types": {
           "WEEKDAY": {
-            "n": 2,
+            "n": 0,
             "wr_pct": 0.0,
             "pf": 0.0,
-            "net_pnl": -0.3733,
-            "avg_r": -1.0
+            "net_pnl": 0.0,
+            "avg_r": 0.0
           },
           "WEEKEND": {
             "n": 0,
@@ -4548,13 +4489,13 @@
       "m43": {
         "btc_4h_ema200_trend": -1,
         "long": {
-          "n": 2,
+          "n": 0,
           "wr_pct": 0.0,
           "pf": 0.0,
           "avg_win": 0.0,
-          "avg_loss": 0.1866,
-          "net_pnl": -0.3733,
-          "avg_hold_h": 3.17
+          "avg_loss": 0.0,
+          "net_pnl": 0.0,
+          "avg_hold_h": 0.0
         },
         "short": {
           "n": 0,
@@ -4577,15 +4518,8 @@
         "live_pf_14d": 0.0
       },
       "m57": {
-        "n": 2,
-        "prefer_maker": true,
-        "taker_fill_ratio": 0.0,
-        "avg_roundtrip_fee_bps": 7.05,
-        "cost_to_win_edge": 9.99,
-        "fee_to_gross_edge": 9.99,
-        "rounding_amp_rate": 0.0,
-        "avg_notional_vs_target": 0.85,
-        "net_20": -0.3733
+        "n": 0,
+        "prefer_maker": true
       },
       "m58": {
         "is_mean_reversion": true,
@@ -4593,41 +4527,41 @@
         "toxic_held": []
       },
       "m59": {
-        "n": 2
+        "n": 0
       },
       "m60": {
-        "n": 2,
-        "sr_trade": -1.6135,
-        "skew": -0.0,
-        "kurtosis": 1.0,
+        "n": 0,
+        "sr_trade": 0.0,
+        "skew": 0.0,
+        "kurtosis": 3.0,
         "psr_0": 0.5,
         "psr_4pct": 0.5,
         "dsr": 0.5,
         "dsr_threshold_sr": 0.1575,
         "stat_tier": "INSUFFICIENT_OR_FLAT",
-        "net_30d": -0.3733
+        "net_30d": 0
       },
       "m61": {
-        "n": 2,
+        "n": 0,
         "vol_scale": 1.0,
         "frac_kelly_pct": null
       },
       "m62": {
-        "n": 2,
-        "post_mean_pct": -0.161,
-        "post_monthly_pct": -0.32,
-        "post_se_pct": 0.141,
+        "n": 0,
+        "post_mean_pct": 0.0,
+        "post_monthly_pct": 0.0,
+        "post_se_pct": 0.612,
         "psr_0": 0.5,
-        "net_30d": -0.3733,
-        "bandit_win_prob": 0.002
+        "net_30d": 0,
+        "bandit_win_prob": 0.112
       },
       "m63": {
-        "idle_hours": 22.6,
-        "trades_30d": 2,
+        "idle_hours": 0.0,
+        "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
-        "log_blocks_recent": 0,
-        "block_rate": 0.0,
+        "log_blocks_recent": 1,
+        "block_rate": 1.0,
         "cooldown_hours": 6.5,
         "reentry_block_min": 120.0,
         "symbol_blacklist_count": 0,
@@ -4639,25 +4573,25 @@
         "cooldown_hours": 6.5
       },
       "m75": {
-        "trades_30d": 2,
+        "trades_30d": 0,
         "win_rate_pct": 0.0,
         "avg_win": 0.0,
-        "avg_loss": 0.1866,
+        "avg_loss": 0.0,
         "payoff_ratio": 0.0,
         "profit_factor": 0.0,
         "breakeven_wr_pct": 100.0,
-        "net_30d": -0.3733,
+        "net_30d": 0,
         "winner_clipping": false
       },
       "m76": {
-        "balance": 28.61,
-        "seed": 28.98,
-        "trades_30d": 2,
-        "ret_30d_pct": -1.29,
-        "pace_30d_pct": -5.52,
+        "balance": 10.0,
+        "seed": 10.0,
+        "trades_30d": 0,
+        "ret_30d_pct": 0.0,
+        "pace_30d_pct": 0.0,
         "profit_factor": 0.0,
         "psr_0": 0.5,
-        "max_positions": 2,
+        "max_positions": 1,
         "margin_usdt": 2.86,
         "leverage": 3,
         "tier": "NEUTRAL"
@@ -4667,10 +4601,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 28.98,
-        "live_balance": 28.61,
-        "expected_equity": 28.6105,
-        "flat_ledger_drift": -0.0005,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -4689,7 +4623,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.06,
+        "avg_spread_bps": 2.07,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4835,15 +4769,15 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.118
+        "bandit_win_prob": 0.104
       },
       "m63": {
-        "idle_hours": 4.5,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
-        "log_blocks_recent": 0,
-        "block_rate": 0.0,
+        "log_blocks_recent": 1,
+        "block_rate": 1.0,
         "cooldown_hours": 6.5,
         "reentry_block_min": 120.0,
         "symbol_blacklist_count": 0,
@@ -4866,8 +4800,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 10.92,
-        "seed": 10.92,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -4883,10 +4817,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 10.92,
-        "live_balance": 10.92,
-        "expected_equity": 10.9215,
-        "flat_ledger_drift": -0.0015,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -4905,7 +4839,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.02,
+        "avg_spread_bps": 2.03,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5051,10 +4985,10 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.122
+        "bandit_win_prob": 0.106
       },
       "m63": {
-        "idle_hours": 10.9,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5082,8 +5016,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.65,
-        "seed": 9.65,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -5099,10 +5033,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.65,
-        "live_balance": 9.65,
-        "expected_equity": 9.6512,
-        "flat_ledger_drift": -0.0012,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -5121,7 +5055,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.99,
+        "avg_spread_bps": 2.0,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5267,15 +5201,15 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.098
+        "bandit_win_prob": 0.088
       },
       "m63": {
-        "idle_hours": 4.5,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
-        "log_blocks_recent": 0,
-        "block_rate": 0.0,
+        "log_blocks_recent": 1,
+        "block_rate": 1.0,
         "cooldown_hours": 5.0,
         "reentry_block_min": 240.0,
         "symbol_blacklist_count": 0,
@@ -5298,8 +5232,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.25,
-        "seed": 9.25,
+        "balance": 10.0,
+        "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -5315,10 +5249,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.25,
-        "live_balance": 9.25,
-        "expected_equity": 9.2542,
-        "flat_ledger_drift": -0.0042,
+        "seed": 10.0,
+        "live_balance": 10.0,
+        "expected_equity": 10.0,
+        "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 1,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -5337,7 +5271,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.09,
+        "avg_spread_bps": 2.1,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5483,10 +5417,10 @@
         "post_se_pct": 0.612,
         "psr_0": 0.5,
         "net_30d": 0,
-        "bandit_win_prob": 0.086
+        "bandit_win_prob": 0.084
       },
       "m63": {
-        "idle_hours": 10.9,
+        "idle_hours": 0.0,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5514,8 +5448,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 16.8,
-        "seed": 16.8,
+        "balance": 16.63,
+        "seed": 16.63,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -5531,10 +5465,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 16.8,
-        "live_balance": 16.8,
-        "expected_equity": 16.8016,
-        "flat_ledger_drift": -0.0016,
+        "seed": 16.63,
+        "live_balance": 16.63,
+        "expected_equity": 16.6285,
+        "flat_ledger_drift": 0.0015,
         "r7_emergency_48h": 0,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -5548,21 +5482,21 @@
       "bot_id": "8401",
       "key": "season_profit_harvest",
       "severity": "INFO",
-      "title": "M53 기계적 수익 격리·실물 이체 ($0.00→$11.86, 누적회수 $0.00)",
-      "details": "총유효자산=$39.65 (실잔고=$39.65+회수=$0.00) | 총보호금고=$11.86 (원금회수 123.2%)",
+      "title": "M53 기계적 수익 격리·실물 이체 ($0.00→$2.39, 누적회수 $11.86)",
+      "details": "총유효자산=$27.81 (실잔고=$15.95+회수=$11.86) | 총보호금고=$14.25 (원금회수 89.3%)",
       "recommendation": "R32 선물→펀딩/현물 내부자동이체 및 금고잠금 연동",
       "meta": {
-        "target_reserve": 11.86,
-        "new_watermark": 39.65,
+        "target_reserve": 2.39,
+        "new_watermark": 27.81,
         "cur_ym": "2026-12",
-        "live_bal": 39.6519,
-        "seed": 9.6255,
+        "live_bal": 15.9518,
+        "seed": 15.9518,
         "exch": "okx",
-        "min_seed_floor": 8.18,
+        "min_seed_floor": 13.56,
         "auto_sweep": true,
-        "sweep_amt": 11.86,
+        "sweep_amt": 2.39,
         "ratio": 0.4,
-        "principal_recovered_pct": 123.2
+        "principal_recovered_pct": 89.3
       }
     },
     {
@@ -5570,7 +5504,7 @@
       "key": "season_four_season_mode",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울현금비중 Scale 1.00→0.80",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
       "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
       "meta": {
         "season_code": "WINTER_BEAR",
@@ -5579,22 +5513,135 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 39.6519,
-        "avg_funding_pct": 0.01056
+        "live_bal": 15.9518,
+        "avg_funding_pct": 0.0106
       }
     },
     {
-      "bot_id": "8888",
-      "key": "prof_m76_fleet_capital_drag",
-      "severity": "INFO",
-      "title": "M76 플릿 자본배분 효율 진단 (현재 월간 페이스 -1.27% < +4.0%)",
-      "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
-      "recommendation": "Level 2+ 자율 감시 유지 (수익성 1위 에이스 중심 슬롯 우대 적용 중)",
+      "bot_id": "8402",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 ROC_ADX_MIN↑, 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
       "meta": {
-        "fleet_proj_pct": -1.27,
-        "heavy_drags": [
-          "8406($28.61, -1.3%)"
-        ]
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": true,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 10.0,
+        "avg_funding_pct": 0.0106
+      }
+    },
+    {
+      "bot_id": "8404",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
+      "meta": {
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": true,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 10.0,
+        "avg_funding_pct": 0.0106
+      }
+    },
+    {
+      "bot_id": "8405",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
+      "meta": {
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": true,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 10.0,
+        "avg_funding_pct": 0.0106
+      }
+    },
+    {
+      "bot_id": "8407",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
+      "meta": {
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": true,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 10.0,
+        "avg_funding_pct": 0.0106
+      }
+    },
+    {
+      "bot_id": "8409",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 PB_ADX_MIN↑, 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
+      "meta": {
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": false,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 10.0,
+        "avg_funding_pct": 0.0106
+      }
+    },
+    {
+      "bot_id": "8410",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
+      "meta": {
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": true,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 16.6285,
+        "avg_funding_pct": 0.0106
+      }
+    },
+    {
+      "bot_id": "8401",
+      "key": "prof_m78_ledger_r7_integrity",
+      "severity": "WARN",
+      "title": "M78 실전장부·보호주문 안정성 점검 (8401봇)",
+      "details": "무포지션 장부-잔고 괴리 $+11.858 (기대 $4.09 vs 실잔고 $15.95)",
+      "recommendation": "R57 유령포지션 청소 및 보호주문/API 안정화 점검",
+      "meta": {
+        "seed": 15.95,
+        "live_balance": 15.95,
+        "expected_equity": 4.0918,
+        "flat_ledger_drift": 11.8582,
+        "r7_emergency_48h": 0,
+        "r6_rearm_48h": 0,
+        "timeout_24h": 0,
+        "timestamp_err_24h": 0,
+        "ghost_zero_qty_syms": []
       }
     }
   ]

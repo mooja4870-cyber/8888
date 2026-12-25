@@ -1,16 +1,16 @@
 {
-  "updated": "2026-12-25 23:44:21",
-  "score": 43,
-  "grade": "C (경고)",
+  "updated": "2026-12-25 23:50:26",
+  "score": 100,
+  "grade": "S (최적)",
   "breakdown": {
-    "process_and_sync_30": 0,
-    "protection_and_margin_25": 0,
+    "process_and_sync_30": 30,
+    "protection_and_margin_25": 25,
     "infra_and_clock_15": 15,
     "portfolio_exposure_15": 15,
-    "alpha_and_tca_15": 13
+    "alpha_and_tca_15": 15
   },
-  "active_critical": 12,
-  "active_warn": 1,
+  "active_critical": 0,
+  "active_warn": 0,
   "last_briefing_date": "2026-12-25",
   "briefed_now": false,
   "portfolio": {
@@ -143,12 +143,12 @@
       },
       "btc_regime": {
         "ok": true,
-        "price": 49524.2,
-        "ret_1h_pct": -0.44,
-        "ret_2h_pct": -1.44,
-        "ret_4h_pct": -1.72,
-        "ret_24h_pct": 0.99,
-        "vol_ratio_6h_vs_48h": 1.01
+        "price": 49416.3,
+        "ret_1h_pct": -0.66,
+        "ret_2h_pct": -1.65,
+        "ret_4h_pct": -1.94,
+        "ret_24h_pct": 0.77,
+        "vol_ratio_6h_vs_48h": 1.07
       }
     },
     "m30_otr": {
