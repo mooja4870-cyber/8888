@@ -1,7 +1,7 @@
 {
-  "last_alert_ts": 1798193421.273819,
-  "last_drop_pct": -0.34,
-  "last_worst_bot_pct": -3.0,
-  "realized_loss_count": 4,
-  "updated": "2026-12-25 19:10:22"
+  "last_alert_ts": 1798209624.6908102,
+  "last_drop_pct": -50.83,
+  "last_worst_bot_pct": -65.05,
+  "realized_loss_count": 3,
+  "updated": "2026-12-25 23:40:25"
 }

@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-25 23:14:53",
-  "score": 98,
-  "grade": "S (최적)",
+  "updated": "2026-12-25 23:44:21",
+  "score": 43,
+  "grade": "C (경고)",
   "breakdown": {
-    "process_and_sync_30": 30,
-    "protection_and_margin_25": 25,
+    "process_and_sync_30": 0,
+    "protection_and_margin_25": 0,
     "infra_and_clock_15": 15,
-    "portfolio_exposure_15": 13,
-    "alpha_and_tca_15": 15
+    "portfolio_exposure_15": 15,
+    "alpha_and_tca_15": 13
   },
-  "active_critical": 0,
+  "active_critical": 12,
   "active_warn": 1,
   "last_briefing_date": "2026-12-25",
   "briefed_now": false,
   "portfolio": {
     "m16_exposure": {
-      "total_equity": 124.44,
+      "total_equity": 112.58,
       "gross_notional": 0.0,
       "net_notional": 0.0,
       "long_notional": 0.0,
@@ -63,7 +63,7 @@
         "dust_positions": 0
       },
       "8406": {
-        "sample_n": 2,
+        "sample_n": 0,
         "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
@@ -121,7 +121,7 @@
           "status": "insufficient_sample"
         },
         "8406": {
-          "sample_n": 2,
+          "sample_n": 0,
           "status": "insufficient_sample"
         },
         "8407": {
@@ -143,12 +143,12 @@
       },
       "btc_regime": {
         "ok": true,
-        "price": 49807.1,
-        "ret_1h_pct": 0.13,
-        "ret_2h_pct": -0.87,
-        "ret_4h_pct": -1.16,
-        "ret_24h_pct": 1.56,
-        "vol_ratio_6h_vs_48h": 0.96
+        "price": 49524.2,
+        "ret_1h_pct": -0.44,
+        "ret_2h_pct": -1.44,
+        "ret_4h_pct": -1.72,
+        "ret_24h_pct": 0.99,
+        "vol_ratio_6h_vs_48h": 1.01
       }
     },
     "m30_otr": {

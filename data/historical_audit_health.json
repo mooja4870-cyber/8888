@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 23:14:53",
+  "updated": "2026-12-25 23:44:21",
   "elapsed_sec": 0.08,
   "modules": [
     "M45",
@@ -167,57 +167,88 @@
   "m48_config_hazards": {
     "per_bot": {
       "8401": {
-        "balance": 9.63,
+        "balance": 15.95,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8402": {
-        "balance": 9.47,
+        "balance": 10.0,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8403": {
-        "balance": 9.66,
+        "balance": 10.0,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8404": {
-        "balance": 10.9,
+        "balance": 10.0,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8405": {
-        "balance": 9.55,
+        "balance": 10.0,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8406": {
-        "balance": 28.61,
+        "balance": 10.0,
         "eq_scale": 0.8,
-        "hazards": []
+        "hazards": [
+          "small_account_equity_scale_lt1"
+        ]
       },
       "8407": {
-        "balance": 10.92,
+        "balance": 10.0,
         "eq_scale": 1.0,
-        "hazards": []
+        "hazards": [
+          "stale_auto_trading_false"
+        ]
       },
       "8408": {
-        "balance": 9.65,
+        "balance": 10.0,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8409": {
-        "balance": 9.25,
+        "balance": 10.0,
         "eq_scale": 1.0,
         "hazards": []
       },
       "8410": {
-        "balance": 16.8,
+        "balance": 16.63,
         "eq_scale": 1.0,
         "hazards": []
       }
     },
-    "alerts": []
+    "alerts": [
+      {
+        "bot_id": "8406",
+        "key": "hist_config_hazard",
+        "severity": "WARN",
+        "title": "M48 잠재 설정 위험 감지 (small_account_equity_scale_lt1)",
+        "details": "잔고=$10.00, EQUITY_SCALE=0.8, OVERLAY=False, WS=None, AUTO=False",
+        "recommendation": "R27 안전 설정 자동 정규화 연동",
+        "meta": {
+          "hazards": [
+            "small_account_equity_scale_lt1"
+          ]
+        }
+      },
+      {
+        "bot_id": "8407",
+        "key": "hist_config_hazard",
+        "severity": "WARN",
+        "title": "M48 잠재 설정 위험 감지 (stale_auto_trading_false)",
+        "details": "잔고=$10.00, EQUITY_SCALE=1.0, OVERLAY=False, WS=None, AUTO=False",
+        "recommendation": "R27 안전 설정 자동 정규화 연동",
+        "meta": {
+          "hazards": [
+            "stale_auto_trading_false"
+          ]
+        }
+      }
+    ]
   },
   "m49_scanner_drop": {
     "per_bot": {
@@ -287,10 +318,10 @@
   "m50_8888_liveness": {
     "http_ok": true,
     "app_pids": [
-      "66356"
+      "90456"
     ],
     "stale_files": [],
-    "last_discord_age_sec": 279.6,
+    "last_discord_age_sec": 246.4,
     "alerts": []
   },
   "alerts": [
@@ -301,6 +332,32 @@
       "title": "M46 복수 봇 간 동일 API 키 중복 감지 (8407, 8408, 8409, 8410)",
       "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
       "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)"
+    },
+    {
+      "bot_id": "8406",
+      "key": "hist_config_hazard",
+      "severity": "WARN",
+      "title": "M48 잠재 설정 위험 감지 (small_account_equity_scale_lt1)",
+      "details": "잔고=$10.00, EQUITY_SCALE=0.8, OVERLAY=False, WS=None, AUTO=False",
+      "recommendation": "R27 안전 설정 자동 정규화 연동",
+      "meta": {
+        "hazards": [
+          "small_account_equity_scale_lt1"
+        ]
+      }
+    },
+    {
+      "bot_id": "8407",
+      "key": "hist_config_hazard",
+      "severity": "WARN",
+      "title": "M48 잠재 설정 위험 감지 (stale_auto_trading_false)",
+      "details": "잔고=$10.00, EQUITY_SCALE=1.0, OVERLAY=False, WS=None, AUTO=False",
+      "recommendation": "R27 안전 설정 자동 정규화 연동",
+      "meta": {
+        "hazards": [
+          "stale_auto_trading_false"
+        ]
+      }
     }
   ]
 }
