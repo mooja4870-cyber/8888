@@ -48,7 +48,7 @@
       "last_harvest_ts": 1796496284.040142
     }
   },
-  "updated": "2026-12-25 19:05:01",
+  "updated": "2026-12-25 19:35:43",
   "season_code": "WINTER_BEAR",
   "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
   "atr_pct_rank": 37.5,
@@ -60,7 +60,7 @@
   "macro_event_name": null,
   "btc_regime": "BEAR",
   "btc_adx": 37.81,
-  "avg_funding_pct": 0.00697,
+  "avg_funding_pct": 0.00788,
   "total_reserved_usdt": 3.36,
   "range_60d_high": 81953.7,
   "range_60d_low": 40797.1,
@@ -146,11 +146,11 @@
       "sweep_perm": "ready"
     },
     "8409": {
-      "seed": 9.75,
-      "live_bal": 9.26,
+      "seed": 9.25,
+      "live_bal": 9.25,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 9.26,
+      "effective_seed": 9.25,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
@@ -241,7 +241,7 @@
   "med_spread_bps": 0.0,
   "total_withdrawn_usdt": 0.97,
   "m55_monthly_scorecard": {
-    "fleet_ret_30d_pct": 0.49,
+    "fleet_ret_30d_pct": 0.5,
     "tot_30d_net_usdt": 0.617,
     "per_bot": {
       "8401": {
@@ -411,7 +411,7 @@
       "pf": 1.45,
       "net_usdt": 1.077,
       "fee_usdt": 0.1917,
-      "days_elapsed": 25.3,
+      "days_elapsed": 25.4,
       "days_left": 4.2,
       "status": "OBSERVING",
       "on_fail": "defend_and_alert"
@@ -428,7 +428,7 @@
       "pf": 1.1,
       "net_usdt": 0.1016,
       "fee_usdt": 0.0563,
-      "days_elapsed": 25.3,
+      "days_elapsed": 25.4,
       "days_left": 0.0,
       "status": "PASSED",
       "on_fail": "transplant_best_compatible"

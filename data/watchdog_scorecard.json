@@ -1,28 +1,28 @@
 {
-  "updated": "2026-12-25 18:54:56",
-  "score": 83,
-  "grade": "A (양호)",
+  "updated": "2026-12-25 19:28:02",
+  "score": 77,
+  "grade": "B (주의)",
   "breakdown": {
-    "process_and_sync_30": 30,
+    "process_and_sync_30": 24,
     "protection_and_margin_25": 25,
     "infra_and_clock_15": 15,
     "portfolio_exposure_15": 13,
     "alpha_and_tca_15": 0
   },
-  "active_critical": 2,
+  "active_critical": 3,
   "active_warn": 15,
   "last_briefing_date": "2026-12-25",
   "briefed_now": false,
   "portfolio": {
     "m16_exposure": {
-      "total_equity": 124.45,
-      "gross_notional": 5.68,
-      "net_notional": -5.68,
+      "total_equity": 124.44,
+      "gross_notional": 0.0,
+      "net_notional": 0.0,
       "long_notional": 0.0,
-      "short_notional": 5.68,
-      "directional_bias_pct": 100.0,
-      "fleet_leverage": 0.05,
-      "total_positions": 1,
+      "short_notional": 0.0,
+      "directional_bias_pct": 0.0,
+      "fleet_leverage": 0.0,
+      "total_positions": 0,
       "crowded_symbol_sides": {},
       "fleet_24h_change_pct": null
     },
@@ -30,7 +30,7 @@
       "8401": {
         "sample_n": 0,
         "est_rt_fee_bps": null,
-        "baseline_cost_bps": 14.0,
+        "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       },
@@ -44,7 +44,7 @@
       "8403": {
         "sample_n": 0,
         "est_rt_fee_bps": null,
-        "baseline_cost_bps": 10.0,
+        "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       },
@@ -65,27 +65,27 @@
       "8406": {
         "sample_n": 2,
         "est_rt_fee_bps": null,
-        "baseline_cost_bps": 10.0,
+        "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       },
       "8407": {
         "sample_n": 0,
         "est_rt_fee_bps": null,
-        "baseline_cost_bps": 14.0,
+        "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       },
       "8408": {
         "sample_n": 0,
         "est_rt_fee_bps": null,
-        "baseline_cost_bps": 10.0,
+        "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       },
       "8409": {
-        "sample_n": 15,
-        "est_rt_fee_bps": 10.0,
+        "sample_n": 0,
+        "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
@@ -93,7 +93,7 @@
       "8410": {
         "sample_n": 0,
         "est_rt_fee_bps": null,
-        "baseline_cost_bps": 10.0,
+        "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
         "dust_positions": 0
       }
@@ -141,7 +141,7 @@
           "status": "insufficient_sample"
         },
         "8409": {
-          "sample_n": 15,
+          "sample_n": 0,
           "status": "insufficient_sample"
         },
         "8410": {
@@ -151,12 +151,12 @@
       },
       "btc_regime": {
         "ok": true,
-        "price": 50205.7,
-        "ret_1h_pct": 0.34,
-        "ret_2h_pct": 0.8,
-        "ret_4h_pct": 1.08,
-        "ret_24h_pct": 4.09,
-        "vol_ratio_6h_vs_48h": 0.73
+        "price": 50477.3,
+        "ret_1h_pct": 0.24,
+        "ret_2h_pct": 0.88,
+        "ret_4h_pct": 1.54,
+        "ret_24h_pct": 4.71,
+        "vol_ratio_6h_vs_48h": 0.86
       }
     },
     "m30_otr": {
@@ -202,7 +202,7 @@
       },
       "8409": {
         "order_events_15m": 0,
-        "fills_15m": 1,
+        "fills_15m": 0,
         "otr_15m": 0.0
       },
       "8410": {

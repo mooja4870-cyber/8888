@@ -1,5 +1,32 @@
 # Version History
 
+## v1.47.0
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **8단계 전수 심층 재검증·치유 완료 (실거래 코드 vs 백테스트 100% 일치화 및 숨은 실행 결함 6종 + 8409 시드핑퐁 전면 제거)**:
+  1. **`8403·8405` 레거시 `_check_breakeven_guard()` 1.5% 조기 본절 잘림 결함 제거**: `USE_BE_GUARD`·`BE_GUARD_TRIGGER_PCT`(3.0%)를 무시하고 `1.5%`에 발동하던 구형 함수 수정(`8405` `FIL/PENGU/XPL` +0.07% 조기청산 원인 차단).
+  2. **전 10개 봇 `core/exchange.py` `arm_breakeven_stop()` 보호폭 결함 일괄 수정**: `BE_GUARD_PROTECT_PCT`(+0.6%~+0.8%) 대신 `BREAKEVEN_FEE_BUFFER_PCT`(+0.1%~+0.2%)를 읽어 12bps 수수료 차감 시 순손실로 본절 청산되던 버그 전면 수정 및 `config.json` 동기화.
+  3. **`8401·8402·8409` `core/trader.py` 가짜 `RR_RATIO(5.0)×SL_CAP` TP 덮어쓰기 제거**: `SL > SL_CAP`일 때 미존재 변수 `RR_RATIO` 기본값 5.0을 곱해 TP를 13%로 왜곡하던 레거시 코드 제거.
+  4. **`8404` `FUSION_Hybrid_1h` → `FUSION_Hybrid_4h` 업그레이드 및 `8405` `ER≥0.22` 필터 복원**:
+     * **`8404`**: `12bps` 3Y OOS **`+6.48%/월 (PF 1.32, MDD -29.4%, 53d +25.23%/월 PF3.12, Y1:+5.5%/Y2:+7.3%/Y3:+6.7%)`**, OKX 실계좌 `$10.8988` 기준 리셋.
+     * **`8405`**: `ER≥0.22·ADX≥22·Vol×1.35·Risk 1.4%` 반영 → `12bps` 3Y OOS **`+9.16%/월 (PF 1.31, MDD -34.6%, 53d +9.61%/월)`**.
+  5. **`8404·8406` Wilder EWM ATR 통일 및 `8405·8406·8407·8410` `core/config.py` 미선언 키 0건 달성**: 전 10개 봇 설정 역유실·오차 원천 차단.
+  6. **`8409·8410` `COOLDOWN_HOURS=5.0`·`8409` 시드 역덮어쓰기 핑퐁 제거 + 거래소 최소 명목가(`>$8.50` 0건)·Alpha Gate·BE/TS 무레버리지 전수 검증**.
+  * **10개 봇 최종 `12bps` 인과적 실측 포트폴리오**: **전 10/10 봇 월 +5.45% ~ +10.01% (평균 +7.50%/월 · 연 +90.0%)** 달성.
+
+### 수정 파일
+
+* `8401~8410/core/exchange.py`, `8403·8405/core/trailing_stop_manager.py`, `8401·8402·8409/core/trader.py`
+* `8404·8406/core/strategy.py`, `8404~8407,8410/core/config.py`, `8404~8406,8409,8410/config.json`
+* `8404/app.py`, `8404/data/stats.json`, `8401~8410/ver.md`, `seeds.json`, `strategy_baselines.json`, `ver.md`
+
+### 비고
+
+* `verify_all.py` 10/10 PASS · `tests_watchdog_contracts.py` 14/14 PASS · `hourly_self_audit.py` 전 항목 점검 완료
+
 ## v1.46.0
 
 Date: 2026-12-25

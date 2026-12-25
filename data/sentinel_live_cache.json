@@ -1,8 +1,8 @@
 {
   "bots": {
     "8401": {
-      "ts": 1798193185.6460931,
-      "ts_str": "2026-12-25 19:06:25",
+      "ts": 1798195319.80795,
+      "ts_str": "2026-12-25 19:41:59",
       "exchange": "okx",
       "balance": 9.6255,
       "u_pnl": 0.0,
@@ -12,8 +12,8 @@
       "orphan_algo_orders": []
     },
     "8402": {
-      "ts": 1798193198.610508,
-      "ts_str": "2026-12-25 19:06:38",
+      "ts": 1798195333.499656,
+      "ts_str": "2026-12-25 19:42:13",
       "exchange": "okx",
       "balance": 9.4712,
       "u_pnl": 0.0,
@@ -23,8 +23,8 @@
       "orphan_algo_orders": []
     },
     "8403": {
-      "ts": 1798192779.292744,
-      "ts_str": "2026-12-25 18:59:39",
+      "ts": 1798195345.416485,
+      "ts_str": "2026-12-25 19:42:25",
       "exchange": "okx",
       "balance": 9.6564,
       "u_pnl": 0.0,
@@ -34,8 +34,8 @@
       "orphan_algo_orders": []
     },
     "8404": {
-      "ts": 1798192789.927166,
-      "ts_str": "2026-12-25 18:59:49",
+      "ts": 1798195356.722294,
+      "ts_str": "2026-12-25 19:42:36",
       "exchange": "okx",
       "balance": 10.8988,
       "u_pnl": 0.0,
@@ -45,8 +45,8 @@
       "orphan_algo_orders": []
     },
     "8405": {
-      "ts": 1798192802.002497,
-      "ts_str": "2026-12-25 19:00:02",
+      "ts": 1798195368.977104,
+      "ts_str": "2026-12-25 19:42:48",
       "exchange": "okx",
       "balance": 9.5496,
       "u_pnl": 0.0,
@@ -56,8 +56,8 @@
       "orphan_algo_orders": []
     },
     "8407": {
-      "ts": 1798192824.903342,
-      "ts_str": "2026-12-25 19:00:24",
+      "ts": 1798195392.699203,
+      "ts_str": "2026-12-25 19:43:12",
       "exchange": "binance",
       "balance": 10.9215,
       "u_pnl": 0.0,
@@ -67,8 +67,8 @@
       "orphan_algo_orders": []
     },
     "8408": {
-      "ts": 1798192838.568672,
-      "ts_str": "2026-12-25 19:00:38",
+      "ts": 1798195407.0517051,
+      "ts_str": "2026-12-25 19:43:27",
       "exchange": "binance",
       "balance": 9.6512,
       "u_pnl": 0.0,
@@ -78,38 +78,19 @@
       "orphan_algo_orders": []
     },
     "8409": {
-      "ts": 1798193096.135241,
-      "ts_str": "2026-12-25 19:04:56",
+      "ts": 1798195422.622611,
+      "ts_str": "2026-12-25 19:43:42",
       "exchange": "binance",
-      "balance": 9.2585,
-      "u_pnl": -0.2285,
-      "positions": [
-        {
-          "symbol": "TIA/USDT:USDT",
-          "side": "short",
-          "contracts": 23.0,
-          "entry_price": 0.2373,
-          "mark_price": 0.247236,
-          "index_price": 0.24751429,
-          "basis_pct": 0.112,
-          "adl_rank": 2,
-          "liq_price": 0.31325648,
-          "notional_usdt": 5.6864,
-          "margin_usdt": 1.8955,
-          "margin_mode": "isolated",
-          "okx_mgn_ratio": 0.0,
-          "bnc_margin_ratio": 0.0358,
-          "unrealized_pnl": -0.2285,
-          "liq_dist_pct": 26.7
-        }
-      ],
+      "balance": 9.2542,
+      "u_pnl": 0.0,
+      "positions": [],
       "stale_open_orders": [],
       "dust_positions": [],
       "orphan_algo_orders": []
     },
     "8410": {
-      "ts": 1798193111.7688088,
-      "ts_str": "2026-12-25 19:05:11",
+      "ts": 1798195245.873965,
+      "ts_str": "2026-12-25 19:40:45",
       "exchange": "binance",
       "balance": 16.8016,
       "u_pnl": 0.0,
@@ -119,8 +100,8 @@
       "orphan_algo_orders": []
     },
     "8406": {
-      "ts": 1798192811.407609,
-      "ts_str": "2026-12-25 19:00:11",
+      "ts": 1798195378.834313,
+      "ts_str": "2026-12-25 19:42:58",
       "exchange": "okx",
       "balance": 28.6103,
       "u_pnl": 0.0,
@@ -130,5 +111,5 @@
       "orphan_algo_orders": []
     }
   },
-  "updated": "2026-12-25 19:06:38"
+  "updated": "2026-12-25 19:43:42"
 }

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-25 19:05:04",
-  "elapsed_sec": 5.46,
+  "updated": "2026-12-25 19:35:46",
+  "elapsed_sec": 8.21,
   "modules": [
     "M36",
     "M37",
@@ -137,61 +137,61 @@
   "m37_slippage_spread": {
     "per_bot": {
       "8401": {
-        "avg_spread_bps": 2.12,
+        "avg_spread_bps": 2.19,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8402": {
-        "avg_spread_bps": 1.68,
+        "avg_spread_bps": 1.67,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8403": {
-        "avg_spread_bps": 1.68,
+        "avg_spread_bps": 1.66,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8404": {
-        "avg_spread_bps": 1.38,
+        "avg_spread_bps": 1.37,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8405": {
-        "avg_spread_bps": 1.83,
+        "avg_spread_bps": 1.82,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8406": {
-        "avg_spread_bps": 1.86,
+        "avg_spread_bps": 1.84,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8407": {
-        "avg_spread_bps": 1.92,
+        "avg_spread_bps": 1.97,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8408": {
-        "avg_spread_bps": 1.99,
+        "avg_spread_bps": 2.03,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8409": {
-        "avg_spread_bps": 1.92,
+        "avg_spread_bps": 1.97,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8410": {
-        "avg_spread_bps": 1.99,
+        "avg_spread_bps": 2.03,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -319,8 +319,8 @@
         "trades_30d": 76,
         "funding_crossings": 254,
         "gross_price_pnl": 1.5536,
-        "est_funding_pnl": -0.1366,
-        "funding_drag_pct": 8.79,
+        "est_funding_pnl": -0.0495,
+        "funding_drag_pct": 3.19,
         "settlement_window_n": 1,
         "settlement_pf": 0.0,
         "settlement_wr_pct": 0.0
@@ -329,7 +329,7 @@
         "trades_30d": 33,
         "funding_crossings": 92,
         "gross_price_pnl": -0.16,
-        "est_funding_pnl": 0.0537,
+        "est_funding_pnl": 0.0573,
         "funding_drag_pct": 0.0,
         "settlement_window_n": 8,
         "settlement_pf": 0.51,
@@ -392,7 +392,7 @@
         "key": "prof_funding_carry_drain",
         "severity": "WARN",
         "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (정산±5분 진입 PF 0.51 (N=8))",
-        "details": "30일 펀딩 정산 92회 통과: 가격PnL $-0.160, 추정펀딩PnL $+0.054, 정산±5분 승률 50.0%",
+        "details": "30일 펀딩 정산 92회 통과: 가격PnL $-0.160, 추정펀딩PnL $+0.057, 정산±5분 승률 50.0%",
         "recommendation": "R21 불리 펀딩·정산 시각 진입 억제 연동"
       }
     ]
@@ -906,50 +906,51 @@
   "m41_oi_crowding": {
     "symbols": {
       "BTC/USDT:USDT": {
-        "basis_bps": -3.88,
-        "oi": 116237.03,
-        "oi_zscore": 0.54,
-        "oi_24h_chg_pct": -0.03,
+        "basis_bps": -2.92,
+        "oi": 116318.83,
+        "oi_zscore": 0.66,
+        "oi_24h_chg_pct": 0.94,
         "crowded": false
       },
       "ETH/USDT:USDT": {
-        "basis_bps": -5.08,
-        "oi": 2790523.79,
-        "oi_zscore": 0.42,
-        "oi_24h_chg_pct": -1.97,
+        "basis_bps": 0.07,
+        "oi": 2773565.81,
+        "oi_zscore": -0.03,
+        "oi_24h_chg_pct": -2.87,
         "crowded": false
       },
       "SOL/USDT:USDT": {
-        "basis_bps": -3.03,
-        "oi": 9783435.6,
-        "oi_zscore": 2.63,
-        "oi_24h_chg_pct": 1.56,
+        "basis_bps": -5.22,
+        "oi": 9850865.66,
+        "oi_zscore": 3.38,
+        "oi_24h_chg_pct": 2.12,
         "crowded": true
       },
       "XRP/USDT:USDT": {
-        "basis_bps": -2.98,
-        "oi": 260178315.0,
-        "oi_zscore": 1.84,
-        "oi_24h_chg_pct": 5.15,
+        "basis_bps": -2.64,
+        "oi": 258557518.8,
+        "oi_zscore": 1.63,
+        "oi_24h_chg_pct": 3.68,
         "crowded": false
       },
       "DOGE/USDT:USDT": {
-        "basis_bps": -1.62,
-        "oi": 2163233825.0,
-        "oi_zscore": 0.63,
-        "oi_24h_chg_pct": -1.44,
+        "basis_bps": 3.3,
+        "oi": 2161886979.0,
+        "oi_zscore": 0.6,
+        "oi_24h_chg_pct": -1.32,
         "crowded": false
       },
       "BNB/USDT:USDT": {
-        "basis_bps": 3.9,
-        "oi": 541000.18,
-        "oi_zscore": 2.45,
-        "oi_24h_chg_pct": 2.53,
-        "crowded": false
+        "basis_bps": 7.02,
+        "oi": 541844.88,
+        "oi_zscore": 2.55,
+        "oi_24h_chg_pct": 2.6,
+        "crowded": true
       }
     },
     "crowded_symbols": [
-      "SOL/USDT:USDT"
+      "SOL/USDT:USDT",
+      "BNB/USDT:USDT"
     ],
     "per_bot": {
       "8401": {
@@ -1422,7 +1423,7 @@
         "last_harvest_ts": 1796496284.040142
       }
     },
-    "updated": "2026-12-25 19:05:01",
+    "updated": "2026-12-25 19:35:43",
     "season_code": "WINTER_BEAR",
     "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
     "atr_pct_rank": 37.5,
@@ -1434,7 +1435,7 @@
     "macro_event_name": null,
     "btc_regime": "BEAR",
     "btc_adx": 37.81,
-    "avg_funding_pct": 0.00697,
+    "avg_funding_pct": 0.00788,
     "total_reserved_usdt": 3.36,
     "range_60d_high": 81953.7,
     "range_60d_low": 40797.1,
@@ -1520,11 +1521,11 @@
         "sweep_perm": "ready"
       },
       "8409": {
-        "seed": 9.75,
-        "live_bal": 9.26,
+        "seed": 9.25,
+        "live_bal": 9.25,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 9.26,
+        "effective_seed": 9.25,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
@@ -1615,7 +1616,7 @@
     "med_spread_bps": 0.0,
     "total_withdrawn_usdt": 0.97,
     "m55_monthly_scorecard": {
-      "fleet_ret_30d_pct": 0.49,
+      "fleet_ret_30d_pct": 0.5,
       "tot_30d_net_usdt": 0.617,
       "per_bot": {
         "8401": {
@@ -1785,7 +1786,7 @@
         "pf": 1.45,
         "net_usdt": 1.077,
         "fee_usdt": 0.1917,
-        "days_elapsed": 25.3,
+        "days_elapsed": 25.4,
         "days_left": 4.2,
         "status": "OBSERVING",
         "on_fail": "defend_and_alert"
@@ -1802,7 +1803,7 @@
         "pf": 1.1,
         "net_usdt": 0.1016,
         "fee_usdt": 0.0563,
-        "days_elapsed": 25.3,
+        "days_elapsed": 25.4,
         "days_left": 0.0,
         "status": "PASSED",
         "on_fail": "transplant_best_compatible"
@@ -2440,7 +2441,7 @@
           "top_block_reasons": []
         },
         "8404": {
-          "idle_hours": 18.8,
+          "idle_hours": 19.3,
           "trades_30d": 76,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2452,7 +2453,7 @@
           "top_block_reasons": []
         },
         "8405": {
-          "idle_hours": 63.9,
+          "idle_hours": 64.4,
           "trades_30d": 33,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2464,7 +2465,7 @@
           "top_block_reasons": []
         },
         "8406": {
-          "idle_hours": 18.1,
+          "idle_hours": 18.6,
           "trades_30d": 2,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2504,9 +2505,9 @@
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
-          "log_blocks_recent": 1,
+          "log_blocks_recent": 2,
           "block_rate": 1.0,
-          "cooldown_hours": 6.5,
+          "cooldown_hours": 4.5,
           "reentry_block_min": 240.0,
           "symbol_blacklist_count": 7,
           "top_block_reasons": []
@@ -2546,7 +2547,7 @@
           "key": "prof_m63_zero_trade_starvation",
           "severity": "CRITICAL",
           "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-          "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=240m | 제외=7종목",
+          "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=4.5h | 재진입차단=240m | 제외=7종목",
           "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
         },
         {
@@ -2609,7 +2610,7 @@
         "key": "prof_m63_zero_trade_starvation",
         "severity": "CRITICAL",
         "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-        "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=240m | 제외=7종목",
+        "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=4.5h | 재진입차단=240m | 제외=7종목",
         "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
       },
       {
@@ -2786,15 +2787,14 @@
         },
         "8403": {
           "oscillating_fields": [],
-          "restarts_2h": 1
+          "restarts_2h": 0
         },
         "8404": {
           "oscillating_fields": [
             {
               "field": "USE_AUTO_COMPOUND",
-              "count_24h": 3,
+              "count_24h": 2,
               "directions": [
-                "True->False",
                 "False->True",
                 "True->False"
               ],
@@ -2808,7 +2808,7 @@
         },
         "8405": {
           "oscillating_fields": [],
-          "restarts_2h": 0
+          "restarts_2h": 1
         },
         "8406": {
           "oscillating_fields": [],
@@ -2824,7 +2824,7 @@
         },
         "8409": {
           "oscillating_fields": [],
-          "restarts_2h": 0
+          "restarts_2h": 1
         },
         "8410": {
           "oscillating_fields": [],
@@ -2837,15 +2837,14 @@
           "key": "prof_m68_watchdog_pingpong",
           "severity": "CRITICAL",
           "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
-          "details": "설정 핑퐁: USE_AUTO_COMPOUND(True->False/False->True/True->False, R41_m60_dsr_compound·R50_m71_carver_pace)",
+          "details": "설정 핑퐁: USE_AUTO_COMPOUND(False->True/True->False, R41_m60_dsr_compound·R50_m71_carver_pace)",
           "recommendation": "R47 진동 설정키 48시간 동결 잠금(Ping-Pong Lock)",
           "meta": {
             "oscillating_fields": [
               {
                 "field": "USE_AUTO_COMPOUND",
-                "count_24h": 3,
+                "count_24h": 2,
                 "directions": [
-                  "True->False",
                   "False->True",
                   "True->False"
                 ],
@@ -2862,8 +2861,8 @@
     },
     "m69_fleet_concentration": {
       "long_7d": 23,
-      "short_7d": 54,
-      "dom_ratio": 0.701,
+      "short_7d": 55,
+      "dom_ratio": 0.705,
       "dom_dir": "SHORT",
       "heavy_overlaps": {},
       "alerts": []
@@ -2986,7 +2985,7 @@
           "net_14d_usdt": -0.3733,
           "ret_14d_pct": -1.29,
           "pf_14d": 0.0,
-          "pace_30d_pct": -21.6,
+          "pace_30d_pct": -21.3,
           "tier": "NEUTRAL_BUILDING"
         },
         "8407": {
@@ -3009,7 +3008,7 @@
         },
         "8409": {
           "n_14d": 0,
-          "active_days_14": 14.0,
+          "active_days_14": 1.0,
           "net_14d_usdt": 0,
           "ret_14d_pct": 0.0,
           "pf_14d": 0.0,
@@ -3134,11 +3133,8 @@
           "orphan_meta_symbols": []
         },
         "8409": {
-          "blowout_symbols": [
-            "AVAX/USDT:USDT",
-            "SUI/USDT:USDT"
-          ],
-          "worst_loss_pct": -15.1,
+          "blowout_symbols": [],
+          "worst_loss_pct": 0.0,
           "orphan_meta_symbols": []
         },
         "8410": {
@@ -3147,24 +3143,7 @@
           "orphan_meta_symbols": []
         }
       },
-      "alerts": [
-        {
-          "bot_id": "8409",
-          "key": "prof_m73_sl_slippage_outlier",
-          "severity": "WARN",
-          "title": "M73 과대 슬리피지 손절·보호메타 이상 (8409봇)",
-          "details": "최근 72h 과대손절(-15.1%): AVAX/USDT:USDT, SUI/USDT:USDT",
-          "recommendation": "R52 스프레드 허용치 축소(0.3%→0.2%) 및 급변종목 방어",
-          "meta": {
-            "blowout_symbols": [
-              "AVAX/USDT:USDT",
-              "SUI/USDT:USDT"
-            ],
-            "worst_loss_pct": -15.1,
-            "orphan_meta_symbols": []
-          }
-        }
-      ]
+      "alerts": []
     },
     "alerts": [
       {
@@ -3172,15 +3151,14 @@
         "key": "prof_m68_watchdog_pingpong",
         "severity": "CRITICAL",
         "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
-        "details": "설정 핑퐁: USE_AUTO_COMPOUND(True->False/False->True/True->False, R41_m60_dsr_compound·R50_m71_carver_pace)",
+        "details": "설정 핑퐁: USE_AUTO_COMPOUND(False->True/True->False, R41_m60_dsr_compound·R50_m71_carver_pace)",
         "recommendation": "R47 진동 설정키 48시간 동결 잠금(Ping-Pong Lock)",
         "meta": {
           "oscillating_fields": [
             {
               "field": "USE_AUTO_COMPOUND",
-              "count_24h": 3,
+              "count_24h": 2,
               "directions": [
-                "True->False",
                 "False->True",
                 "True->False"
               ],
@@ -3209,33 +3187,17 @@
           "pace_30d_pct": -10.9,
           "tier": "PACE_BELOW_TARGET_CURTAIL"
         }
-      },
-      {
-        "bot_id": "8409",
-        "key": "prof_m73_sl_slippage_outlier",
-        "severity": "WARN",
-        "title": "M73 과대 슬리피지 손절·보호메타 이상 (8409봇)",
-        "details": "최근 72h 과대손절(-15.1%): AVAX/USDT:USDT, SUI/USDT:USDT",
-        "recommendation": "R52 스프레드 허용치 축소(0.3%→0.2%) 및 급변종목 방어",
-        "meta": {
-          "blowout_symbols": [
-            "AVAX/USDT:USDT",
-            "SUI/USDT:USDT"
-          ],
-          "worst_loss_pct": -15.1,
-          "orphan_meta_symbols": []
-        }
       }
     ]
   },
   "m74_m78_monthly_alpha_edge": {
     "m74_sadf_squeeze": {
-      "btc_sadf": 0.32,
-      "btc_12h_pct": 3.37,
-      "btc_24h_pct": 4.09,
-      "eth_sadf": -0.28,
-      "eth_12h_pct": 2.98,
-      "eth_24h_pct": 1.33,
+      "btc_sadf": 0.63,
+      "btc_12h_pct": 3.19,
+      "btc_24h_pct": 4.96,
+      "eth_sadf": 0.65,
+      "eth_12h_pct": 4.24,
+      "eth_24h_pct": 3.57,
       "squeeze_active": false,
       "per_bot": {
         "8401": {
@@ -3281,7 +3243,7 @@
         "8409": {
           "short_biased": false,
           "season_mode": "",
-          "cooldown_hours": 6.5
+          "cooldown_hours": 4.5
         },
         "8410": {
           "short_biased": false,
@@ -3410,7 +3372,7 @@
           "key": "prof_m75_payoff_clipping",
           "severity": "WARN",
           "title": "M75 조기 익절(손익비 붕괴) 감지 (승률 64%, 손익비 0.48:1)",
-          "details": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.0%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
+          "details": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.2%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
           "recommendation": "R54 본절(BE) 발동폭·TP 목표배수 완화로 이기는 포지션 수확 극대화",
           "meta": {
             "trades_30d": 33,
@@ -3427,7 +3389,7 @@
       ]
     },
     "m76_monthly_4pct_shifter": {
-      "fleet_total_balance": 124.45,
+      "fleet_total_balance": 124.44,
       "fleet_projected_monthly_pct": -0.38,
       "heavy_drags": [
         "8406($28.61, -1.3%)"
@@ -3538,8 +3500,8 @@
           "tier": "NEUTRAL"
         },
         "8409": {
-          "balance": 9.26,
-          "seed": 9.75,
+          "balance": 9.25,
+          "seed": 9.25,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
           "pace_30d_pct": 0.0,
@@ -3570,7 +3532,7 @@
           "key": "prof_m76_fleet_capital_drag",
           "severity": "INFO",
           "title": "M76 플릿 자본배분 효율 진단 (현재 월간 페이스 -0.38% < +4.0%)",
-          "details": "전체 $124.45 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
+          "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
           "recommendation": "Level 2+ 자율 감시 유지 (수익성 1위 에이스 중심 슬롯 우대 적용 중)",
           "meta": {
             "fleet_proj_pct": -0.38,
@@ -3720,10 +3682,10 @@
           "ghost_zero_qty_syms": []
         },
         "8409": {
-          "seed": 9.75,
-          "live_balance": 9.26,
-          "expected_equity": 9.485,
-          "flat_ledger_drift": -0.225,
+          "seed": 9.25,
+          "live_balance": 9.25,
+          "expected_equity": 9.2542,
+          "flat_ledger_drift": -0.0042,
           "r7_emergency_48h": 1,
           "r6_rearm_48h": 0,
           "timeout_24h": 0,
@@ -3750,7 +3712,7 @@
         "key": "prof_m75_payoff_clipping",
         "severity": "WARN",
         "title": "M75 조기 익절(손익비 붕괴) 감지 (승률 64%, 손익비 0.48:1)",
-        "details": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.0%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
+        "details": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.2%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
         "recommendation": "R54 본절(BE) 발동폭·TP 목표배수 완화로 이기는 포지션 수확 극대화",
         "meta": {
           "trades_30d": 33,
@@ -3769,7 +3731,7 @@
         "key": "prof_m76_fleet_capital_drag",
         "severity": "INFO",
         "title": "M76 플릿 자본배분 효율 진단 (현재 월간 페이스 -0.38% < +4.0%)",
-        "details": "전체 $124.45 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
+        "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
         "recommendation": "Level 2+ 자율 감시 유지 (수익성 1위 에이스 중심 슬롯 우대 적용 중)",
         "meta": {
           "fleet_proj_pct": -0.38,
@@ -3792,7 +3754,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.12,
+        "avg_spread_bps": 2.19,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4008,7 +3970,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.68,
+        "avg_spread_bps": 1.67,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4224,7 +4186,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.68,
+        "avg_spread_bps": 1.66,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4440,7 +4402,7 @@
         "premature_be_ratio": 0.2
       },
       "m37": {
-        "avg_spread_bps": 1.38,
+        "avg_spread_bps": 1.37,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4460,8 +4422,8 @@
         "trades_30d": 76,
         "funding_crossings": 254,
         "gross_price_pnl": 1.5536,
-        "est_funding_pnl": -0.1366,
-        "funding_drag_pct": 8.79,
+        "est_funding_pnl": -0.0495,
+        "funding_drag_pct": 3.19,
         "settlement_window_n": 1,
         "settlement_pf": 0.0,
         "settlement_wr_pct": 0.0
@@ -4615,7 +4577,7 @@
         "bandit_win_prob": 0.758
       },
       "m63": {
-        "idle_hours": 18.8,
+        "idle_hours": 19.3,
         "trades_30d": 76,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4682,7 +4644,7 @@
         "premature_be_ratio": 1.0
       },
       "m37": {
-        "avg_spread_bps": 1.83,
+        "avg_spread_bps": 1.82,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4702,7 +4664,7 @@
         "trades_30d": 33,
         "funding_crossings": 92,
         "gross_price_pnl": -0.16,
-        "est_funding_pnl": 0.0537,
+        "est_funding_pnl": 0.0573,
         "funding_drag_pct": 0.0,
         "settlement_window_n": 8,
         "settlement_pf": 0.51,
@@ -4855,7 +4817,7 @@
         "bandit_win_prob": 0.098
       },
       "m63": {
-        "idle_hours": 63.9,
+        "idle_hours": 64.4,
         "trades_30d": 33,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4922,7 +4884,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.86,
+        "avg_spread_bps": 1.84,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5078,7 +5040,7 @@
         "bandit_win_prob": 0.0
       },
       "m63": {
-        "idle_hours": 18.1,
+        "idle_hours": 18.6,
         "trades_30d": 2,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5145,7 +5107,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.92,
+        "avg_spread_bps": 1.97,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5361,7 +5323,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.99,
+        "avg_spread_bps": 2.03,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5577,7 +5539,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.92,
+        "avg_spread_bps": 1.97,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5730,9 +5692,9 @@
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
-        "log_blocks_recent": 1,
+        "log_blocks_recent": 2,
         "block_rate": 1.0,
-        "cooldown_hours": 6.5,
+        "cooldown_hours": 4.5,
         "reentry_block_min": 240.0,
         "symbol_blacklist_count": 7,
         "top_block_reasons": []
@@ -5740,7 +5702,7 @@
       "m74": {
         "short_biased": false,
         "season_mode": "",
-        "cooldown_hours": 6.5
+        "cooldown_hours": 4.5
       },
       "m75": {
         "trades_30d": 0,
@@ -5754,8 +5716,8 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.26,
-        "seed": 9.75,
+        "balance": 9.25,
+        "seed": 9.25,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
         "pace_30d_pct": 0.0,
@@ -5771,10 +5733,10 @@
         "min_atr_pct": 0.005
       },
       "m78": {
-        "seed": 9.75,
-        "live_balance": 9.26,
-        "expected_equity": 9.485,
-        "flat_ledger_drift": -0.225,
+        "seed": 9.25,
+        "live_balance": 9.25,
+        "expected_equity": 9.2542,
+        "flat_ledger_drift": -0.0042,
         "r7_emergency_48h": 1,
         "r6_rearm_48h": 0,
         "timeout_24h": 0,
@@ -5793,7 +5755,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.99,
+        "avg_spread_bps": 2.03,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -6013,7 +5975,7 @@
       "key": "prof_funding_carry_drain",
       "severity": "WARN",
       "title": "M39 펀딩비 캐리 유출/정산 휩쏘 (정산±5분 진입 PF 0.51 (N=8))",
-      "details": "30일 펀딩 정산 92회 통과: 가격PnL $-0.160, 추정펀딩PnL $+0.054, 정산±5분 승률 50.0%",
+      "details": "30일 펀딩 정산 92회 통과: 가격PnL $-0.160, 추정펀딩PnL $+0.057, 정산±5분 승률 50.0%",
       "recommendation": "R21 불리 펀딩·정산 시각 진입 억제 연동"
     },
     {
@@ -6033,11 +5995,29 @@
       "recommendation": "R22 상관 급등 시 플릿 리스크 예산 일괄 압축 연동"
     },
     {
+      "bot_id": "8409",
+      "key": "season_four_season_mode",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0079% | 변경: 겨울쿨다운 4.5h→5.0h",
+      "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
+      "meta": {
+        "season_code": "WINTER_BEAR",
+        "desired_fe": true,
+        "desired_feg": true,
+        "desired_blk_long": false,
+        "desired_blk_short": false,
+        "winter_cash_defense": true,
+        "live_bal": 9.2542,
+        "avg_funding_pct": 0.00788
+      }
+    },
+    {
       "bot_id": "8410",
       "key": "season_four_season_mode",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0070% | 변경: 겨울쿨다운 4.5h→5.0h",
+      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0079% | 변경: 겨울쿨다운 4.5h→5.0h",
       "recommendation": "R33 펀딩게이트·방향밸런스·겨울현금방어 연동",
       "meta": {
         "season_code": "WINTER_BEAR",
@@ -6047,7 +6027,7 @@
         "desired_blk_short": false,
         "winter_cash_defense": true,
         "live_bal": 16.8016,
-        "avg_funding_pct": 0.00697
+        "avg_funding_pct": 0.00788
       }
     },
     {
@@ -6098,7 +6078,7 @@
       "key": "prof_m63_zero_trade_starvation",
       "severity": "CRITICAL",
       "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=240m | 제외=7종목",
+      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=4.5h | 재진입차단=240m | 제외=7종목",
       "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
     },
     {
@@ -6114,15 +6094,14 @@
       "key": "prof_m68_watchdog_pingpong",
       "severity": "CRITICAL",
       "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
-      "details": "설정 핑퐁: USE_AUTO_COMPOUND(True->False/False->True/True->False, R41_m60_dsr_compound·R50_m71_carver_pace)",
+      "details": "설정 핑퐁: USE_AUTO_COMPOUND(False->True/True->False, R41_m60_dsr_compound·R50_m71_carver_pace)",
       "recommendation": "R47 진동 설정키 48시간 동결 잠금(Ping-Pong Lock)",
       "meta": {
         "oscillating_fields": [
           {
             "field": "USE_AUTO_COMPOUND",
-            "count_24h": 3,
+            "count_24h": 2,
             "directions": [
-              "True->False",
               "False->True",
               "True->False"
             ],
@@ -6153,27 +6132,11 @@
       }
     },
     {
-      "bot_id": "8409",
-      "key": "prof_m73_sl_slippage_outlier",
-      "severity": "WARN",
-      "title": "M73 과대 슬리피지 손절·보호메타 이상 (8409봇)",
-      "details": "최근 72h 과대손절(-15.1%): AVAX/USDT:USDT, SUI/USDT:USDT",
-      "recommendation": "R52 스프레드 허용치 축소(0.3%→0.2%) 및 급변종목 방어",
-      "meta": {
-        "blowout_symbols": [
-          "AVAX/USDT:USDT",
-          "SUI/USDT:USDT"
-        ],
-        "worst_loss_pct": -15.1,
-        "orphan_meta_symbols": []
-      }
-    },
-    {
       "bot_id": "8405",
       "key": "prof_m75_payoff_clipping",
       "severity": "WARN",
       "title": "M75 조기 익절(손익비 붕괴) 감지 (승률 64%, 손익비 0.48:1)",
-      "details": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.0%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
+      "details": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.2%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
       "recommendation": "R54 본절(BE) 발동폭·TP 목표배수 완화로 이기는 포지션 수확 극대화",
       "meta": {
         "trades_30d": 33,
@@ -6192,7 +6155,7 @@
       "key": "prof_m76_fleet_capital_drag",
       "severity": "INFO",
       "title": "M76 플릿 자본배분 효율 진단 (현재 월간 페이스 -0.38% < +4.0%)",
-      "details": "전체 $124.45 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
+      "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
       "recommendation": "Level 2+ 자율 감시 유지 (수익성 1위 에이스 중심 슬롯 우대 적용 중)",
       "meta": {
         "fleet_proj_pct": -0.38,

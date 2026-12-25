@@ -172,7 +172,7 @@
     "8402:R47_m68_pingpong_freeze": 1797994464.282058,
     "8403:R47_m68_pingpong_freeze": 1798015350.740609,
     "8405:R47_m68_pingpong_freeze": 1798015960.2959092,
-    "8409:R47_m68_pingpong_freeze": 1798100961.331876,
+    "8409:R47_m68_pingpong_freeze": 1798193730.6971729,
     "8410:R47_m68_pingpong_freeze": 1798170832.6599538,
     "8410:R58_sudden_drawdown_guard": 1798133643.54708,
     "8404:R58_sudden_drawdown_guard": 1798155473.2137432,
@@ -239,18 +239,6 @@
     "8409:R44_m63_starvation": 1798193116.978508
   },
   "events": [
-    {
-      "ts": 1797975513.839547,
-      "ts_str": "2026-12-23 06:38:33",
-      "bot_id": "8407",
-      "playbook": "R16_ai_self_heal",
-      "severity": "INFO",
-      "title": "AI 자율감사 자가 치유 완료",
-      "actions": [
-        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
-      ],
-      "reason": "AI 14대 자율감사 자동 치유"
-    },
     {
       "ts": 1797975537.968617,
       "ts_str": "2026-12-23 06:38:57",
@@ -3921,9 +3909,22 @@
       ],
       "reason": "M75 손익비 개선(조기 익절 잘림 완화)",
       "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798193730.6971729,
+      "ts_str": "2026-12-25 19:15:30",
+      "bot_id": "8409",
+      "playbook": "R47_m68_pingpong_freeze",
+      "severity": "WARN",
+      "title": "M68 워치독 자가충돌·핑퐁 자동 동결",
+      "actions": [
+        "핑퐁 진동 설정 48시간 상호 동결 완료: R44_m63_starvation:COOLDOWN_HOURS"
+      ],
+      "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN, R44_m63_starvation·R58_sudden_drawdown_guard)",
+      "eval_status": "skipped_na"
     }
   ],
-  "updated": "2026-12-25 19:05:59",
+  "updated": "2026-12-25 19:15:30",
   "pre_defense_baseline": {
     "8403": {
       "AUTO_COMPOUND_PCT": 35.0,
@@ -3986,7 +3987,8 @@
     "8404:R43_m62_bandit_alloc:AUTO_COMPOUND_PCT": 1798326680.8247511,
     "8404:R3_alpha_tune:BE_GUARD_TRIGGER_PCT": 1798326680.8247511,
     "8407:R43_m62_bandit_alloc:AUTO_COMPOUND_PCT": 1798328280.9904242,
-    "8410:R23_oi_crowding:COOLDOWN_HOURS": 1798343632.6517918
+    "8410:R23_oi_crowding:COOLDOWN_HOURS": 1798343632.6517918,
+    "8409:R44_m63_starvation:COOLDOWN_HOURS": 1798366530.68859
   },
   "cooldowns": {}
 }
