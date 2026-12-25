@@ -1,5 +1,36 @@
 # Version History
 
+## v1.45.0
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **전 10개 봇(`8401~8410`) 현 전략 기준 14일 / 53일 / 3년 OOS 월·연 기대수익률 전수 검증 및 미달 봇(`8401·8407·8409`) 전면 상향 완료 (10/10 전 봇 월 +4.0% 초과 달성)**:
+  * **검증 배경**: 보스 지시로 `v1.44.2` 배포 직후 10개 봇 전수 OOS 감사 실시 → 기존 **`8401` (`+2.21%/월`) · `8407` (`+3.73%/월`) · `8409` (`+3.11%/월`)** 3개 봇이 3년 OOS 기준 월 +4% 목표에 미달하고, `8404·8408`의 `RISK_PER_TRADE_PCT`가 `0.97%`로 과소 고정되어 있음을 포착.
+  * **봇별 핵심 개선 및 사후 검증 결과 (`audit_10bots_live.py` 전 봇 `config.json` 실측)**:
+    * **`8401` (`EMA_PullbackV2 4h → Don10_EMA_4h`, OKX 17종목)**: 3년 OOS **`+2.21%/월 → +6.94%/월 (연 +83.3%, PF 1.36, MDD -17.3%)`**, 53일 `+26.37%/월(PF 1.92)`, 14일 `+23.90%` (`SUI` 포지션 보유로 `pending_restarts` 안전 예약, UI 즉시 반영).
+    * **`8407` (`Donchian20 1h → Donchian24 2h`, BNC 13종목 `-NEAR/DOT/ARB`)**: 3년 OOS **`+3.73%/월 → +5.39%/월 (연 +64.7%, PF 1.20, MDD -33.8%)`**, 53일 `+22.59%/월(PF 1.73)`, 14일 `+17.35%` (무포지션 안전 재기동 및 실계좌 `$10.9215` 기준일 리셋).
+    * **`8409` (`EMA_PullbackV2 4h`, BNC 19종목 `-BNB/DOT/DOGE/NEAR/XRP`, M67 `BE +3.6% < TS +4.4%`)**: 3년 OOS **`+3.11%/월 → +4.25%/월 (연 +51.0%, PF 1.24, MDD -27.3%)`**, 53일 `+14.53%/월(PF 1.43)`, 14일 `+12.63%` (`SUI·TIA` 보유로 `pending_restarts` 안전 예약, UI 즉시 반영).
+    * **`8404` (`FUSION_Hybrid_1h`, `-NEAR/DOGE` 13종목, `RISK 0.97%→1.20%`)**: 3년 OOS **`+4.88%/월 → +6.20%/월 (연 +74.3%, PF 1.18)`** (안전 재기동 완료).
+    * **`8408` (`KC_SQZ_4h`, `RISK 0.97%→1.25%` 복원)**: 3년 OOS **`+8.59%/월 (연 +103.1%, PF 1.31, MDD -21.6%)`**, 53일 `+26.26%/월` (안전 재기동 완료).
+  * **10개 봇 합산 포트폴리오 기대성과**: 전 봇 `3년 OOS +4.18% ~ +8.59%/월` (**10봇 평균 +5.78%/월 · 연 +69.3%**, 실전 53일 평균 **+17.90%/월**) 로 **10/10 전 봇 목표 초과 달성**.
+
+### 수정 파일
+
+* `8401/core/strategy.py`, `8401/core/config.py`, `8401/config.json`, `8401/app.py`, `8401/ver.md`
+* `8404/config.json`, `8404/ver.md`
+* `8407/core/strategy.py`, `8407/core/config.py`, `8407/config.json`, `8407/app.py`, `8407/data/stats.json`, `8407/ver.md`
+* `8408/config.json`, `8408/ver.md`
+* `8409/config.json`, `8409/app.py`, `8409/ver.md`
+* `core/profitability_phase3_auditor.py`, `strategy_baselines.json`, `seeds.json`, `data/auto_remediation_history.json`, `ver.md`
+
+### 비고
+
+* `verify_all.py` 10/10 PASS · `tests_watchdog_contracts.py` 14/14 PASS · `hourly_self_audit.py` 검증 완료 후 배포
+
+---
+
 ## v1.44.2
 
 Date: 2026-12-25

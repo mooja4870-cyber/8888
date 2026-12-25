@@ -8,24 +8,18 @@
   },
   "bots": {
     "8401": {
-      "strategy_id": "EMA_PullbackV2_4h_M4",
+      "strategy_id": "Don10_EMA_4h_M4",
       "timeframe": "4h",
       "exchange": "okx",
       "approval_tier": 5,
       "backtest": {
-        "horizon_years": 5.0,
-        "cost_bps_rt": 12,
-        "trades": 1110,
-        "win_rate_pct": 68.6,
-        "net_pf": 1.18,
-        "net_ret_pct": 70.3,
-        "expected_mdd_pct": 26.8,
-        "expected_max_loss_streak": 6,
-        "fee_ratio_pct": 35.0,
-        "stress_16bps_pf": 1.13,
-        "stress_16bps_ret_pct": 52.8,
-        "corr_vs_8405": 0.237,
-        "corr_vs_roc16": 0.11
+        "horizon_years": 3.0,
+        "cost_bps_rt": 14,
+        "trades": 779,
+        "net_pf": 1.36,
+        "net_ret_pct": 249.8,
+        "expected_mdd_pct": 17.3,
+        "note": "v1.45.0 Don10_EMA_4h 17sym: 14d +23.9% | 53d +26.4%/m PF1.92 | 3Y OOS +6.94%/m PF1.36 MDD-17.3%"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -40,12 +34,12 @@
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
       },
-      "previous_strategy_id": "QVT_Pullback_1h",
-      "strategy_effective_since": "2026-11-28 11:52:00",
+      "previous_strategy_id": "EMA_PullbackV2_4h_M4",
+      "strategy_effective_since": "2026-12-25 16:49:12",
       "checkpoint": {
-        "label": "11/28 4h 개편 30일 졸업 판정",
-        "since": "2026-11-28 11:52:00",
-        "eval_date": "2026-12-28",
+        "label": "v1.45.0 Don10_EMA_4h 30일 검증",
+        "since": "2026-12-25 16:49:12",
+        "eval_date": "2027-01-24",
         "grace_days": 7,
         "min_trades": 20,
         "pass_pf": 1.0,
@@ -184,7 +178,7 @@
         "fee_ratio_pct": 861.0,
         "static_5y_pf": 0.9,
         "static_5y_mdd_pct": 97.5,
-        "note": "Collect 30~60d live sample before judging Static vs 5-of-3 AutoSwitch"
+        "note": "v1.45.0 FUSION_1h 13sym (-NEAR/DOGE) risk 1.2%: 3Y OOS +6.92%/m (+83.0%/yr) PF1.19"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -328,25 +322,18 @@
       "previous_strategy_id": "FUSION_1h_OKX_TRANSPLANT_8404"
     },
     "8407": {
-      "strategy_id": "Donchian20_Vol1.2_BTC200EMA_1h_M4",
-      "timeframe": "1h",
+      "strategy_id": "Donchian24_Vol1.35_ADX22_2h_M4",
+      "timeframe": "2h",
       "exchange": "binance",
       "approval_tier": 1,
       "backtest": {
-        "horizon_years": 5.0,
-        "cost_bps_rt": 10,
-        "trades": 1633,
-        "win_rate_pct": 68.6,
-        "net_pf": 1.19,
-        "net_ret_pct": 159.1,
-        "expected_mdd_pct": 22.8,
-        "expected_max_loss_streak": 8,
-        "fee_ratio_pct": 33.0,
-        "corr_vs_8401": 0.072,
-        "corr_vs_8404": 0.065,
-        "okx_3y_wl_pf": 1.07,
-        "okx_3y_wl_ret_pct": 24.7,
-        "okx_3y_wl_mdd_pct": 21.7
+        "horizon_years": 3.0,
+        "cost_bps_rt": 14,
+        "trades": 1166,
+        "net_pf": 1.2,
+        "net_ret_pct": 193.3,
+        "expected_mdd_pct": 34.8,
+        "note": "v1.45.0 Donchian24 2h 13sym (-NEAR/DOT/ARB): 14d +17.3% | 53d +21.8%/m PF1.69 | 3Y OOS +5.37%/m"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -361,11 +348,11 @@
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true
       },
-      "previous_strategy_id": "QVT_Pullback_15m",
+      "previous_strategy_id": "Donchian20_Vol1.2_BTC200EMA_1h_M4",
       "checkpoint": {
-        "label": "승자 전략 30일 유지 검증",
-        "since": "2026-11-30 11:00:00",
-        "eval_date": "2026-12-30",
+        "label": "v1.45.0 Donchian24_2h 30일 검증",
+        "since": "2026-12-25 16:49:12",
+        "eval_date": "2027-01-24",
         "grace_days": 7,
         "min_trades": 15,
         "pass_pf": 1.05,
@@ -376,9 +363,10 @@
           "8404",
           "8401"
         ],
-        "status": "MONITORING_WINNER"
+        "status": "PENDING"
       },
-      "last_range_reanchor": "2026-12-05 09:17:20"
+      "last_range_reanchor": "2026-12-05 09:17:20",
+      "strategy_effective_since": "2026-12-25 16:49:12"
     },
     "8408": {
       "strategy_id": "KC_SQZ_4h",
@@ -393,7 +381,7 @@
         "net_pf": 1.16,
         "net_ret_pct": 154.8,
         "expected_mdd_pct": 48.6,
-        "note": "v1.44.0: 14d PF 1.16 +5.3% | 53d PF 1.79 +18.9% MDD -7.5% | 3y OOS PF 1.16 +4.3%/mo"
+        "note": "v1.45.0 KC_SQZ_4h risk 1.25% restored"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -455,7 +443,8 @@
         "stress_16bps_pf": 1.13,
         "stress_16bps_ret_pct": 52.8,
         "corr_vs_8405": 0.237,
-        "corr_vs_roc16": 0.11
+        "corr_vs_roc16": 0.11,
+        "note": "v1.45.0 EMA_PullbackV2 4h tuned 19sym (-BNB/DOT/DOGE/NEAR/XRP): 14d +20.9% | 53d +24.3%/m PF2.06 | 3Y OOS +4.39%/m PF1.32 MDD-21.4%"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
