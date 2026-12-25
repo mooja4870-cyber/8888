@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 22:28:41",
+  "updated": "2026-12-25 22:44:16",
   "elapsed_sec": 1.09,
   "modules": [
     "M36",
@@ -137,13 +137,13 @@
   "m37_slippage_spread": {
     "per_bot": {
       "8401": {
-        "avg_spread_bps": 2.32,
+        "avg_spread_bps": 2.25,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8402": {
-        "avg_spread_bps": 1.72,
+        "avg_spread_bps": 1.67,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -155,25 +155,25 @@
         "avg_is_bps": 0.0
       },
       "8404": {
-        "avg_spread_bps": 1.51,
+        "avg_spread_bps": 1.43,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8405": {
-        "avg_spread_bps": 1.87,
+        "avg_spread_bps": 1.86,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8406": {
-        "avg_spread_bps": 1.95,
+        "avg_spread_bps": 1.88,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8407": {
-        "avg_spread_bps": 2.07,
+        "avg_spread_bps": 2.06,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -185,13 +185,13 @@
         "avg_is_bps": 0.0
       },
       "8409": {
-        "avg_spread_bps": 2.0,
+        "avg_spread_bps": 1.99,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
       },
       "8410": {
-        "avg_spread_bps": 2.1,
+        "avg_spread_bps": 2.09,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -867,45 +867,45 @@
   "m41_oi_crowding": {
     "symbols": {
       "BTC/USDT:USDT": {
-        "basis_bps": -0.69,
-        "oi": 116797.69,
-        "oi_zscore": 1.28,
-        "oi_24h_chg_pct": -0.25,
+        "basis_bps": -3.94,
+        "oi": 116587.27,
+        "oi_zscore": 1.04,
+        "oi_24h_chg_pct": -0.45,
         "crowded": false
       },
       "ETH/USDT:USDT": {
-        "basis_bps": -1.35,
-        "oi": 2804988.39,
-        "oi_zscore": 0.82,
-        "oi_24h_chg_pct": -1.94,
+        "basis_bps": -5.24,
+        "oi": 2802781.55,
+        "oi_zscore": 0.76,
+        "oi_24h_chg_pct": -2.05,
         "crowded": false
       },
       "SOL/USDT:USDT": {
-        "basis_bps": -1.21,
-        "oi": 9836759.74,
-        "oi_zscore": 2.67,
-        "oi_24h_chg_pct": 2.82,
+        "basis_bps": -3.49,
+        "oi": 9843133.58,
+        "oi_zscore": 2.72,
+        "oi_24h_chg_pct": 2.91,
         "crowded": true
       },
       "XRP/USDT:USDT": {
-        "basis_bps": -2.03,
-        "oi": 260779552.9,
-        "oi_zscore": 1.71,
-        "oi_24h_chg_pct": -1.16,
+        "basis_bps": -6.51,
+        "oi": 259457948.2,
+        "oi_zscore": 1.57,
+        "oi_24h_chg_pct": -1.39,
         "crowded": false
       },
       "DOGE/USDT:USDT": {
-        "basis_bps": 1.46,
-        "oi": 2167791855.0,
-        "oi_zscore": 0.67,
+        "basis_bps": 0.01,
+        "oi": 2164414084.0,
+        "oi_zscore": 0.6,
         "oi_24h_chg_pct": -1.01,
         "crowded": false
       },
       "BNB/USDT:USDT": {
-        "basis_bps": 9.18,
-        "oi": 547304.71,
-        "oi_zscore": 3.0,
-        "oi_24h_chg_pct": 1.96,
+        "basis_bps": 7.06,
+        "oi": 547605.77,
+        "oi_zscore": 3.01,
+        "oi_24h_chg_pct": 1.98,
         "crowded": true
       }
     },
@@ -1241,9 +1241,9 @@
         "live_pf_14d": 0.0
       },
       "8404": {
-        "shadow_eval_n": 156,
+        "shadow_eval_n": 159,
         "shadow_pf_4h": 0.1,
-        "shadow_wr_4h_pct": 8.3,
+        "shadow_wr_4h_pct": 8.2,
         "dominant_filter": "ADX",
         "exit_drift_n": 21,
         "median_post_exit_drift_4h_pct": -0.17,
@@ -1290,8 +1290,8 @@
         "shadow_pf_4h": 0.0,
         "shadow_wr_4h_pct": 0.0,
         "dominant_filter": "ADX",
-        "exit_drift_n": 3,
-        "median_post_exit_drift_4h_pct": -0.65,
+        "exit_drift_n": 4,
+        "median_post_exit_drift_4h_pct": -0.13,
         "live_pf_14d": 0.0
       },
       "8410": {
@@ -1356,19 +1356,19 @@
         "last_harvest_ts": 1796496284.040142
       }
     },
-    "updated": "2026-12-25 22:28:40",
+    "updated": "2026-12-25 22:44:15",
     "season_code": "WINTER_BEAR",
     "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
     "atr_pct_rank": 37.0,
     "yz_vol_pct": 1.732,
     "vol_of_vol": 0.023,
-    "hurst": 0.648,
+    "hurst": 0.695,
     "er": 0.476,
     "macro_event_active": false,
     "macro_event_name": null,
     "btc_regime": "BEAR",
     "btc_adx": 37.81,
-    "avg_funding_pct": 0.00959,
+    "avg_funding_pct": 0.01017,
     "total_reserved_usdt": 3.36,
     "range_60d_high": 81953.7,
     "range_60d_low": 40797.1,
@@ -1770,7 +1770,7 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.1,
+        "days_elapsed": 0.2,
         "days_left": 29.1,
         "status": "OBSERVING",
         "on_fail": "defend_and_alert"
@@ -1804,7 +1804,7 @@
         "pf": 0.0,
         "net_usdt": 0,
         "fee_usdt": 0,
-        "days_elapsed": 0.1,
+        "days_elapsed": 0.2,
         "days_left": 2.1,
         "status": "OBSERVING",
         "on_fail": "transplant_best_compatible"
@@ -1900,7 +1900,7 @@
         },
         "8403": {
           "is_mean_reversion": true,
-          "toxic_watch_count": 1,
+          "toxic_watch_count": 0,
           "toxic_held": []
         },
         "8404": {
@@ -1939,14 +1939,7 @@
           "toxic_held": []
         }
       },
-      "toxic_symbols": [
-        {
-          "exchange": "okx",
-          "symbol": "BNB/USDT:USDT",
-          "vpin": 0.342,
-          "obi": 0.859
-        }
-      ],
+      "toxic_symbols": [],
       "alerts": []
     },
     "m59_shadow_exec_leakage": {
@@ -2277,7 +2270,7 @@
     "m63_zero_trade_starvation": {
       "per_bot": {
         "8401": {
-          "idle_hours": 999.0,
+          "idle_hours": 5.9,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2285,11 +2278,11 @@
           "block_rate": 0.0,
           "cooldown_hours": 6.0,
           "reentry_block_min": 180.0,
-          "symbol_blacklist_count": 7,
+          "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8402": {
-          "idle_hours": 999.0,
+          "idle_hours": 46.7,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2297,11 +2290,11 @@
           "block_rate": 0.0,
           "cooldown_hours": 5.0,
           "reentry_block_min": 180.0,
-          "symbol_blacklist_count": 7,
+          "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8403": {
-          "idle_hours": 999.0,
+          "idle_hours": 10.1,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2313,7 +2306,7 @@
           "top_block_reasons": []
         },
         "8404": {
-          "idle_hours": 999.0,
+          "idle_hours": 0.3,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2325,7 +2318,7 @@
           "top_block_reasons": []
         },
         "8405": {
-          "idle_hours": 999.0,
+          "idle_hours": 0.3,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2337,7 +2330,7 @@
           "top_block_reasons": []
         },
         "8406": {
-          "idle_hours": 21.5,
+          "idle_hours": 21.7,
           "trades_30d": 2,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2349,7 +2342,7 @@
           "top_block_reasons": []
         },
         "8407": {
-          "idle_hours": 999.0,
+          "idle_hours": 3.7,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2361,7 +2354,7 @@
           "top_block_reasons": []
         },
         "8408": {
-          "idle_hours": 999.0,
+          "idle_hours": 10.1,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2373,7 +2366,7 @@
           "top_block_reasons": []
         },
         "8409": {
-          "idle_hours": 999.0,
+          "idle_hours": 3.6,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2381,11 +2374,11 @@
           "block_rate": 1.0,
           "cooldown_hours": 5.0,
           "reentry_block_min": 240.0,
-          "symbol_blacklist_count": 7,
+          "symbol_blacklist_count": 0,
           "top_block_reasons": []
         },
         "8410": {
-          "idle_hours": 999.0,
+          "idle_hours": 10.1,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2393,80 +2386,14 @@
           "block_rate": 0.0,
           "cooldown_hours": 5.0,
           "reentry_block_min": 120.0,
-          "symbol_blacklist_count": 7,
+          "symbol_blacklist_count": 0,
           "top_block_reasons": []
         }
       },
-      "alerts": [
-        {
-          "bot_id": "8401",
-          "key": "prof_m63_zero_trade_starvation",
-          "severity": "CRITICAL",
-          "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-          "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.0h | 재진입차단=180m | 제외=7종목",
-          "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-        },
-        {
-          "bot_id": "8402",
-          "key": "prof_m63_zero_trade_starvation",
-          "severity": "CRITICAL",
-          "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-          "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=180m | 제외=7종목",
-          "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-        },
-        {
-          "bot_id": "8409",
-          "key": "prof_m63_zero_trade_starvation",
-          "severity": "CRITICAL",
-          "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-          "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=240m | 제외=7종목",
-          "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-        },
-        {
-          "bot_id": "8410",
-          "key": "prof_m63_zero_trade_starvation",
-          "severity": "CRITICAL",
-          "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-          "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=120m | 제외=7종목",
-          "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-        }
-      ]
+      "alerts": []
     },
     "errors": {},
-    "alerts": [
-      {
-        "bot_id": "8401",
-        "key": "prof_m63_zero_trade_starvation",
-        "severity": "CRITICAL",
-        "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-        "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.0h | 재진입차단=180m | 제외=7종목",
-        "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-      },
-      {
-        "bot_id": "8402",
-        "key": "prof_m63_zero_trade_starvation",
-        "severity": "CRITICAL",
-        "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-        "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=180m | 제외=7종목",
-        "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-      },
-      {
-        "bot_id": "8409",
-        "key": "prof_m63_zero_trade_starvation",
-        "severity": "CRITICAL",
-        "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-        "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=240m | 제외=7종목",
-        "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-      },
-      {
-        "bot_id": "8410",
-        "key": "prof_m63_zero_trade_starvation",
-        "severity": "CRITICAL",
-        "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-        "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=120m | 제외=7종목",
-        "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-      }
-    ]
+    "alerts": []
   },
   "m66_m69_structural_integrity": {
     "m66_revenge_invariants": {
@@ -2791,7 +2718,7 @@
           "net_14d_usdt": -0.3733,
           "ret_14d_pct": -1.29,
           "pf_14d": 0.0,
-          "pace_30d_pct": -20.0,
+          "pace_30d_pct": -19.9,
           "tier": "NEUTRAL_BUILDING"
         },
         "8407": {
@@ -2937,12 +2864,12 @@
   },
   "m74_m78_monthly_alpha_edge": {
     "m74_sadf_squeeze": {
-      "btc_sadf": -0.56,
-      "btc_12h_pct": -0.08,
-      "btc_24h_pct": 1.91,
-      "eth_sadf": -0.8,
-      "eth_12h_pct": 0.98,
-      "eth_24h_pct": 1.08,
+      "btc_sadf": -0.46,
+      "btc_12h_pct": 0.15,
+      "btc_24h_pct": 2.15,
+      "eth_sadf": -0.73,
+      "eth_12h_pct": 1.13,
+      "eth_24h_pct": 1.24,
       "squeeze_active": false,
       "per_bot": {
         "8401": {
@@ -3460,7 +3387,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.32,
+        "avg_spread_bps": 2.25,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -3609,7 +3536,7 @@
         "bandit_win_prob": 0.082
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 5.9,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -3617,7 +3544,7 @@
         "block_rate": 0.0,
         "cooldown_hours": 6.0,
         "reentry_block_min": 180.0,
-        "symbol_blacklist_count": 7,
+        "symbol_blacklist_count": 0,
         "top_block_reasons": []
       },
       "m74": {
@@ -3676,7 +3603,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.72,
+        "avg_spread_bps": 1.67,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -3825,7 +3752,7 @@
         "bandit_win_prob": 0.118
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 46.7,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -3833,7 +3760,7 @@
         "block_rate": 0.0,
         "cooldown_hours": 5.0,
         "reentry_block_min": 180.0,
-        "symbol_blacklist_count": 7,
+        "symbol_blacklist_count": 0,
         "top_block_reasons": []
       },
       "m74": {
@@ -4008,7 +3935,7 @@
       },
       "m58": {
         "is_mean_reversion": true,
-        "toxic_watch_count": 1,
+        "toxic_watch_count": 0,
         "toxic_held": []
       },
       "m59": {
@@ -4041,7 +3968,7 @@
         "bandit_win_prob": 0.15
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 10.1,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4108,7 +4035,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.51,
+        "avg_spread_bps": 1.43,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4210,9 +4137,9 @@
         "weak_side": null
       },
       "m44": {
-        "shadow_eval_n": 156,
+        "shadow_eval_n": 159,
         "shadow_pf_4h": 0.1,
-        "shadow_wr_4h_pct": 8.3,
+        "shadow_wr_4h_pct": 8.2,
         "dominant_filter": "ADX",
         "exit_drift_n": 21,
         "median_post_exit_drift_4h_pct": -0.17,
@@ -4257,7 +4184,7 @@
         "bandit_win_prob": 0.106
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 0.3,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4324,7 +4251,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.87,
+        "avg_spread_bps": 1.86,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4473,7 +4400,7 @@
         "bandit_win_prob": 0.082
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 0.3,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4540,7 +4467,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 1.95,
+        "avg_spread_bps": 1.88,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4696,7 +4623,7 @@
         "bandit_win_prob": 0.002
       },
       "m63": {
-        "idle_hours": 21.5,
+        "idle_hours": 21.7,
         "trades_30d": 2,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4763,7 +4690,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.07,
+        "avg_spread_bps": 2.06,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -4912,7 +4839,7 @@
         "bandit_win_prob": 0.098
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 3.7,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5128,7 +5055,7 @@
         "bandit_win_prob": 0.13
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 10.1,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5195,7 +5122,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.0,
+        "avg_spread_bps": 1.99,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5301,8 +5228,8 @@
         "shadow_pf_4h": 0.0,
         "shadow_wr_4h_pct": 0.0,
         "dominant_filter": "ADX",
-        "exit_drift_n": 3,
-        "median_post_exit_drift_4h_pct": -0.65,
+        "exit_drift_n": 4,
+        "median_post_exit_drift_4h_pct": -0.13,
         "live_pf_14d": 0.0
       },
       "m57": {
@@ -5344,7 +5271,7 @@
         "bandit_win_prob": 0.102
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 3.6,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5352,7 +5279,7 @@
         "block_rate": 1.0,
         "cooldown_hours": 5.0,
         "reentry_block_min": 240.0,
-        "symbol_blacklist_count": 7,
+        "symbol_blacklist_count": 0,
         "top_block_reasons": []
       },
       "m74": {
@@ -5411,7 +5338,7 @@
         "premature_be_ratio": 0.0
       },
       "m37": {
-        "avg_spread_bps": 2.1,
+        "avg_spread_bps": 2.09,
         "illiquid_symbols": [],
         "is_sample_n": 0,
         "avg_is_bps": 0.0
@@ -5560,7 +5487,7 @@
         "bandit_win_prob": 0.13
       },
       "m63": {
-        "idle_hours": 999.0,
+        "idle_hours": 10.1,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -5568,7 +5495,7 @@
         "block_rate": 0.0,
         "cooldown_hours": 5.0,
         "reentry_block_min": 120.0,
-        "symbol_blacklist_count": 7,
+        "symbol_blacklist_count": 0,
         "top_block_reasons": []
       },
       "m74": {
@@ -5618,38 +5545,6 @@
     }
   },
   "alerts": [
-    {
-      "bot_id": "8401",
-      "key": "prof_m63_zero_trade_starvation",
-      "severity": "CRITICAL",
-      "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.0h | 재진입차단=180m | 제외=7종목",
-      "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-    },
-    {
-      "bot_id": "8402",
-      "key": "prof_m63_zero_trade_starvation",
-      "severity": "CRITICAL",
-      "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=180m | 제외=7종목",
-      "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-    },
-    {
-      "bot_id": "8409",
-      "key": "prof_m63_zero_trade_starvation",
-      "severity": "CRITICAL",
-      "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=240m | 제외=7종목",
-      "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-    },
-    {
-      "bot_id": "8410",
-      "key": "prof_m63_zero_trade_starvation",
-      "severity": "CRITICAL",
-      "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 0%)",
-      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=5.0h | 재진입차단=120m | 제외=7종목",
-      "recommendation": "R44 과도 쿨다운·재진입차단·블랙리스트 필터 단계적 완화 검토"
-    },
     {
       "bot_id": "8888",
       "key": "prof_m76_fleet_capital_drag",

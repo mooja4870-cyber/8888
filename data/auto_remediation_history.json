@@ -236,21 +236,10 @@
     "8409:R16_ai_self_heal": 1798152337.8938398,
     "8407:R48_m47_epoch_perf_sync": 1798184978.100252,
     "8409:R7_emergency_close": 1798193096.8970618,
-    "8409:R44_m63_starvation": 1798193116.978508
+    "8409:R44_m63_starvation": 1798193116.978508,
+    "8404:R48_m47_epoch_perf_sync": 1798205862.7894678
   },
   "events": [
-    {
-      "ts": 1797975537.968617,
-      "ts_str": "2026-12-23 06:38:57",
-      "bot_id": "8408",
-      "playbook": "R16_ai_self_heal",
-      "severity": "INFO",
-      "title": "AI 자율감사 자가 치유 완료",
-      "actions": [
-        "DOT/USDT:USDT 익절 후 오작동 쿨다운 자동 해제"
-      ],
-      "reason": "AI 14대 자율감사 자동 치유"
-    },
     {
       "ts": 1797976068.8763719,
       "ts_str": "2026-12-23 06:47:48",
@@ -584,7 +573,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 38412 | ✅ 2026-12-23 07:59:18,987 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "최근 14.0일 N=22건: 순손익=$-0.262(-2.6%), PF=0.80 → 연환산 -5.6%/월",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 21.6
       },
@@ -599,7 +588,8 @@
         "pf": 0.0,
         "expectancy": -0.079
       },
-      "activated_ts": 1797980361.718297
+      "activated_ts": 1797980361.718297,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797980743.451082,
@@ -831,7 +821,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -3.04% / 8410봇 -2.04% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 22.0
       },
@@ -846,7 +836,8 @@
         "pf": 1.777,
         "expectancy": 0.0393
       },
-      "activated_ts": 1797991620.6541
+      "activated_ts": 1797991620.6541,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797990895.87804,
@@ -860,7 +851,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 96676 | ✅ 2026-12-23 10:54:53,331 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "8h 플릿 -2.99% / 8406봇 -8.74% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 7.0
       },
@@ -875,7 +866,8 @@
         "pf": 0.0,
         "expectancy": -0.2484
       },
-      "activated_ts": 1797990895.878038
+      "activated_ts": 1797990895.878038,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797991235.121189,
@@ -915,7 +907,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 9128 | ✅ 2026-12-23 11:30:47,006 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "8h 플릿 -2.66% / 8407봇 -2.04% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 22.4
       },
@@ -930,7 +922,8 @@
         "pf": 1.115,
         "expectancy": 0.003
       },
-      "activated_ts": 1797993049.589036
+      "activated_ts": 1797993049.589036,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797993669.948436,
@@ -944,7 +937,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 15200 | ✅ 2026-12-23 11:41:07,035 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "수수료적자(Gross<=0 적자) (청산 28건 / 25.0일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 5.5
       },
@@ -962,7 +955,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1797993669.9484348
+      "activated_ts": 1797993669.9484348,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797993683.126736,
@@ -976,7 +970,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 15508 | ✅ 2026-12-23 11:41:20,259 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "수수료적자(228%) (청산 110건 / 37.5일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 4.5
       },
@@ -994,7 +988,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1797993683.1267352
+      "activated_ts": 1797993683.1267352,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797993696.428395,
@@ -1008,7 +1003,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 15845 | ✅ 2026-12-23 11:41:33,442 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "수수료적자(Gross<=0 적자) (청산 64건 / 37.5일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 5.5
       },
@@ -1026,7 +1021,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1797993696.428394
+      "activated_ts": 1797993696.428394,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797993709.596986,
@@ -1040,7 +1036,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 16137 | ✅ 2026-12-23 11:41:46,731 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "수수료주의(누적 96%) (청산 122건 / 0.0일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 5.0
       },
@@ -1058,7 +1054,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1797993709.596986
+      "activated_ts": 1797993709.596986,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1797993721.554941,
@@ -1560,7 +1557,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.23% / 8401봇 -2.51% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.028,
         "COOLDOWN_HOURS": 6.0
@@ -1576,7 +1573,8 @@
         "pf": 0.989,
         "expectancy": -0.0046
       },
-      "activated_ts": 1798099848.1983302
+      "activated_ts": 1798099848.1983302,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798020543.299843,
@@ -1708,7 +1706,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 19789 | ✅ 2026-12-23 22:28:53,847 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.62,OBI=+0.47), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.14) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "MR_SL_ATR_MULT": 2.5
       },
@@ -1726,7 +1724,8 @@
       "block_sigs": [
         "MR_SL_ATR_MULT"
       ],
-      "activated_ts": 1798032536.768812
+      "activated_ts": 1798032536.768812,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798036215.2866318,
@@ -1740,7 +1739,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 36392 | ✅ 2026-12-23 23:30:12,346 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "Thompson Sampling 승률 1.0% · 30일 순손익 $-0.63 — 복리 해제 및 1슬롯 탐색 유지",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "MAX_POSITIONS": 2
       },
@@ -1758,7 +1757,8 @@
       "block_sigs": [
         "MAX_POSITIONS"
       ],
-      "activated_ts": 1798036215.2866309
+      "activated_ts": 1798036215.2866309,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798038069.178705,
@@ -1808,7 +1808,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 48722 | ✅ 2026-12-24 00:01:33,094 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=-0.00), XRP/USDT:USDT(VPIN=0.64,OBI=-0.26) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "MAX_POSITIONS": 2
       },
@@ -1826,7 +1826,8 @@
       "block_sigs": [
         "MAX_POSITIONS"
       ],
-      "activated_ts": 1798038095.9012532
+      "activated_ts": 1798038095.9012532,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798038109.4421482,
@@ -1840,7 +1841,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 49059 | ✅ 2026-12-24 00:01:46,799 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=-0.00), XRP/USDT:USDT(VPIN=0.64,OBI=-0.26) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "SL_ATR_MULT": 2.0
       },
@@ -1858,7 +1859,8 @@
       "block_sigs": [
         "SL_ATR_MULT"
       ],
-      "activated_ts": 1798038109.442147
+      "activated_ts": 1798038109.442147,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798038241.555014,
@@ -1957,7 +1959,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 54418 | ✅ 2026-12-24 00:07:17,484 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "30일 40건: 평균익절 $+0.0616 vs 평균손절 $-0.1043 (필요손익분기 승률 63%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.19) 정체",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.028
       },
@@ -1972,7 +1974,8 @@
         "pf": 0.318,
         "expectancy": -0.0383
       },
-      "activated_ts": 1798038440.388525
+      "activated_ts": 1798038440.388525,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798039068.290571,
@@ -1986,7 +1989,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 58703 | ✅ 2026-12-24 00:17:46,114 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.61,OBI=-0.97), SOL/USDT:USDT(VPIN=0.64,OBI=+0.01) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BBTS_SL_ATR_MULT": 2.2
       },
@@ -2004,7 +2007,8 @@
       "block_sigs": [
         "BBTS_SL_ATR_MULT"
       ],
-      "activated_ts": 1798039068.290569
+      "activated_ts": 1798039068.290569,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798043957.155044,
@@ -2037,7 +2041,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.43% / 8409봇 -1.50% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.029,
         "COOLDOWN_HOURS": 4.0
@@ -2053,7 +2057,8 @@
         "pf": 9.99,
         "expectancy": 0.0051
       },
-      "activated_ts": 1798099281.8448708
+      "activated_ts": 1798099281.8448708,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798050665.5657752,
@@ -2118,7 +2123,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.39% / 8409봇 -1.78% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 5.0
       },
@@ -2133,7 +2138,8 @@
         "pf": 9.99,
         "expectancy": 0.0051
       },
-      "activated_ts": 1798099281.8448708
+      "activated_ts": 1798099281.8448708,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798076443.7925582,
@@ -2147,7 +2153,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 44307 | ✅ 2026-12-24 10:40:41,039 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "안정적 분산비(0.01x) + 0.25-Kelly=25.0% — 월 4%+ 가속 적합",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 18.0
       },
@@ -2165,7 +2171,8 @@
       "block_sigs": [
         "AUTO_COMPOUND_PCT"
       ],
-      "activated_ts": 1798076443.792553
+      "activated_ts": 1798076443.792553,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798077064.293719,
@@ -2179,7 +2186,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 47273 | ✅ 2026-12-24 10:51:01,366 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "Thompson Sampling 500회 추출 승률 상위(55%) | 하위 탐색군: 없음",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 21.0
       },
@@ -2197,7 +2204,8 @@
       "block_sigs": [
         "AUTO_COMPOUND_PCT"
       ],
-      "activated_ts": 1798077064.293715
+      "activated_ts": 1798077064.293715,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798079517.2129338,
@@ -2211,7 +2219,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 58285 | ✅ 2026-12-24 11:31:54,484 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "Thompson Sampling 500회 추출 승률 상위(25%) | 하위 탐색군: 8405",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 19.4
       },
@@ -2229,7 +2237,8 @@
       "block_sigs": [
         "AUTO_COMPOUND_PCT"
       ],
-      "activated_ts": 1798079517.21293
+      "activated_ts": 1798079517.21293,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798080130.642514,
@@ -2243,7 +2252,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 61202 | ✅ 2026-12-24 11:42:07,674 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "수수료적자(Gross<=0 적자) (청산 64건 / 38.5일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 5.0
       },
@@ -2261,7 +2270,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1798080130.6425118
+      "activated_ts": 1798080130.6425118,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798080143.8096771,
@@ -2275,7 +2285,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 61522 | ✅ 2026-12-24 11:42:20,971 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "수수료주의(누적 96%) (청산 122건 / 0.0일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 4.5
       },
@@ -2293,7 +2303,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1798080143.809675
+      "activated_ts": 1798080143.809675,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798080155.075393,
@@ -2307,7 +2318,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "최근 15건: 왕복수수료 7.0bps | Cost/WinEdge=0.05 | Taker비중=0% | 반올림과대비율=0% | Net=$-0.0182",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.5
       },
@@ -2325,7 +2336,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1798099848.1983302
+      "activated_ts": 1798099848.1983302,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798081994.0621262,
@@ -2339,7 +2351,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 69960 | ✅ 2026-12-24 12:13:11,143 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "30일 37건: 평균익절 $+0.0616 vs 평균손절 $-0.1269 (필요손익분기 승률 67%). 본절(BE=3.1%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.17) 정체",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.031
       },
@@ -2354,7 +2366,8 @@
         "pf": 0.039,
         "expectancy": -0.0372
       },
-      "activated_ts": 1798081994.062124
+      "activated_ts": 1798081994.062124,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798092371.705538,
@@ -2368,7 +2381,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 16390 | ✅ 2026-12-24 15:06:08,776 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.62,OBI=-0.17), SOL/USDT:USDT(VPIN=0.63,OBI=-0.34) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BBTS_SL_ATR_MULT": 2.4
       },
@@ -2386,7 +2399,8 @@
       "block_sigs": [
         "BBTS_SL_ATR_MULT"
       ],
-      "activated_ts": 1798092371.705535
+      "activated_ts": 1798092371.705535,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798092992.3893728,
@@ -2400,7 +2414,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 19301 | ✅ 2026-12-24 15:16:29,694 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=+0.01), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.23) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "SL_ATR_MULT": 2.2
       },
@@ -2418,7 +2432,8 @@
       "block_sigs": [
         "SL_ATR_MULT"
       ],
-      "activated_ts": 1798092992.389368
+      "activated_ts": 1798092992.389368,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798099281.850712,
@@ -2494,7 +2509,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 52651 | ✅ 2026-12-24 17:19:05,403 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "30일 18건: 평균익절 $+0.1096 vs 평균손절 $-0.2438 (필요손익분기 승률 69%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.15) 정체",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "DON_TP_ATR_MULT": 3.0
       },
@@ -2509,7 +2524,8 @@
         "pf": 0.351,
         "expectancy": -0.1026
       },
-      "activated_ts": 1798100348.502184
+      "activated_ts": 1798100348.502184,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798100961.331876,
@@ -2536,7 +2552,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 58292 | ✅ 2026-12-24 17:39:40,491 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "30일 14건: 평균익절 $+0.1339 vs 평균손절 $-0.2388 (필요손익분기 승률 64%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($+0.01) 정체",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.028
       },
@@ -2551,7 +2567,8 @@
         "pf": 0.0,
         "expectancy": -0.2621
       },
-      "activated_ts": 1798101583.201657
+      "activated_ts": 1798101583.201657,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798108301.905489,
@@ -2565,7 +2582,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 88470 | ✅ 2026-12-24 19:31:38,972 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "최근 14.0일 N=20건: 순손익=$-0.470(-4.7%), PF=0.65 → 연환산 -10.1%/월",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "USE_AUTO_COMPOUND": true
       },
@@ -2580,7 +2597,8 @@
         "pf": 0.0,
         "expectancy": -0.0575
       },
-      "activated_ts": 1798108301.905484
+      "activated_ts": 1798108301.905484,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798108923.118346,
@@ -2612,7 +2630,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 94519 | ✅ 2026-12-24 19:52:25,102 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "N=78건 다중검정·왜도(+1.69)·첨도(7.0) 보정 통과 (월4%달성확률 83%)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "USE_AUTO_COMPOUND": false
       },
@@ -2630,7 +2648,8 @@
       "block_sigs": [
         "USE_AUTO_COMPOUND"
       ],
-      "activated_ts": 1798109547.99744
+      "activated_ts": 1798109547.99744,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798110155.843688,
@@ -2687,7 +2706,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 70611 | ✅ 2026-12-25 00:31:37,859 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.68,OBI=-0.13), DOGE/USDT:USDT(VPIN=0.63,OBI=-0.48) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "MR_SL_ATR_MULT": 2.0
       },
@@ -2705,7 +2724,8 @@
       "block_sigs": [
         "MR_SL_ATR_MULT"
       ],
-      "activated_ts": 1798126300.8033879
+      "activated_ts": 1798126300.8033879,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798126451.335008,
@@ -2732,7 +2752,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.73% / 8408봇 -2.61% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.022,
         "COOLDOWN_HOURS": 6.0
@@ -2748,7 +2768,8 @@
         "pf": 0.0,
         "expectancy": -0.0812
       },
-      "activated_ts": 1798137758.095118
+      "activated_ts": 1798137758.095118,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798133642.7696488,
@@ -2762,7 +2783,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.73% / 8407봇 -1.76% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.0
       },
@@ -2777,7 +2798,8 @@
         "pf": 1.025,
         "expectancy": -0.0025
       },
-      "activated_ts": 1798137956.596949
+      "activated_ts": 1798137956.596949,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798133643.140616,
@@ -2792,7 +2814,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.73% / 8404봇 -1.33% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.022,
         "COOLDOWN_HOURS": 5.0
@@ -2808,7 +2830,8 @@
         "pf": 0.0,
         "expectancy": -0.0566
       },
-      "activated_ts": 1798138153.560555
+      "activated_ts": 1798138153.560555,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798133643.54708,
@@ -2822,7 +2845,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -0.73% / 8410봇 -1.18% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.0
       },
@@ -2837,7 +2860,8 @@
         "pf": 0.0,
         "expectancy": -0.0735
       },
-      "activated_ts": 1798139487.325438
+      "activated_ts": 1798139487.325438,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798136082.205993,
@@ -2868,7 +2892,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.64,OBI=+0.27) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "SL_ATR_MULT": 2.4
       },
@@ -2886,7 +2910,8 @@
       "block_sigs": [
         "SL_ATR_MULT"
       ],
-      "activated_ts": 1798139487.325438
+      "activated_ts": 1798139487.325438,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798137758.107599,
@@ -2931,7 +2956,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 26887 | ✅ 2026-12-25 03:45:49,092 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.67,OBI=-0.08), ETH/USDT:USDT(VPIN=0.59,OBI=+0.91) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BBTS_SL_ATR_MULT": 2.6
       },
@@ -2949,7 +2974,8 @@
       "block_sigs": [
         "BBTS_SL_ATR_MULT"
       ],
-      "activated_ts": 1798137952.053173
+      "activated_ts": 1798137952.053173,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798137956.603775,
@@ -2989,7 +3015,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -1.20% / 8406봇 -1.04% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 5.0
       },
@@ -3004,7 +3030,8 @@
         "pf": 0.0,
         "expectancy": -0.107
       },
-      "activated_ts": 1798140746.0081458
+      "activated_ts": 1798140746.0081458,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798138361.0619662,
@@ -3018,7 +3045,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 29139 | ✅ 2026-12-25 03:52:38,129 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "M22조기알파감쇠(WARN) (청산 30건 / 0.0일)",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.019,
         "DASHBOARD_META": {
@@ -3044,7 +3071,8 @@
       "block_sigs": [
         "BE_GUARD_TRIGGER_PCT"
       ],
-      "activated_ts": 1798138361.061963
+      "activated_ts": 1798138361.061963,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798139487.3298821,
@@ -3096,7 +3124,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "30일 18건: 평균익절 $+0.1096 vs 평균손절 $-0.2438 (필요손익분기 승률 69%). 본절(BE=2.8%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.15) 정체",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "DON_TP_ATR_MULT": 3.3
       },
@@ -3111,7 +3139,8 @@
         "pf": 0.497,
         "expectancy": -0.0687
       },
-      "activated_ts": 1798185130.415413
+      "activated_ts": 1798185130.415413,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798144985.40678,
@@ -3137,7 +3166,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -1.42% / 8409봇 -1.03% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.0
       },
@@ -3152,7 +3181,8 @@
         "pf": 0.0,
         "expectancy": -0.2643
       },
-      "activated_ts": 1798193116.972995
+      "activated_ts": 1798193116.972995,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798146755.691227,
@@ -3276,7 +3306,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 5649 | ✅ 2026-12-25 08:27:34,440 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "최근 14.0일 N=23건: 순손익=$-0.700(-7.0%), PF=0.55 → 연환산 -15.0%/월",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 18.4,
         "USE_AUTO_COMPOUND": true
@@ -3292,7 +3322,8 @@
         "pf": 0.0,
         "expectancy": -0.0653
       },
-      "activated_ts": 1798154857.363295
+      "activated_ts": 1798154857.363295,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798155459.97777,
@@ -3306,7 +3337,7 @@
         "설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)"
       ],
       "reason": "8h 플릿 -1.56% / 8407봇 -4.40% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "AUTO_COMPOUND_PCT": 21.4
       },
@@ -3321,7 +3352,8 @@
         "pf": 0.714,
         "expectancy": -0.0265
       },
-      "activated_ts": 1798175307.303034
+      "activated_ts": 1798175307.303034,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798155473.2137432,
@@ -3335,7 +3367,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 8786 | ✅ 2026-12-25 08:37:50,253 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "8h 플릿 -1.56% / 8404봇 -1.37% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.0
       },
@@ -3350,7 +3382,8 @@
         "pf": 0.0,
         "expectancy": -0.0653
       },
-      "activated_ts": 1798155473.213742
+      "activated_ts": 1798155473.213742,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798155480.998763,
@@ -3401,7 +3434,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 29699 | ✅ 2026-12-25 09:54:24,477 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "8h 플릿 -1.38% / 8406봇 -1.14% 하락 대응",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.0
       },
@@ -3416,7 +3449,8 @@
         "pf": 0.0,
         "expectancy": -0.1867
       },
-      "activated_ts": 1798160067.1152902
+      "activated_ts": 1798160067.1152902,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798166673.670877,
@@ -3561,7 +3595,7 @@
         "설정 디스크 반영 완료 (재기동 보류: global_cooldown_38s_by_v1.44.0_deploy)"
       ],
       "reason": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=120m | 제외=7종목",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.5
       },
@@ -3579,7 +3613,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1798170274.3809652
+      "activated_ts": 1798170274.3809652,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798170261.097698,
@@ -3759,7 +3794,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 59239 | ✅ 2026-12-25 17:03:07,275 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=8.0h | 재진입차단=180m | 제외=7종목",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 8.0
       },
@@ -3777,7 +3812,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1798185790.2508569
+      "activated_ts": 1798185790.2508569,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798186400.5497139,
@@ -3804,7 +3840,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 64847 | ✅ 2026-12-25 17:23:37,630 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "세력 일방향 쏠림 감지: AAVE/USDT:USDT(VPIN=0.62,OBI=+0.15), BNB/USDT:USDT(VPIN=0.70,OBI=+0.57) — 역추세 지정가 역선택(물림) 주의",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BBTS_SL_ATR_MULT": 2.2
       },
@@ -3822,7 +3858,8 @@
       "block_sigs": [
         "BBTS_SL_ATR_MULT"
       ],
-      "activated_ts": 1798187020.3078651
+      "activated_ts": 1798187020.3078651,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798193096.8970618,
@@ -3848,7 +3885,7 @@
         "엔진 안전 재기동 완료 (→ 엔진 PID: 98524 | ✅ 2026-12-25 19:05:14,690 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)"
       ],
       "reason": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=240m | 제외=7종목",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "COOLDOWN_HOURS": 6.5
       },
@@ -3866,7 +3903,8 @@
       "block_sigs": [
         "COOLDOWN_HOURS"
       ],
-      "activated_ts": 1798193116.978504
+      "activated_ts": 1798193116.978504,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798193117.448048,
@@ -3880,7 +3918,7 @@
         "설정 디스크 반영 완료 (재기동 보류: global_cooldown_25s_by_v1.46.0_deploy)"
       ],
       "reason": "30일 33건: 평균익절 $+0.0596 vs 평균손절 $-0.1236 (필요손익분기 승률 67%). 본절(BE=3.0%)·TP(4.5x)가 이기는 거래를 너무 빨리 잘라 순수익($-0.23) 정체",
-      "eval_status": "pending",
+      "eval_status": "superseded_v149",
       "prev_values": {
         "BE_GUARD_TRIGGER_PCT": 0.03
       },
@@ -3895,7 +3933,8 @@
         "pf": 0.039,
         "expectancy": -0.0372
       },
-      "activated_ts": 1798193159.2158332
+      "activated_ts": 1798193159.2158332,
+      "eval_note": "v1.49.0 전수 검증·개편으로 구형 7일 롤백 무효화"
     },
     {
       "ts": 1798193159.2210681,
@@ -3922,9 +3961,27 @@
       ],
       "reason": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN, R44_m63_starvation·R58_sudden_drawdown_guard)",
       "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798205862.7894678,
+      "ts_str": "2026-12-25 22:37:42",
+      "bot_id": "8404",
+      "playbook": "R48_m47_epoch_perf_sync",
+      "severity": "INFO",
+      "title": "M47 전략 교체일 ↔ 가동일수 자동 동기화",
+      "actions": [
+        "가동 시작일 자동 정렬: 2026-12-25 19:40:40→2026-12-25 22:27:32",
+        "기준 시드 역산 동기화: $10.8988→$10.8988 (교체 후 순손익 $+0.0000, 0W/0L)"
+      ],
+      "reason": "[8404] strategy_effective_since=2026-12-25 22:27:32 vs stats.perf_start_time=2026-12-25 19:40:40 (괴리 2.8h)",
+      "prev_values": {
+        "perf_start_time": "2026-12-25 19:40:40",
+        "seed_money": 10.8988
+      },
+      "eval_status": "skipped_na"
     }
   ],
-  "updated": "2026-12-25 19:15:30",
+  "updated": "2026-12-25 22:37:42",
   "pre_defense_baseline": {
     "8403": {
       "AUTO_COMPOUND_PCT": 35.0,

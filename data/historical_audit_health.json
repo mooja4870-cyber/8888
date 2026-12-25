@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 22:21:48",
+  "updated": "2026-12-25 22:40:08",
   "elapsed_sec": 0.07,
   "modules": [
     "M45",
@@ -222,26 +222,26 @@
   "m49_scanner_drop": {
     "per_bot": {
       "8401": {
-        "wl_n": 17,
-        "scan_n": 17,
+        "wl_n": 15,
+        "scan_n": 15,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8402": {
-        "wl_n": 25,
-        "scan_n": 25,
+        "wl_n": 20,
+        "scan_n": 20,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8403": {
-        "wl_n": 17,
-        "scan_n": 17,
+        "wl_n": 15,
+        "scan_n": 15,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8404": {
-        "wl_n": 13,
-        "scan_n": 13,
+        "wl_n": 12,
+        "scan_n": 12,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
@@ -258,8 +258,8 @@
         "silent_drop": false
       },
       "8407": {
-        "wl_n": 16,
-        "scan_n": 16,
+        "wl_n": 14,
+        "scan_n": 14,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
@@ -270,14 +270,14 @@
         "silent_drop": false
       },
       "8409": {
-        "wl_n": 16,
-        "scan_n": 16,
+        "wl_n": 14,
+        "scan_n": 14,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8410": {
-        "wl_n": 17,
-        "scan_n": 17,
+        "wl_n": 15,
+        "scan_n": 15,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       }
@@ -287,10 +287,10 @@
   "m50_8888_liveness": {
     "http_ok": true,
     "app_pids": [
-      "81216"
+      "66356"
     ],
     "stale_files": [],
-    "last_discord_age_sec": 93.4,
+    "last_discord_age_sec": 294.8,
     "alerts": []
   },
   "alerts": [

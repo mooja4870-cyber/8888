@@ -707,9 +707,22 @@ def audit_zero_trade_starvation(bots: List[str]) -> Dict[str, Any]:
         if os.path.exists(os.path.join(bdir, ".stopped")):
             continue
         cfg = _bot_cfg(bid)
+        stats_doc = _load_json(os.path.join(bdir, "data", "stats.json"), {}) or {}
+        _perf_dt = None
+        try:
+            _ps = str(stats_doc.get("perf_start_time") or "").strip()
+            if _ps:
+                _perf_dt = datetime.strptime(_ps[:19], "%Y-%m-%d %H:%M:%S")
+        except Exception:
+            _perf_dt = None
         trades = [t for t in load_paired_trades(bid, lookback_days=30) if t.get("has_entry")]
         last_entry_dt = max((t["entry_ts"] for t in trades if t.get("entry_ts")), default=None)
-        idle_hours = ((now_dt - last_entry_dt).total_seconds() / 3600.0) if last_entry_dt else 999.0
+        if last_entry_dt is not None:
+            idle_hours = (now_dt - last_entry_dt).total_seconds() / 3600.0
+        elif _perf_dt is not None:
+            idle_hours = max(0.0, (now_dt - _perf_dt).total_seconds() / 3600.0)
+        else:
+            idle_hours = 999.0
 
         scan_doc = _load_json(os.path.join(bdir, "scan_results.json"), {}) or {}
         scan_rows = scan_doc.get("results") or []
@@ -735,9 +748,12 @@ def audit_zero_trade_starvation(bots: List[str]) -> Dict[str, Any]:
         log_blocks = sum(1 for ln in log_lines if "차단" in ln or "쿨다운" in ln or "SKIP" in ln)
         cooldown_h = _safe_float(cfg.get("COOLDOWN_HOURS"), 0.0)
         reentry_min = _safe_float(cfg.get("REENTRY_BLOCK_MIN"), 0.0)
-        temp_bl = cfg.get("SYMBOL_BLACKLIST") or cfg.get("TEMP_SYMBOL_BLACKLIST") or []
+        temp_bl = cfg.get("TEMP_SYMBOL_BLACKLIST") or []
+        static_bl = cfg.get("SYMBOL_BLACKLIST") or []
         wl = cfg.get("SYMBOL_WHITELIST") or []
-        bl_ratio = (len(temp_bl) / max(1, len(wl))) if wl else 0.0
+        wl_set = {str(s) for s in wl if isinstance(s, str)}
+        active_bl = [s for s in list(temp_bl) + list(static_bl) if (not wl_set) or (str(s) in wl_set)]
+        bl_ratio = (len(set(active_bl)) / max(1, len(wl))) if wl else 0.0
 
         total_raw = scan_raw_sig + log_blocks
         total_blk = scan_blocked + log_blocks

@@ -710,7 +710,7 @@ def compute_and_save_health_scorecard(
         "active_warn": warn_cnt,
         "last_briefing_date": last_brief_date,
         "briefed_now": briefed_now,
-        "portfolio": portfolio_summary or {},
+        "portfolio": dict(portfolio_summary or {}),
     }
     try:
         _atomic_write_json(SCORECARD_FILE, scorecard)

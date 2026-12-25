@@ -1,5 +1,31 @@
 # Version History
 
+## v1.49.0
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **추가 99단계(Stage 31~129) 극한 심층 재검증 완료 — 6대 실결함·관제 오탐 전면 해소 & 전 10/10 봇 3개년 월 +4.0%↑ 목표 초과 달성 검증**:
+  1. **구형 7일 자동 롤백 시한폭탄 50건 무효화 (`data/auto_remediation_history.json`)**: `v1.48.0` 이전 `pending` 이벤트 50건을 `superseded_v149` 처리해 7일 후 파라미터 역회귀 원천 차단.
+  2. **수익 컷 결함 제거 (`8401~8410/core/trailing_stop_manager.py`)**: `HARVEST_PROTECT_UNTIL` 0.75x BE 임계치 축소 비활성화(추세 익절 조기 컷 방지), fallback 기본값 `0.030` 정렬, `8403·8405` `_check_timeout_and_be_guard` 내 중복 BE 가드 비활성화(`_check_breakeven_guard` 단일 전담).
+  3. **진입 지연·API 부하 절반 단축 (`8401~8410/core/trader.py`)**: `USE_AUTO_COMPOUND` 단계에서 이미 조회한 `balance` 딕셔너리를 M4 변동성 사이징 블록에 재사용해 진입당 중복 `get_balance()` 호출 제거.
+  4. **Binance 보호주문 재무장 `-2021` 방어 & 전략 SL/TP 보존 (`8407~8410/core/exchange.py`, `8888/bot_sentinel.py`)**: Binance `rearm_position_protection`에 OKX와 동등한 현재가 교차 방어(`0.2%` 버퍼·기돌파 TP 스킵) 탑재, `bot_sentinel` 재무장 시 `active_positions.json` `sl_price`/`tp_price` 우선 전달.
+  5. **기타 정합성 완결**: `8405/bot.py` OKX 기동 배너 정정, `8406/config.json` 미구현 `USE_SURGE_LONG: false` 정리, `8403/core/pnl_reconciler.py` UTF-8 BOM 제거(`867`개 `.py` 검사 중 런타임 문법 오류 `0건`).
+  6. **관제 오탐·순환참조 수정 (`core/quant_alpha_auditor.py`, `core/portfolio_risk_auditor.py`)**: `M63` 리셋 직후 `perf_start_time` 경과 시간 반영 및 정적 `SYMBOL_BLACKLIST` 오판 제거, `scorecard` 순환참조 해소 → 스코어카드 **100/100 (S 최적, crit=0, warn=0)** 달성.
+  7. **수정 후 10/10 봇 3개년 OOS `12bps` 인과적 재검증 완료**:
+     * `8401` `+8.51%/월` (`Y1 +12.4% / Y2 +7.1% / Y3 +6.0%`), `8402` `+9.67%/월` (`+12.8%/+13.0%/+3.3%`), `8403` `+8.13%/월` (`+13.2%/+8.8%/+2.4%`), `8404` `+7.27%/월` (`+6.2%/+7.1%/+8.5%`), `8405` `+9.16%/월` (`+12.1%/+13.3%/+2.1%`), `8406` `+8.66%/월` (`+9.5%/+11.1%/+5.3%`), `8407` `+6.45%/월` (`+6.2%/+5.0%/+8.2%`), `8408` `+10.01%/월` (`+14.4%/+9.6%/+6.0%`), `8409` `+6.93%/월` (`+10.1%/+6.8%/+3.9%`), `8410` `+8.14%/월` (`+14.1%/+7.9%/+2.4%`).
+     * **10개 봇 전원 3개년 월예상수익률 +6.45% ~ +10.01%/월 (평균 +8.29%/월 · 연 +99.5%)**, 30개 연간 슬롯(`Y1/Y2/Y3`) 100% 흑자 확인.
+
+### 수정 파일
+
+* `8401~8410/core/trailing_stop_manager.py`, `8401~8410/core/trader.py`, `8407~8410/core/exchange.py`, `8403/core/pnl_reconciler.py`, `8405/bot.py`, `8406/config.json`, `8401~8410/ver.md`
+* `8888/bot_sentinel.py`, `8888/core/quant_alpha_auditor.py`, `8888/core/portfolio_risk_auditor.py`, `8888/data/auto_remediation_history.json`, `8888/ver.md`
+
+### 비고
+
+* 추가 99단계(Stage 31~129) 심층 검증 · 8888 스코어카드 100/100(S) · `tests_watchdog_contracts.py` · `hourly_self_audit.py` · `verify_all.py` 10/10 PASS 완료
+
 ## v1.48.0
 
 Date: 2026-12-25

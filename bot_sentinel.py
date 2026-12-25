@@ -630,7 +630,17 @@ async def audit_bot(b: int):
                         rearm_ok = False
                         if uside in ("long", "short") and uentry > 0:
                             try:
-                                rearm_ok = bool(await client.rearm_position_protection(usym, uside, uentry))
+                                _la = local_act.get(usym) if isinstance(local_act.get(usym), dict) else {}
+                                _r_sl = _safe_float(_la.get("sl_price"), 0.0) or None
+                                _r_tp = _safe_float(_la.get("tp_price"), 0.0) or None
+                                rearm_ok = bool(await client.rearm_position_protection(
+                                    usym, uside, uentry, sl_price=_r_sl, tp_price=_r_tp
+                                ))
+                            except TypeError:
+                                try:
+                                    rearm_ok = bool(await client.rearm_position_protection(usym, uside, uentry))
+                                except Exception:
+                                    rearm_ok = False
                             except Exception:
                                 rearm_ok = False
                         if rearm_ok:
