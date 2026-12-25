@@ -3227,7 +3227,8 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
             )
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.02)
-            be_floor = 0.014 if str(bot_id) in ("8403", "8404", "8408") else 0.018
+            _tf33 = str(cfg.get("TIMEFRAME") or "1h").lower()
+            be_floor = 0.036 if _tf33 == "4h" else (0.028 if _tf33 == "2h" else 0.024)
             if cur_be > be_floor + 0.001:
                 new_be = max(be_floor, round(cur_be - 0.002, 4))
                 prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
@@ -5120,7 +5121,8 @@ def audit_and_remediate_sudden_drawdown(
             )
         ):
             cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.025)
-            be_floor = 0.018 if bid in ("8403", "8404", "8408") else 0.020
+            _tf58 = str(cfg.get("TIMEFRAME") or "1h").lower()
+            be_floor = 0.036 if _tf58 == "4h" else (0.028 if _tf58 == "2h" else 0.024)
             if cur_be >= be_floor + 0.003:
                 new_be = max(be_floor, round(cur_be - 0.003, 4))
                 prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")

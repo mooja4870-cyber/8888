@@ -309,7 +309,6 @@ def apply_router_post_guards(
 
     if (
         bool(getattr(cfg, "BLOCK_COUNTER_TREND_LONG_IN_BEAR", False))
-        and intra_reg != "SURGE_BULL"
         and str(detector_regime) == str(bear_regime_key)
         and d_sig == "long"
     ):
@@ -317,7 +316,6 @@ def apply_router_post_guards(
 
     if (
         bool(getattr(cfg, "BLOCK_COUNTER_TREND_SHORT_IN_BULL", False))
-        and intra_reg != "CRASH_BEAR"
         and str(detector_regime) == "BULL"
         and d_sig == "short"
     ):

@@ -809,23 +809,24 @@ def read_bot_config(folder):
         be_trig = float(cfg.get("BE_GUARD_TRIGGER_PCT", 0.0) or 0.0)
         be_str = f"{be_trig * 100:.1f}%" if use_be and be_trig > 0 else "미사용"
         
-        if folder == "8403":
-            _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.8) or 1.8)
-            rr_str = f"MR {_mr_rr_v:g}R+ (BB중심)"
-        elif folder in ["8405", "8407"]:
+        if folder in ["8405", "8407"]:
             _don_sl = float(cfg.get("DON_SL_ATR_MULT", 2.0) or 2.0)
             _don_tp = float(cfg.get("DON_TP_ATR_MULT", 4.5) or 4.5)
             _rr_ratio = round(_don_tp / _don_sl, 2) if _don_sl > 0 else 2.25
             rr_str = f"1:{_rr_ratio:g} (ATR×{_don_tp:g})"
-        elif folder in ["8404", "8406", "8408", "8410"]:
-            _bbsl = float(cfg.get("BBTS_SL_ATR_MULT", 1.5) or 1.5)
+        elif folder in ["8404", "8406"]:
+            _bbsl = float(cfg.get("BBTS_SL_ATR_MULT", 2.8) or 2.8)
             _bbtp = float(cfg.get("BBTS_TP_ATR_MULT", 4.5) or 4.5)
-            _bb_rr = round(_bbtp / _bbsl, 2) if _bbsl > 0 else 3.0
+            _bb_rr = round(_bbtp / _bbsl, 2) if _bbsl > 0 else 1.61
             _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.5) or 1.5)
             rr_str = f"MR {_mr_rr_v:g}R+ / BBTS 1:{_bb_rr:g}"
-        elif folder in ["8401", "8402", "8409"]:
-            _sl_m = float(cfg.get("BBTS_SL_ATR_MULT", cfg.get("SL_ATR_MULT", 2.0)) or 2.0) if folder == "8402" else float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
-            _tp_m = float(cfg.get("BBTS_TP_ATR_MULT", cfg.get("TP_ATR_MULT", 5.2)) or 5.2) if folder == "8402" else float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
+        elif folder in ["8401", "8402", "8403", "8408", "8409", "8410"]:
+            if folder in ["8402", "8403", "8410"]:
+                _sl_m = float(cfg.get("BBTS_SL_ATR_MULT", cfg.get("SL_ATR_MULT", 2.2)) or 2.2)
+                _tp_m = float(cfg.get("BBTS_TP_ATR_MULT", cfg.get("TP_ATR_MULT", 5.2)) or 5.2)
+            else:
+                _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
+                _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
             _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.25
             rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})"
         elif "SMA" in tp_str or "BB Mid" in tp_str:

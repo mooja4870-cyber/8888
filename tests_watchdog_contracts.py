@@ -498,6 +498,38 @@ def test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes():
         assert "8404:R42_m61_vol_kelly:AUTO_COMPOUND_PCT" in blk and "8404:R43_m62_bandit_alloc:AUTO_COMPOUND_PCT" in blk
 
 
+def test_m80_never_unlocks_bear_longs():
+    from types import SimpleNamespace
+    import pandas as pd
+    with tempfile.TemporaryDirectory() as tmp:
+        fg_p = os.path.join(tmp, "fleet_guard_state.json")
+        now = time.time()
+        json.dump(
+            {
+                "updated_ts": now,
+                "intraday_regime": "SURGE_BULL",
+                "override_until_ts": now + 3600,
+                "btc_ret_1h_pct": 2.0,
+            },
+            open(fg_p, "w"),
+        )
+        sig = SimpleNamespace(
+            direction="long", strength=85, ema_ok=True, bb_ok=True, macd_ok=True,
+            reason="BBTS LONG", strategy_type="BBTS", regime="BBTS", close=100.0,
+        )
+        cfg = SimpleNamespace(BLOCK_COUNTER_TREND_LONG_IN_BEAR=True, QUANT_META_ENABLED=False, TIMEFRAME="1h")
+        df = pd.DataFrame({"close": [100.0] * 30})
+        orig_file = quant_alpha_gate.__file__
+        try:
+            quant_alpha_gate.__file__ = os.path.join(tmp, "core", "quant_alpha_gate.py")
+            os.makedirs(os.path.join(tmp, "data"), exist_ok=True)
+            json.dump(json.load(open(fg_p)), open(os.path.join(tmp, "data", "fleet_guard_state.json"), "w"))
+            out = quant_alpha_gate.apply_router_post_guards(sig, df, "XRP/USDT:USDT", cfg, "BEAR", "BTC<EMA200", "BEAR")
+            assert out.direction == "none" and "BEAR" in out.reason, f"SURGE_BULL must NOT unlock bear longs: {out}"
+        finally:
+            quant_alpha_gate.__file__ = orig_file
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -512,7 +544,8 @@ def run_all():
     test_fleet_guard_atomic_concurrent_claims()
     test_r3_r54_respect_r58_be_guard_mutex()
     test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (13/13)")
+    test_m80_never_unlocks_bear_longs()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (14/14)")
 
 
 if __name__ == "__main__":

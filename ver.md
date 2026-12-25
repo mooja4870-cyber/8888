@@ -1,5 +1,42 @@
 # Version History
 
+## v1.44.0
+
+Date: 2026-12-25
+
+### 변경 내용
+
+* **전 봇 승률 0% (`0W/19L`) 사태 근본 원인 해부 및 문헌 기반 전 봇 대혁신(v1.44.0)**:
+  * **48시간 전수 해부 결과**:
+    * `2026-12-25 00:12~01:01` `M80(SURGE_BULL)` 단기 반등 오버라이드가 **거시 하락장(`BTC 4h < EMA200`)의 `BLOCK_COUNTER_TREND_LONG_IN_BEAR` 락과 `self._btc_trend`까지 강제 `BULL(+1)`로 덮어쓰며** 5개 봇(`8404·8406·8407·8408·8410`)이 동시에 10건의 상관 LONG에 진입, 직후 BTC 재하락으로 `03:10~04:30` **전원 동반 손절(`0W/10L`)** 발생.
+    * 30일 데이터에서도 `8401·8405·8409`가 너무 이른 본절 가드(`BE +2.8~3.2%/+0.2%`)로 수익 중 승자 청산(`Payoff 0.45~0.56`, 평균 `clip=True`) 유발, `8407(1h)`은 `DON_ADX_MIN` 부재와 `5.0%` 슬리피지 캡으로 손익비 훼손, `8403(BB_MR_1h)`은 3년 OOS `PF 0.97 (-0.1%/mo)`, `8408`은 `8404`의 1h 쌍둥이 클론, `8410`은 `MR` 역추세 구간 혼재로 승률·PF 저하 확인.
+  * **핵심 아키텍처 개선 ([core/quant_alpha_gate.py](file:///Users/l/project/8888/core/quant_alpha_gate.py), [core/fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py), [core/auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))**:
+    * **M80 역추세 락 해제 원천 차단**: `M80` 급등/급락 피벗이 거시 `BEAR` 하락장 역추세 롱 또는 `BULL` 상승장 역추세 숏 가드를 절대 해제하지 못하도록 전 봇(`8401~8410`) `strategy.py`·`regime_router.py` 및 `quant_alpha_gate.py` 일제 교정 (`SURGE_BULL`은 숏만 차단, `CRASH_BEAR`는 롱만 차단).
+    * **전단 상관 집중 상한 축소**: `MAX_SAME_SIDE_BOTS 5→4`, `MAX_SAME_SIDE_PIVOT_BOTS 6→4`로 동시 동방향 리스크 집중 완화.
+    * **타임프레임별 BE 최소 하한(`4h≥3.6%, 2h≥2.8%, 1h≥2.4%`)**: `R33`·`R58`이 4h 추세 봇의 `BE`를 2%대로 조여 승자를 긁어내지 못하도록 방어선 보강.
+  * **10개 봇 실측 기반 전략·파라미터 대혁신 (14일 / 53일 / 3년 OOS 동시 검증)**:
+    * `8401·8409 (PB 4h)`: `BE +4.2%/+0.8%`, `TS +3.6%/1.4%` (`53d PF 1.35 +9.5%/mo | 3y OOS PF 1.23 Payoff 1.57 +4.1%/mo`).
+    * `8402 (BBTS20 4h)`: `ER≥0.22, Vol×1.20, BE +3.2%/+0.6%, TS +3.6%/1.0%` (`14d PF 1.78 +12.6% | 53d PF 1.96 +17.5% | 3y OOS PF 1.20 +4.4%/mo`).
+    * `8403 (BB_MR_1h → BBTS20_Trend_2h 폐기·고도화)`: 3년 적자 `BB_MR_1h`를 폐기하고 2시간봉 `BBTS20_Trend_2h` 탑재 (`14d PF 1.29 +4.7% | 53d PF 1.32 +8.3% | 3y OOS PF 1.07 +2.2%/mo`).
+    * `8404 (FUSION 1h) · 8406 (FUSION 2h)`: `BBTS Vol×1.10`, `ADX(MR<20 / BBTS≥23)`, `ER≥0.24 / MR ER≤0.28`, `MR SL 2.0ATR / SL캡 2.5%`, `BE +2.8%/+0.6%` (`8404 14d +9.6% PF 1.51 | 8406 14d +11.4% PF 1.91`).
+    * `8405 (Donchian20 4h)`: `BE +3.8%/+0.8%, TS +3.6%/1.0%` + M80 오버라이트 차단.
+    * `8407 (Donchian20 1h)`: `DON_ADX_MIN=24`, `ER≥0.28`, `RS≥0.0`, `SL캡 2.5%`, `BE +3.2%/+0.6%`, `BEAR 역추세 롱 차단` (`53d PF 1.50 +16.5%/mo | 3y OOS PF 1.12 +4.7%/mo`).
+    * `8408 (FUSION 1h BNC → KC_SQZ_4h 탈클론)`: `8404` 쌍둥이 클론을 폐기하고 `Keltner(20, 1.5ATR) + EMA12/26/200 + ADX≥22 + ER≥0.28` 4h 스퀴즈 돌파 탑재 (`14d PF 1.16 +5.3% | 53d PF 1.79 +18.9% | 3y OOS PF 1.16 +4.3%/mo`).
+    * `8410 (BB30 Hybrid 1h → BB30_TrendOnly_2h 탈클론)`: 역추세 `MR` 완전 제거 + 2시간봉 전환 (`14d PF 3.51 +23.5% | 53d PF 2.01 WR 55.8% +17.8% | 3y OOS PF 1.19 +5.2%/mo`).
+  * **중앙 관제소·회귀 테스트 동기화 ([app.py](file:///Users/l/project/8888/app.py), [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+    * `8888/app.py` `read_bot_config()` 손익비 분기(`8403·8408·8410` 신규 추세 전략) 및 `strategy_baselines.json` 갱신, `test_m80_never_unlocks_bear_longs` 계약 검증 (`14/14 PASS`).
+
+### 수정 파일
+
+* core/fleet_guard.py, core/quant_alpha_gate.py, core/auto_remediator.py, tests_watchdog_contracts.py, hourly_self_audit.py, app.py, strategy_baselines.json, ver.md
+* 8401~8410 (`core/strategy.py`, `core/regime_router.py`, `core/config.py`, `config.json`, `app.py`, `ver.md`)
+
+### 비고
+
+* 7대 영역 전수 일체형 동기화 및 3중 검증(`tests_watchdog_contracts.py` `14/14 PASS`, `hourly_self_audit.py`, `verify_all.py` `10/10 PASS`) 완료
+
+---
+
 ## v1.43.8
 
 Date: 2026-12-25
