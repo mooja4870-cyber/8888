@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 22:44:15",
+  "updated": "2026-12-25 23:14:28",
   "baselines_version": "1.1.0",
   "bots": {
     "8401": {
@@ -17,7 +17,7 @@
       "expected_mdd_pct": 14.8,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
-      "sample_days": 0.2,
+      "sample_days": 0.3,
       "min_sample_days": 30,
       "review_target_days": 60,
       "closed_trades": 0,
@@ -37,7 +37,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8402": {
       "bot_id": "8402",
@@ -49,12 +49,12 @@
       "current_asset": 9.4712,
       "asset_source": "exchange_live",
       "peak_asset": 9.4712,
-      "peak_ts": "2026-12-25 22:44:15",
+      "peak_ts": "2026-12-25 23:14:28",
       "peak_dd_pct": 0.0,
       "expected_mdd_pct": 25.6,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
-      "sample_days": 1.9,
+      "sample_days": 2.0,
       "min_sample_days": 30,
       "review_target_days": 60,
       "closed_trades": 0,
@@ -74,7 +74,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8403": {
       "bot_id": "8403",
@@ -111,7 +111,7 @@
       "max_loss_streak_kill": 10,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8404": {
       "bot_id": "8404",
@@ -123,7 +123,7 @@
       "current_asset": 10.8988,
       "asset_source": "exchange_live",
       "peak_asset": 11.8688,
-      "peak_ts": "2026-12-25 22:44:15",
+      "peak_ts": "2026-12-25 23:14:28",
       "peak_dd_pct": 0.0,
       "expected_mdd_pct": 20.9,
       "peak_mdd_warn_pct": 14.0,
@@ -148,7 +148,7 @@
       "max_loss_streak_kill": 12,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8405": {
       "bot_id": "8405",
@@ -185,7 +185,7 @@
       "max_loss_streak_kill": 9,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8406": {
       "bot_id": "8406",
@@ -202,7 +202,7 @@
       "expected_mdd_pct": 33.0,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
-      "sample_days": 1.9,
+      "sample_days": 2.0,
       "min_sample_days": 30,
       "review_target_days": 60,
       "closed_trades": 2,
@@ -222,7 +222,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8407": {
       "bot_id": "8407",
@@ -234,7 +234,7 @@
       "current_asset": 10.9215,
       "asset_source": "exchange_live",
       "peak_asset": 10.9215,
-      "peak_ts": "2026-12-25 22:44:15",
+      "peak_ts": "2026-12-25 23:14:28",
       "peak_dd_pct": 0.0,
       "expected_mdd_pct": 37.0,
       "peak_mdd_warn_pct": 14.0,
@@ -259,7 +259,7 @@
       "max_loss_streak_kill": 9,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8408": {
       "bot_id": "8408",
@@ -271,7 +271,7 @@
       "current_asset": 9.6512,
       "asset_source": "exchange_live",
       "peak_asset": 9.6512,
-      "peak_ts": "2026-12-25 22:44:15",
+      "peak_ts": "2026-12-25 23:14:28",
       "peak_dd_pct": 0.0,
       "expected_mdd_pct": 23.8,
       "peak_mdd_warn_pct": 14.0,
@@ -296,7 +296,7 @@
       "max_loss_streak_kill": 12,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8409": {
       "bot_id": "8409",
@@ -333,7 +333,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     },
     "8410": {
       "bot_id": "8410",
@@ -345,7 +345,7 @@
       "current_asset": 16.8016,
       "asset_source": "exchange_live",
       "peak_asset": 16.8016,
-      "peak_ts": "2026-12-25 22:44:15",
+      "peak_ts": "2026-12-25 23:14:28",
       "peak_dd_pct": 0.0,
       "expected_mdd_pct": 32.1,
       "peak_mdd_warn_pct": 14.0,
@@ -370,12 +370,12 @@
       "max_loss_streak_kill": 9,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-25 22:44:15"
+      "checked_at": "2026-12-25 23:14:28"
     }
   },
   "alpha_suite_summary": {
-    "updated": "2026-12-25 22:44:16",
-    "elapsed_sec": 1.09,
+    "updated": "2026-12-25 23:14:33",
+    "elapsed_sec": 5.18,
     "alerts_count": 1,
     "avg_corr": 0.0,
     "hrp_weights": {
@@ -406,7 +406,7 @@
       "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
       "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)",
       "first_seen": "2026-11-28 18:43:25",
-      "last_seen": "2026-12-25 22:37:43",
+      "last_seen": "2026-12-25 22:59:14",
       "last_notified_ts": 1796544546.7323,
       "escalation_count": 0
     },
@@ -419,7 +419,7 @@
       "details": "전체 $124.44 중 저수익/대기자금 집중(8406($28.61, -1.3%))이 플릿 월 4% 달성을 늦추고 있습니다. 에이스 봇(A_LEADER) 성과 유지 시 점진적 비중 재배치 권고",
       "recommendation": "Level 2+ 자율 감시 유지 (unhandled_monthly_alpha_key)",
       "first_seen": "2026-12-23 07:38:47",
-      "last_seen": "2026-12-25 22:44:16",
+      "last_seen": "2026-12-25 23:14:33",
       "last_notified_ts": 0.0,
       "escalation_count": 0
     },
@@ -432,7 +432,7 @@
       "details": "고점($124.73, 16:27)→현재($124.44) | 하락 기여: 8409(-2.59%/$-0.25) | 손절청산: 8409(SUI -0.27$), 8409(TIA -0.23$), 8401(SUI -0.11$) | 방향쏠림: SHORT 0% (0포지션)",
       "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
       "first_seen": "2026-12-25 22:43:45",
-      "last_seen": "2026-12-25 22:44:15",
+      "last_seen": "2026-12-25 23:14:28",
       "last_notified_ts": 1798206225.685993,
       "escalation_count": 0
     }

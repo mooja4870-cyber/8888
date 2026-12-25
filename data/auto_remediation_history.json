@@ -233,26 +233,13 @@
     "8410:R23_oi_crowding": 1798125676.139481,
     "8404:R11_loss_streak_kill": 1798136082.205993,
     "8408:R20_cusum_decay": 1798137938.445861,
-    "8409:R16_ai_self_heal": 1798152337.8938398,
+    "8409:R16_ai_self_heal": 1798206363.772188,
     "8407:R48_m47_epoch_perf_sync": 1798184978.100252,
     "8409:R7_emergency_close": 1798193096.8970618,
     "8409:R44_m63_starvation": 1798193116.978508,
     "8404:R48_m47_epoch_perf_sync": 1798205862.7894678
   },
   "events": [
-    {
-      "ts": 1797976068.8763719,
-      "ts_str": "2026-12-23 06:47:48",
-      "bot_id": "8406",
-      "playbook": "R24_ui_only_restart",
-      "severity": "WARN",
-      "title": "M45 개별 봇 UI 단독 복구",
-      "actions": [
-        "Streamlit UI 단독 재기동 완료 (PID 15230, 포트 8406, bot.py 무중단)"
-      ],
-      "reason": "R35 8404->8406",
-      "eval_status": "skipped_na"
-    },
     {
       "ts": 1797976069.2789152,
       "ts_str": "2026-12-23 06:47:49",
@@ -3979,9 +3966,21 @@
         "seed_money": 10.8988
       },
       "eval_status": "skipped_na"
+    },
+    {
+      "ts": 1798206363.772188,
+      "ts_str": "2026-12-25 22:46:03",
+      "bot_id": "8409",
+      "playbook": "R16_ai_self_heal",
+      "severity": "INFO",
+      "title": "AI 자율감사 자가 치유 완료",
+      "actions": [
+        "SUI/USDT:USDT 만료 쿨다운 청소"
+      ],
+      "reason": "AI 14대 자율감사 자동 치유"
     }
   ],
-  "updated": "2026-12-25 22:37:42",
+  "updated": "2026-12-25 22:46:03",
   "pre_defense_baseline": {
     "8403": {
       "AUTO_COMPOUND_PCT": 35.0,
