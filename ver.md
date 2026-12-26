@@ -1,5 +1,28 @@
 # Version History
 
+## v1.51.0
+
+Date: 2026-12-26
+
+### 변경 내용
+
+* **`8409` `1h` 고회전·저상관 전략(`BB30_EMA_1h`) 업그레이드 및 `8888` 무결성-활동 분리 리포팅 고도화**:
+  1. **타임프레임 다각화 및 `Don10_EMA_4h` 중복 해소 (`8409`)**:
+     * 기존 `4h` 7개 + `2h` 3개 편중(18.5h 무체결 횡보 공백) 및 `8401↔8409` 쌍둥이 중복을 해소하기 위해 `8409` (Binance)를 **`BB30×EMA 추세돌파 (1h)`**(`BB(30,2.2σ)+EMA(20/50)+ADX≥24+Vol×1.30+ER≥0.28+RS≥-1%`, `MAX_POSITIONS=2`, `SL ATR×2.4(1.0~2.6%)/TP ATR×5.6`, `BE +3.6%/+0.6% · TS +4.4%·1.0%`, Binance `minCost≤$5` 정예 25종목)로 업그레이드.
+     * 3년 OOS `12bps` **+8.43%/월 (`+313.7%`, 연 `+101.2%`), PF 1.18, WR 44.1%, MDD -24.8%, N=2,137 (1.91건/일), Y1 +9.9% / Y2 +9.2% / Y3 +6.2% · 53일 +21.80%/월 · 14일 +5.53% (`16bps` +7.08%/월 · 14일 +4.89%)** 검증 및 M47 에폭 동기화(`2026-12-26 18:38:06`).
+     * `8888/strategy_baselines.json`, `8888/seeds.json`, `8888/dashboard.html`(차트 탭 색상 `#4da6ff`), `8409/app.py`, `8409/core/config.py` 7대 영역 100% 동기화.
+  2. **워치독 시스템 무결성 vs 실거래 활동 분리 리포팅 (`hourly_self_audit.py`, `core/portfolio_risk_auditor.py`)**:
+     * 거래 공백기(`N=0`)에 "전 항목 100점"으로만 보이던 혼선을 없애기 위해 정기 점검 로그·디스코드·일일 스코어카드에 `integrity_score(안전·방어·동기화 무결성)`와 `실거래 활동(보유 포지션/10 · 가동 체결수 · 순손익 · 최장 무진입 시간 · [무체결_저활동] 플래그)`을 명확히 분리 표기.
+
+### 수정 파일
+
+* `8409/core/strategy.py`, `8409/core/config.py`, `8409/config.json`, `8409/app.py`, `8409/data/stats.json`, `8409/ver.md`
+* `8888/strategy_baselines.json`, `8888/seeds.json`, `8888/dashboard.html`, `8888/hourly_self_audit.py`, `8888/core/portfolio_risk_auditor.py`, `8888/ver.md`
+
+### 비고
+
+* `verify_all.py` 10/10 PASS · `tests_watchdog_contracts.py` 14/14 PASS · `hourly_self_audit.py` 통과 · `8409` & `8888` 실기동 및 로그·UI 검증 완료
+
 ## v1.50.4
 
 Date: 2026-12-26

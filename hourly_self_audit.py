@@ -168,7 +168,22 @@ def run_hourly_cycle(auto_heal: bool = True, notify_on_action: bool = True) -> d
         except Exception as e:
             issues.append(f"scorecard_recompute_err:{e}")
 
-    # 8. Final verify_all.py 10/10 check
+    # 8. Collect live trading activity separately from operational integrity score
+    act_str = "pos=?/10"
+    try:
+        act = portfolio_risk_auditor.collect_fleet_activity([int(b) for b in ACTIVE_BOTS], now_dt=now_dt)
+        pos_cnt = int(act.get("open_bots") or 0)
+        tot_ord = int(act.get("since_orders") or 0)
+        tot_pnl = float(act.get("net_pnl_usdt") or 0.0)
+        max_idle = float(act.get("max_idle_h") or 0.0)
+        act_str = f"pos={pos_cnt}/10 trades={tot_ord} pnl={tot_pnl:+.2f}U idle={max_idle:.1f}h"
+        if pos_cnt == 0 and tot_ord == 0 and max_idle >= 12.0:
+            act_str += " [무체결_저활동]"
+    except Exception:
+        pass
+    notes.append(act_str)
+
+    # 9. Final verify_all.py 10/10 check
     r = subprocess.run([sys.executable, os.path.join(BASE_8888, "verify_all.py")], capture_output=True, text=True, timeout=60)
     if r.returncode != 0 or "100% PASS" not in r.stdout:
         issues.append(f"verify_all_fail:rc={r.returncode}")
@@ -177,7 +192,7 @@ def run_hourly_cycle(auto_heal: bool = True, notify_on_action: bool = True) -> d
 
     summary_line = (
         f"[{now_s}] HOURLY_AUDIT issues={len(issues)} healed={len(healed)} "
-        f"score={sc.get('score')}({sc.get('grade')}) | {' | '.join(notes)}"
+        f"integrity={sc.get('score')}({sc.get('grade')}) | {' | '.join(notes)}"
         + (f" | HEALED: {'; '.join(healed)}" if healed else "")
         + (f" | ISSUES: {'; '.join(issues)}" if issues else "")
     )
@@ -186,11 +201,12 @@ def run_hourly_cycle(auto_heal: bool = True, notify_on_action: bool = True) -> d
     if notify_on_action and (healed or issues):
         _notify_discord(
             f"🛡️ **[1시간 정기 자가점검·자율치유 보고 — {now_s}]**\n"
-            f"• 상태: score={sc.get('score')}/100 ({sc.get('grade')}) | {' | '.join(notes)}\n"
+            f"• 시스템 무결성: integrity={sc.get('score')}/100 ({sc.get('grade')}) · 실거래: {act_str}\n"
+            f"• 상세 점검: {' | '.join(notes)}\n"
             + (f"• 자동 조치({len(healed)}건): {'; '.join(healed)}\n" if healed else "")
             + (f"• 잔여 경고({len(issues)}건): {'; '.join(issues)}" if issues else "")
         )
-    return {"issues": issues, "healed": healed, "notes": notes, "score": sc.get("score")}
+    return {"issues": issues, "healed": healed, "notes": notes, "score": sc.get("score"), "activity": act_str}
 
 
 def main():
@@ -200,7 +216,7 @@ def main():
     args = parser.parse_args()
     res = run_hourly_cycle(auto_heal=not args.no_heal, notify_on_action=True)
     if args.notify and not res["healed"] and not res["issues"]:
-        _notify_discord(f"✅ **[1시간 정기 자가점검 정상]** {' | '.join(res['notes'])} | score={res['score']}/100")
+        _notify_discord(f"✅ **[1시간 정기 자가점검]** {' | '.join(res['notes'])} | integrity={res['score']}/100")
     if res["issues"]:
         sys.exit(1)
 

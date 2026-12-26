@@ -611,6 +611,63 @@ def check_maker_fill_ratio_and_adverse_selection(bots: List[int]) -> Dict[str, A
     return {"alerts": alerts, "details": per_bot}
 
 
+def collect_fleet_activity(bots: List[int], now_dt: Optional[datetime] = None) -> Dict[str, Any]:
+    """Collect live fleet position count, trade count, net PnL, and max idle hours directly from disk caches."""
+    import csv as _csv
+    dt_now = now_dt or datetime.now()
+    slc = (_load_json(SENTINEL_CACHE_FILE, {}) or {}).get("bots") or {}
+    open_bots = 0
+    total_pos = 0
+    tot_trades = 0
+    tot_pnl = 0.0
+    idle_vals: List[float] = []
+    for raw_b in bots:
+        bid = str(raw_b)
+        b_dir = os.path.join(BASE_PROJECT, bid)
+        st = _load_json(os.path.join(b_dir, "data", "stats.json"), {}) or {}
+        ap = _load_json(os.path.join(b_dir, "data", "active_positions.json"), {}) or {}
+        slc_pos = (slc.get(bid) or {}).get("positions") or []
+        pos_cnt = len(slc_pos) if isinstance(slc_pos, list) and slc_pos else (len(ap) if isinstance(ap, dict) else 0)
+        upnl = sum(_safe_float((p or {}).get("unrealized_pnl"), 0.0) for p in slc_pos if isinstance(p, dict))
+        tot_trades += int(_safe_float(st.get("total_trades"), 0.0))
+        tot_pnl += _safe_float(st.get("total_pnl_usdt"), 0.0) + upnl
+        if pos_cnt > 0:
+            open_bots += 1
+            total_pos += pos_cnt
+            idle_vals.append(0.0)
+            continue
+        p_start = str(st.get("perf_start_time") or "").strip()
+        last_ent = ""
+        csv_p = os.path.join(b_dir, "data", "trade_history.csv")
+        if os.path.exists(csv_p):
+            try:
+                with open(csv_p, encoding="utf-8-sig") as f:
+                    for row in _csv.DictReader(f):
+                        if str(row.get("유형") or "").strip() == "진입":
+                            t_s = str(row.get("시간") or "").strip()
+                            if t_s and (not p_start or t_s >= p_start):
+                                last_ent = t_s
+            except Exception:
+                pass
+        ref_s = last_ent or p_start
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+            if not ref_s:
+                break
+            try:
+                ref_dt = datetime.strptime(ref_s[:19] if len(fmt) == 17 else ref_s[:16], fmt)
+                idle_vals.append(max(0.0, (dt_now - ref_dt).total_seconds() / 3600.0))
+                break
+            except Exception:
+                continue
+    return {
+        "open_bots": open_bots,
+        "open_positions": total_pos,
+        "since_orders": tot_trades,
+        "net_pnl_usdt": round(tot_pnl, 2),
+        "max_idle_h": round(max(idle_vals) if idle_vals else 0.0, 1),
+    }
+
+
 def compute_and_save_health_scorecard(
     bots: List[int],
     infra_summary: Optional[Dict[str, Any]] = None,
@@ -678,14 +735,18 @@ def compute_and_save_health_scorecard(
     m18 = infra.get("m18_clock_latency_429") or {}
     m24 = infra.get("m24_host_resources") or {}
 
+    # Compute live trading activity separately from operational integrity score
+    activity_info = collect_fleet_activity(bots, now_dt=now_dt)
+
     briefed_now = False
     if send_daily_briefing and now_dt.hour == 8 and now_dt.minute < 20 and last_brief_date != today_str:
         okx_d = ((m18.get("venues") or {}).get("okx") or {})
         bnc_d = ((m18.get("venues") or {}).get("binance") or {})
         msg = (
-            f"🛡️ **[8888 일일 워치독 건강 스코어카드 — {today_str} 08:00]**\n"
-            f"• 종합 점수: **{total_score}/100 ({grade})**\n"
+            f"🛡️ **[8888 일일 워치독 운영무결성·매매활동 스코어카드 — {today_str} 08:00]**\n"
+            f"• 시스템 무결성 점수: **{total_score}/100 ({grade})** (안전·방어·동기화 기준; 무체결 기간에는 알파 감점 유예)\n"
             f"• 세부 점수: 프로세스 {process_score}/30 · 보호/청산 {protect_score}/25 · 인프라 {infra_score}/15 · 포트폴리오 {portfolio_score}/15 · 알파/TCA {alpha_score}/15\n"
+            f"• 실거래 활동: 보유 {activity_info['open_bots']}/10봇({activity_info['open_positions']}건) · 가동체결 {activity_info['since_orders']}건 · 손익 ${activity_info['net_pnl_usdt']:+.2f} · 최장 무진입 {activity_info['max_idle_h']:.1f}h\n"
             f"• 활성 경보: CRITICAL {crit_cnt}건 / WARN {warn_cnt}건\n"
             f"• 합산 노출: 포지션 {m16.get('total_positions', 0)}건 · Gross ${m16.get('gross_notional', 0):.2f} · Net ${m16.get('net_notional', 0):+.2f} (레버리지 {m16.get('fleet_leverage', 0):.2f}x)\n"
             f"• 시계오차/디스크: OKX {okx_d.get('clock_drift_ms', '?')}ms · Binance {bnc_d.get('clock_drift_ms', '?')}ms · 디스크 {m24.get('disk_used_pct', '?')}%"
@@ -706,6 +767,7 @@ def compute_and_save_health_scorecard(
             "portfolio_exposure_15": portfolio_score,
             "alpha_and_tca_15": alpha_score,
         },
+        "activity": activity_info,
         "active_critical": crit_cnt,
         "active_warn": warn_cnt,
         "last_briefing_date": last_brief_date,
