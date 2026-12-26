@@ -3235,8 +3235,20 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                 cfg["BE_GUARD_TRIGGER_PCT"] = new_be
                 actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (저변동 조기보호)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
-        if cur_cd > 3.5 and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
-            new_cd = max(3.0, round(cur_cd - 1.0, 1))
+        _season_30 = str(fs_state.get("season_code") or "")
+        _sc30 = (((fs_state.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
+        _cd_floor_30 = 3.0
+        if _season_30 == "WINTER_BEAR":
+            _cd_floor_30 = (
+                4.5
+                if (
+                    str(cfg.get("TIMEFRAME") or "").lower() == "1h"
+                    and (bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)) or int(_safe_float(_sc30.get("n_30d"), 0)) < 10)
+                )
+                else 5.0
+            )
+        if cur_cd > _cd_floor_30 + 0.1 and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
+            new_cd = max(_cd_floor_30, round(cur_cd - 1.0, 1))
             if new_cd < cur_cd - 0.1:
                 prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
                 cfg["COOLDOWN_HOURS"] = new_cd
@@ -3526,14 +3538,15 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
             actions.append(f"EQUITY_SCALE_FACTOR: {cur_eq_scale:.2f}→0.80 (겨울 현금 유보 20% 확대)")
 
         # Selectivity tightening (increases Time-in-Cash safely even on MAX_POSITIONS=1 small accounts)
-        if "PB_ADX_MIN" in cfg and "PB_ADX_MIN" not in snap_w:
+        _sname_w = str(cfg.get("STRATEGY_NAME") or (cfg.get("DASHBOARD_META") or {}).get("strategy") or "")
+        if "Pullback" in _sname_w and "PB_ADX_MIN" in cfg and "PB_ADX_MIN" not in snap_w:
             v = _safe_float(cfg.get("PB_ADX_MIN"), 20.0)
             if v < 23.0:
                 snap_w["PB_ADX_MIN"] = v
                 prev_values["PB_ADX_MIN"] = v
                 cfg["PB_ADX_MIN"] = 23.0
                 actions.append(f"PB_ADX_MIN: {v:g}→23 (겨울 B급 진입 억제)")
-        if "ROC_ADX_MIN" in cfg and "ROC_ADX_MIN" not in snap_w:
+        if "ROC" in _sname_w and "ROC_ADX_MIN" in cfg and "ROC_ADX_MIN" not in snap_w:
             v = _safe_float(cfg.get("ROC_ADX_MIN"), 22.0)
             if v < 25.0:
                 snap_w["ROC_ADX_MIN"] = v
@@ -3547,7 +3560,7 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
                 prev_values["DON_VOL_MULT"] = v
                 cfg["DON_VOL_MULT"] = 1.40
                 actions.append(f"DON_VOL_MULT: {v:.2f}→1.40 (겨울 가짜돌파 차단)")
-        if "MR_MAX_ADX" in cfg and "MR_MAX_ADX" not in snap_w:
+        if str(bot_id) in ("8404", "8406") and "MR_MAX_ADX" in cfg and "MR_MAX_ADX" not in snap_w:
             v = _safe_float(cfg.get("MR_MAX_ADX"), 30.0)
             if v > 26.0:
                 snap_w["MR_MAX_ADX"] = v

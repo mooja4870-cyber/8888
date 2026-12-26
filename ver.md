@@ -1,5 +1,24 @@
 # Version History
 
+## v1.51.1
+
+Date: 2026-12-27
+
+### 변경 내용
+
+* **`M51(R30)` ↔ `M54(R33)` `COOLDOWN_HOURS` 자가충돌(핑퐁) 근본 차단 (`core/auto_remediator.py`)**:
+  1. `R30_vol_spacing_adapt` (`ULTRA_LOW`)가 `WINTER_BEAR` 국면에서 `COOLDOWN_HOURS`를 `M54` 겨울 하한(`1h: 4.5h`, `2h/4h: 5.0h`) 미만(`4.0h`)으로 내렸다가 10분 뒤 `R33_four_season_mode`가 이를 다시 올려 이중 재기동 및 `M68` 핑퐁 경보를 유발하던 충돌을 제거(`WINTER_BEAR` 중 `R30` 쿨다운 하한을 `M54` 겨울 하한과 동일하게 정렬).
+  2. `R33_four_season_mode`가 전략명 확인 없이 구형 필드(`PB_ADX_MIN`, `ROC_ADX_MIN`, `MR_MAX_ADX`)를 변경하던 누락을 [profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py) 기준(`Pullback` / `ROC` / `8404·8406`)과 100% 일치시킴.
+  3. `four_season_state.json` 내 오기록된 `winter_baselines` 잔여 키 정리 및 `R47` 핑퐁 진정 완료.
+
+### 수정 파일
+
+* `core/auto_remediator.py`, `data/four_season_state.json`, `ver.md`
+
+### 비고
+
+* `hourly_self_audit.py` (`integrity=100`, `issues=0`) · `tests_watchdog_contracts.py` (`14/14 PASS`) · `verify_all.py` (`10/10 PASS`) 확인 완료
+
 ## v1.51.0
 
 Date: 2026-12-26
