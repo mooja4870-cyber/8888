@@ -1,5 +1,22 @@
 # Version History
 
+## v1.50.4
+
+Date: 2026-12-26
+
+### 변경 내용
+
+* **`2분`(`audit_33`) 주기점검 허위 지연 경보 수정 (`app.py`)**:
+  * `watchdog_entry.py`의 `33대 자체점검`이 2사이클마다(`AUDIT_33_CYCLES=2`, 실측 ~330초 주기) 수행되는데 `app.py` `c_2m` 지연 허용치가 `240초`로 좁아 격사이클마다 거짓 CRITICAL(`2분 워치독 점검 지연 감지`)이 뜨던 현상을 실측 주기 여유치(`480초`)로 상향 보정했습니다.
+
+### 수정 파일
+
+* `app.py`, `ver.md`
+
+### 비고
+
+* `8888/app.py` 재기동(HTTP 200) · `hourly_self_audit.py` · `verify_all.py` 10/10 PASS 확인 완료
+
 ## v1.50.3
 
 Date: 2026-12-26

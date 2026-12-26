@@ -2872,7 +2872,7 @@ def _build_cadence_status(data_dir, now_ts, hb, sc, disc, infra, sec, hist, reme
                     break
     c_2m = _pack(
         "2m", "2분", "watchdog_entry.py → core/audit_33.py",
-        ts_2m, 240,
+        ts_2m, 480,
         ["보유 포지션 vs MAX_POSITIONS(D21) 초과 점검", "봇 엔진 로그 에러·주문 거절·API 타임아웃 파싱", "엔진 좀비/프리즈(E27) 300초 이상 정지 감시"],
         inc_2m,
         hist_24h=hist24_2m,
