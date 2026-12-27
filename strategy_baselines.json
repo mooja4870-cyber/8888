@@ -147,9 +147,9 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "v1.50 BBTS20_Trend_2h 30일 검증",
-        "since": "2026-12-25 23:46:59",
-        "eval_date": "2027-01-24",
+        "label": "v1.52 BBTS20_Trend_4h 30일 검증",
+        "since": "2026-12-27 21:16:38",
+        "eval_date": "2027-01-26",
         "grace_days": 5,
         "min_trades": 10,
         "pass_pf": 1.0,
@@ -172,7 +172,7 @@
         }
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_effective_since": "2026-12-25 23:46:59",
+      "strategy_effective_since": "2026-12-27 21:16:38",
       "previous_strategy_id": "BBTS20_Trend_2h"
     },
     "8404": {
@@ -372,9 +372,9 @@
       },
       "previous_strategy_id": "Donchian24_Vol1.35_ADX22_2h_M4",
       "checkpoint": {
-        "label": "v1.50 Donchian20_4h 30일 검증",
-        "since": "2026-12-25 23:46:59",
-        "eval_date": "2027-01-24",
+        "label": "v1.52 Donchian20_Vol1.35_ADX22_4h_M4 30일 검증",
+        "since": "2026-12-27 21:16:38",
+        "eval_date": "2027-01-26",
         "grace_days": 7,
         "min_trades": 15,
         "pass_pf": 1.05,
@@ -388,7 +388,7 @@
         "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_effective_since": "2026-12-25 23:46:59"
+      "strategy_effective_since": "2026-12-27 21:16:38"
     },
     "8408": {
       "strategy_id": "KC_SQZ_4h",
@@ -511,7 +511,7 @@
       "timeframe": "4h",
       "exchange": "binance",
       "approval_tier": 1,
-      "strategy_effective_since": "2026-12-25 23:46:59",
+      "strategy_effective_since": "2026-12-27 21:16:38",
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
@@ -540,9 +540,9 @@
         "require_dynamic_regime": true
       },
       "checkpoint": {
-        "label": "v1.50 BB30_TrendOnly_2h 30일 검증",
-        "since": "2026-12-25 23:46:59",
-        "eval_date": "2027-01-24",
+        "label": "v1.52 BB30_EMA_4h 30일 검증",
+        "since": "2026-12-27 21:16:38",
+        "eval_date": "2027-01-26",
         "grace_days": 7,
         "min_trades": 20,
         "pass_pf": 1.0,

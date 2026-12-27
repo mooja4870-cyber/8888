@@ -1,5 +1,23 @@
 # Version History
 
+## v1.52.1
+
+Date: 2026-12-27
+
+### 변경 내용
+
+* **`v1.52.0` 구조·전략 변경 3대 봇(`8403`·`8407`·`8410`) 가동 경과일수·체크포인트 기준일 즉시 초기화 (`2026-12-27 21:16:38`)**:
+  - `8403` (`BBTS20_Trend_2h → BBTS20_Trend_4h`), `8407` (`14→25종목` 확장), `8410` (`BB30_TrendOnly_2h → BB30_EMA_4h 25종목`)은 모두 무포지션·청산 `0`건 상태에서 전략·타임프레임·종목 구성이 변경되어 `data/stats.json`(`perf_start_time`)과 `strategy_baselines.json`(`strategy_effective_since`, `eval_date=2027-01-26`)을 현시각으로 리셋함.
+  - `8409`는 기존 `1h` 전략 유지·포지션 `2`건 보유 중이므로 리셋 제외(기존 `2026-12-26 18:38:06` 유지), 나머지 6개 봇(`8401·8402·8404·8405·8406·8408`)도 기존 기준일(`2026-12-25 23:46:59`) 유지.
+
+### 수정 파일
+
+* `strategy_baselines.json`, `ver.md`, `8403/data/stats.json`, `8407/data/stats.json`, `8410/data/stats.json`
+
+### 비고
+
+* `verify_all.py` (`10/10 PASS`) · `tests_watchdog_contracts.py` (`14/14 PASS`) · `hourly_self_audit.py` 확인 완료
+
 ## v1.52.0
 
 Date: 2026-12-27
