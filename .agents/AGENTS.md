@@ -407,3 +407,17 @@
    - `/Users/l/project/8888/verify_all.py`는 모든 활성 봇을 대상으로 1) 프로세스 생존, 2) UI 포트 실제 HTTP 200 응답, 3) 봇 엔진 로그 및 UI 로그 에러 무결성, 4) `config.json` ↔ `DASHBOARD_META` ↔ 8888 관제소 파싱의 타임프레임/전략명 100% 일치를 강제 검사한다.
    - 100% PASS가 증빙되지 않은 상태의 보고는 전면 무효화된다.
 
+## 가동 경과 일수(`perf_start_time`) 자동 초기화 표준 원칙 (3등급 기준)
+봇의 성과 지표(`일평균/월평균 수익률·승률·PF`)가 구전략과 신전략이 뒤섞여 왜곡되지 않도록, 모든 에이전트 및 워치독(`M47`/`R48`)은 보스의 별도 재촉 없이 아래 3등급 기준을 자동 적용한다.
+
+1. **Tier 1 (즉시 자동 초기화 필수)**:
+   - 조건: ① `STRATEGY_NAME` 변경(전략 교체·이식), ② `TIMEFRAME` 변경(`1h↔2h↔4h`), ③ `SYMBOL_WHITELIST` 30% 이상 대규모 재구성·핵심 진입 필터 전면 개편.
+   - 처리: 해당 봇이 **무포지션(`open_pos == 0`)이면 지체 없이 즉시** `stats.json`(`perf_start_time`, `seed_money=현실잔고`, `peak_equity=현실잔고`, `perf_strategy_sig`, `trades/wins/losses=0`) 및 `strategy_baselines.json`(`strategy_effective_since`, `checkpoint.since/eval_date`)을 현시각으로 초기화한다. **포지션을 보유 중이면** 포지션 청산 직후로 보류해 기존 포지션 손익 왜곡을 방지한다.
+2. **Tier 2 (초기화 제외 — 기존 일수 유지)**:
+   - 조건: ① 교착·버그·오탐 수정(예: `gc` 예외 보완, `M37` 문턱 교정), ② 워치독 보호 가드(`R17/R30/M54`) 미세 보정 또는 검증된 기존 파라미터 원복, ③ 소수 종목(`≤2개`)의 거래소 최소주문규격/유동성 정리.
+   - 처리: 동일 전략·타임프레임의 연속 측정이 목적이므로 **기존 `perf_start_time`을 유지**한다.
+3. **Tier 3 (전체 일괄 초기화)**:
+   - 보스의 명시적 전체 초기화 지시가 있을 때만 10개 봇을 동일 기준 시각으로 일괄 초기화한다.
+4. **코드 강제 (`M47` ↔ `R48`)**:
+   - `historical_incident_auditor.py`(`M47`)는 각 봇 `config.json`의 `STRATEGY_NAME|TIMEFRAME` 조합이 `stats.json`의 `perf_strategy_sig`와 다르면(무포지션 시) 자동으로 `hist_epoch_perf_drift`를 발행해 `R48`이 가동일수·기준시드를 자동 리셋하도록 보장한다.
+

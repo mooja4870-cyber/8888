@@ -1,5 +1,24 @@
 # Version History
 
+## v1.53.0
+
+Date: 2026-12-27
+
+### 변경 내용
+
+* **가동 경과 일수(`perf_start_time`) 3등급 자동 초기화 표준 수립 및 코드 강제 (`M47` ↔ `R48`)**:
+  1. [AGENTS.md](file:///Users/l/project/8888/.agents/AGENTS.md)에 **3등급 표준 기준** 명문화: Tier 1(`STRATEGY_NAME`·`TIMEFRAME` 변경 또는 종목 30%+ 개편 시 무포지션 즉시·보유 중 청산 후 자동 초기화) / Tier 2(교착·버그·오탐 수정·파라미터 복원·≤2종목 최소주문 정리는 기존 일수 유지) / Tier 3(보스 일괄 리셋 지시).
+  2. [historical_incident_auditor.py](file:///Users/l/project/8888/core/historical_incident_auditor.py)(`M47`)·[auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py)(`R48`)에 **`perf_strategy_sig`(`STRATEGY_NAME|TIMEFRAME`) 변경 자동 감지·자동 리셋 파이프라인** 탑재 (무포지션 확인 후 `stats.json`·`seeds.json`·`strategy_baselines.json`·`checkpoint` 동시 자동 리셋, 포지션 보유 중이면 안전 보류).
+  3. [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)에 회귀 계약 15번(`test_m47_r48_strategy_sig_auto_reset`) 추가 및 전 10개 봇 `stats.json`에 기준 `perf_strategy_sig` 시딩 완료.
+
+### 수정 파일
+
+* `.agents/AGENTS.md`, `core/historical_incident_auditor.py`, `core/auto_remediator.py`, `tests_watchdog_contracts.py`, `ver.md`, `8401~8410/data/stats.json`
+
+### 비고
+
+* `verify_all.py` (`10/10 PASS`) · `tests_watchdog_contracts.py` (`15/15 PASS`) · `hourly_self_audit.py` 확인 완료
+
 ## v1.52.2
 
 Date: 2026-12-27

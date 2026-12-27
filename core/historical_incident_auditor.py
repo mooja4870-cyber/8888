@@ -283,16 +283,31 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
 
         eff_str = str((baselines.get(bid) or {}).get("strategy_effective_since") or "").strip()
         ps_str = str(stats.get("perf_start_time") or "").strip()
-        if eff_str and ps_str:
+        cfg_b = _load_json(os.path.join(BASE_PROJECT, bid, "config.json"), {}) or {}
+        cur_sig = f"{str(cfg_b.get('STRATEGY_NAME') or '').strip()}|{str(cfg_b.get('TIMEFRAME') or '').strip().lower()}"
+        prev_sig = str(stats.get("perf_strategy_sig") or "").strip()
+        act_b = _load_json(os.path.join(BASE_PROJECT, bid, "data", "active_positions.json"), {}) or {}
+        has_open_pos = bool(isinstance(act_b, dict) and len(act_b) > 0)
+        if prev_sig and cur_sig != "|" and cur_sig != prev_sig and not has_open_pos:
+            now_eff_s = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            epoch_drift[bid] = {
+                "eff_since": now_eff_s,
+                "perf_start": ps_str[:19],
+                "drift_hours": 0.0,
+                "prev_strategy_sig": prev_sig,
+                "new_strategy_sig": cur_sig,
+            }
+        elif eff_str and ps_str:
             try:
                 eff_dt = datetime.strptime(eff_str[:19], "%Y-%m-%d %H:%M:%S")
                 ps_dt = datetime.strptime(ps_str[:19], "%Y-%m-%d %H:%M:%S")
                 drift_sec = (eff_dt - ps_dt).total_seconds()
-                if drift_sec > 3600.0:
+                if drift_sec > 3600.0 and not has_open_pos:
                     epoch_drift[bid] = {
                         "eff_since": eff_str[:19],
                         "perf_start": ps_str[:19],
                         "drift_hours": round(drift_sec / 3600.0, 1),
+                        "new_strategy_sig": cur_sig if cur_sig != "|" else "",
                     }
             except Exception:
                 pass

@@ -530,6 +530,44 @@ def test_m80_never_unlocks_bear_longs():
             quant_alpha_gate.__file__ = orig_file
 
 
+def test_m47_r48_strategy_sig_auto_reset():
+    """Verify M47 auto-detects Tier-1 STRATEGY_NAME|TIMEFRAME change on flat bots and defers when holding open positions."""
+    import tempfile
+    from core import historical_incident_auditor as hia
+
+    with tempfile.TemporaryDirectory() as tmp:
+        bdir = os.path.join(tmp, "8499")
+        os.makedirs(os.path.join(bdir, "data"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "8888", "data"), exist_ok=True)
+        json.dump({"STRATEGY_NAME": "New_4h_Strat", "TIMEFRAME": "4h"}, open(os.path.join(bdir, "config.json"), "w"))
+        json.dump({"perf_start_time": "2026-12-25 00:00:00", "seed_money": 10.0, "perf_strategy_sig": "Old_2h_Strat|2h"}, open(os.path.join(bdir, "data", "stats.json"), "w"))
+        json.dump({}, open(os.path.join(bdir, "data", "active_positions.json"), "w"))
+        json.dump({"bots": {"8499": {"strategy_effective_since": "2026-12-25 00:00:00"}}}, open(os.path.join(tmp, "8888", "strategy_baselines.json"), "w"))
+
+        orig_bp, orig_b8, orig_bl = hia.BASE_PROJECT, hia.BASE_8888, hia.BASELINES_FILE
+        orig_pk, orig_sc = hia.PEAK_ASSETS_FILE, hia.SENTINEL_CACHE_FILE
+        orig_active_fn = hia._active_bot_dirs
+        try:
+            hia.BASE_PROJECT = tmp
+            hia.BASE_8888 = os.path.join(tmp, "8888")
+            hia.BASELINES_FILE = os.path.join(tmp, "8888", "strategy_baselines.json")
+            hia.PEAK_ASSETS_FILE = os.path.join(tmp, "8888", "peak_assets.json")
+            hia.SENTINEL_CACHE_FILE = os.path.join(tmp, "8888", "data", "sentinel_live_cache.json")
+            hia._active_bot_dirs = lambda _bots: ["8499"]
+            res = hia.check_fleet_registry_and_peak_seed_integrity(["8499"])
+            assert "8499" in res["epoch_drift"], f"Flat Tier-1 change must trigger epoch_drift: {res}"
+            assert res["epoch_drift"]["8499"]["new_strategy_sig"] == "New_4h_Strat|4h"
+
+            # Open position must defer reset
+            json.dump({"BTC/USDT:USDT": {"side": "long"}}, open(os.path.join(bdir, "data", "active_positions.json"), "w"))
+            res2 = hia.check_fleet_registry_and_peak_seed_integrity(["8499"])
+            assert "8499" not in res2["epoch_drift"], f"Open position must defer epoch_drift reset: {res2}"
+        finally:
+            hia.BASE_PROJECT, hia.BASE_8888, hia.BASELINES_FILE = orig_bp, orig_b8, orig_bl
+            hia.PEAK_ASSETS_FILE, hia.SENTINEL_CACHE_FILE = orig_pk, orig_sc
+            hia._active_bot_dirs = orig_active_fn
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -545,7 +583,8 @@ def run_all():
     test_r3_r54_respect_r58_be_guard_mutex()
     test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes()
     test_m80_never_unlocks_bear_longs()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (14/14)")
+    test_m47_r48_strategy_sig_auto_reset()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (15/15)")
 
 
 if __name__ == "__main__":
