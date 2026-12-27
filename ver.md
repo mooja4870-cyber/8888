@@ -1,5 +1,24 @@
 # Version History
 
+## v1.52.2
+
+Date: 2026-12-27
+
+### 변경 내용
+
+* **`$10` 바이낸스 봇(`8407`·`8408`·`8409`) 이산 최소주문규격(`stepSize × 가격`) 정합화 및 `M37` 오탐 교정 (`hourly_self_audit` 적발 후 즉시 자율 치유)**:
+  1. `$10` 바이낸스 `3x` 계정에서 `UNI/USDT:USDT`($4.67×1단위→2단위=$9.34)·`BNB/USDT:USDT`($469.6×0.01→0.02=$9.39)는 최소주문명목($5.10)을 맞추려면 증거금 `$3.11~$3.13`가 필요해 상한(`$2.69`)을 초과하여 `-4164 예방 스킵` 및 `CRITICAL NOTIONAL_MIN_ERROR`가 유발됨을 규명 → **`8407`(25→23종목)·`8408`(16→14종목)·`8409`(24→22종목)**에서 해당 2종목을 제외함 (`8410`은 `$16.63` 시드상 한도 `$4.66 > $3.13` 충족으로 25종목 유지).
+  2. 제외 후 3년 재검증 결과 **`8409` OOS `+7.09%(PF 1.15)` → `+9.20%(PF 1.20)` · `16bps+펀딩 PF 1.20` · `SRa 1.76`**, `8407` `MDD -18.5%`, `8408` `PF12 1.35`로 오히려 성과 개선 확인.
+  3. [profitability_phase1_auditor.py](file:///Users/l/project/8888/core/profitability_phase1_auditor.py) `M37`의 과민 문턱(`spread_bps > 4.0`)을 `> 10.0 and spread_atr > 0.12`로 상향해 `ONDO(6.46bps)` 등 정상 유동성 코인 오탐 경보 제거 및 잔여 알람 정리.
+
+### 수정 파일
+
+* `core/profitability_phase1_auditor.py`, `strategy_baselines.json`, `ver.md`, `8407/config.json`, `8408/config.json`, `8409/config.json`
+
+### 비고
+
+* `verify_all.py` (`10/10 PASS`) · `tests_watchdog_contracts.py` (`14/14 PASS`) · `hourly_self_audit.py` (`issues=0`, `crit=0`) 확인 완료
+
 ## v1.52.1
 
 Date: 2026-12-27

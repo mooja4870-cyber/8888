@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "version": "1.52.0",
+    "version": "1.52.2",
     "generated_at": "2026-12-27",
     "source": "Phase 1 Binance 5y (1h/4h 21-coin common span 2021-11-11~2026-11-11) & 3y (15m 18-coin 2023-11-11~2026-11-11) + OKX 3y OOS",
     "policy": "Detect breaches proactively and remit autonomous Level 2+ optimization within safety clamps.",
@@ -345,15 +345,15 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 876,
-        "net_pf": 1.33,
-        "net_ret_pct": 281.0,
-        "expected_mdd_pct": 19.6,
+        "trades": 856,
+        "net_pf": 1.31,
+        "net_ret_pct": 264.6,
+        "expected_mdd_pct": 18.5,
         "expected_max_loss_streak": 7,
-        "note": "v1.52.0 Donchian_Breakout_4h 25sym: 3Y 12bps +7.81%/m (중앙 +6.17%/m) PF1.33 MDD-19.6% | 16bps+Funding PF1.29 | OOS +6.74%/m (PF1.30) DSR 0.97",
+        "note": "v1.52.2 Donchian20_4h 23sym( stepSize준수): 3Y 12bps +7.35%/m (중앙 +6.24%/m) PF1.31 MDD-18.5% | 16bps+Funding PF1.28 | OOS +4.96%/m (PF1.22) DSR 0.96",
         "win_rate_pct": 43.8,
         "fee_ratio_pct": 17.3,
-        "stress_16bps_pf": 1.29,
+        "stress_16bps_pf": 1.28,
         "stress_16bps_ret_pct": 254.4
       },
       "thresholds": {
@@ -398,15 +398,15 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 1374,
+        "trades": 1272,
         "win_rate_pct": 42.8,
-        "net_pf": 1.32,
-        "net_ret_pct": 366.0,
-        "expected_mdd_pct": 21.7,
+        "net_pf": 1.35,
+        "net_ret_pct": 366.5,
+        "expected_mdd_pct": 24.9,
         "expected_max_loss_streak": 20,
-        "note": "v1.52.0 KC_SQZ_4h 16sym: 3Y 12bps +10.17%/m (중앙 +2.05%/m) PF1.32 MDD-21.7% | 16bps+Funding PF1.29 | OOS +5.95%/m (PF1.21) DSR 0.98",
+        "note": "v1.52.2 KC_SQZ_4h 14sym( stepSize준수): 3Y 12bps +10.18%/m (중앙 +3.23%/m) PF1.35 MDD-24.9% | 16bps+Funding PF1.31 | OOS +5.14%/m (PF1.19) DSR 0.98",
         "fee_ratio_pct": 18.9,
-        "stress_16bps_pf": 1.29,
+        "stress_16bps_pf": 1.31,
         "stress_16bps_ret_pct": 328.6
       },
       "thresholds": {
@@ -459,16 +459,16 @@
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 2190,
+        "trades": 2116,
         "win_rate_pct": 44.1,
-        "net_pf": 1.19,
-        "net_ret_pct": 331.7,
-        "expected_mdd_pct": 24.8,
+        "net_pf": 1.24,
+        "net_ret_pct": 407.5,
+        "expected_mdd_pct": 24.9,
         "expected_max_loss_streak": 17,
         "fee_ratio_pct": 32.5,
-        "stress_16bps_pf": 1.15,
+        "stress_16bps_pf": 1.2,
         "stress_16bps_ret_pct": 270.9,
-        "note": "v1.52.0 BB30_EMA_1h 24sym: 3Y 12bps +9.21%/m (중앙 +6.55%/m) PF1.19 MDD-24.8% | 16bps+Funding PF1.15 | OOS +7.09%/m (PF1.15) DSR 0.96"
+        "note": "v1.52.2 BB30_EMA_1h 22sym( stepSize준수·gc_dual): 3Y 12bps +11.32%/m (중앙 +9.26%/m) PF1.24 MDD-24.9% | 16bps+Funding PF1.20 | OOS +9.20%/m (PF1.20) DSR 0.98"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
