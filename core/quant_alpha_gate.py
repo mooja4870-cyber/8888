@@ -307,10 +307,16 @@ def apply_router_post_guards(
     if intra_reg == "CRASH_BEAR" and d_sig == "long":
         return _block(f"[M80 급락피벗 롱 차단 1h {btc_1h_pct:+.2f}%] {getattr(sig, 'reason', '')}")
 
+    _gc_mode = str(getattr(cfg, "BTC_GOLDEN_CROSS_MODE", "none") or "none").lower()
+    _gc_authorized = bool(
+        _gc_mode in ("gc_long", "gc_dual")
+        and (bool(getattr(sig, "_btc_gold_cross", False)) or "GC" in str(getattr(sig, "reason", "")))
+    )
     if (
         bool(getattr(cfg, "BLOCK_COUNTER_TREND_LONG_IN_BEAR", False))
         and str(detector_regime) == str(bear_regime_key)
         and d_sig == "long"
+        and not _gc_authorized
     ):
         return _block(f"[BEAR 역추세 롱 차단({detector_detail})] {getattr(sig, 'reason', '')}")
 

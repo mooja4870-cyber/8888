@@ -1,5 +1,32 @@
 # Version History
 
+## v1.52.0
+
+Date: 2026-12-27
+
+### 변경 내용
+
+* **문헌 기반 33대 정량 자가점검(López de Prado DSR·MinTRL / Chan·Carver 과필터링·파라미터 평탄도 / 무기한 선물 수수료·펀딩비) 전수 감사 및 4대 구조적 결함 근본 해결**:
+  1. **골든크로스 × 하락장 롱차단 교착 버그(Deadlock) 완전 해소 (`core/quant_alpha_gate.py`, `8401~8410/core/regime_router.py`, `core/profitability_phase4_auditor.py`, `core/auto_remediator.py`)**:
+     - `BTC_GOLDEN_CROSS_MODE`(`gc_long`/`gc_dual`)가 BTC 4h 골든크로스(`EMA20 > EMA50 & close > EMA50`) 반등 롱을 허용했는데도 `BLOCK_COUNTER_TREND_LONG_IN_BEAR=True`가 일봉 `BEAR` 기준으로 무조건 재차단하여 `gc_dual` 봇(`8402/8403/8410`) 100% 진입 불능·전 봇 7일간 33건(3년 1,585건) 교착 발생 결함 적발 및 수정 (`apply_router_post_guards`·`regime_router.py` GC 예외 연동, `M54`/`R21` 단방향 래칫 제거, 전 봇 `BLOCK_COUNTER_TREND_LONG_IN_BEAR=False` 적용).
+  2. **무검증 자율 파라미터 훼손(`M51`·`M37`) 방지 (`core/auto_remediator.py`, `core/profitability_phase1_auditor.py`)**:
+     - `R30_vol_spacing_adapt(ULTRA_LOW)`가 3년 검증된 `8404/8406` `BB_STD(2.5→2.2)` 및 추세 봇 `TP_ATR_MULT(-0.7)`를 일괄 삭감해 OOS·MDD를 악화시키던 경로 차단(원복 완료).
+     - `M37`이 실거래 표본 `N=0` 상태에서 `spread_bps=2.16bps` 우량 종목(`ONDO`)을 탈락시키던 조건 보수화(`spread_bps > 4.0 and spread_atr > 0.08`) 및 `8407/8410` `ONDO` 복원.
+  3. **`8409`(`BB30_EMA_1h`) + 취약 OOS·중앙값 봇(`8403`·`8407`·`8410`) 구조 재설계 및 펀딩 게이트 강화**:
+     - **`8409`**: 3년·OOS·16bps+펀딩 실측상 `1h` 자체(`PF16F 1.15`, `OOS +7.09%`, `SRa 1.58`, `DSR 0.96`)는 유효하나 `BTC_GOLDEN_CROSS_MODE="none"` 및 느슨한 역펀딩 차단(`0.08%`)이 반등장 역방향 숏 손실·고펀딩(`1000PEPE -0.058%/8h`) 유발 → **`gc_dual` 전환 + 역펀딩 차단 `0.045%`(정산 전 `0.025%`) 강화**.
+     - **`8403`**: `2h`(`MDD -37.9%`, `OOS +2.55%`) → **`BBTS20_Trend_4h`** 업그레이드 (`MDD -16.5%`, `MedM +8.22%`, `PF16F 1.35`, `DSR 0.97`, 평탄도 `8/8`).
+     - **`8407`**: 바이낸스 14→**25종목** 확장 + `DON_TP_ATR_MULT 4.3→5.0` 복원 (`MedM +0.85%→+6.17%`, `MDD -42.2%→-19.6%`, `DSR 0.97`, 평탄도 `8/8`).
+     - **`8410`**: `OOS` 감쇠(`+1.79%`)를 보인 `BB30_TrendOnly_2h` 폐기 → **`BB30_EMA_4h` (`BB30+EMA20/50 · 25종목 · ADX≥20 · Vol×1.15 · gc_dual`)** 신규 이식 (`PF16F 1.34`, `MedM +10.37%`, `OOS +10.10%`, `SRa 1.59`, `DSR 0.99`, 평탄도 `8/8`).
+  4. **개별 봇 UI·`config.py`·`DASHBOARD_META`·`strategy_baselines.json` 7대 영역 100% 동기화** (`8403/core/config.py`, `8410/core/strategy.py`, `8410/core/config.py`, `8410/app.py` 및 전 봇 `config.json`).
+
+### 수정 파일
+
+* `core/quant_alpha_gate.py`, `core/profitability_phase4_auditor.py`, `core/profitability_phase1_auditor.py`, `core/auto_remediator.py`, `strategy_baselines.json`, `ver.md`, `8401~8410/core/regime_router.py`, `8401~8410/config.json`, `8403/core/config.py`, `8410/core/strategy.py`, `8410/core/config.py`, `8410/app.py`
+
+### 비고
+
+* 사후 `8401·8407` 즉시 `UNI LONG (BTC=GC_BULL)` 신호 포착(교착 해소 실증) 및 `verify_all.py` `10/10 PASS`·`tests_watchdog_contracts.py` `14/14 PASS` 완료
+
 ## v1.51.1
 
 Date: 2026-12-27

@@ -545,7 +545,7 @@ def audit_slippage_and_spread_atr(bots: List[str]) -> Dict[str, Any]:
                 atr_est = mid * 0.025
 
             spread_atr = spread / max(atr_est, 1e-9)
-            if spread_bps > 15.0 or spread_atr > 0.08:
+            if spread_bps > 15.0 or (spread_bps > 4.0 and spread_atr > 0.08):
                 bad_symbols.append({
                     "symbol": sym,
                     "spread_bps": round(spread_bps, 2),

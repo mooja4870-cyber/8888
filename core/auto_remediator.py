@@ -2448,7 +2448,13 @@ def remediate_funding_seasonality_or_skew(
                 block_sigs.append("ASYMMETRIC_SHORT_TP")
                 actions.append(f"ASYMMETRIC_SHORT_TP: {cur_asym:.2f}→0.85 (비추세 봇 숏 손익비 보수화)")
                 eval_st = "pending"
-        elif weak_side == "long" and btc_trend < 0 and not _is_action_blocked(bot_id, f"{pb}:BLOCK_COUNTER_TREND_LONG_IN_BEAR"):
+        elif (
+            weak_side == "long"
+            and btc_trend < 0
+            and str(cfg.get("BTC_GOLDEN_CROSS_MODE") or "none").lower() not in ("gc_long", "gc_dual")
+            and "FUSION" not in str(cfg.get("STRATEGY_NAME") or "")
+            and not _is_action_blocked(bot_id, f"{pb}:BLOCK_COUNTER_TREND_LONG_IN_BEAR")
+        ):
             cfg_py_path = os.path.join(cwd, "core", "config.py")
             supports_bear_long_guard = False
             if os.path.exists(cfg_py_path):
@@ -3192,48 +3198,9 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     actions.append(f"VOL_REGIME_MODE: {prev_mode}→{target_mode}")
 
     if target_mode == "ULTRA_LOW":
-        if str(bot_id) in ("8404", "8406") and bb_keys:
-            for bk in bb_keys:
-                if _is_action_blocked(bot_id, f"{pb}:{bk}"):
-                    continue
-                cur_std = _safe_float(cfg.get(bk), 2.0)
-                if cur_std > 2.0:
-                    new_std = max(2.0, round(cur_std - 0.3, 2))
-                    if new_std < cur_std - 0.05:
-                        prev_values[bk] = orig_cfg.get(bk)
-                        cfg[bk] = new_std
-                        actions.append(f"{bk}: {cur_std:.2f}→{new_std:.2f} (저변동 촘촘 보정)")
-        else:
-            # Trend bots: tighten ATR take-profit multiplier slightly for low-vol chop turnover
-            for tk in tp_keys:
-                if _is_action_blocked(bot_id, f"{pb}:{tk}"):
-                    continue
-                cur_tp = _safe_float(cfg.get(tk), 4.5)
-                if cur_tp >= 4.2:
-                    new_tp = max(3.6, round(cur_tp - 0.7, 2))
-                    prev_values[tk] = orig_cfg.get(tk)
-                    cfg[tk] = new_tp
-                    actions.append(f"{tk}: {cur_tp:.2f}→{new_tp:.2f} (저변동 추세봇 TP 현실화)")
-                    break
-        if (
-            bool(cfg.get("USE_BE_GUARD", True))
-            and not _is_action_blocked(bot_id, f"{pb}:BE_GUARD_TRIGGER_PCT")
-            and not _is_action_blocked(bot_id, "R17_peer_be_sync:BE_GUARD_TRIGGER_PCT")
-            and not _has_recent_playbook_field(
-                bot_id,
-                ("R17_peer_be_sync", "R18_mae_mfe_tune", "R54_m75_payoff_unclip", "R58_sudden_drawdown_guard", "R3_alpha_tune", "R23_shadow_relax"),
-                "BE_GUARD_TRIGGER_PCT",
-                hours=48.0,
-            )
-        ):
-            cur_be = _safe_float(cfg.get("BE_GUARD_TRIGGER_PCT"), 0.02)
-            _tf33 = str(cfg.get("TIMEFRAME") or "1h").lower()
-            be_floor = 0.036 if _tf33 == "4h" else (0.028 if _tf33 == "2h" else 0.024)
-            if cur_be > be_floor + 0.001:
-                new_be = max(be_floor, round(cur_be - 0.002, 4))
-                prev_values["BE_GUARD_TRIGGER_PCT"] = orig_cfg.get("BE_GUARD_TRIGGER_PCT")
-                cfg["BE_GUARD_TRIGGER_PCT"] = new_be
-                actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (저변동 조기보호)")
+        # [v1.52.0] Keep backtest-proven BB_STD_DEV & trend TP_ATR_MULT intact (prevent M51 OOS/MDD degradation on FUSION/Donchian).
+        # Only calibrate COOLDOWN_HOURS safely without clipping winning payoff tails or shrinking band z-scores.
+        pass
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         _season_30 = str(fs_state.get("season_code") or "")
         _sc30 = (((fs_state.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})

@@ -748,15 +748,18 @@ def audit_funding_and_four_season_balance(
 
         desired_fe = True
         desired_feg = True
+        _gc_mode_b = str(cfg.get("BTC_GOLDEN_CROSS_MODE") or "none").lower()
+        _sname_b = str(cfg.get("STRATEGY_NAME") or "")
+        _exempt_bear_blk = (_gc_mode_b in ("gc_long", "gc_dual")) or ("FUSION" in _sname_b)
         if season_code == "SUMMER_BULL":
             desired_blk_short = True if ((not has_btc_4h_filter) or extreme_pos_funding or weak_side == "short") else False
             desired_blk_long = True if (weak_side == "long" or (long_n >= 12 and long_pf < 0.85)) else False
         elif season_code == "WINTER_BEAR":
-            desired_blk_long = True if (cur_blk_long or (not has_btc_4h_filter) or extreme_neg_funding or weak_side == "long") else False
+            desired_blk_long = False if _exempt_bear_blk else bool(extreme_neg_funding or (weak_side == "long" and long_n >= 12 and long_pf < 0.85))
             desired_blk_short = False
         else:
             desired_blk_short = False
-            desired_blk_long = True if (weak_side == "long" or (long_n >= 12 and long_pf < 0.85)) else False
+            desired_blk_long = False if _exempt_bear_blk else bool(weak_side == "long" and long_n >= 12 and long_pf < 0.85)
 
         reasons: List[str] = []
         if cur_fe != desired_fe:
