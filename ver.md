@@ -1,5 +1,22 @@
 # Version History
 
+## v1.59.4
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **개별 봇 카드 테두리 두께 66% 조정 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 전 상태(`.card.cooldown-blink`, `.card.switch-lock-blink`, `.card.holding-red`, `.card.holding` 및 `_bw`)의 카드 테두리 굵기를 기존 `1.5mm`에서 66%인 `0.99mm`로 통일 조정.
+
+### 수정 파일
+
+* `dashboard.html`, `ver.md`
+
+### 비고
+
+* `node --check`, `http://localhost:8888/` 실응답 HTML 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 완료
+
 ## v1.59.3
 
 Date: 2026-12-29
