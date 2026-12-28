@@ -63,7 +63,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 #viewmode,#botfilter{margin-left:4px;font-weight:600}
 #layout{margin-left:auto}
 #sortby{margin-left:4px}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px;position:sticky;top:52px;background:rgba(10,14,26,0.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:10px 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;position:sticky;top:52px;background:rgba(10,14,26,0.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:10px 0}
 .metric{background:linear-gradient(155deg, rgba(32,39,54,0.88) 0%, rgba(15,19,27,0.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:12px 14px;position:relative;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.10);display:flex;flex-direction:column;justify-content:space-between}
 .metric:hover{z-index:100;border-color:rgba(148,163,184,0.35)}
 .metric .tiptext{text-align:left}
@@ -808,6 +808,31 @@ function render(d,anim){
  const _r1 = d.bots.filter(b=>(b.rank_tier||3)===1).map(b=>b.name);
  const _r2 = d.bots.filter(b=>(b.rank_tier||3)===2).map(b=>b.name);
  const _r3 = d.bots.filter(b=>(b.rank_tier||3)===3).map(b=>b.name);
+ const _p2 = n => String(Math.max(0, parseInt(n||0,10)||0)).padStart(2,'0');
+ const _ent = p => d.bots.reduce((a,b)=>a+(parseInt(((b.entries_by_period||{})[p])||0,10)||0),0);
+ const _ent1=_ent('1h'), _ent4=_ent('4h'), _ent12=_ent('12h'), _ent24=_ent('24h');
+ const _w24=_agg('w24'), _l24=_agg('l24');
+ const _evAll=[];
+ d.bots.forEach(b=>{(b.last20_events||[]).forEach(ev=>{if(Array.isArray(ev)&&ev.length>=2){const ts=Number(ev[0]||0);if(!isNaN(ts))_evAll.push([ts,Number(ev[1])===1?1:0]);}});});
+ let _w20=0,_l20=0;
+ if(_evAll.length){
+  _evAll.sort((a,b)=>a[0]-b[0]);
+  const _rec20=_evAll.slice(-20);
+  _w20=_rec20.filter(x=>x[1]===1).length;
+  _l20=_rec20.filter(x=>x[1]===0).length;
+ }else{
+  _w20=_agg('w20'); _l20=_agg('l20');
+ }
+ const _posBots=d.bots.filter(b=>((b.ex_poslong||0)+(b.ex_posshort||0))>0||(Array.isArray(b.positions)&&b.positions.length>0)||b.holding===true).length;
+ let _pb=0,_lb=0;
+ d.bots.forEach(b=>{
+  const bal=(b.ex_ok&&b.ex_balance!=null)?Number(b.ex_balance):(Number(b.seed||0)+Number(b.total||0));
+  const bseed=b.seed?Number(b.seed):bal;
+  const du=bal-bseed;
+  if(du>0.005)_pb++;else if(du<-0.005)_lb++;
+ });
+ const _fb=Math.max(0,d.bots.length-_pb-_lb);
+ const _wflStr=Math.max(_pb,_fb,_lb)>=10?`${_pb}-${_fb}-${_lb}`:`${_pb}${_fb}${_lb}`;
 
  document.getElementById('summary').innerHTML=`
   <div class="metric" onclick="openAssetModal()" style="cursor:pointer" title="클릭 → 총자산·BTC 정밀 퀀트 분석 그래프">
@@ -852,6 +877,14 @@ function render(d,anim){
     <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_tw}W</span><span style="color:var(--loss)">${_tl}L</span></div>
     <div class="wl-bar"><div style="width:${_twPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_twPct).toFixed(1)}%;background:#4d9fff"></div></div>
    </div>
+  </div>
+  <div class="metric" style="padding:12px 10px" title="디스코드 Total 통합 요약 지표 (실시간)">
+   <div class="lbl">📋 진입·운용 요약${tip('1줄: 1h/4h|12h/24h 진입건수 · 누적 W/L<br>2줄: 24h W/L, 최근20건 W/L : 보유봇/전체 · 승-보합-패 봇수')}</div>
+   <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:auto 0;font-variant-numeric:tabular-nums">
+    <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#e2e8f0;white-space:nowrap">${_p2(_ent1)}/${_p2(_ent4)}|${_p2(_ent12)}/${_p2(_ent24)} <span style="color:var(--profit)">${_p2(_sw)}W</span>/<span style="color:var(--loss)">${_p2(_sl)}L</span></div>
+    <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#cbd5e1;white-space:nowrap">${_w24}/${_l24},${_w20}/${_l20} : <span style="color:#ff3b3b">${_posBots}</span>/${d.bots.length} <span style="color:#fde047">${_wflStr}</span></div>
+   </div>
+   <div style="font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap">1·4|12·24h · 24h,20건 · 승보패</div>
   </div>`;
  // '초기화 후 경과' 최장 봇 = perf_start가 가장 이른(작은) 봇 → 연두 테두리 200%(0.4mm) 강조
  let _longestBot=null,_minPs=Infinity;
