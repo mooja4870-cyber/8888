@@ -1,5 +1,23 @@
 # Version History
 
+## v1.56.2
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **`8404` 단독 0포지션(12/25 03:46 이후 91h+ 무진입) 원인 규명 및 자율 최적화 완료**:
+  1. **원인**: [8404/config.json](file:///Users/l/project/8404/config.json)의 극단 밴드 `BB(40, 2.5σ)` 및 `ADX(20/21)` 중립 사각지대 때문에 OKX 실봉 `ONDO(-2.20σ, ADX=35.7)`, `LINK(-2.19σ)`, `DOT(-2.12σ, ADX=20.0)` 등이 전량 미진입(`8406`은 `BB35, 2.2σ`로 3포지션 진입).
+  2. **조치**: `8404`를 **`BB(40, 2.2σ)`, `ADX_TREND_THRESH=20.0`, `MR_MAX_ADX=19.0`** 및 `DASHBOARD_META.indicators` 동기화 (`8406` `BB35`와 `M67` 비중복 유지). 3년 Zero-Leak 검증 기준 거래 `975→1,211건`, `PF 1.36`, `Geom +17.23%/월`, `MDD -65.7%`, 최대 공백 `500h→328h(-34.4%)`.
+
+### 수정 파일
+
+* `8404/config.json`, `8404/ver.md`, `ver.md`
+
+### 비고
+
+* 무포지션 `8404` 공유 락 안전 재기동 · `tests_watchdog_contracts.py (18/18 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` 완료
+
 ## v1.56.1
 
 Date: 2026-12-28
