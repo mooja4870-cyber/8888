@@ -1,5 +1,22 @@
 # Version History
 
+## v1.59.3
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **상단 7대 KPI 박스(`.metric`) 높이 88% 수준 컴팩트화 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * `.summary` 상하 패딩 `10px→8px`, `.metric` 패딩 `12px→9px`, `.metric .lbl` 하단 여백 `4px→2px`, `.metric .val` `21px→19.5px`(`line-height: 1.15`), `.kpi-bar-wrap`/`.wl-bar`/`.rank-mini-pills`/스파크라인 높이(`24→20px`) 및 `📋 진입·운용 요약` 내부 간격을 균형 조정해 상단 KPI 7개 박스 높이를 기존 대비 약 88% 수준으로 슬림화.
+
+### 수정 파일
+
+* `dashboard.html`, `ver.md`
+
+### 비고
+
+* `node --check`, `http://localhost:8888/` 실응답 HTML 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 완료
+
 ## v1.59.2
 
 Date: 2026-12-29

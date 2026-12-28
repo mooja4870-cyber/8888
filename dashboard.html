@@ -63,19 +63,19 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 #viewmode,#botfilter{margin-left:4px;font-weight:600}
 #layout{margin-left:auto}
 #sortby{margin-left:4px}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;position:sticky;top:52px;background:rgba(10,14,26,0.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:10px 0}
-.metric{background:linear-gradient(155deg, rgba(32,39,54,0.88) 0%, rgba(15,19,27,0.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:12px 14px;position:relative;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.10);display:flex;flex-direction:column;justify-content:space-between}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;position:sticky;top:52px;background:rgba(10,14,26,0.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:8px 0}
+.metric{background:linear-gradient(155deg, rgba(32,39,54,0.88) 0%, rgba(15,19,27,0.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:9px 12px;position:relative;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.10);display:flex;flex-direction:column;justify-content:space-between}
 .metric:hover{z-index:120;border-color:rgba(148,163,184,0.35)}
 .metric .tiptext{text-align:left}
-.metric .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
-.metric .val{font-size:21px;font-weight:700;line-height:1.2}
-.kpi-bar-wrap{margin-top:7px;text-align:left}
-.kpi-bar-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:3px;font-weight:600}
-.kpi-bar-track{height:6px;width:100%;background:rgba(15,23,42,0.85);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
+.metric .lbl{font-size:11.5px;color:var(--muted);margin-bottom:2px;font-weight:600}
+.metric .val{font-size:19.5px;font-weight:700;line-height:1.15}
+.kpi-bar-wrap{margin-top:4px;text-align:left}
+.kpi-bar-lbl{display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:2px;font-weight:600}
+.kpi-bar-track{height:5px;width:100%;background:rgba(15,23,42,0.85);border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,0.08)}
 .kpi-bar-fill{height:100%;border-radius:999px;transition:width .35s ease}
-.wl-bar{display:flex;height:6px;width:100%;border-radius:999px;overflow:hidden;background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.08);margin-top:6px}
-.rank-mini-pills{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-top:6px}
-.rank-mini-chip{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-weight:600}
+.wl-bar{display:flex;height:5px;width:100%;border-radius:999px;overflow:hidden;background:rgba(15,23,42,0.85);border:1px solid rgba(255,255,255,0.08);margin-top:4px}
+.rank-mini-pills{display:flex;justify-content:center;gap:3px;flex-wrap:wrap;margin-top:4px}
+.rank-mini-chip{font-size:10px;padding:1px 5px;line-height:1.25;border-radius:999px;background:rgba(15,23,42,0.75);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;font-weight:600}
 .tip{position:relative;display:inline-block;margin-left:4px;color:#6b7280;cursor:help;font-style:normal}
 .tip .tiptext{visibility:hidden;opacity:0;transition:opacity .15s;position:absolute;z-index:20;left:0;top:18px;width:240px;background:#0b0d11;border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12px;line-height:1.55;color:var(--text);font-weight:400;box-shadow:0 6px 20px rgba(0,0,0,.5);white-space:normal}
 .tip:hover .tiptext{visibility:visible;opacity:1}
@@ -811,9 +811,9 @@ function render(d,anim){
  // 상단 6개 KPI 카드 하단 시각화 요소
  const _totCurve = (s.total_asset_history && Array.isArray(s.total_asset_history.data)) ? s.total_asset_history.data : [];
  const _totSeed = (s.total_asset_history && s.total_asset_history.seed) ? s.total_asset_history.seed : seedSum;
- const _totSpark = buildSparkSvg(_totCurve, (s.cum_delta||0)>=0, _totSeed, 132, 24);
+ const _totSpark = buildSparkSvg(_totCurve, (s.cum_delta||0)>=0, _totSeed, 132, 20);
  const _drCurve = _totCurve.length >= 2 && _totSeed > 0 ? _totCurve.map((v,idx)=>((v-_totSeed)/_totSeed*100)/Math.max(1, (s.days||1)*(idx+1)/_totCurve.length)) : [];
- const _drSpark = buildSparkSvg(_totCurve, (s.daily_ret||0)>=0, _totSeed, 132, 24);
+ const _drSpark = buildSparkSvg(_totCurve, (s.daily_ret||0)>=0, _totSeed, 132, 20);
  const _goalFill = Math.max(0, Math.min(100, ((Number(s.cum_ret||0))/4.0)*100));
  const _goalPctNum = Math.max(0, ((Number(s.cum_ret||0))/4.0)*100);
  const _swPct = (_sw+_sl)>0 ? (_sw/(_sw+_sl)*100) : 50;
@@ -878,7 +878,7 @@ function render(d,anim){
  const _dAssets = _mAssets==='virtual_reset' ? _vrs.assets : s.assets;
  const _dSeedA = _mAssets==='virtual_reset' ? _vrSeed : seedSum;
  const _dTotSpark = _mAssets==='virtual_reset'
-  ? buildSparkSvg(_vrCurve, (_vrs.cum_delta||0)>=0, _vrSeed, 132, 24)
+  ? buildSparkSvg(_vrCurve, (_vrs.cum_delta||0)>=0, _vrSeed, 132, 20)
   : _totSpark;
  // 2) 누적수익률
  const _dCumRet = _mCum==='virtual_reset' ? _vrs.cum_ret : s.cum_ret;
@@ -891,7 +891,7 @@ function render(d,anim){
  const _dDays = _mDaily==='virtual_reset' ? _vrs.days : s.days;
  const _dDailyRet = _mDaily==='virtual_reset' ? _vrs.daily_ret : s.daily_ret;
  const _dDrSpark = _mDaily==='virtual_reset'
-  ? buildSparkSvg(_vrCurve, (_vrs.daily_ret||0)>=0, _vrSeed, 132, 24)
+  ? buildSparkSvg(_vrCurve, (_vrs.daily_ret||0)>=0, _vrSeed, 132, 20)
   : _drSpark;
  // 4) 가동 중 · 등급분류
  const _dPosCnt = _mStatus==='virtual_reset' ? _vrs.pos_bots : s.with_positions;
@@ -931,7 +931,7 @@ function render(d,anim){
   <div class="metric" onclick="openAssetModal()" style="cursor:pointer;${_vrBorder(_mAssets)}" title="${_mAssets==='virtual_reset'?'[가상 초기화 $10 기준] · 클릭 → 총자산·BTC 정밀 퀀트 분석':'클릭 → 총자산·BTC 정밀 퀀트 분석 그래프'}">
    ${_lblRow('📈 총 자산 <span style="font-weight:400;color:var(--muted)">(합산)</span>'+tip((_mAssets==='virtual_reset'?'<b>[가상 초기화 $10 기준]</b><br>기준시드 '+f2(_dSeedA)+' → 현재 '+f2(_dAssets)+' USDT':'Σ(각 봇 거래소 실시간 총잔고).<br>현재 합산: '+f2(_dAssets)+' USDT')+'<br><b>클릭하면 BTC 비교·알파·기여도 퀀트 분석</b>'), 'assets', _mAssets)}
    <div class="val">${_dAssets===null||_dAssets===undefined?'—':Number(_dAssets).toFixed(2)} <span style="font-size:12px;color:var(--muted)">USDT</span></div>
-   <div style="display:flex;justify-content:center;margin-top:5px">${_dTotSpark}</div>
+   <div style="display:flex;justify-content:center;margin-top:3px">${_dTotSpark}</div>
   </div>
   <div class="metric" onclick="openAssetModal('all')" style="cursor:pointer;${_vrBorder(_mCum)}" title="${_mCum==='virtual_reset'?'[가상 초기화 $10 기준] · 클릭 → 전체 누적 자산 분석':'클릭 → 초기화 이후 전체 누적 자산 & 월 +4% 목표 분석'}">
    ${_lblRow('누적수익률'+tip((_mCum==='virtual_reset'?'<b>[가상 초기화 $10 기준]</b><br>':'')+'기준금(Σseed) '+f2(_dCumSeed)+' → 현재 '+f2(_dCumAssets)+'<br>증감 '+fmt(_dCumDelta,1)+' USDT<br><b>클릭하면 전체 누적 자산 분석 그래프</b>'), 'cum_ret', _mCum)}
@@ -944,7 +944,7 @@ function render(d,anim){
   <div class="metric" onclick="openRetModal()" style="cursor:pointer;${_vrBorder(_mDaily)}" title="${_mDaily==='virtual_reset'?'[가상 초기화 $10 기준] · 클릭 → 일평균수익률·BTC 추이':'클릭 → 일평균수익률·BTC 추이 그래프'}">
    ${_lblRow('일 수익률<span style="font-weight:400">(<span style="display:inline-block;background:#a3e635;color:#052e16;font-size:122%;font-weight:800;padding:0 5px;border-radius:4px;line-height:1.15;margin-right:1px">'+_dDays+'</span>일)</span>'+tip((_mDaily==='virtual_reset'?'<b>[가상 초기화 $10 기준]</b><br>':'')+'누적수익률 ÷ 경과일수.<br><b>클릭하면 일평균수익률 추이 그래프</b>'), 'daily_ret', _mDaily)}
    <div class="val"><span style="animation:cardblink .5s ease-in-out infinite">${fmt(_dDailyRet,1)}</span><span style="font-size:12px;color:var(--muted)">%/일</span></div>
-   <div style="display:flex;justify-content:center;margin-top:5px">${_dDrSpark}</div>
+   <div style="display:flex;justify-content:center;margin-top:3px">${_dDrSpark}</div>
   </div>
   <div class="metric" style="${_vrBorder(_mStatus)}" title="${_mStatus==='virtual_reset'?'[가상 초기화 T0 이후 수익 순위 기준] · 실가동/보유 상태':'실가동 봇 수 · 등급 분류'}">
    ${_lblRow('가동 중 · 등급분류'+tip((_mStatus==='virtual_reset'?'<b>[가상 초기화 수익순위 기준]</b><br>':'')+'포트 응답 봇 수 / 전체 · (보유중).<br>🥇1순위: '+_dR1.join(',')+'<br>🥈2순위: '+_dR2.join(',')+'<br>🥉3순위: '+_dR3.join(',')+'<br>'+staleTxt), 'status', _mStatus)}
@@ -971,13 +971,13 @@ function render(d,anim){
     <div class="wl-bar"><div style="width:${_dTwPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_dTwPct).toFixed(1)}%;background:#4d9fff"></div></div>
    </div>
   </div>
-  <div class="metric" style="padding:12px 10px;${_vrBorder(_mOps)}" title="${_sumCardTitle}">
+  <div class="metric" style="padding:9px 10px;${_vrBorder(_mOps)}" title="${_sumCardTitle}">
    ${_lblRow('📋 진입·운용 요약'+tip('1줄: 1h/4h|12h/24h 진입건수 · 누적 W/L<br>2줄: 24h W/L, 최근20건 W/L : 보유봇/전체 · 승-보합-패 봇수<br>좌측 버튼: 기존 실자산 추이 기준<br>우측 버튼: 만약 지금 모든 봇 초기화한다면 기준'), 'ops', _mOps)}
-   <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:auto 0;font-variant-numeric:tabular-nums">
+   <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;margin:auto 0;font-variant-numeric:tabular-nums">
     <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#e2e8f0;white-space:nowrap">${_p2(_dispEnt1)}/${_p2(_dispEnt4)}|${_p2(_dispEnt12)}/${_p2(_dispEnt24)} <span style="color:var(--profit)">${_p2(_dispSw)}W</span>/<span style="color:var(--loss)">${_p2(_dispSl)}L</span></div>
     <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#cbd5e1;white-space:nowrap">${_dispW24}/${_dispL24},${_dispW20}/${_dispL20} : <span style="color:#ff3b3b">${_dispPosBots}</span>/${_dispTotBots} <span style="color:#fde047">${_dispWflStr}</span></div>
    </div>
-   <div style="font-size:10px;color:var(--muted);margin-top:4px;white-space:nowrap">1·4|12·24h · 24h,20건 · 승보패</div>
+   <div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">1·4|12·24h · 24h,20건 · 승보패</div>
   </div>`;
  // '초기화 후 경과' 최장 봇 = perf_start가 가장 이른(작은) 봇 → 연두 테두리 200%(0.4mm) 강조
  let _longestBot=null,_minPs=Infinity;
