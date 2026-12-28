@@ -793,6 +793,58 @@ def get_fixed_compound_pct(bot_id: str) -> Optional[float]:
     return None
 
 
+def build_entry_param_sig(cfg: dict) -> str:
+    """Canonical entry-core signature for Tier-1 auto-epoch reset (excludes Tier-2 protection/sizing guards)."""
+    if not isinstance(cfg, dict) or not cfg:
+        return ""
+    strat = str(cfg.get("STRATEGY_NAME") or "").strip()
+    tf = str(cfg.get("TIMEFRAME") or "").strip().lower()
+    if not strat and not tf:
+        return ""
+    su = strat.upper()
+    parts = [strat, tf]
+    try:
+        if "DON" in su:
+            parts.append(f"DON{int(float(cfg.get('DON_LEN') or 20))}")
+            adx_v = cfg.get("DON_ADX_MIN") if cfg.get("DON_ADX_MIN") is not None else cfg.get("ADX_TREND_THRESH")
+            if adx_v is not None:
+                parts.append(f"ADX{float(adx_v):g}")
+        elif "KC" in su:
+            kc_m = cfg.get("KC_MULT") if cfg.get("KC_MULT") is not None else cfg.get("KC_ATR_MULT")
+            if kc_m is not None:
+                parts.append(f"KC{float(kc_m):g}")
+            adx_v = cfg.get("ADX_TREND_THRESH") if cfg.get("ADX_TREND_THRESH") is not None else cfg.get("DON_ADX_MIN")
+            if adx_v is not None:
+                parts.append(f"ADX{float(adx_v):g}")
+        elif "ROC" in su:
+            if cfg.get("ROC_LEN") is not None:
+                parts.append(f"ROC{int(float(cfg.get('ROC_LEN')))}")
+            if cfg.get("ROC_ADX_MIN") is not None:
+                parts.append(f"ADX{float(cfg.get('ROC_ADX_MIN')):g}")
+        else:
+            bp = cfg.get("BB_PERIOD")
+            bs = cfg.get("BB_STD_DEV") if cfg.get("BB_STD_DEV") is not None else cfg.get("BB_STD")
+            if bp is not None and bs is not None:
+                parts.append(f"BB{int(float(bp))}x{float(bs):g}")
+            if "FUSION" in su:
+                mr_a = cfg.get("MR_MAX_ADX")
+                tr_a = cfg.get("ADX_TREND_THRESH")
+                if mr_a is not None and tr_a is not None:
+                    parts.append(f"ADX{float(mr_a):g}/{float(tr_a):g}")
+                elif tr_a is not None:
+                    parts.append(f"ADX{float(tr_a):g}")
+            else:
+                adx_v = cfg.get("ADX_TREND_THRESH") if cfg.get("ADX_TREND_THRESH") is not None else cfg.get("DON_ADX_MIN")
+                if adx_v is not None:
+                    parts.append(f"ADX{float(adx_v):g}")
+        mlp_on = 1 if bool(cfg.get("QUANT_MLP_ENABLED", False)) else 0
+        ac_on = 1 if bool(cfg.get("QUANT_ANTI_CHASE_ENABLED", False)) else 0
+        parts.append(f"MLP{mlp_on}:AC{ac_on}")
+    except Exception:
+        pass
+    return "|".join(parts)
+
+
 def _plain_korean_text(text: str, kind: str = "detail") -> str:
     """전문 용어·코드 슬러그를 중학생도 바로 이해하는 쉬운 한국어 표현으로 바꾼다."""
     import re

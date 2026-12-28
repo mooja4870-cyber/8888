@@ -1,5 +1,27 @@
 # Version History
 
+## v1.57.0
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **`8404` 가동일수 초기화 및 향후 진입 핵심 파라미터 변경 시 자동 초기화(`Tier 1` 확장 `M47 ↔ R48`) 제도화**:
+  1. **`8404` 에포크 즉시 초기화**: `v1.56.2`(`BB40 2.2σ / ADX 19/20`) 전환 시점(`2026-12-28 23:01:04`)으로 [8404/data/stats.json](file:///Users/l/project/8404/data/stats.json) · [seeds.json](file:///Users/l/project/8888/seeds.json) · [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json) (`eval_date=2027-01-27`) · [peak_assets.json](file:///Users/l/project/8888/peak_assets.json) (`$10.0197`) 일괄 초기화.
+  2. **진입 핵심 파라미터 변경 자동 감지 파이프라인 (`perf_entry_sig`)**:
+     * [AGENTS.md](file:///Users/l/project/8888/.agents/AGENTS.md) `Tier 1` 기준에 `④ 진입 핵심 파라미터(BB 기간·시그마, Donchian/KC/ROC 기간, ADX 추세/MR 진입 문턱, MLP/Anti-Chase 온오프) 변경` 명시(반면 `SL/TP/BE/COOLDOWN/VOL_REGIME/AUTO_COMPOUND_PCT` 보호 조정은 `Tier 2` 유지).
+     * [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py) (`build_entry_param_sig`), [historical_incident_auditor.py](file:///Users/l/project/8888/core/historical_incident_auditor.py) (`M47`), [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py) (`R48`)를 연동해 향후 유사 진입 파라미터 변경 시 무포지션이면 즉시(보유 중이면 청산 후) `perf_start_time`·기준시드·체크포인트(`eval_date +30d`)를 자동 초기화하도록 구현.
+     * 전 10개 봇(`8401~8410`) `stats.json`에 현 기준 `perf_entry_sig` 초기 시딩 완료(기존 9개 봇 일수 유지).
+  3. **회귀 계약 19번 추가**: [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py) `19/19` (`test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2`).
+
+### 수정 파일
+
+* `.agents/AGENTS.md`, `watchdog_common.py`, `core/historical_incident_auditor.py`, `core/auto_remediator.py`, `tests_watchdog_contracts.py`, `strategy_baselines.json`, `seeds.json`, `peak_assets.json`, `ver.md` (+ `8401~8410/data/stats.json`, `8404/ver.md`)
+
+### 비고
+
+* `tests_watchdog_contracts.py (19/19 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` · `8888` `/api/status` UI 정합성 검증 완료
+
 ## v1.56.2
 
 Date: 2026-12-28

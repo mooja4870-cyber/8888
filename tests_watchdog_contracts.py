@@ -780,6 +780,67 @@ def test_fixed_slot_compound_3x25_and_2x40_preserved():
             assert not r50.get("applied") and r50.get("skipped") == "fixed_slot_compound_locked"
 
 
+def test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2():
+    from core import historical_incident_auditor as hia
+    from watchdog_common import build_entry_param_sig
+
+    with tempfile.TemporaryDirectory() as tmp:
+        b88 = os.path.join(tmp, "8888")
+        os.makedirs(os.path.join(b88, "data"), exist_ok=True)
+        bdir = os.path.join(tmp, "8497")
+        os.makedirs(os.path.join(bdir, "data"), exist_ok=True)
+
+        cfg_orig = {
+            "STRATEGY_NAME": "FUSION_Hybrid_4h",
+            "TIMEFRAME": "4h",
+            "BB_PERIOD": 40,
+            "BB_STD_DEV": 2.5,
+            "ADX_TREND_THRESH": 21.0,
+            "MR_MAX_ADX": 20.0,
+            "QUANT_MLP_ENABLED": True,
+            "QUANT_ANTI_CHASE_ENABLED": False,
+            "SL_ATR_MULT": 3.0,
+            "COOLDOWN_HOURS": 6.0,
+            "AUTO_COMPOUND_PCT": 25.0,
+        }
+        old_entry_sig = build_entry_param_sig(cfg_orig)
+        # Tier-2 change (SL, COOLDOWN, AUTO_COMPOUND_PCT) MUST keep entry sig identical (no spurious reset)
+        cfg_tier2 = dict(cfg_orig, SL_ATR_MULT=3.2, COOLDOWN_HOURS=8.0, AUTO_COMPOUND_PCT=40.0)
+        assert build_entry_param_sig(cfg_tier2) == old_entry_sig, "Tier-2 params must NOT alter entry_param_sig!"
+
+        # Entry-core param change (BB_STD_DEV 2.5->2.2, ADX 20/21->19/20) MUST trigger M47 epoch_drift when flat
+        cfg_new = dict(cfg_tier2, BB_STD_DEV=2.2, ADX_TREND_THRESH=20.0, MR_MAX_ADX=19.0)
+        json.dump(cfg_new, open(os.path.join(bdir, "config.json"), "w"))
+        json.dump({
+            "seed_money": 10.0,
+            "perf_start_time": "2026-12-25 23:46:59",
+            "perf_strategy_sig": "FUSION_Hybrid_4h|4h",
+            "perf_entry_sig": old_entry_sig,
+        }, open(os.path.join(bdir, "data", "stats.json"), "w"))
+        json.dump({}, open(os.path.join(bdir, "data", "active_positions.json"), "w"))
+        json.dump({"bots": {"8497": {"strategy_effective_since": "2026-12-25 23:46:59", "checkpoint": {"since": "2026-12-25 23:46:59"}}}}, open(os.path.join(b88, "strategy_baselines.json"), "w"))
+        json.dump({}, open(os.path.join(b88, "peak_assets.json"), "w"))
+        json.dump({}, open(os.path.join(b88, "data", "sentinel_live_cache.json"), "w"))
+
+        orig_bp, orig_b8 = hia.BASE_PROJECT, hia.BASE_8888
+        orig_bl, orig_pk, orig_sc = hia.BASELINES_FILE, hia.PEAK_ASSETS_FILE, hia.SENTINEL_CACHE_FILE
+        orig_active_fn = hia._active_bot_dirs
+        try:
+            hia.BASE_PROJECT = tmp
+            hia.BASE_8888 = b88
+            hia.BASELINES_FILE = os.path.join(b88, "strategy_baselines.json")
+            hia.PEAK_ASSETS_FILE = os.path.join(b88, "peak_assets.json")
+            hia.SENTINEL_CACHE_FILE = os.path.join(b88, "data", "sentinel_live_cache.json")
+            hia._active_bot_dirs = lambda _bots: ["8497"]
+            res = hia.check_fleet_registry_and_peak_seed_integrity(["8497"])
+            assert "8497" in res["epoch_drift"], f"Entry-core change must trigger M47 epoch_drift: {res}"
+            assert res["epoch_drift"]["8497"]["new_entry_sig"] == build_entry_param_sig(cfg_new)
+        finally:
+            hia.BASE_PROJECT, hia.BASE_8888, hia.BASELINES_FILE = orig_bp, orig_b8, orig_bl
+            hia.PEAK_ASSETS_FILE, hia.SENTINEL_CACHE_FILE = orig_pk, orig_sc
+            hia._active_bot_dirs = orig_active_fn
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -799,7 +860,8 @@ def run_all():
     test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block()
     test_v155_mlp_antic_chase_and_m51_snapshot_safety()
     test_fixed_slot_compound_3x25_and_2x40_preserved()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (18/18)")
+    test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (19/19)")
 
 
 if __name__ == "__main__":

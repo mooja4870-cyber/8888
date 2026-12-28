@@ -31,6 +31,7 @@ from core.profitability_phase1_auditor import (
 from watchdog_common import (
     BASE_8888,
     BASE_PROJECT,
+    build_entry_param_sig,
     is_external_network_down,
     load_proactive_alerts,
 )
@@ -286,9 +287,13 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
         cfg_b = _load_json(os.path.join(BASE_PROJECT, bid, "config.json"), {}) or {}
         cur_sig = f"{str(cfg_b.get('STRATEGY_NAME') or '').strip()}|{str(cfg_b.get('TIMEFRAME') or '').strip().lower()}"
         prev_sig = str(stats.get("perf_strategy_sig") or "").strip()
+        cur_entry_sig = build_entry_param_sig(cfg_b)
+        prev_entry_sig = str(stats.get("perf_entry_sig") or "").strip()
         act_b = _load_json(os.path.join(BASE_PROJECT, bid, "data", "active_positions.json"), {}) or {}
         has_open_pos = bool(isinstance(act_b, dict) and len(act_b) > 0)
-        if prev_sig and cur_sig != "|" and cur_sig != prev_sig and not has_open_pos:
+        strat_changed = bool(prev_sig and cur_sig != "|" and cur_sig != prev_sig)
+        entry_changed = bool(prev_entry_sig and cur_entry_sig and cur_entry_sig != prev_entry_sig)
+        if (strat_changed or entry_changed) and not has_open_pos:
             now_eff_s = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
             epoch_drift[bid] = {
                 "eff_since": now_eff_s,
@@ -296,6 +301,8 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
                 "drift_hours": 0.0,
                 "prev_strategy_sig": prev_sig,
                 "new_strategy_sig": cur_sig,
+                "prev_entry_sig": prev_entry_sig,
+                "new_entry_sig": cur_entry_sig,
             }
         elif eff_str and ps_str:
             try:
@@ -308,6 +315,7 @@ def check_fleet_registry_and_peak_seed_integrity(bots: List[Any]) -> Dict[str, A
                         "perf_start": ps_str[:19],
                         "drift_hours": round(drift_sec / 3600.0, 1),
                         "new_strategy_sig": cur_sig if cur_sig != "|" else "",
+                        "new_entry_sig": cur_entry_sig,
                     }
             except Exception:
                 pass

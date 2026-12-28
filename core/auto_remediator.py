@@ -2870,7 +2870,12 @@ def remediate_epoch_perf_drift(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
     old_seed = _safe_float(st_data.get("seed_money"), 10.0)
     new_sig = str(meta.get("new_strategy_sig") or "").strip()
     old_sig = str(st_data.get("perf_strategy_sig") or "").strip()
-    sig_changed = bool(new_sig and old_sig and new_sig != old_sig)
+    new_entry_sig = str(meta.get("new_entry_sig") or "").strip()
+    old_entry_sig = str(st_data.get("perf_entry_sig") or "").strip()
+    sig_changed = bool(
+        (new_sig and old_sig and new_sig != old_sig)
+        or (new_entry_sig and old_entry_sig and new_entry_sig != old_entry_sig)
+    )
     if (not sig_changed) and old_ps and old_ps >= eff_since:
         return {"applied": False, "skipped": "already_synced"}
 
@@ -2942,6 +2947,8 @@ def remediate_epoch_perf_drift(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
     st_data["total_trades"] = post_wins + post_losses
     if new_sig:
         st_data["perf_strategy_sig"] = new_sig
+    if new_entry_sig:
+        st_data["perf_entry_sig"] = new_entry_sig
     _atomic_write_json(stats_p, st_data)
 
     if sig_changed:
@@ -2952,6 +2959,11 @@ def remediate_epoch_perf_drift(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
             bot_bl["strategy_effective_since"] = eff_since
             if isinstance(bot_bl.get("checkpoint"), dict):
                 bot_bl["checkpoint"]["since"] = eff_since
+                try:
+                    eff_dt_c = dt.datetime.strptime(eff_since[:19], "%Y-%m-%d %H:%M:%S")
+                    bot_bl["checkpoint"]["eval_date"] = (eff_dt_c + dt.timedelta(days=30)).strftime("%Y-%m-%d")
+                except Exception:
+                    pass
             _atomic_write_json(bl_p, bl_doc)
 
     seeds_p = os.path.join(BASE_8888, "seeds.json")

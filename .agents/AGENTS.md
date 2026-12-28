@@ -411,10 +411,10 @@
 봇의 성과 지표(`일평균/월평균 수익률·승률·PF`)가 구전략과 신전략이 뒤섞여 왜곡되지 않도록, 모든 에이전트 및 워치독(`M47`/`R48`)은 보스의 별도 재촉 없이 아래 3등급 기준을 자동 적용한다.
 
 1. **Tier 1 (즉시 자동 초기화 필수)**:
-   - 조건: ① `STRATEGY_NAME` 변경(전략 교체·이식), ② `TIMEFRAME` 변경(`1h↔2h↔4h`), ③ `SYMBOL_WHITELIST` 30% 이상 대규모 재구성·핵심 진입 필터 전면 개편.
-   - 처리: 해당 봇이 **무포지션(`open_pos == 0`)이면 지체 없이 즉시** `stats.json`(`perf_start_time`, `seed_money=현실잔고`, `peak_equity=현실잔고`, `perf_strategy_sig`, `trades/wins/losses=0`) 및 `strategy_baselines.json`(`strategy_effective_since`, `checkpoint.since/eval_date`)을 현시각으로 초기화한다. **포지션을 보유 중이면** 포지션 청산 직후로 보류해 기존 포지션 손익 왜곡을 방지한다.
+   - 조건: ① `STRATEGY_NAME` 변경(전략 교체·이식), ② `TIMEFRAME` 변경(`1h↔2h↔4h`), ③ `SYMBOL_WHITELIST` 30% 이상 대규모 재구성·핵심 진입 필터 전면 개편, ④ 진입 핵심 파라미터(BB 기간·시그마, Donchian/KC/ROC 기간, ADX 추세/MR 진입 문턱, MLP/Anti-Chase 온오프) 변경(`perf_entry_sig` 자동 추적).
+   - 처리: 해당 봇이 **무포지션(`open_pos == 0`)이면 지체 없이 즉시** `stats.json`(`perf_start_time`, `seed_money=현실잔고`, `peak_equity=현실잔고`, `perf_strategy_sig`, `perf_entry_sig`, `trades/wins/losses=0`) 및 `strategy_baselines.json`(`strategy_effective_since`, `checkpoint.since/eval_date`)을 현시각으로 초기화한다. **포지션을 보유 중이면** 포지션 청산 직후로 보류해 기존 포지션 손익 왜곡을 방지한다.
 2. **Tier 2 (초기화 제외 — 기존 일수 유지)**:
-   - 조건: ① 교착·버그·오탐 수정(예: `gc` 예외 보완, `M37` 문턱 교정), ② 워치독 보호 가드(`R17/R30/M54`) 미세 보정 또는 검증된 기존 파라미터 원복, ③ 소수 종목(`≤2개`)의 거래소 최소주문규격/유동성 정리.
+   - 조건: ① 교착·버그·오탐 수정(예: `gc` 예외 보완, `M37` 문턱 교정), ② 워치독 보호 가드(`R17/R30/M54`, `COOLDOWN_HOURS`, `SL/BE`, `VOL_REGIME_MODE`, `AUTO_COMPOUND_PCT`) 미세 보정 또는 검증된 기존 파라미터 원복, ③ 소수 종목(`≤2개`)의 거래소 최소주문규격/유동성 정리.
    - 처리: 동일 전략·타임프레임의 연속 측정이 목적이므로 **기존 `perf_start_time`을 유지**한다.
 3. **Tier 3 (전체 일괄 초기화)**:
    - 보스의 명시적 전체 초기화 지시가 있을 때만 10개 봇을 동일 기준 시각으로 일괄 초기화한다.
