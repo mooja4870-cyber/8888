@@ -525,10 +525,11 @@ def check_full_stack_7zone_sync(bot_id: int, cwd: str) -> Tuple[bool, str]:
     if isinstance(stats, dict):
         seed = float(stats.get("seed_money", 0.0) or 0.0)
         peak = float(stats.get("peak_equity_usdt", 0.0) or 0.0)
-        if seed > 0 and peak <= 0:
+        if seed > 0 and (peak <= 0 or peak > max(seed, 10.0) * 3.0):
             stats["peak_equity_usdt"] = round(seed, 4)
+            stats["peak_equity"] = round(seed, 4)
             _atomic_write_json(stats_file, stats)
-            return False, f"peak_equity_usdt 누락 자동 보정 (${seed:.2f})"
+            return False, f"peak_equity_usdt 이상/누락 자동 보정 (${peak:.2f}→${seed:.2f})"
 
     return False, "7대영역 정합성 정상"
 

@@ -1,10 +1,1 @@
-{
-  "8401:DOGE/USDT:USDT": {
-    "bot_id": "8401",
-    "symbol": "DOGE/USDT:USDT",
-    "direction": "short",
-    "exchange_id": "okx",
-    "claimed_ts": 1798449863.53,
-    "expires_ts": 1798449983.53
-  }
-}
+{}

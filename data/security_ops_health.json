@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-28 18:22:01",
+  "updated": "2026-12-28 19:26:25",
   "m28_usdt_peg": {
-    "usdt_usd_avg": 0.99924,
+    "usdt_usd_avg": 0.99925,
     "sources": {
       "binance": 0.99925,
-      "okx": 0.99924
+      "okx": 0.99925
     },
-    "max_dev_pct": 0.076
+    "max_dev_pct": 0.075
   },
   "m29_env_perms": {
     "8401": "600",
@@ -22,52 +22,52 @@
   },
   "m32_feed_freeze": {
     "8401": {
-      "age_sec": 37.5,
+      "age_sec": 99.4,
       "pairs": 29,
       "frozen_streak": 0
     },
     "8402": {
-      "age_sec": 29.9,
+      "age_sec": 314.7,
       "pairs": 29,
       "frozen_streak": 0
     },
     "8403": {
-      "age_sec": 18.3,
+      "age_sec": 12.5,
       "pairs": 29,
       "frozen_streak": 0
     },
     "8404": {
-      "age_sec": 3.7,
+      "age_sec": 270.2,
       "pairs": 29,
       "frozen_streak": 0
     },
     "8405": {
-      "age_sec": 53.1,
+      "age_sec": 111.6,
       "pairs": 29,
       "frozen_streak": 0
     },
     "8406": {
-      "age_sec": 97.8,
+      "age_sec": 111.9,
       "pairs": 29,
       "frozen_streak": 0
     },
     "8407": {
-      "age_sec": 31.7,
+      "age_sec": 93.4,
       "pairs": 23,
       "frozen_streak": 0
     },
     "8408": {
-      "age_sec": 15.2,
+      "age_sec": 302.4,
       "pairs": 23,
       "frozen_streak": 0
     },
     "8409": {
-      "age_sec": 71.9,
+      "age_sec": 101.8,
       "pairs": 23,
       "frozen_streak": 0
     },
     "8410": {
-      "age_sec": 68.4,
+      "age_sec": 3.7,
       "pairs": 25,
       "frozen_streak": 0
     }

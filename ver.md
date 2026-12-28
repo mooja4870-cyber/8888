@@ -1,5 +1,23 @@
 # Version History
 
+## v1.55.1
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(`iteration 130`) 적발 `8403` `peak_equity_usdt=100.0` 재오염 및 `R48`/`M9` 고점 정합성 영구 봉쇄**:
+  1. [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py) (`R48` `remediate_epoch_perf_drift`): 전략·에포크 전환으로 `seed_money` 재설정 시 기존 오염된 `peak_equity_usdt`(`> max(new_seed, 10.0) * 2.5`)를 `new_seed`로 동시 재정렬하도록 보강.
+  2. [autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py) (`M9`): `peak_equity_usdt` 누락뿐만 아니라 `> max(seed, 10.0) * 3.0` 이상 고점 오염까지 자동 탐지·교정하도록 강화하고 [8403/data/stats.json](file:///Users/l/project/8403/data/stats.json) `$100.0 → $9.8978` 즉시 복구.
+
+### 수정 파일
+
+* `core/auto_remediator.py`, `core/autonomous_auditor.py`, `ver.md`
+
+### 비고
+
+* `tests_watchdog_contracts.py (17/17 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` 재검증 완료
+
 ## v1.55.0
 
 Date: 2026-12-28

@@ -1,2492 +1,6 @@
 {
-  "updated": 1798449827.2102442,
+  "updated": 1798453474.3003242,
   "blocked": [
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798416462.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.421
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798416090.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.421
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798416400.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.421
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798416833.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.091
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798417143.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.091
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798416773.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.959
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417084.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.959
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798416709.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.959
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417019.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.959
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798417454.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.958
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798417764.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.958
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417395.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.75
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417707.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.75
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417329.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.75
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417639.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.75
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798418075.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.157
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798418385.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.157
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418018.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.839
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418329.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.839
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798417949.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.839
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418258.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.839
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798418695.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.289
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798419005.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.289
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418641.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418952.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418568.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798418878.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798419316.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.826
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798419627.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.826
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798419263.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.69
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798419575.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.69
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798419188.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.69
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798419497.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.69
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798419937.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.826
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798420247.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.826
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798419886.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798420198.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798419807.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798420118.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798420557.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.958
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798420869.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.958
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798420508.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798420820.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798420428.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798420737.0,
-      "price": 0.003347,
-      "ret_4h_pct": -3.899
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798421179.0,
-      "price": 0.1513,
-      "ret_4h_pct": 0.958
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798421489.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.289
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421131.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421443.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421047.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421357.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.138
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798421801.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.289
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798422111.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.157
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421755.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.646
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798422066.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.646
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421667.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.646
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798421976.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.646
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798422421.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.157
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798422377.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.347
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798422689.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.347
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798422286.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.347
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798422600.0,
-      "price": 0.003347,
-      "ret_4h_pct": -4.347
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798422732.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.289
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798423041.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.289
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423000.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.512
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423311.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.08
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798422911.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.512
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423222.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.512
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798423352.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.685
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798423663.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.685
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423623.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.08
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423533.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.08
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423844.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.08
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798423973.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.685
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798424283.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.685
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798423934.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798424245.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798424154.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798424465.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798424594.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.751
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798424905.0,
-      "price": 0.1513,
-      "ret_4h_pct": 1.751
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798424556.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798424868.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798424776.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798425087.0,
-      "price": 0.003347,
-      "ret_4h_pct": -5.602
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798425215.0,
-      "price": 0.1513,
-      "ret_4h_pct": 2.016
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798425525.0,
-      "price": 0.1513,
-      "ret_4h_pct": 2.016
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798425179.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.2
-    },
-    {
-      "bot_id": "8402",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798425491.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.2
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798425398.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.2
-    },
-    {
-      "bot_id": "8403",
-      "exchange": "okx",
-      "symbol": "PUMP/USDT:USDT",
-      "side": "long",
-      "filter": "ADX",
-      "ts": 1798425709.0,
-      "price": 0.003347,
-      "ret_4h_pct": -6.2
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426008.0,
-      "price": 0.1513,
-      "ret_4h_pct": 2.479
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798425915.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.529
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798425932.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.644
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798425934.0,
-      "price": 0.02338,
-      "ret_4h_pct": 0.834
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426066.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.529
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426071.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.644
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426072.0,
-      "price": 0.02338,
-      "ret_4h_pct": 0.834
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426321.0,
-      "price": 0.1513,
-      "ret_4h_pct": 2.479
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426631.0,
-      "price": 0.1513,
-      "ret_4h_pct": 2.677
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426204.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.529
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426209.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.644
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426210.0,
-      "price": 0.02338,
-      "ret_4h_pct": 0.834
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426342.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.469
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426347.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.689
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426348.0,
-      "price": 0.02338,
-      "ret_4h_pct": 1.091
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426480.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.469
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426485.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.689
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426486.0,
-      "price": 0.02338,
-      "ret_4h_pct": 1.091
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426618.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.469
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426623.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.689
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426624.0,
-      "price": 0.02338,
-      "ret_4h_pct": 1.091
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "INJ/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426756.0,
-      "price": 5.002,
-      "ret_4h_pct": 1.469
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426761.0,
-      "price": 0.1125,
-      "ret_4h_pct": 0.689
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426762.0,
-      "price": 0.02338,
-      "ret_4h_pct": 1.091
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426941.0,
-      "price": 0.1513,
-      "ret_4h_pct": 4.065
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427252.0,
-      "price": 0.1513,
-      "ret_4h_pct": 4.065
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426892.0,
-      "price": 0.04754,
-      "ret_4h_pct": -0.2
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426899.0,
-      "price": 0.11155,
-      "ret_4h_pct": -0.157
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798426900.0,
-      "price": 0.0232,
-      "ret_4h_pct": 0.323
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427030.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.915
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427037.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.65
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427037.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427168.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.915
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427174.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.65
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427175.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427305.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.915
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427312.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.65
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427313.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427562.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.866
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427874.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.866
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427443.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.915
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427450.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.65
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427451.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427581.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.104
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427587.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.695
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427588.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427718.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.104
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427725.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.695
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427726.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427857.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.104
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427863.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.695
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427864.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798427994.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.104
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428001.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.695
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428002.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428185.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.338
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428495.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.338
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428132.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.104
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428139.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.695
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428140.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.056
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428270.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.999
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428277.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428278.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.099
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428408.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.999
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428414.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428415.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.099
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428545.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.999
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428552.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428553.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.099
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428806.0,
-      "price": 0.1513,
-      "ret_4h_pct": 4.131
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429116.0,
-      "price": 0.1513,
-      "ret_4h_pct": 4.131
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428683.0,
-      "price": 0.04754,
-      "ret_4h_pct": 0.999
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428690.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428691.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.099
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428821.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.567
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428827.0,
-      "price": 0.11155,
-      "ret_4h_pct": 1.0
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428828.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428958.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.567
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428965.0,
-      "price": 0.11155,
-      "ret_4h_pct": 1.0
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798428966.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429096.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.567
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429103.0,
-      "price": 0.11155,
-      "ret_4h_pct": 1.0
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429104.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429426.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.866
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429737.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.866
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429234.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.567
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429240.0,
-      "price": 0.11155,
-      "ret_4h_pct": 1.0
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429241.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429371.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.42
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429378.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.955
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429379.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429509.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.42
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429516.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.955
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429517.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429647.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.42
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429654.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.955
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429655.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429785.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.42
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429791.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.955
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429792.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430047.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.47
-    },
-    {
-      "bot_id": "8401",
-      "exchange": "okx",
-      "symbol": "ONDO/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430357.0,
-      "price": 0.1513,
-      "ret_4h_pct": 3.47
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429922.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.42
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429929.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.955
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798429930.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.918
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430060.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.041
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430066.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.605
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430067.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430197.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.041
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430204.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.605
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430205.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "DOGE/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430335.0,
-      "price": 0.04754,
-      "ret_4h_pct": 1.041
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XLM/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430342.0,
-      "price": 0.11155,
-      "ret_4h_pct": 0.605
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "XPL/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798430343.0,
-      "price": 0.0232,
-      "ret_4h_pct": 1.444
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434011.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.165
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434012.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.128
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434148.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.165
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434149.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.128
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434285.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.165
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434286.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.128
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434422.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.132
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434423.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.16
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434559.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.132
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434560.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.16
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434696.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.132
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434697.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.16
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434833.0,
-      "price": 0.06073,
-      "ret_4h_pct": 2.132
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434834.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.16
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434971.0,
-      "price": 0.06073,
-      "ret_4h_pct": 1.729
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798434971.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.001
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435107.0,
-      "price": 0.06073,
-      "ret_4h_pct": 1.729
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435108.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.001
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435244.0,
-      "price": 0.06073,
-      "ret_4h_pct": 1.729
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435245.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.001
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435381.0,
-      "price": 0.06073,
-      "ret_4h_pct": 1.729
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435382.0,
-      "price": 0.003147,
-      "ret_4h_pct": 1.001
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435519.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435520.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435656.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435657.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435793.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435794.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435930.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798435931.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436068.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436069.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436205.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436206.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436342.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436343.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436480.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436481.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436617.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436618.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436754.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436755.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436891.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798436892.0,
-      "price": 0.003147
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "OP/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798437028.0,
-      "price": 0.06073
-    },
-    {
-      "bot_id": "8409",
-      "exchange": "binance",
-      "symbol": "PENGU/USDT:USDT",
-      "side": "short",
-      "filter": "ADX",
-      "ts": 1798437029.0,
-      "price": 0.003147
-    },
     {
       "bot_id": "8409",
       "exchange": "binance",
@@ -2494,7 +8,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437165.0,
-      "price": 0.06073
+      "price": 0.06073,
+      "ret_4h_pct": 1.754
     },
     {
       "bot_id": "8409",
@@ -2503,7 +18,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437166.0,
-      "price": 0.003147
+      "price": 0.003147,
+      "ret_4h_pct": 1.065
     },
     {
       "bot_id": "8409",
@@ -2512,7 +28,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437302.0,
-      "price": 0.06073
+      "price": 0.06073,
+      "ret_4h_pct": 1.811
     },
     {
       "bot_id": "8409",
@@ -2521,7 +38,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437303.0,
-      "price": 0.003147
+      "price": 0.003147,
+      "ret_4h_pct": 1.001
     },
     {
       "bot_id": "8409",
@@ -2530,7 +48,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437439.0,
-      "price": 0.06073
+      "price": 0.06073,
+      "ret_4h_pct": 1.811
     },
     {
       "bot_id": "8409",
@@ -2539,7 +58,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437440.0,
-      "price": 0.003147
+      "price": 0.003147,
+      "ret_4h_pct": 1.001
     },
     {
       "bot_id": "8409",
@@ -2548,7 +68,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437576.0,
-      "price": 0.06073
+      "price": 0.06073,
+      "ret_4h_pct": 1.811
     },
     {
       "bot_id": "8409",
@@ -2557,7 +78,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437577.0,
-      "price": 0.003147
+      "price": 0.003147,
+      "ret_4h_pct": 1.001
     },
     {
       "bot_id": "8409",
@@ -2566,7 +88,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437713.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.242
     },
     {
       "bot_id": "8409",
@@ -2575,7 +98,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437716.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.268
     },
     {
       "bot_id": "8409",
@@ -2584,7 +108,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437850.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.242
     },
     {
       "bot_id": "8409",
@@ -2593,7 +118,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437853.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.268
     },
     {
       "bot_id": "8409",
@@ -2602,7 +128,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437987.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.3
     },
     {
       "bot_id": "8409",
@@ -2611,7 +138,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798437991.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.342
     },
     {
       "bot_id": "8409",
@@ -2620,7 +148,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438124.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.3
     },
     {
       "bot_id": "8409",
@@ -2629,7 +158,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438128.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.342
     },
     {
       "bot_id": "8409",
@@ -2638,7 +168,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438261.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.3
     },
     {
       "bot_id": "8409",
@@ -2647,7 +178,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438265.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.342
     },
     {
       "bot_id": "8409",
@@ -2656,7 +188,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438398.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.3
     },
     {
       "bot_id": "8409",
@@ -2665,7 +198,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438402.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.342
     },
     {
       "bot_id": "8409",
@@ -2674,7 +208,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438535.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.019
     },
     {
       "bot_id": "8409",
@@ -2683,7 +218,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438539.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.324
     },
     {
       "bot_id": "8409",
@@ -2692,7 +228,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438673.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.019
     },
     {
       "bot_id": "8409",
@@ -2701,7 +238,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438676.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.324
     },
     {
       "bot_id": "8409",
@@ -2710,7 +248,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438810.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.019
     },
     {
       "bot_id": "8409",
@@ -2719,7 +258,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438813.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.324
     },
     {
       "bot_id": "8409",
@@ -2728,7 +268,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438947.0,
-      "price": 0.06038
+      "price": 0.06038,
+      "ret_4h_pct": 1.019
     },
     {
       "bot_id": "8409",
@@ -2737,7 +278,8 @@
       "side": "short",
       "filter": "ADX",
       "ts": 1798438950.0,
-      "price": 0.28528
+      "price": 0.28528,
+      "ret_4h_pct": 0.324
     },
     {
       "bot_id": "8409",
@@ -9227,6 +6769,2265 @@
       "filter": "ADX",
       "ts": 1798449723.0,
       "price": 0.0594
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449862.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449883.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449898.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449900.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449907.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449909.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450216.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450223.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450225.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450227.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450232.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450234.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450052.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450055.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450380.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450383.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450070.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450071.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450079.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450390.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450391.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450397.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449900.0,
+      "price": 7.4795
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449903.0,
+      "price": 0.14545
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449918.0,
+      "price": 0.059774999999999995
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450246.0,
+      "price": 7.4795
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450248.0,
+      "price": 0.14545
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450250.0,
+      "price": 0.059774999999999995
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449938.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449944.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450274.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450278.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449955.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449968.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450110.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450111.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450250.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450251.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450390.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450392.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449974.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798449975.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450351.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450352.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450541.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450547.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450550.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450552.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450557.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450559.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450867.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450873.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450875.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450877.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450882.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450884.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450700.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450702.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451020.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451023.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450708.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450708.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450714.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451025.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451026.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451031.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450568.0,
+      "price": 7.4665
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450570.0,
+      "price": 0.14535
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450572.0,
+      "price": 0.059664999999999996
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450890.0,
+      "price": 7.4665
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450892.0,
+      "price": 0.14535
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450894.0,
+      "price": 0.059664999999999996
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450607.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450611.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450941.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450945.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450530.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450532.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450671.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450672.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450811.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450812.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450951.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450952.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450709.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798450710.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451191.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451199.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451201.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451203.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451208.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451210.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451517.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451523.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451527.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451529.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451534.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451536.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451340.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451343.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451343.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451343.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451349.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451211.0,
+      "price": 7.4745
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451213.0,
+      "price": 0.14525
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451215.0,
+      "price": 0.059685
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451532.0,
+      "price": 7.4745
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451535.0,
+      "price": 0.14525
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451536.0,
+      "price": 0.059685
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451275.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451279.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451608.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451613.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451091.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451093.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451232.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451233.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451372.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451373.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451512.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451513.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451652.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451653.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451067.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451068.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451425.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451426.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451843.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451849.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451851.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451853.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451858.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451860.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452167.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452174.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452177.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452178.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452183.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452185.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451659.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451661.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451979.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451983.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451660.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451661.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451666.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451977.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451978.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451983.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451854.0,
+      "price": 7.4635
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451856.0,
+      "price": 0.14465
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451858.0,
+      "price": 0.059645000000000004
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452176.0,
+      "price": 7.4635
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452178.0,
+      "price": 0.14465
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452179.0,
+      "price": 0.059645000000000004
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451942.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451947.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451792.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451793.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451932.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451933.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452073.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452074.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452213.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452214.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451783.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798451784.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452141.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452142.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452492.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452498.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452500.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452502.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452508.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452510.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452816.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452823.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452825.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452827.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452832.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452834.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452300.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452302.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452620.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452623.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452295.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452296.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452301.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452613.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452614.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452619.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452497.0,
+      "price": 7.4565
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452499.0,
+      "price": 0.14455
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452501.0,
+      "price": 0.059590000000000004
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452819.0,
+      "price": 7.4565
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452821.0,
+      "price": 0.14455
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452823.0,
+      "price": 0.059590000000000004
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452276.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452280.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452609.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452613.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452353.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452355.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452493.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452495.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452634.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452635.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452774.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452776.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452499.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452500.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452857.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452858.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453141.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453147.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453149.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "PENGU/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453151.0,
+      "price": 0.003108
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XLM/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453157.0,
+      "price": 0.11076
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453158.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "DOGE/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453466.0,
+      "price": 0.04702
+    },
+    {
+      "bot_id": "8401",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453472.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452940.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452943.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453259.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8402",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453262.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452930.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452931.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452936.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453247.0,
+      "price": 0.1459
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453248.0,
+      "price": 0.05941
+    },
+    {
+      "bot_id": "8403",
+      "exchange": "okx",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453253.0,
+      "price": 0.02284
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453140.0,
+      "price": 7.4755
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453143.0,
+      "price": 0.14485
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453144.0,
+      "price": 0.059774999999999995
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "LINK/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453462.0,
+      "price": 7.4755
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453464.0,
+      "price": 0.14485
+    },
+    {
+      "bot_id": "8406",
+      "exchange": "okx",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453466.0,
+      "price": 0.059774999999999995
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452943.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452947.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453276.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8408",
+      "exchange": "binance",
+      "symbol": "XPL/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453281.0,
+      "price": 0.02283
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452915.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798452916.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453055.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453056.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453195.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453197.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453336.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8409",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453337.0,
+      "price": 0.0594
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "ONDO/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453216.0,
+      "price": 0.146
+    },
+    {
+      "bot_id": "8410",
+      "exchange": "binance",
+      "symbol": "OP/USDT:USDT",
+      "side": "short",
+      "filter": "ADX",
+      "ts": 1798453217.0,
+      "price": 0.0594
     }
   ],
   "exits": [
@@ -10527,7 +10328,8 @@
       "symbol": "PUMP/USDT:USDT",
       "side": "long",
       "ts": 1798437402.0,
-      "price": 0.003163
+      "price": 0.003163,
+      "ret_4h_pct": -3.399
     },
     {
       "bot_id": "8405",
@@ -10535,7 +10337,8 @@
       "symbol": "UNI/USDT:USDT",
       "side": "long",
       "ts": 1798438239.0,
-      "price": 4.47
+      "price": 4.47,
+      "ret_4h_pct": -1.532
     },
     {
       "bot_id": "8409",

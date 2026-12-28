@@ -1,35 +1,35 @@
 {
-  "updated": "2026-12-28 18:22:03",
-  "score": 94,
-  "grade": "S (최적)",
+  "updated": "2026-12-28 19:26:26",
+  "score": 83,
+  "grade": "A (양호)",
   "breakdown": {
     "process_and_sync_30": 30,
     "protection_and_margin_25": 23,
     "infra_and_clock_15": 15,
     "portfolio_exposure_15": 15,
-    "alpha_and_tca_15": 11
+    "alpha_and_tca_15": 0
   },
   "activity": {
-    "open_bots": 5,
-    "open_positions": 7,
-    "since_orders": 10,
-    "net_pnl_usdt": 0.35,
-    "max_idle_h": 66.6
+    "open_bots": 9,
+    "open_positions": 16,
+    "since_orders": 11,
+    "net_pnl_usdt": 0.45,
+    "max_idle_h": 67.7
   },
   "active_critical": 0,
-  "active_warn": 3,
+  "active_warn": 15,
   "last_briefing_date": "2026-12-28",
   "briefed_now": false,
   "portfolio": {
     "m16_exposure": {
-      "total_equity": 112.87,
-      "gross_notional": 30.36,
-      "net_notional": -30.36,
+      "total_equity": 0.0,
+      "gross_notional": 0.0,
+      "net_notional": 0.0,
       "long_notional": 0.0,
-      "short_notional": 30.36,
-      "directional_bias_pct": 100.0,
-      "fleet_leverage": 0.27,
-      "total_positions": 6,
+      "short_notional": 0.0,
+      "directional_bias_pct": 0.0,
+      "fleet_leverage": 0.0,
+      "total_positions": 0,
       "crowded_symbol_sides": {},
       "fleet_24h_change_pct": null
     },
@@ -49,7 +49,7 @@
         "dust_positions": 0
       },
       "8403": {
-        "sample_n": 1,
+        "sample_n": 0,
         "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
@@ -116,7 +116,7 @@
           "status": "insufficient_sample"
         },
         "8403": {
-          "sample_n": 1,
+          "sample_n": 0,
           "status": "insufficient_sample"
         },
         "8404": {
@@ -150,12 +150,12 @@
       },
       "btc_regime": {
         "ok": true,
-        "price": 48269.5,
-        "ret_1h_pct": 0.16,
-        "ret_2h_pct": 0.6,
+        "price": 48257.9,
+        "ret_1h_pct": -0.1,
+        "ret_2h_pct": 0.13,
         "ret_4h_pct": -0.26,
-        "ret_24h_pct": -2.79,
-        "vol_ratio_6h_vs_48h": 1.14
+        "ret_24h_pct": -3.03,
+        "vol_ratio_6h_vs_48h": 1.12
       }
     },
     "m30_otr": {
@@ -185,9 +185,9 @@
         "otr_15m": 0.0
       },
       "8406": {
-        "order_events_15m": 1,
+        "order_events_15m": 0,
         "fills_15m": 0,
-        "otr_15m": 1.0
+        "otr_15m": 0.0
       },
       "8407": {
         "order_events_15m": 0,
@@ -196,7 +196,7 @@
       },
       "8408": {
         "order_events_15m": 0,
-        "fills_15m": 2,
+        "fills_15m": 0,
         "otr_15m": 0.0
       },
       "8409": {
@@ -205,22 +205,22 @@
         "otr_15m": 0.0
       },
       "8410": {
-        "order_events_15m": 3,
-        "fills_15m": 1,
-        "otr_15m": 3.0
+        "order_events_15m": 0,
+        "fills_15m": 0,
+        "otr_15m": 0.0
       }
     },
     "m31_parity": {
       "8401": {
-        "maker_attempts_24h": 0,
+        "maker_attempts_24h": 2,
         "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": null,
+        "maker_fill_ratio_pct": 0.0,
         "adverse_selection_5m_pct": null
       },
       "8402": {
-        "maker_attempts_24h": 0,
-        "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": null,
+        "maker_attempts_24h": 1,
+        "maker_fills_24h": 1,
+        "maker_fill_ratio_pct": 100.0,
         "adverse_selection_5m_pct": null
       },
       "8403": {
@@ -242,15 +242,15 @@
         "adverse_selection_5m_pct": null
       },
       "8406": {
-        "maker_attempts_24h": 0,
-        "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": null,
+        "maker_attempts_24h": 2,
+        "maker_fills_24h": 1,
+        "maker_fill_ratio_pct": 50.0,
         "adverse_selection_5m_pct": null
       },
       "8407": {
-        "maker_attempts_24h": 0,
+        "maker_attempts_24h": 1,
         "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": null,
+        "maker_fill_ratio_pct": 0.0,
         "adverse_selection_5m_pct": null
       },
       "8408": {
@@ -260,15 +260,15 @@
         "adverse_selection_5m_pct": null
       },
       "8409": {
-        "maker_attempts_24h": 0,
-        "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": null,
+        "maker_attempts_24h": 1,
+        "maker_fills_24h": 1,
+        "maker_fill_ratio_pct": 100.0,
         "adverse_selection_5m_pct": null
       },
       "8410": {
         "maker_attempts_24h": 1,
-        "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": 0.0,
+        "maker_fills_24h": 1,
+        "maker_fill_ratio_pct": 100.0,
         "adverse_selection_5m_pct": null
       }
     }

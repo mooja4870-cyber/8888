@@ -2931,6 +2931,9 @@ def remediate_epoch_perf_drift(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
     prev_values = {"perf_start_time": old_ps, "seed_money": old_seed}
     st_data["perf_start_time"] = eff_since
     st_data["seed_money"] = new_seed
+    if sig_changed or _safe_float(st_data.get("peak_equity_usdt"), 0.0) > max(new_seed, 10.0) * 2.5 or _safe_float(st_data.get("peak_equity_usdt"), 0.0) <= 0.0:
+        st_data["peak_equity_usdt"] = round(new_seed, 4)
+        st_data["peak_equity"] = round(new_seed, 4)
     st_data["total_pnl_usdt"] = round(post_net, 4)
     st_data["total_wins"] = post_wins
     st_data["total_losses"] = post_losses
