@@ -1,5 +1,22 @@
 # Version History
 
+## v1.59.1
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **상단 `일 수익률` 카드 라벨 간소화 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 기존 `📊 일 평균수익률 (<x.x>일)` 라벨에서 차트 아이콘(`📊 `)을 제거하고 `일 수익률(<x.x>일)` 형식으로 변경(연두 강조 배지 유지).
+
+### 수정 파일
+
+* `dashboard.html`, `ver.md`
+
+### 비고
+
+* `node --check`, `http://localhost:8888/` 실응답 HTML 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 완료
+
 ## v1.59.0
 
 Date: 2026-12-29
