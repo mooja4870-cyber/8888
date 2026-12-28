@@ -1,5 +1,22 @@
 # Version History
 
+## v1.59.2
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **개별 봇 카드(`.card`) 높이 88% 수준 컴팩트화 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 가로 폭·`zoom` 배율은 유지하면서 상하 여백·간격(`.card` padding `11→7px`, `.head`·`.hero-strip`·`.kpi-grid-4`·`.meta-box`·`.pos-strip` padding/margin/gap) 및 `.hero-num`(`25→22px`)·`.hero-spark`(`34→29px`) 높이를 균형 있게 축소해 전체 카드 테두리 높이를 기존 대비 약 88%(~`342px` → ~`300px` pre-zoom)로 슬림화.
+
+### 수정 파일
+
+* `dashboard.html`, `ver.md`
+
+### 비고
+
+* `node --check`, `http://localhost:8888/` 실응답 HTML 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 완료
+
 ## v1.59.1
 
 Date: 2026-12-29
