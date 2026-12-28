@@ -49,6 +49,22 @@ def verify_all():
                 
         if not pid_alive:
             errors.append("❌ 봇 프로세스가 죽어 있습니다 (kill -0 실패)")
+        else:
+            # 무포지션 봇이 디스크(bot.py, config.json, core/*.py) 수정 후 미재기동 상태인지 검사
+            try:
+                import json as _vjson, sys as _vsys
+                if '/Users/l/project/8888' not in _vsys.path:
+                    _vsys.path.append('/Users/l/project/8888')
+                from core.autonomous_auditor import check_stale_code_sync
+                ap_file = os.path.join(bot_path, 'data', 'active_positions.json')
+                ap_obj = _vjson.load(open(ap_file, 'r', encoding='utf-8')) if os.path.exists(ap_file) else {}
+                is_flat = not (isinstance(ap_obj, dict) and len(ap_obj) > 0)
+                if is_flat and bot_id.isdigit():
+                    is_stale, stale_msg = check_stale_code_sync(int(bot_id), bot_path)
+                    if is_stale:
+                        errors.append(f"❌ 무포지션 스탈 프로세스 (디스크 대비 메모리 미갱신): {stale_msg}")
+            except Exception:
+                pass
 
         # Streamlit check & Web UI HTTP 200 OK 실측 검증 (풀프루프 1단계)
         try:

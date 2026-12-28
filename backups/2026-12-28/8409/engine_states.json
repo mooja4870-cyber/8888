@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {},
+  "trailing_lows": {},
+  "prev_position_symbols": [
+    "DOT/USDT:USDT",
+    "1000PEPE/USDT:USDT"
+  ],
+  "be_guard_armed": {},
+  "tp_breakout_done": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "DOT/USDT:USDT": 0.5327683,
+    "1000PEPE/USDT:USDT": 0.0037485
+  },
+  "recently_entered": {}
+}

@@ -85,6 +85,9 @@ def check_stale_code_sync(bot_id: int, cwd: str) -> Tuple[bool, str]:
     bot_py = os.path.join(cwd, "bot.py")
     if os.path.exists(bot_py):
         watch_files.append(bot_py)
+    cfg_json = os.path.join(cwd, "config.json")
+    if os.path.exists(cfg_json):
+        watch_files.append(cfg_json)
     core_dir = os.path.join(cwd, "core")
     if os.path.isdir(core_dir):
         watch_files.extend(os.path.join(core_dir, fn) for fn in os.listdir(core_dir) if fn.endswith(".py"))

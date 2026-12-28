@@ -1,0 +1,11 @@
+{
+  "UNI/USDT:USDT": {
+    "strategy_type": "Donchian",
+    "atr_activation": 0.033946590719769396,
+    "atr_callback": 0.029420378623800144,
+    "exit_profile": "SL/TP",
+    "partial_done": false,
+    "open_time": "2026-12-27T22:34:37.711201",
+    "trade_mode": "순방향"
+  }
+}

@@ -568,6 +568,90 @@ def test_m47_r48_strategy_sig_auto_reset():
             hia._active_bot_dirs = orig_active_fn
 
 
+def test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block():
+    """Verify (1) config.json triggers stale-code sync, (2) fleet_guard preserves & enforces M79 repeat SL bans, and (3) W5 blocks broken-breakout / chasing entries."""
+    import asyncio
+    import importlib.util
+    from types import SimpleNamespace
+
+    with tempfile.TemporaryDirectory() as tmp:
+        # 1) Stale config.json detection
+        bdir = os.path.join(tmp, "8498")
+        os.makedirs(bdir, exist_ok=True)
+        cfg_p = os.path.join(bdir, "config.json")
+        with open(cfg_p, "w", encoding="utf-8") as f:
+            json.dump({"TIMEFRAME": "4h"}, f)
+        now_ts = time.time()
+        os.utime(cfg_p, (now_ts - 60, now_ts - 60))
+        with patch.object(autonomous_auditor, "_get_lock_pid", return_value=999999), \
+             patch.object(autonomous_auditor, "_get_process_start_epoch", return_value=now_ts - 3600):
+            stale, msg = autonomous_auditor.check_stale_code_sync(8498, bdir)
+            assert stale and "config.json" in msg, f"Modified config.json must flag stale: {(stale, msg)}"
+
+        # 2) fleet_guard blocked_repeat_symbols preservation & enforcement
+        fg_state = os.path.join(tmp, "fg_state.json")
+        fg_claims = os.path.join(tmp, "fg_claims.json")
+        with open(fg_state, "w", encoding="utf-8") as f:
+            json.dump({"blocked_repeat_symbols": {"PUMP/USDT:USDT": now_ts + 3600, "OLD/USDT:USDT": now_ts - 60}}, f)
+        orig_bp, orig_bots = fleet_guard.BASE_PROJECT, list(fleet_guard.DEFAULT_BOTS)
+        try:
+            fleet_guard.BASE_PROJECT = tmp
+            fleet_guard.DEFAULT_BOTS = ["8403"]
+            st_doc = fleet_guard.refresh_fleet_guard_state(
+                bots=["8403"], btc_override=(50000.0, 0.0, 0.0, 0.0), state_path=fg_state, claims_path=fg_claims
+            )
+            rep = st_doc.get("blocked_repeat_symbols") or {}
+            assert "PUMP/USDT:USDT" in rep and "OLD/USDT:USDT" not in rep, f"blocked_repeat_symbols prune failed: {rep}"
+            ok, reason = fleet_guard.check_fleet_entry_guard("8403", "PUMP/USDT:USDT", "long", state_path=fg_state, claims_path=fg_claims)
+            assert not ok and "M79" in reason, f"fleet_guard must block M79 repeat SL symbol: {(ok, reason)}"
+        finally:
+            fleet_guard.BASE_PROJECT = orig_bp
+            fleet_guard.DEFAULT_BOTS = orig_bots
+
+        # 3) Real 8403 AutoTrader W5 broken-breakout & chasing guard (clean subprocess so 8403 core pkg resolves cleanly)
+        import subprocess
+        script = """
+import asyncio, os, sys
+from types import SimpleNamespace
+sys.path.insert(0, '/Users/l/project/8403')
+from core.trader import AutoTrader
+from core.config import CFG
+tr = AutoTrader.__new__(AutoTrader)
+tr.cfg = CFG
+tr.active_positions = {}
+tr.pending_entry_locks = {}
+tr.consecutive_losses = {}
+tr.symbol_cooldown_until = {}
+tr.global_cooldown_until = None
+tr.daily_pnl_usdt = 0.0
+tr._entry_timestamps = {}
+tr.peak_balance = 100.0
+tr._initial_seed = 100.0
+
+async def _fake_ticker(sym, last_px):
+    return {"ask": last_px * 1.0002, "bid": last_px * 0.9998, "last": last_px, "high": last_px * 1.05, "low": last_px * 0.95, "quoteVolume": 99999999.0}
+
+async def _fake_bal():
+    return {"total": 100.0, "free": 100.0}
+
+tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.003263), get_balance=_fake_bal)
+sig_bad = SimpleNamespace(symbol="PUMP/USDT:USDT", direction="long", strength=100, close=0.003347, sl_price=0.00326, atr=0.0001, strategy_type="BBTS20_Trend_4h", reason="BBTS20 상단돌파")
+ok_bad, rsn_bad = asyncio.run(tr._risk_check(sig_bad))
+assert not ok_bad and "무효화" in rsn_bad, f"Broken breakout (-2.51%) must be blocked: {(ok_bad, rsn_bad)}"
+
+tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.003420), get_balance=_fake_bal)
+ok_chase, rsn_chase = asyncio.run(tr._risk_check(sig_bad))
+assert not ok_chase and "추격" in rsn_chase, f"Chasing (+2.18%) must be blocked: {(ok_chase, rsn_chase)}"
+
+tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.985), get_balance=_fake_bal)
+sig_mr = SimpleNamespace(symbol="PUMP/USDT:USDT", direction="long", strength=100, close=1.0, sl_price=0.96, atr=0.015, strategy_type="Mean Reversion", reason="BB_MR 역추세 반등")
+ok_mr, rsn_mr = asyncio.run(tr._risk_check(sig_mr))
+assert ok_mr or ("무효화" not in rsn_mr and "추격" not in rsn_mr), f"MR pullback must NOT be blocked: {(ok_mr, rsn_mr)}"
+"""
+        proc = subprocess.run([sys.executable, "-c", script], cwd="/Users/l/project/8403", capture_output=True, text=True)
+        assert proc.returncode == 0, f"8403 AutoTrader W5 check failed: {proc.stderr or proc.stdout}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -584,7 +668,8 @@ def run_all():
     test_r42_r43_respect_r11_and_r47_preserves_emergency_brakes()
     test_m80_never_unlocks_bear_longs()
     test_m47_r48_strategy_sig_auto_reset()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (15/15)")
+    test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (16/16)")
 
 
 if __name__ == "__main__":

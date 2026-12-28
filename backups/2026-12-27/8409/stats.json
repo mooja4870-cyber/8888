@@ -1,0 +1,33 @@
+{
+  "today_date": "2026-12-27",
+  "orders_today": 0,
+  "daily_pnl_usdt": 0.0,
+  "total_pnl_usdt": 0.0,
+  "total_trades": 0,
+  "total_wins": 0,
+  "total_losses": 0,
+  "seed_money": 10.0,
+  "peak_equity_usdt": 10.0,
+  "perf_start_time": "2026-12-26 18:38:06",
+  "baseline_unrealized_pnl_usdt": 0.0,
+  "baseline_used_margin_usdt": 0.0,
+  "global_cooldown_until": null,
+  "symbol_cooldown_until": {},
+  "daily_consec_sl": 0,
+  "consec_sl_date": "2026-12-26",
+  "halted_by_consec_sl": false,
+  "symbol_loss_streak": {},
+  "m79_shield_until": {},
+  "m79_recent_shield_ts": {
+    "SUI/USDT:USDT": 1798209624.6908102
+  },
+  "wins": 0,
+  "losses": 0,
+  "recent_trades": [],
+  "win_rate": 0.0,
+  "net_pnl": 0.0,
+  "total_pnl": 0.0,
+  "peak_equity": 10.0,
+  "withdrawn_total_usdt": 0.0,
+  "PROFIT_RESERVE_USDT": 0.0
+}

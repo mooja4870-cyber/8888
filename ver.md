@@ -1,5 +1,31 @@
 # Version History
 
+## v1.54.0
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **99개 자가점검 심층 감사 기반 전 봇 실행·전략·워치독 7대 근본 결함 일괄 시정**:
+  1. **스탈 `config.json` 감시·검증 추가** (`autonomous_auditor.py` · `verify_all.py`): [autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py) `check_stale_code_sync` 및 [verify_all.py](file:///Users/l/project/8888/verify_all.py)가 `bot.py`/`core/*.py`뿐 아니라 `config.json` 수정 시각까지 대조해 무포지션 스탈 프로세스(`8404`·`8406` Nightly 68건 역추세 롱 차단 재발 등)를 즉시 탐지·재기동하도록 개선.
+  2. **진입가 돌파 무효화·추격 방어 (`W5` 방향성 가드)** (`8401~8410/core/trader.py`): `MAX_ENTRY_PRICE_DEV_PCT=0.15` 대칭 검사만으로는 `-2.51%` 낙하 돌파(`8403` `PUMP LONG`)를 막지 못하던 맹점 보완 — 추세 전략 시그널 종가 대비 역방향 `-1.0%` 이상 이탈 또는 `sl_price` 하회·상회 시 즉시 차단(돌파 무효화), 순방향 `+1.8%` 이상 추격 차단(MR 역추세 반등 예외), 및 [exchange.py](file:///Users/l/project/8401/core/exchange.py) `_await_limit_fill` 오해 유발 로그 문구 정정.
+  3. **동일 심볼 다중손절 반복방어(`M79`)·무의미 `R58` 변이 제거** (`auto_remediator.py` · `fleet_guard.py`): 2개 이상 봇 동일 종목 손절 시 방향·하락률 조건 없이 전 대기 봇 `stats.json` 및 `fleet_guard_state.json`(`blocked_repeat_symbols`)에 2시간 차단을 즉시 동기화·강제하고, `RISK_PER_TRADE_PCT > 0`(M4 변동성 사이징) 봇에 대한 `R58 AUTO_COMPOUND_PCT` 무효 변이를 중단함 (`8407` `16.0→18.4` 복원).
+  4. **BTC 4h 골든크로스(`_btc_gold_cross`) 실시간·EMA20 정밀화** (`8401,8402,8403,8405,8407,8408,8409,8410/core/strategy.py`): 마감봉 `btc_close > EMA20` 및 현재 실시간 BTC 가격 `> EMA20`까지 동시 충족 시에만 `GC`를 유지하도록 강화해 BTC 하락 전환 시 `gc_dual`의 숏 억제 지연 해소.
+  5. **`8403` 구형 `BBTS20_Trend_2h` 잔존 정체성 수정 및 `8405`·`8408` 월 +4%+ 수익성 개선**:
+     * `8403`: [strategy.py](file:///Users/l/project/8403/core/strategy.py) `STRATEGY_NAME`/`로그`/`최소 익절바닥(2.6%)`을 `BBTS20_Trend_4h`로 100% 정합화.
+     * `8408`: `DON_VOL_MULT 1.40→1.25` 정합화 및 `core/config.py` 중복 선언 제거 (`3Y 12bps MedM +3.23%→+4.57%/m`, `MeanM +10.89%/m`, `PF 1.34`, `OOS +5.01%/m`, `DSR 0.96`).
+     * `8405`: `DON_TP_ATR_MULT 4.5→5.0`, `BE +3.0→+3.6%`, `TS +3.6%/1.0%→+4.4%/1.2%` 업그레이드 및 UI/백업 동기화 (`3Y 12bps MedM +2.15%→+3.75%/m`, `MeanM +10.29%/m`, `WinM 21/37→24/37`, `PF 1.35`, `16bpsF PF 1.31`, `OOS +3.23%/m`, `DSR 0.94`).
+  6. **회귀 계약 테스트 16번 추가** ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)): 스탈 `config.json` · `M79 fleet_guard` · `8403 W5` 돌파 무효화·추격 차단 검증(`16/16 PASS`).
+
+### 수정 파일
+
+* `core/autonomous_auditor.py`, `core/fleet_guard.py`, `core/auto_remediator.py`, `verify_all.py`, `tests_watchdog_contracts.py`, `strategy_baselines.json`, `ver.md`
+* `8401~8410/core/trader.py`, `8401~8410/core/exchange.py`, `8401,8402,8403,8405,8407,8408,8409,8410/core/strategy.py`, `8405/(config.json,core/config.py,app.py)`, `8407/config.json`, `8408/(config.json,core/config.py)`
+
+### 비고
+
+* 무포지션 봇(`8402,8404,8406,8408,8410`) 및 4대 워치독 데몬 즉시 안전 재기동, 보유 포지션 봇(`8401,8403,8405,8407,8409`) 지연 재기동(`.pending_restart`) 예약, `tests_watchdog_contracts.py (16/16 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` 완료
+
 ## v1.53.1
 
 Date: 2026-12-28

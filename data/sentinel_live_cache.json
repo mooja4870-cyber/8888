@@ -1,19 +1,38 @@
 {
   "bots": {
     "8401": {
-      "ts": 1798210090.12445,
-      "ts_str": "2026-12-25 23:48:10",
+      "ts": 1798426197.70117,
+      "ts_str": "2026-12-28 11:49:57",
       "exchange": "okx",
-      "balance": 15.9518,
-      "u_pnl": 0.0,
-      "positions": [],
+      "balance": 15.936,
+      "u_pnl": 0.114,
+      "positions": [
+        {
+          "symbol": "ONDO/USDT:USDT",
+          "side": "short",
+          "contracts": 6.0,
+          "entry_price": 0.1515,
+          "mark_price": 0.1496,
+          "index_price": 0.1499,
+          "basis_pct": 0.2,
+          "adl_rank": 1,
+          "liq_price": 0.2004958291956306,
+          "notional_usdt": 8.9689,
+          "margin_usdt": 3.03,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 50.03819709702061,
+          "bnc_margin_ratio": 0.0192,
+          "unrealized_pnl": 0.114,
+          "liq_dist_pct": 34.02
+        }
+      ],
       "stale_open_orders": [],
       "dust_positions": [],
       "orphan_algo_orders": []
     },
     "8402": {
-      "ts": 1798210103.16359,
-      "ts_str": "2026-12-25 23:48:23",
+      "ts": 1798426211.2560902,
+      "ts_str": "2026-12-28 11:50:11",
       "exchange": "okx",
       "balance": 10.0,
       "u_pnl": 0.0,
@@ -23,19 +42,38 @@
       "orphan_algo_orders": []
     },
     "8403": {
-      "ts": 1798210114.47485,
-      "ts_str": "2026-12-25 23:48:34",
+      "ts": 1798426223.659115,
+      "ts_str": "2026-12-28 11:50:23",
       "exchange": "okx",
-      "balance": 10.0,
-      "u_pnl": 0.0,
-      "positions": [],
+      "balance": 9.9853,
+      "u_pnl": -0.014,
+      "positions": [
+        {
+          "symbol": "PUMP/USDT:USDT",
+          "side": "long",
+          "contracts": 1.0,
+          "entry_price": 0.003263,
+          "mark_price": 0.003249,
+          "index_price": 0.003251,
+          "basis_pct": 0.062,
+          "adl_rank": 1,
+          "liq_price": 0.0021916680093991,
+          "notional_usdt": 3.2464,
+          "margin_usdt": 1.0877,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 47.20866493719681,
+          "bnc_margin_ratio": 0.0194,
+          "unrealized_pnl": -0.014,
+          "liq_dist_pct": 32.54
+        }
+      ],
       "stale_open_orders": [],
       "dust_positions": [],
       "orphan_algo_orders": []
     },
     "8404": {
-      "ts": 1798210125.313749,
-      "ts_str": "2026-12-25 23:48:45",
+      "ts": 1798426235.060399,
+      "ts_str": "2026-12-28 11:50:35",
       "exchange": "okx",
       "balance": 10.0,
       "u_pnl": 0.0,
@@ -45,30 +83,86 @@
       "orphan_algo_orders": []
     },
     "8405": {
-      "ts": 1798210137.357882,
-      "ts_str": "2026-12-25 23:48:57",
+      "ts": 1798426077.762099,
+      "ts_str": "2026-12-28 11:47:57",
       "exchange": "okx",
-      "balance": 10.0,
-      "u_pnl": 0.0,
-      "positions": [],
+      "balance": 9.9005,
+      "u_pnl": -0.009,
+      "positions": [
+        {
+          "symbol": "ENA/USDT:USDT",
+          "side": "short",
+          "contracts": 4.0,
+          "entry_price": 0.12521,
+          "mark_price": 0.12379,
+          "index_price": 0.12379,
+          "basis_pct": 0.0,
+          "adl_rank": 1,
+          "liq_price": 0.1657761635220126,
+          "notional_usdt": 4.9476,
+          "margin_usdt": 1.6695,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 49.804007555037515,
+          "bnc_margin_ratio": 0.0192,
+          "unrealized_pnl": 0.0568,
+          "liq_dist_pct": 33.92
+        },
+        {
+          "symbol": "UNI/USDT:USDT",
+          "side": "long",
+          "contracts": 1.0,
+          "entry_price": 4.562,
+          "mark_price": 4.497,
+          "index_price": 4.499,
+          "basis_pct": 0.044,
+          "adl_rank": 1,
+          "liq_price": 3.063254041516083,
+          "notional_usdt": 4.4934,
+          "margin_usdt": 1.5212,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 46.258830864212,
+          "bnc_margin_ratio": 0.0192,
+          "unrealized_pnl": -0.065,
+          "liq_dist_pct": 31.88
+        }
+      ],
       "stale_open_orders": [],
       "dust_positions": [],
       "orphan_algo_orders": []
     },
     "8407": {
-      "ts": 1798210160.075056,
-      "ts_str": "2026-12-25 23:49:20",
+      "ts": 1798426104.3140569,
+      "ts_str": "2026-12-28 11:48:24",
       "exchange": "binance",
-      "balance": 10.0,
-      "u_pnl": 0.0,
-      "positions": [],
+      "balance": 9.8654,
+      "u_pnl": 0.0269,
+      "positions": [
+        {
+          "symbol": "ONDO/USDT:USDT",
+          "side": "short",
+          "contracts": 34.9,
+          "entry_price": 0.1508,
+          "mark_price": 0.15002805,
+          "index_price": 0.150153,
+          "basis_pct": 0.083,
+          "adl_rank": 3,
+          "liq_price": 0.19911891,
+          "notional_usdt": 5.236,
+          "margin_usdt": 1.7453,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 0.0,
+          "bnc_margin_ratio": 0.0294,
+          "unrealized_pnl": 0.0269,
+          "liq_dist_pct": 32.72
+        }
+      ],
       "stale_open_orders": [],
       "dust_positions": [],
       "orphan_algo_orders": []
     },
     "8408": {
-      "ts": 1798210173.714475,
-      "ts_str": "2026-12-25 23:49:33",
+      "ts": 1798426117.7291362,
+      "ts_str": "2026-12-28 11:48:37",
       "exchange": "binance",
       "balance": 10.0,
       "u_pnl": 0.0,
@@ -78,19 +172,56 @@
       "orphan_algo_orders": []
     },
     "8409": {
-      "ts": 1798210189.27517,
-      "ts_str": "2026-12-25 23:49:49",
+      "ts": 1798426132.768352,
+      "ts_str": "2026-12-28 11:48:52",
       "exchange": "binance",
-      "balance": 10.0,
-      "u_pnl": 0.0,
-      "positions": [],
+      "balance": 9.7654,
+      "u_pnl": 0.088,
+      "positions": [
+        {
+          "symbol": "DOT/USDT:USDT",
+          "side": "short",
+          "contracts": 10.2,
+          "entry_price": 0.5349,
+          "mark_price": 0.52696993,
+          "index_price": 0.52758682,
+          "basis_pct": 0.117,
+          "adl_rank": 3,
+          "liq_price": 0.70791623,
+          "notional_usdt": 5.3751,
+          "margin_usdt": 1.7917,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 0.0,
+          "bnc_margin_ratio": 0.0185,
+          "unrealized_pnl": 0.0809,
+          "liq_dist_pct": 34.34
+        },
+        {
+          "symbol": "INJ/USDT:USDT",
+          "side": "short",
+          "contracts": 1.1,
+          "entry_price": 4.998,
+          "mark_price": 4.99149956,
+          "index_price": 4.9941871,
+          "basis_pct": 0.054,
+          "adl_rank": 3,
+          "liq_price": 6.59703013,
+          "notional_usdt": 5.4906,
+          "margin_usdt": 1.8302,
+          "margin_mode": "isolated",
+          "okx_mgn_ratio": 0.0,
+          "bnc_margin_ratio": 0.0299,
+          "unrealized_pnl": 0.0072,
+          "liq_dist_pct": 32.17
+        }
+      ],
       "stale_open_orders": [],
       "dust_positions": [],
       "orphan_algo_orders": []
     },
     "8410": {
-      "ts": 1798210203.88009,
-      "ts_str": "2026-12-25 23:50:03",
+      "ts": 1798426149.00815,
+      "ts_str": "2026-12-28 11:49:09",
       "exchange": "binance",
       "balance": 16.6285,
       "u_pnl": 0.0,
@@ -100,8 +231,8 @@
       "orphan_algo_orders": []
     },
     "8406": {
-      "ts": 1798210146.622614,
-      "ts_str": "2026-12-25 23:49:06",
+      "ts": 1798425679.549268,
+      "ts_str": "2026-12-28 11:41:19",
       "exchange": "okx",
       "balance": 10.0,
       "u_pnl": 0.0,
@@ -111,5 +242,5 @@
       "orphan_algo_orders": []
     }
   },
-  "updated": "2026-12-25 23:50:03"
+  "updated": "2026-12-28 11:50:35"
 }

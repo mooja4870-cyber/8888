@@ -1,0 +1,18 @@
+{
+    "DOT/USDT:USDT": {
+        "strategy_type": "BB30_EMA_1h",
+        "atr_activation": 0.017826647790151445,
+        "atr_callback": 0.017826647790151445,
+        "exit_profile": "SL/TP",
+        "partial_done": false,
+        "scaleout_stage": 0
+    },
+    "1000PEPE/USDT:USDT": {
+        "strategy_type": "BB30_EMA_1h",
+        "atr_activation": 0.015097592792670173,
+        "atr_callback": 0.015097592792670173,
+        "exit_profile": "SL/TP",
+        "partial_done": false,
+        "scaleout_stage": 0
+    }
+}

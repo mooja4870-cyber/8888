@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 23:48:38",
+  "updated": "2026-12-28 11:36:04",
   "elapsed_sec": 0.09,
   "modules": [
     "M45",
@@ -167,7 +167,7 @@
   "m48_config_hazards": {
     "per_bot": {
       "8401": {
-        "balance": 15.95,
+        "balance": 15.87,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -177,7 +177,7 @@
         "hazards": []
       },
       "8403": {
-        "balance": 10.0,
+        "balance": 9.98,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -187,7 +187,7 @@
         "hazards": []
       },
       "8405": {
-        "balance": 10.0,
+        "balance": 9.91,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -197,7 +197,7 @@
         "hazards": []
       },
       "8407": {
-        "balance": 10.0,
+        "balance": 9.84,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -207,7 +207,7 @@
         "hazards": []
       },
       "8409": {
-        "balance": 10.0,
+        "balance": 9.74,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -258,26 +258,26 @@
         "silent_drop": false
       },
       "8407": {
-        "wl_n": 14,
-        "scan_n": 14,
+        "wl_n": 23,
+        "scan_n": 23,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8408": {
-        "wl_n": 16,
-        "scan_n": 16,
-        "zero_vol_ratio": 0.0,
-        "silent_drop": false
-      },
-      "8409": {
         "wl_n": 14,
         "scan_n": 14,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
+      "8409": {
+        "wl_n": 22,
+        "scan_n": 22,
+        "zero_vol_ratio": 0.0,
+        "silent_drop": false
+      },
       "8410": {
-        "wl_n": 15,
-        "scan_n": 15,
+        "wl_n": 25,
+        "scan_n": 25,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       }
@@ -287,10 +287,10 @@
   "m50_8888_liveness": {
     "http_ok": true,
     "app_pids": [
-      "6660"
+      "43931"
     ],
     "stale_files": [],
-    "last_discord_age_sec": 204.4,
+    "last_discord_age_sec": 61250.9,
     "alerts": []
   },
   "alerts": [

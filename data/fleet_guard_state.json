@@ -1,24 +1,118 @@
 {
-  "updated_ts": 1798210210.96,
-  "updated": "2026-12-25 23:50:11",
-  "btc_ts": 1798210210.96,
-  "btc_price": 49423.8,
-  "btc_ret_1h_pct": -0.64,
-  "btc_ret_2h_pct": -1.64,
-  "btc_ret_4h_pct": -1.92,
-  "intraday_regime": "CRASH_BEAR",
-  "override_until_ts": 1798212478.84,
-  "override_until": "2026-12-26 00:27:58",
-  "squeeze_dir": "DOWN",
-  "freeze_until_ts": 1798212478.84,
-  "freeze_until": "2026-12-26 00:27:58",
+  "updated_ts": 1798426225.27,
+  "updated": "2026-12-28 11:50:25",
+  "btc_ts": 1798426183.18,
+  "btc_price": 48453.8,
+  "btc_ret_1h_pct": -0.69,
+  "btc_ret_2h_pct": -1.49,
+  "btc_ret_4h_pct": -2.22,
+  "intraday_regime": "NORMAL",
+  "override_until_ts": 0.0,
+  "override_until": "",
+  "squeeze_dir": "",
+  "freeze_until_ts": 0.0,
+  "freeze_until": "",
+  "blocked_repeat_symbols": {},
   "max_same_side_bots": 4,
   "max_same_symbol_bots": 2,
   "max_exchange_symbol_bots": 1,
   "open_side_bots": {
-    "long": [],
-    "short": []
+    "long": [
+      "8403",
+      "8405"
+    ],
+    "short": [
+      "8401",
+      "8405",
+      "8407",
+      "8409"
+    ]
   },
-  "open_sym_bots": {},
-  "open_ex_sym_bots": {}
+  "open_sym_bots": {
+    "DOT/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8409"
+      ]
+    },
+    "ENA/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8405"
+      ]
+    },
+    "INJ/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8409"
+      ]
+    },
+    "ONDO/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8401",
+        "8407"
+      ]
+    },
+    "PUMP/USDT:USDT": {
+      "long": [
+        "8403"
+      ],
+      "short": []
+    },
+    "UNI/USDT:USDT": {
+      "long": [
+        "8405"
+      ],
+      "short": []
+    }
+  },
+  "open_ex_sym_bots": {
+    "binance": {
+      "DOT/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8409"
+        ]
+      },
+      "INJ/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8409"
+        ]
+      },
+      "ONDO/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8407"
+        ]
+      }
+    },
+    "okx": {
+      "ENA/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8405"
+        ]
+      },
+      "ONDO/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8401"
+        ]
+      },
+      "PUMP/USDT:USDT": {
+        "long": [
+          "8403"
+        ],
+        "short": []
+      },
+      "UNI/USDT:USDT": {
+        "long": [
+          "8405"
+        ],
+        "short": []
+      }
+    }
+  }
 }

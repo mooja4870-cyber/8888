@@ -248,7 +248,7 @@
         "okx_3y_wl_pf": 1.07,
         "okx_3y_wl_ret_pct": 24.7,
         "okx_3y_wl_mdd_pct": 21.7,
-        "note": "v1.52.0 Donchian_Breakout_4h 16sym: 3Y 12bps +10.13%/m (중앙 +2.15%/m) PF1.34 MDD-25.2% | 16bps+Funding PF1.30 | OOS +3.08%/m (PF1.10) DSR 0.93",
+        "note": "v1.54.0 Donchian_Breakout_4h 16sym (TP5.0/BE3.6/TS4.4·1.2): 3Y 12bps +10.29%/m (중앙 +3.75%/m, WinM 24/37) PF1.35 MDD-27.0% | 16bps+Funding PF1.31 | OOS +3.23%/m (PF1.11) DSR 0.94",
         "stress_16bps_pf": 1.3,
         "stress_16bps_ret_pct": 327.6
       },
@@ -404,7 +404,7 @@
         "net_ret_pct": 366.5,
         "expected_mdd_pct": 24.9,
         "expected_max_loss_streak": 20,
-        "note": "v1.52.2 KC_SQZ_4h 14sym( stepSize준수): 3Y 12bps +10.18%/m (중앙 +3.23%/m) PF1.35 MDD-24.9% | 16bps+Funding PF1.31 | OOS +5.14%/m (PF1.19) DSR 0.98",
+        "note": "v1.54.0 KC_SQZ_4h 14sym (Vol×1.25 정합화, TP4.5): 3Y 12bps +10.89%/m (중앙 +4.57%/m) PF1.34 MDD-30.1% | 16bps+Funding PF1.30 | OOS +5.01%/m (PF1.18) DSR 0.96",
         "fee_ratio_pct": 18.9,
         "stress_16bps_pf": 1.31,
         "stress_16bps_ret_pct": 328.6

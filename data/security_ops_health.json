@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-25 23:46:42",
+  "updated": "2026-12-28 11:36:03",
   "m28_usdt_peg": {
-    "usdt_usd_avg": 0.99966,
+    "usdt_usd_avg": 0.99945,
     "sources": {
-      "binance": 0.99966,
-      "okx": 0.99966
+      "binance": 0.99945,
+      "okx": 0.99945
     },
-    "max_dev_pct": 0.034
+    "max_dev_pct": 0.055
   },
   "m29_env_perms": {
     "8401": "600",
@@ -22,53 +22,53 @@
   },
   "m32_feed_freeze": {
     "8401": {
-      "age_sec": 51.1,
+      "age_sec": 142.7,
       "pairs": 15,
       "frozen_streak": 0
     },
     "8402": {
-      "age_sec": 34.4,
+      "age_sec": 179.6,
       "pairs": 20,
       "frozen_streak": 0
     },
     "8403": {
-      "age_sec": 278.4,
+      "age_sec": 271.8,
       "pairs": 15,
       "frozen_streak": 0
     },
     "8404": {
-      "age_sec": 26.1,
+      "age_sec": 282.3,
       "pairs": 12,
       "frozen_streak": 0
     },
     "8405": {
-      "age_sec": 10.4,
+      "age_sec": 158.4,
       "pairs": 16,
       "frozen_streak": 0
     },
     "8406": {
-      "age_sec": 60.5,
+      "age_sec": 185.4,
       "pairs": 17,
       "frozen_streak": 0
     },
     "8407": {
-      "age_sec": 188.3,
-      "pairs": 14,
+      "age_sec": 222.7,
+      "pairs": 23,
       "frozen_streak": 0
     },
     "8408": {
-      "age_sec": 164.4,
-      "pairs": 16,
-      "frozen_streak": 0
-    },
-    "8409": {
-      "age_sec": 107.4,
+      "age_sec": 295.6,
       "pairs": 14,
       "frozen_streak": 0
     },
+    "8409": {
+      "age_sec": 102.3,
+      "pairs": 22,
+      "frozen_streak": 0
+    },
     "8410": {
-      "age_sec": 10.7,
-      "pairs": 15,
+      "age_sec": 143.4,
+      "pairs": 25,
       "frozen_streak": 0
     }
   },
@@ -86,7 +86,7 @@
     "corrupted_json": {},
     "truncated_csv": {},
     "daily_backup": {
-      "date": "2026-12-25",
+      "date": "2026-12-28",
       "ran_now": false,
       "copied_files": 0,
       "pruned_dirs": []

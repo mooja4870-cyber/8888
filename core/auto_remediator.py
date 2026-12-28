@@ -5089,8 +5089,13 @@ def audit_and_remediate_sudden_drawdown(
         prev_values: Dict[str, Any] = {}
         actions: List[str] = []
 
-        # Cap single-trade compounding on bots suffering >=2.0% intra-8h drop
-        if dp <= -2.0 and bool(cfg.get("USE_AUTO_COMPOUND", False)) and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
+        # Cap single-trade compounding only when fixed-compound sizing is active (M4 RISK_PER_TRADE_PCT > 0 overrides margin)
+        if (
+            dp <= -2.0
+            and _safe_float(cfg.get("RISK_PER_TRADE_PCT"), 0.0) <= 0.0
+            and bool(cfg.get("USE_AUTO_COMPOUND", False))
+            and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT")
+        ):
             cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
             if cur_cmp > 18.0:
                 new_cmp = max(16.0, round(cur_cmp - 3.0, 1))
@@ -5160,11 +5165,16 @@ def audit_and_remediate_sudden_drawdown(
         if len({b for b, _ in hits}) >= 2 and sum(p for _, p in hits) <= -0.10
     ]
     shielded_syms: List[str] = []
-    if repeat_losers and (dom_pct >= 75.0 or fleet_drop_pct <= -1.25):
+    if repeat_losers:
         cd_until_dt = dt.datetime.now() + dt.timedelta(hours=2)
-        for bid, info in worst_ranked:
-            if info["diff_pct"] > -0.5:
-                continue
+        fg_path = os.path.join(BASE_8888, "data", "fleet_guard_state.json")
+        fg_obj = _load_json(fg_path, {}) or {}
+        fg_rep = fg_obj.get("blocked_repeat_symbols")
+        if not isinstance(fg_rep, dict):
+            fg_rep = {}
+        fg_rep = {k: float(v) for k, v in fg_rep.items() if float(v or 0.0) > now_ts}
+        fg_changed = False
+        for bid, _info in worst_ranked:
             bdir = os.path.join(BASE_PROJECT, bid)
             st_p = os.path.join(bdir, "data", "stats.json")
             ap_p = os.path.join(bdir, "data", "active_positions.json")
@@ -5213,11 +5223,17 @@ def audit_and_remediate_sudden_drawdown(
                     short_sym = rsym.split("/")[0]
                     if short_sym not in shielded_syms:
                         shielded_syms.append(short_sym)
+                if float(fg_rep.get(rsym) or 0.0) <= now_ts and not (rsym in m79_recent and (now_ts - float(m79_recent[rsym])) < 21600):
+                    fg_rep[rsym] = round(now_ts + 7200.0, 2)
+                    fg_changed = True
             if changed_cd:
                 st_obj["symbol_cooldown_until"] = cd_map
                 st_obj["m79_shield_until"] = m79_map
                 st_obj["m79_recent_shield_ts"] = m79_recent
                 _atomic_write_json(st_p, st_obj)
+        if fg_changed:
+            fg_obj["blocked_repeat_symbols"] = fg_rep
+            _atomic_write_json(fg_path, fg_obj)
         if shielded_syms:
             applied_bots.append(f"다중손절심볼 2h차단({','.join(shielded_syms)})")
 

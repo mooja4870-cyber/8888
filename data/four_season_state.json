@@ -1,5 +1,5 @@
 {
-  "vol_regime": "NORMAL",
+  "vol_regime": "ULTRA_LOW",
   "anchor_btc_price": 45474.3,
   "anchor_set_ts": 1796122065.940203,
   "harvest_state": {
@@ -44,29 +44,29 @@
       "last_month": ""
     }
   },
-  "updated": "2026-12-25 23:50:26",
+  "updated": "2026-12-28 11:49:46",
   "season_code": "WINTER_BEAR",
   "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
-  "atr_pct_rank": 37.0,
-  "yz_vol_pct": 1.732,
-  "vol_of_vol": 0.023,
-  "hurst": 0.648,
-  "er": 0.476,
+  "atr_pct_rank": 11.5,
+  "yz_vol_pct": 1.215,
+  "vol_of_vol": 0.024,
+  "hurst": 0.622,
+  "er": 0.046,
   "macro_event_active": false,
   "macro_event_name": null,
   "btc_regime": "BEAR",
-  "btc_adx": 37.81,
-  "avg_funding_pct": 0.0106,
+  "btc_adx": 30.56,
+  "avg_funding_pct": 7e-05,
   "total_reserved_usdt": 0.0,
   "range_60d_high": 81953.7,
   "range_60d_low": 40797.1,
   "vault_per_bot": {
     "8401": {
       "seed": 15.95,
-      "live_bal": 15.95,
+      "live_bal": 15.92,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 15.95,
+      "effective_seed": 15.92,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "active_ok"
@@ -83,10 +83,10 @@
     },
     "8403": {
       "seed": 10.0,
-      "live_bal": 10.0,
+      "live_bal": 9.99,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 10.0,
+      "effective_seed": 9.99,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
@@ -103,10 +103,10 @@
     },
     "8405": {
       "seed": 10.0,
-      "live_bal": 10.0,
+      "live_bal": 9.89,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 10.0,
+      "effective_seed": 9.89,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
@@ -123,10 +123,10 @@
     },
     "8407": {
       "seed": 10.0,
-      "live_bal": 10.0,
+      "live_bal": 9.87,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 10.0,
+      "effective_seed": 9.87,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
@@ -143,10 +143,10 @@
     },
     "8409": {
       "seed": 10.0,
-      "live_bal": 10.0,
+      "live_bal": 9.77,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 10.0,
+      "effective_seed": 9.77,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
@@ -168,12 +168,12 @@
       "DON_VOL_MULT": 1.3
     },
     "8402": {
-      "ROC_ADX_MIN": 22.0,
-      "DON_VOL_MULT": 1.2
+      "DON_VOL_MULT": 1.2,
+      "COOLDOWN_HOURS": 5.0
     },
     "8403": {
       "DON_VOL_MULT": 1.4,
-      "MR_MAX_ADX": 23.0
+      "COOLDOWN_HOURS": 5.0
     },
     "8404": {
       "DON_VOL_MULT": 1.1,
@@ -184,8 +184,6 @@
       "MR_MAX_ADX": 26.0
     },
     "8406": {
-      "PB_ADX_MIN": 23.0,
-      "ROC_ADX_MIN": 25.0,
       "DON_VOL_MULT": 1.4,
       "MR_MAX_ADX": 20.0
     },
@@ -197,12 +195,12 @@
       "DON_VOL_MULT": 1.4
     },
     "8409": {
-      "PB_ADX_MIN": 23.0,
-      "DON_VOL_MULT": 1.3
+      "DON_VOL_MULT": 1.3,
+      "COOLDOWN_HOURS": 5.0
     },
     "8410": {
       "DON_VOL_MULT": 1.15,
-      "MR_MAX_ADX": 26.0
+      "COOLDOWN_HOURS": 5.0
     }
   },
   "withdrawn_by_bot": {
@@ -225,17 +223,17 @@
   "med_spread_bps": 0.0,
   "total_withdrawn_usdt": 0.0,
   "m55_monthly_scorecard": {
-    "fleet_ret_30d_pct": 0.0,
-    "tot_30d_net_usdt": 0.0,
+    "fleet_ret_30d_pct": -0.6,
+    "tot_30d_net_usdt": -0.679,
     "per_bot": {
       "8401": {
-        "n_30d": 0,
+        "n_30d": 1,
         "wr_pct": 0.0,
         "pf_30d": 0.0,
-        "net_30d_usdt": 0,
-        "ret_30d_pct": 0.0,
-        "fee_30d_usdt": 0,
-        "fee_ratio_pct": 0.0,
+        "net_30d_usdt": -0.1252,
+        "ret_30d_pct": -0.78,
+        "fee_30d_usdt": 0.0032,
+        "fee_ratio_pct": 999.0,
         "tier": "NEUTRAL"
       },
       "8402": {
@@ -269,13 +267,13 @@
         "tier": "NEUTRAL"
       },
       "8405": {
-        "n_30d": 0,
+        "n_30d": 1,
         "wr_pct": 0.0,
         "pf_30d": 0.0,
-        "net_30d_usdt": 0,
-        "ret_30d_pct": 0.0,
-        "fee_30d_usdt": 0,
-        "fee_ratio_pct": 0.0,
+        "net_30d_usdt": -0.0863,
+        "ret_30d_pct": -0.86,
+        "fee_30d_usdt": 0.0023,
+        "fee_ratio_pct": 999.0,
         "tier": "NEUTRAL"
       },
       "8406": {
@@ -289,13 +287,13 @@
         "tier": "NEUTRAL"
       },
       "8407": {
-        "n_30d": 0,
+        "n_30d": 1,
         "wr_pct": 0.0,
         "pf_30d": 0.0,
-        "net_30d_usdt": 0,
-        "ret_30d_pct": 0.0,
-        "fee_30d_usdt": 0,
-        "fee_ratio_pct": 0.0,
+        "net_30d_usdt": -0.1587,
+        "ret_30d_pct": -1.59,
+        "fee_30d_usdt": 0.0037,
+        "fee_ratio_pct": 999.0,
         "tier": "NEUTRAL"
       },
       "8408": {
@@ -309,13 +307,13 @@
         "tier": "NEUTRAL"
       },
       "8409": {
-        "n_30d": 0,
+        "n_30d": 2,
         "wr_pct": 0.0,
         "pf_30d": 0.0,
-        "net_30d_usdt": 0,
-        "ret_30d_pct": 0.0,
-        "fee_30d_usdt": 0,
-        "fee_ratio_pct": 0.0,
+        "net_30d_usdt": -0.3088,
+        "ret_30d_pct": -3.09,
+        "fee_30d_usdt": 0.0093,
+        "fee_ratio_pct": 999.0,
         "tier": "NEUTRAL"
       },
       "8410": {
@@ -333,24 +331,24 @@
   "monthly_report_ym": "2026-12",
   "m56_checkpoints": {
     "8401": {
-      "label": "v1.45.0 Don10_EMA_4h 30일 검증",
+      "label": "v1.50 Don10_EMA_4h 30일 검증",
       "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 20,
       "pass_pf": 1.0,
-      "n": 0,
+      "n": 1,
       "wins": 0,
       "wr_pct": 0.0,
       "pf": 0.0,
-      "net_usdt": 0,
-      "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "net_usdt": -0.1252,
+      "fee_usdt": 0.0032,
+      "days_elapsed": 2.5,
+      "days_left": 26.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8402": {
-      "label": "v1.43.0 BBTS20_Trend_4h 30일 검증",
+      "label": "v1.50 BBTS20_Trend_4h 30일 검증",
       "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
@@ -361,15 +359,15 @@
       "pf": 0.0,
       "net_usdt": 0,
       "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "days_elapsed": 2.5,
+      "days_left": 26.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8403": {
-      "label": "v1.44.0 BBTS20_Trend_2h 30일 검증",
-      "since": "2026-12-25 23:46:59",
-      "eval_date": "2027-01-24",
+      "label": "v1.52 BBTS20_Trend_4h 30일 검증",
+      "since": "2026-12-27 21:16:38",
+      "eval_date": "2027-01-26",
       "min_trades": 10,
       "pass_pf": 1.0,
       "n": 0,
@@ -378,13 +376,13 @@
       "pf": 0.0,
       "net_usdt": 0,
       "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "days_elapsed": 0.6,
+      "days_left": 28.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8404": {
-      "label": "v1.48.0 FUSION_Hybrid_4h 30일 검증",
+      "label": "v1.50 FUSION_Hybrid_4h 30일 검증",
       "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
@@ -395,30 +393,30 @@
       "pf": 0.0,
       "net_usdt": 0,
       "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "days_elapsed": 2.5,
+      "days_left": 26.5,
       "status": "OBSERVING",
       "on_fail": "defend_and_alert"
     },
     "8405": {
-      "label": "v1.48.0 Donchian20_4h 30일 검증",
+      "label": "v1.50 Donchian20_4h 30일 검증",
       "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
       "pass_pf": 1.05,
-      "n": 0,
+      "n": 1,
       "wins": 0,
       "wr_pct": 0.0,
       "pf": 0.0,
-      "net_usdt": 0,
-      "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "net_usdt": -0.0863,
+      "fee_usdt": 0.0023,
+      "days_elapsed": 2.5,
+      "days_left": 26.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8406": {
-      "label": "v1.43.0 FUSION_2h 30일 검증",
+      "label": "v1.50 FUSION_Hybrid_2h 30일 검증",
       "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 15,
@@ -429,30 +427,30 @@
       "pf": 0.0,
       "net_usdt": 0,
       "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "days_elapsed": 2.5,
+      "days_left": 26.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8407": {
-      "label": "v1.46.0 Donchian20_4h 30일 검증",
-      "since": "2026-12-25 23:46:59",
-      "eval_date": "2027-01-24",
+      "label": "v1.52 Donchian20_Vol1.35_ADX22_4h_M4 30일 검증",
+      "since": "2026-12-27 21:16:38",
+      "eval_date": "2027-01-26",
       "min_trades": 15,
       "pass_pf": 1.05,
-      "n": 0,
+      "n": 1,
       "wins": 0,
       "wr_pct": 0.0,
       "pf": 0.0,
-      "net_usdt": 0,
-      "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "net_usdt": -0.1587,
+      "fee_usdt": 0.0037,
+      "days_elapsed": 0.6,
+      "days_left": 28.5,
       "status": "OBSERVING",
       "on_fail": "defend_and_alert"
     },
     "8408": {
-      "label": "v1.44.0 KC_SQZ_4h 30일 검증",
+      "label": "v1.50 KC_SQZ_4h 30일 검증",
       "since": "2026-12-25 23:46:59",
       "eval_date": "2027-01-24",
       "min_trades": 10,
@@ -463,32 +461,32 @@
       "pf": 0.0,
       "net_usdt": 0,
       "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "days_elapsed": 2.5,
+      "days_left": 26.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8409": {
-      "label": "v1.46.0 Don10_EMA_4h BNC 30일 검증",
-      "since": "2026-12-25 23:46:59",
-      "eval_date": "2027-01-24",
-      "min_trades": 20,
+      "label": "v1.51 BB30_EMA_1h BNC 30일 검증",
+      "since": "2026-12-26 18:38:06",
+      "eval_date": "2027-01-25",
+      "min_trades": 30,
       "pass_pf": 1.0,
-      "n": 0,
+      "n": 2,
       "wins": 0,
       "wr_pct": 0.0,
       "pf": 0.0,
-      "net_usdt": 0,
-      "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "net_usdt": -0.3088,
+      "fee_usdt": 0.0093,
+      "days_elapsed": 1.7,
+      "days_left": 27.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     },
     "8410": {
-      "label": "v1.44.0 BB30_TrendOnly_2h 30일 검증",
-      "since": "2026-12-25 23:46:59",
-      "eval_date": "2027-01-24",
+      "label": "v1.52 BB30_EMA_4h 30일 검증",
+      "since": "2026-12-27 21:16:38",
+      "eval_date": "2027-01-26",
       "min_trades": 20,
       "pass_pf": 1.0,
       "n": 0,
@@ -497,15 +495,105 @@
       "pf": 0.0,
       "net_usdt": 0,
       "fee_usdt": 0,
-      "days_elapsed": 0.0,
-      "days_left": 29.0,
+      "days_elapsed": 0.6,
+      "days_left": 28.5,
       "status": "OBSERVING",
       "on_fail": "transplant_best_compatible"
     }
   },
-  "vol_baselines": {},
+  "vol_baselines": {
+    "8401": {
+      "SL_ATR_MULT": 2.1,
+      "BE_GUARD_TRIGGER_PCT": 0.036,
+      "TP_ATR_MULT": 5.2,
+      "MAX_POSITIONS": 1,
+      "COOLDOWN_HOURS": 6.0,
+      "BB_STD": 2.0
+    },
+    "8402": {
+      "BBTS_TP_ATR_MULT": 5.2,
+      "BE_GUARD_TRIGGER_PCT": 0.032,
+      "BB_STD_DEV": 2.0,
+      "BBTS_SL_ATR_MULT": 2.8,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 5.0,
+      "BB_STD": 2.0
+    },
+    "8403": {
+      "BBTS_TP_ATR_MULT": 5.2,
+      "BE_GUARD_TRIGGER_PCT": 0.03,
+      "BB_STD_DEV": 2.0,
+      "BBTS_SL_ATR_MULT": 2.4,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 5.0,
+      "BB_STD": 2.0
+    },
+    "8404": {
+      "BBTS_TP_ATR_MULT": 4.5,
+      "BE_GUARD_TRIGGER_PCT": 0.032,
+      "BB_STD_DEV": 2.5,
+      "BBTS_SL_ATR_MULT": 2.8,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 6.5,
+      "BB_STD": 2.5
+    },
+    "8405": {
+      "BB_STD_DEV": 2.0,
+      "BE_GUARD_TRIGGER_PCT": 0.03,
+      "DON_SL_ATR_MULT": 2.0,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 6.0,
+      "BB_STD": 2.0,
+      "DON_TP_ATR_MULT": 4.5
+    },
+    "8406": {
+      "BBTS_TP_ATR_MULT": 4.5,
+      "BE_GUARD_TRIGGER_PCT": 0.028,
+      "BB_STD_DEV": 2.5,
+      "BBTS_SL_ATR_MULT": 2.8,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 6.5,
+      "BB_STD": 2.5
+    },
+    "8407": {
+      "BB_STD_DEV": 2.0,
+      "BE_GUARD_TRIGGER_PCT": 0.036,
+      "DON_SL_ATR_MULT": 2.0,
+      "MAX_POSITIONS": 1,
+      "COOLDOWN_HOURS": 6.5,
+      "BB_STD": 2.0,
+      "DON_TP_ATR_MULT": 5.0
+    },
+    "8408": {
+      "SL_ATR_MULT": 2.2,
+      "BE_GUARD_TRIGGER_PCT": 0.032,
+      "BB_STD_DEV": 2.0,
+      "TP_ATR_MULT": 5.2,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 6.5,
+      "BB_STD": 2.5
+    },
+    "8409": {
+      "SL_ATR_MULT": 2.4,
+      "BE_GUARD_TRIGGER_PCT": 0.036,
+      "BB_STD_DEV": 2.2,
+      "TP_ATR_MULT": 5.6,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 5.0,
+      "BB_STD": 2.2
+    },
+    "8410": {
+      "SL_ATR_MULT": 2.4,
+      "BE_GUARD_TRIGGER_PCT": 0.03,
+      "BB_STD_DEV": 2.2,
+      "TP_ATR_MULT": 4.8,
+      "MAX_POSITIONS": 2,
+      "COOLDOWN_HOURS": 5.0,
+      "BB_STD": 2.2
+    }
+  },
   "last_range_reset_ts": 1796429840.0425339,
   "last_range_reset_at": "2026-12-05 09:17:20",
   "harvest_protect_until": "2026-12-07 09:17:20",
-  "btc_price": 49185.3
+  "btc_price": 49252.2
 }

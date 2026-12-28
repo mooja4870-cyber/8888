@@ -1,0 +1,16 @@
+{
+  "trailing_highs": {
+    "UNI/USDT:USDT": 4.619
+  },
+  "trailing_lows": {},
+  "prev_position_symbols": [
+    "UNI/USDT:USDT"
+  ],
+  "recently_entered": {},
+  "tp_breakout_done": {},
+  "breakeven_armed": {},
+  "pos_stop_prices": {},
+  "pos_peak_prices": {
+    "UNI/USDT:USDT": 4.619
+  }
+}

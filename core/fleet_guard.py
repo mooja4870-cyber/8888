@@ -220,6 +220,17 @@ def refresh_fleet_guard_state(
     squeeze_dir = "UP" if intraday_regime == "SURGE_BULL" else ("DOWN" if intraday_regime == "CRASH_BEAR" else "")
     max_side = MAX_SAME_SIDE_PIVOT_BOTS if intraday_regime in ("SURGE_BULL", "CRASH_BEAR") else MAX_SAME_SIDE_BOTS
 
+    blocked_repeat_raw = prev.get("blocked_repeat_symbols") or {}
+    blocked_repeat_clean: Dict[str, float] = {}
+    if isinstance(blocked_repeat_raw, dict):
+        for rsym, rexp in blocked_repeat_raw.items():
+            try:
+                rexp_f = float(rexp or 0.0)
+            except Exception:
+                continue
+            if rexp_f > now:
+                blocked_repeat_clean[str(rsym)] = round(rexp_f, 2)
+
     doc = {
         "updated_ts": round(now, 2),
         "updated": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -234,6 +245,7 @@ def refresh_fleet_guard_state(
         "squeeze_dir": squeeze_dir,
         "freeze_until_ts": round(override_until, 2),
         "freeze_until": datetime.fromtimestamp(override_until).strftime("%Y-%m-%d %H:%M:%S") if override_until > 0 else "",
+        "blocked_repeat_symbols": blocked_repeat_clean,
         "max_same_side_bots": max_side,
         "max_same_symbol_bots": MAX_SAME_SYMBOL_BOTS,
         "max_exchange_symbol_bots": MAX_EXCHANGE_SYMBOL_BOTS,
@@ -325,6 +337,10 @@ def _evaluate_guard_unlocked(
 
     state_fresh = bool(st) and ((now - float(st.get("updated_ts") or 0.0)) <= STATE_STALE_SEC)
     if state_fresh:
+        _rep_exp = float((st.get("blocked_repeat_symbols") or {}).get(symbol) or 0.0)
+        if _rep_exp > now:
+            _rem_min = max(1, int((_rep_exp - now) // 60))
+            return False, f"M79 다중손절 반복방어 ({symbol} {_rem_min}m 차단 중)"
         regime = str(st.get("intraday_regime") or "NORMAL")
         ov_until = float(st.get("override_until_ts") or st.get("freeze_until_ts") or 0.0)
         if ov_until > now:
