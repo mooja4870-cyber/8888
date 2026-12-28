@@ -849,8 +849,7 @@ function render(d,anim){
  const _vrs = s.virtual_reset_summary || null;
  const _cm = k => {
   if(!_vrs) return 'real';
-  const lsKey = k==='ops' ? 'summary_view_mode' : ('summary_card_mode_' + k);
-  return localStorage.getItem(lsKey)==='virtual_reset' ? 'virtual_reset' : 'real';
+  return (window._SUM_CARD_MODES && window._SUM_CARD_MODES[k]==='virtual_reset') ? 'virtual_reset' : 'real';
  };
  const _sumToggle = (k, m) =>
   `<span class="summary-mode-grp" role="radiogroup" aria-label="기준 선택" onclick="event.stopPropagation()">`+
@@ -1650,10 +1649,13 @@ window.setBotAssetTabSort=function(mode){
  const d=_lastData||window._FB_DATA;
  if(d)renderBotAssetSection(d,true);
 };
+window._SUM_CARD_MODES = {};
+try{
+ ['summary_view_mode','summary_card_mode_assets','summary_card_mode_cum_ret','summary_card_mode_daily_ret','summary_card_mode_status','summary_card_mode_since_wl','summary_card_mode_today_wl'].forEach(k=>localStorage.removeItem(k));
+}catch(e){}
 window.setCardSummaryMode=function(key, mode){
  const next=mode==='virtual_reset'?'virtual_reset':'real';
- const lsKey = key==='ops' ? 'summary_view_mode' : ('summary_card_mode_' + key);
- localStorage.setItem(lsKey, next);
+ window._SUM_CARD_MODES[key] = next;
  const d=_lastData||window._FB_DATA;
  if(d)render(d);
 };
@@ -1682,10 +1684,13 @@ window.setBotAssetViewMode=function(mode){
  }
  if(d)renderBotAssetSection(d,true);
 };
+window._SUM_CARD_MODES = {};
+try{
+ ['summary_view_mode','summary_card_mode_assets','summary_card_mode_cum_ret','summary_card_mode_daily_ret','summary_card_mode_status','summary_card_mode_since_wl','summary_card_mode_today_wl'].forEach(k=>localStorage.removeItem(k));
+}catch(e){}
 window.setCardSummaryMode=function(key, mode){
  const next=mode==='virtual_reset'?'virtual_reset':'real';
- const lsKey = key==='ops' ? 'summary_view_mode' : ('summary_card_mode_' + key);
- localStorage.setItem(lsKey, next);
+ window._SUM_CARD_MODES[key] = next;
  const d=_lastData||window._FB_DATA;
  if(d)render(d);
 };

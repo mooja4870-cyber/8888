@@ -1,5 +1,22 @@
 # Version History
 
+## v1.59.6
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **새로고침 시 상단 7개 KPI 카드 라디오 기본값 파란색(`real`) 초기화 보장 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * 기존 `localStorage` 영속 저장으로 인해 새로고침 후에도 앰버(`virtual_reset`) 상태가 남던 문제를 제거하고, 페이지 세션 메모리(`window._SUM_CARD_MODES`)로 전환해 페이지 로드/새로고침마다 모든 카드 라디오가 항상 기본 파란색(`기존 실자산 추이 기준`)으로 복귀하도록 수정(기존 저장 키 자동 정리 포함).
+
+### 수정 파일
+
+* `dashboard.html`, `ver.md`
+
+### 비고
+
+* `node --check`, `http://localhost:8888/` 실응답 HTML 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 완료
+
 ## v1.59.5
 
 Date: 2026-12-29
