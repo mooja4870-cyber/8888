@@ -778,6 +778,21 @@ _SKIP_REASON_KR = {
 }
 
 
+def get_fixed_compound_pct(bot_id: str) -> Optional[float]:
+    """Return boss-mandated fixed slot compound % (e.g. 25.0 for 3-slot, 40.0 for 2-slot) if locked in strategy_baselines.json."""
+    try:
+        bl_path = os.path.join(BASE_8888, "strategy_baselines.json")
+        with open(bl_path, "r", encoding="utf-8") as f:
+            bl = json.load(f) or {}
+        bot_bl = (bl.get("bots") or {}).get(str(bot_id)) or {}
+        val = bot_bl.get("fixed_compound_pct")
+        if val is not None and float(val) > 0:
+            return float(val)
+    except Exception:
+        pass
+    return None
+
+
 def _plain_korean_text(text: str, kind: str = "detail") -> str:
     """전문 용어·코드 슬러그를 중학생도 바로 이해하는 쉬운 한국어 표현으로 바꾼다."""
     import re

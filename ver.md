@@ -1,5 +1,27 @@
 # Version History
 
+## v1.56.0
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **보스 특별 지침 — 전 10개 봇(`8401~8410`) 슬롯 기반 고정 복리 마진 전면 적용 (`3포지션=복리 25%` · `2포지션=복리 40%`)**:
+  1. **실주문 마진 정합화 (`8401~8410/config.json`)**: 기존 `M4 변동성 타게팅(RISK_PER_TRADE_PCT=2.2~2.4%)`이 `AUTO_COMPOUND_PCT`를 덮어쓰던 구조를 해소하기 위해 전 10개 봇에 `USE_AUTO_COMPOUND=True`, `RISK_PER_TRADE_PCT=0.0`, `QUANT_MAX_MARGIN_FRAC=0.40` 적용.
+     * **3슬롯 (`8403, 8404, 8406, 8408, 8409, 8410`)**: 포지션당 복리 **`25.0%`** (최대 합산 증거금 `75%`).
+     * **2슬롯 (`8401, 8402, 8405, 8407`)**: 포지션당 복리 **`40.0%`** (최대 합산 증거금 `80%`).
+  2. **워치독 핑퐁·겨울장 슬롯 축소 원천 차단**: [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json)에 `fixed_compound_pct` 등록, [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py) (`get_fixed_compound_pct`), [profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py) (`R33` `compute_winter_max_positions`), [quant_alpha_auditor.py](file:///Users/l/project/8888/core/quant_alpha_auditor.py) (`M60/M61/M62`), [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py) (`R3/R20/R22/R34/R41/R42/R43/R50/R55/R58/M56`)가 보스 지정 복리(`25%/40%`)를 `18~24%`로 자동 감축하거나 슬롯을 `1`개로 축소하지 않도록 보강(Peak-MDD/연패 킬스위치 및 `R11` 쿨다운 비상 방어는 유지).
+  3. **개별 봇 사이드바 UI 동적 표기 동기화**: [8401/app.py](file:///Users/l/project/8401/app.py), [8402/app.py](file:///Users/l/project/8402/app.py), [8405/app.py](file:///Users/l/project/8405/app.py), [8407/app.py](file:///Users/l/project/8407/app.py), [8409/app.py](file:///Users/l/project/8409/app.py)에서 `RISK_PER_TRADE_PCT=0`일 때 `M4 리스크 0.0%` 대신 `복리 40%`/`복리 25%`가 정확히 표시되도록 개선.
+  4. **회귀 계약 추가**: [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py) `18/18` (`test_fixed_slot_compound_3x25_and_2x40_preserved`).
+
+### 수정 파일
+
+* `watchdog_common.py`, `core/profitability_phase4_auditor.py`, `core/quant_alpha_auditor.py`, `core/auto_remediator.py`, `strategy_baselines.json`, `tests_watchdog_contracts.py`, `ver.md` (+ `8401~8410/config.json`, `8401/8402/8405/8407/8409/app.py`)
+
+### 비고
+
+* `tests_watchdog_contracts.py (18/18 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` · 전 10개 봇 안전 롤링 재기동 완료
+
 ## v1.55.3
 
 Date: 2026-12-28

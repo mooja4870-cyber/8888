@@ -31,7 +31,7 @@ from core.profitability_phase1_auditor import (
     sym_to_binance_inst,
     sym_to_okx_inst,
 )
-from watchdog_common import BASE_8888, BASE_PROJECT, http_get_json
+from watchdog_common import BASE_8888, BASE_PROJECT, get_fixed_compound_pct, http_get_json
 
 VPIN_CACHE_FILE = os.path.join(BASE_8888, "data", "quant_vpin_cache.json")
 CONTRACT_SIZES_FILE = os.path.join(BASE_8888, "data", "contract_sizes.json")
@@ -503,7 +503,7 @@ def audit_deflated_probabilistic_sharpe(bots: List[str]) -> Dict[str, Any]:
                 "details": f"N={n}건 다중검정·왜도({st['skew']:+.2f})·첨도({st['kurtosis']:.1f}) 보정 통과 (월4%달성확률 {st['psr_4pct']*100:.0f}%)",
                 "recommendation": "R41 진성 알파 봇 자동복리(USE_AUTO_COMPOUND) 승격 후보",
             })
-        elif tier == "NEGATIVE_EDGE" and use_cmp:
+        elif tier == "NEGATIVE_EDGE" and use_cmp and get_fixed_compound_pct(bid) is None:
             alerts.append({
                 "bot_id": bid,
                 "key": "prof_m60_dsr_psr",
@@ -565,7 +565,7 @@ def audit_vol_managed_fractional_kelly(
             "stat_tier": stat_tier,
         }
 
-        if vol_ratio >= 1.90 and cur_cmp >= 20.0 and mu <= 0:
+        if vol_ratio >= 1.90 and cur_cmp >= 20.0 and mu <= 0 and get_fixed_compound_pct(bid) is None:
             alerts.append({
                 "bot_id": bid,
                 "key": "prof_m61_vol_kelly",
@@ -681,6 +681,8 @@ def audit_bandit_capital_allocation(
                     "meta": {"role": "winner", "top_bots": top_bots, "weak_bots": weak_bots, "win_probs": win_probs},
                 })
     for wb in weak_bots:
+        if get_fixed_compound_pct(wb) is not None:
+            continue
         wb_cfg = _bot_cfg(wb)
         if wb_cfg.get("USE_AUTO_COMPOUND", False) or int(_safe_float(wb_cfg.get("MAX_POSITIONS"), 1)) > 1:
             alerts.append({
