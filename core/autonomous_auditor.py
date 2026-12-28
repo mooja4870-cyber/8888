@@ -727,7 +727,8 @@ def check_self_heal_loop_and_repeat_restarts(bot_id: int, cwd: str) -> Tuple[boo
                 ):
                     counts[sig] = counts.get(sig, 0) + 1
         for sig, cnt in counts.items():
-            if cnt >= 2:
+            thresh_cnt = 4 if sig.startswith("디스크코드수정후미재기동감지") else 2
+            if cnt >= thresh_cnt:
                 return True, f"동일 오류 반복 재기동 감지: {sig} ({cnt}회/60m)"
 
     return False, "자가치유 루프·반복 재기동 없음"

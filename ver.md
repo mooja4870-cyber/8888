@@ -1,5 +1,22 @@
 # Version History
 
+## v1.56.1
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(`iteration 132`) 적발 `8406:ai_self_heal_loop` (`77 B (주의)`) 허위 경보 해소**:
+  1. [autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py) (`AI 15` `check_self_heal_loop_and_repeat_restarts`): 60분 이내 2회 연속 배포(`v1.55.3`·`v1.56.0`)에 따른 정상 M1 핫리로드 시그니처(`디스크코드수정후미재기동감지*`)가 일반 장애 반복(`>=2회`)으로 오인되던 기준을 `>=4회`로 분리해 허위 `CRITICAL` 경보 및 스코어카드 `-6점` 감점(`83→77`) 원천 차단(실제 오류 반복 시그니처는 `>=2회` 유지).
+
+### 수정 파일
+
+* `core/autonomous_auditor.py`, `ver.md`
+
+### 비고
+
+* `8406:ai_self_heal_loop` 자동 해제 및 스코어카드 `83점(A 양호)` · `verify_all.py (10/10 PASS)` 재검증 완료
+
 ## v1.56.0
 
 Date: 2026-12-28
