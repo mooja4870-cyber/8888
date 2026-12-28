@@ -526,8 +526,10 @@ def _eval_bot(bot_id, bot_baseline, live_ex_bots, latest_snap_bots, peak_assets_
     if risk_pct == 0.0 and not bool(cfg.get("USE_AUTO_COMPOUND", False)) and comp_pct <= 0.0:
         gaps.append("포지션 사이징 비활성(RISK_PER_TRADE_PCT=0 & USE_AUTO_COMPOUND=False)")
 
-    if bot_id in ("8402", "8410") and int(_safe_float(cfg.get("MAX_POSITIONS"), 3)) > 2:
-        gaps.append(f"MAX_POSITIONS={int(_safe_float(cfg.get('MAX_POSITIONS'), 3))}(8401 동급 2개 일치 필요)")
+    mp_cap = int(_safe_float(thresholds.get("max_positions_cap"), 2 if bot_id == "8402" else 3))
+    cur_mp = int(_safe_float(cfg.get("MAX_POSITIONS"), 3))
+    if cur_mp > mp_cap:
+        gaps.append(f"MAX_POSITIONS={cur_mp}(허용 상한 {mp_cap}개 초과)")
 
     if gaps:
         r4 = remediate_config_gaps(bot_id, bot_dir, thresholds, ref_cap)
@@ -782,7 +784,12 @@ def main():
 
     _log(f"🛡️ watchdog_profitability.py 가동 (PID {os.getpid()}, Aegis V10 알파수익감사 M36~M44 + R1~R23 완전자율, 주기 {CHECK_INTERVAL_SEC}s)")
     _watch_mtimes = {}
-    _watch_files = [os.path.abspath(__file__), os.path.join(BASE_8888, "watchdog_common.py")]
+    _watch_files = [
+        os.path.abspath(__file__),
+        os.path.join(BASE_8888, "watchdog_common.py"),
+        os.path.join(BASE_8888, "tests_watchdog_contracts.py"),
+        os.path.join(BASE_8888, "hourly_self_audit.py"),
+    ]
     _core_dir = os.path.join(BASE_8888, "core")
     if os.path.isdir(_core_dir):
         for _fn in sorted(os.listdir(_core_dir)):

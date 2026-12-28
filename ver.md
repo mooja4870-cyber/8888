@@ -1,5 +1,24 @@
 # Version History
 
+## v1.55.3
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(`iteration 131`) 적발 `M67` 쌍둥이 오탐·`8410` 레거시 `config_gap` 오경보·워치독 자가리로드 감시 누락 일괄 해소**:
+  1. [structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py) (`M67`): `FUSION`/`BB` 계열 전략이 미사용 `DON_LEN` 대신 실제 활성 지표(`BB_PERIOD`)로 전략 파라미터 버킷을 분류하도록 수정해 `8404`(`BB40`)와 `8406`(`BB35`) 중복 오탐 제거.
+  2. [8406/config.json](file:///Users/l/project/8406/config.json), [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json), [8406/data/stats.json](file:///Users/l/project/8406/data/stats.json): `STRATEGY_NAME`·`strategy_id`·`perf_strategy_sig`를 `FUSION35_Hybrid_4h`로 3중 동기화(`DASHBOARD_META` `FUSION35`와 일치).
+  3. [watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py): 레거시 하드코딩(`8410 MAX_POSITIONS > 2`)을 `strategy_baselines.json` `thresholds.max_positions_cap` 동적 검증으로 교체해 허위 `8410:config_gap` 경보(`no_actionable_gap`) 영구 해소, `_watch_files`에 `tests_watchdog_contracts.py`·`hourly_self_audit.py`를 추가해 수정 시 즉시 자가 재기동(`AUTO-RELOAD`) 보장.
+
+### 수정 파일
+
+* `core/structural_integrity_auditor.py`, `watchdog_profitability.py`, `strategy_baselines.json`, `ver.md` (+ `8406/config.json`, `8406/data/stats.json`, `8406/ver.md`)
+
+### 비고
+
+* `tests_watchdog_contracts.py (17/17 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.55.1
 
 Date: 2026-12-28

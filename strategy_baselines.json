@@ -320,7 +320,7 @@
       "trailing_callback_pct": 0.015
     },
     "8406": {
-      "strategy_id": "FUSION_Hybrid_4h",
+      "strategy_id": "FUSION35_Hybrid_4h",
       "timeframe": "4h",
       "exchange": "okx",
       "approval_tier": 2,

@@ -176,7 +176,13 @@ def audit_config_and_baseline_invariants(
         exch = str(cfg.get("EXCHANGE_ID") or ("okx" if int(bid) <= 8406 else "binance")).lower()
         tf = str(cfg.get("TIMEFRAME") or "1h").lower()
         strat = str(cfg.get("STRATEGY_NAME") or (cfg.get("DASHBOARD_META") or {}).get("strategy") or "")
-        key_len = int(_safe_float(cfg.get("DON_LEN") or cfg.get("BB_PERIOD") or cfg.get("ROC_LEN"), 0))
+        fam_u = strat.upper()
+        if "DON" in fam_u:
+            key_len = int(_safe_float(cfg.get("DON_LEN") or cfg.get("BB_PERIOD") or cfg.get("ROC_LEN"), 0))
+        elif "ROC" in fam_u:
+            key_len = int(_safe_float(cfg.get("ROC_LEN") or cfg.get("DON_LEN") or cfg.get("BB_PERIOD"), 0))
+        else:
+            key_len = int(_safe_float(cfg.get("BB_PERIOD") or cfg.get("DON_LEN") or cfg.get("ROC_LEN"), 0))
         if strat:
             fam = re.sub(r"\s*\(.*?\)", "", strat).strip()
             twin_buckets.setdefault((exch, fam, tf, key_len), []).append(bid)
