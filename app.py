@@ -1772,6 +1772,107 @@ EXCLUDED_BOTS = [
 ]
 
 
+def _build_virtual_reset_summary(bots):
+    """Build aggregated virtual-reset ($10/bot) entry and W/L summary matching discord_alert.build_virtual_reset_data."""
+    if not bots:
+        return None
+    vb_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "virtual_reset_baseline.json")
+    vb = safe_load_json(vb_path, {})
+    if not isinstance(vb, dict) or not vb.get("reset_at"):
+        return None
+
+    t0_str = str(vb["reset_at"])[:19]
+    sim_seed_unit = float(vb.get("virtual_seed_per_bot") or 10.0)
+    seeds_map = vb.get("seeds") or {}
+    sim_days = bot_days(t0_str)
+
+    ent1 = ent4 = ent12 = ent24 = 0
+    sw = sl = w24 = l24 = w20_fb = l20_fb = 0
+    pb = lb = pos_bots = 0
+    all_events = []
+
+    for b in bots:
+        bid = str(b.get("name") or "")
+        if b.get("ex_ok") and b.get("ex_balance") is not None:
+            try:
+                live_bal = float(b["ex_balance"])
+            except (TypeError, ValueError):
+                live_bal = float((b.get("seed") or 0) + (b.get("total") or 0))
+        else:
+            live_bal = float((b.get("seed") or 0) + (b.get("total") or 0))
+
+        try:
+            t0_real = float(seeds_map.get(bid) or live_bal or 0)
+        except (TypeError, ValueError):
+            t0_real = live_bal
+        ratio = (live_bal / t0_real) if t0_real > 0 else 1.0
+        sim_bal = round(sim_seed_unit * ratio, 4)
+        du = sim_bal - sim_seed_unit
+        if du > 0.005:
+            pb += 1
+        elif du < -0.005:
+            lb += 1
+
+        if (int(b.get("ex_poslong") or 0) + int(b.get("ex_posshort") or 0)) > 0 or bool(b.get("positions")) or bool(b.get("holding")):
+            pos_bots += 1
+
+        folder = b.get("folder") or bid
+        csv_path = os.path.join(BASE, str(folder), "data", "trade_history.csv")
+        if os.path.exists(csv_path):
+            try:
+                hm = hist_metrics(csv_path, t0_str, pos_count=len(b.get("positions") or []))
+                ep = hm.get("entries_by_period") or {}
+                ent1 += int(ep.get("1h") or 0)
+                ent4 += int(ep.get("4h") or 0)
+                ent12 += int(ep.get("12h") or 0)
+                ent24 += int(ep.get("24h") or 0)
+                sw += int(hm.get("since_w") or 0)
+                sl += int(hm.get("since_l") or 0)
+                w24 += int(hm.get("w24") or 0)
+                l24 += int(hm.get("l24") or 0)
+                w20_fb += int(hm.get("w20") or 0)
+                l20_fb += int(hm.get("l20") or 0)
+                for ev in (hm.get("last20_events") or []):
+                    if isinstance(ev, (list, tuple)) and len(ev) >= 2:
+                        try:
+                            all_events.append((float(ev[0] or 0.0), 1 if int(ev[1]) == 1 else 0))
+                        except (TypeError, ValueError):
+                            pass
+            except Exception:
+                pass
+
+    if all_events:
+        all_events.sort(key=lambda x: x[0])
+        recent20 = all_events[-20:]
+        w20 = sum(1 for _, win in recent20 if win == 1)
+        l20 = sum(1 for _, win in recent20 if win == 0)
+    else:
+        w20, l20 = w20_fb, l20_fb
+
+    fb = max(0, len(bots) - pb - lb)
+    wfl_str = f"{pb}-{fb}-{lb}" if max(pb, fb, lb) >= 10 else f"{pb}{fb}{lb}"
+    return {
+        "reset_at": t0_str,
+        "days": round(sim_days, 1) if sim_days is not None else 0.0,
+        "ent1": ent1,
+        "ent4": ent4,
+        "ent12": ent12,
+        "ent24": ent24,
+        "sw": sw,
+        "sl": sl,
+        "w24": w24,
+        "l24": l24,
+        "w20": w20,
+        "l20": l20,
+        "pos_bots": pos_bots,
+        "total_bots": len(bots),
+        "pb": pb,
+        "fb": fb,
+        "lb": lb,
+        "wfl_str": wfl_str,
+    }
+
+
 def collect_bots(bot_tuples):
     bots = [bot_status(*b) for b in bot_tuples]
     assets = 0.0
@@ -1941,6 +2042,7 @@ def collect_bots(bot_tuples):
         "dd_warn": dd_warn,
         "watchdog_health": {"ok": _wb_alive >= _wb_total, "alive": _wb_alive, "total": _wb_total},
         "monthly_goal_pct": round(max(0.0, (float(cum_ret) / 4.0) * 100.0), 1) if cum_ret is not None else 0.0,
+        "virtual_reset_summary": _build_virtual_reset_summary(bots),
         "updated": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     

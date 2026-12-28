@@ -1,5 +1,23 @@
 # Version History
 
+## v1.58.0
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **`📋 진입·운용 요약` 카드 내 기준 전환 라디오 버튼(버튼 전용·무라벨) 추가**:
+  1. **백엔드 (`app.py`)**: `_build_virtual_reset_summary(bots)`를 구현해 `/api/status` 및 초기 `window._FB_DATA`의 `summary.virtual_reset_summary`에 `data/virtual_reset_baseline.json`(`$10`/봇 가상 초기화 기준) 집계(`1h/4h|12h/24h` 진입수, 누적 `W/L`, `24h`·최근 `20`건 `W/L`, 보유 봇 수, 승-보합-패 `wfl_str`)를 실시간 포함.
+  2. **프론트엔드 (`dashboard.html`)**: 상단 `📋 진입·운용 요약` 카드 헤더에 글자 라벨 없는 원형 라디오 버튼 2종(`.summary-mode-grp` / `input[name="summaryViewMode"]`)을 배치해 좌측(청록, 기존 실자산 추이 기준) · 우측(앰버, `만약 지금 모든 봇 초기화한다면 ($10)` 기준) 클릭 시 `setSummaryViewMode()` 및 `localStorage('summary_view_mode')`로 카드 수치를 즉시 전환하고 `aria-label`·`title` 툴팁만 제공.
+
+### 수정 파일
+
+* `app.py`, `dashboard.html`, `ver.md`
+
+### 비고
+
+* `py_compile`, `node --check`, `/api/status` ↔ `discord_alert.build_virtual_reset_data` 정합성 대조, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 검증 완료 (브라우저 실화면 클릭 검증은 Chrome Remote Debugging 미활성으로 미수행)
+
 ## v1.57.0
 
 Date: 2026-12-29
