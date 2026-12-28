@@ -1,5 +1,23 @@
 # Version History
 
+## v1.59.5
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **개별 봇 카드(`.card`) 가로 너비 88% 조정 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+  * `.card` 너비를 기존 `254px`에서 정확히 88%(`254 × 0.88 = 223.52px`)인 `223.5px`로 축소(`padding: 7px 9px`).
+  * 좁아진 카드 내 말줄임·넘침 없이 깔끔히 배치되도록 헤더·스파크라인(`width: 74px`)·타일·메타(`font-size: 10.2px`)·보유 바 간격 및 글꼴 크기를 비례 조율.
+
+### 수정 파일
+
+* `dashboard.html`, `ver.md`
+
+### 비고
+
+* `node --check`, `http://localhost:8888/` 실응답 HTML 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 완료
+
 ## v1.59.4
 
 Date: 2026-12-29
