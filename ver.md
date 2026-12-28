@@ -1,5 +1,24 @@
 # Version History
 
+## v1.59.0
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **상단 7대 KPI 요약 카드 전부에 글자 없는 2구 라디오 토글 + 즉시 호버 툴팁 탑재**:
+  1. **백엔드 ([app.py](file:///Users/l/project/8888/app.py))**: `_build_virtual_reset_summary(bots)`를 확장해 `$10`/봇 가상 초기화 기준 `assets`, `seed`, `cum_delta`, `cum_ret`, `daily_ret`, `days`, `since_orders`, `today_orders`, `today_w/today_l`, 가상 수익순위(`r1/r2/r3`), 스파크라인(`spark_data`)을 `/api/status` 및 초기 `window._FB_DATA`에 포함.
+  2. **프론트엔드 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**: `📈 총 자산`, `누적수익률`, `📊 일 평균수익률`, `가동 중 · 등급분류`, `🧾 누적 주문·승률`, `🧾 당일 주문·승률`, `📋 진입·운용 요약` 7개 카드 헤더 모두에 공통 원형 라디오 토글(`_sumToggle` / `setCardSummaryMode`)을 배치하고, 모달 오픈 카드 클릭 이벤트 충돌을 차단(`event.stopPropagation()`).
+  3. **버튼별 즉시 호버 설명**: 라디오 1(`기존 실자산 추이 기준`) · 라디오 2(`만약 지금 모든 봇 초기화한다면 기준`) 각각에 커서를 올리면 CSS `::after`(`data-tip`) + `title` 툴팁으로 즉시 안내 표시.
+
+### 수정 파일
+
+* `app.py`, `dashboard.html`, `ver.md`
+
+### 비고
+
+* `py_compile`, `node --check`, `/api/status` ↔ `discord_alert.build_virtual_reset_data` 수치 완전 일치(`100.27U / +0.27% / +0.09%/일`), `tests_watchdog_contracts.py (19/19 PASS)`, `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.58.0
 
 Date: 2026-12-29

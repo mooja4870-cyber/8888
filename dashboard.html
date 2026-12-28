@@ -65,7 +65,7 @@ h1{font-size:26px;font-weight:700;letter-spacing:-0.3px}
 #sortby{margin-left:4px}
 .summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px;position:sticky;top:52px;background:rgba(10,14,26,0.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:99;padding:10px 0}
 .metric{background:linear-gradient(155deg, rgba(32,39,54,0.88) 0%, rgba(15,19,27,0.94) 100%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:12px 14px;position:relative;text-align:center;box-shadow:0 10px 26px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.10);display:flex;flex-direction:column;justify-content:space-between}
-.metric:hover{z-index:100;border-color:rgba(148,163,184,0.35)}
+.metric:hover{z-index:120;border-color:rgba(148,163,184,0.35)}
 .metric .tiptext{text-align:left}
 .metric .lbl{font-size:11.5px;color:var(--muted);margin-bottom:4px;font-weight:600}
 .metric .val{font-size:21px;font-weight:700;line-height:1.2}
@@ -213,7 +213,7 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .comp-radio.active{background:linear-gradient(135deg,rgba(45,189,133,0.24),rgba(56,189,248,0.22));color:#f8fafc;border:1px solid rgba(56,189,248,0.45);box-shadow:0 0 10px rgba(56,189,248,0.18)}
 .comp-radio input[type="radio"]{accent-color:#38bdf8;margin:0;width:13px;height:13px;cursor:pointer}
 .summary-mode-grp{display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border-radius:999px;background:rgba(11,15,24,0.75);border:1px solid rgba(148,163,184,0.22);vertical-align:middle}
-.summary-mode-opt{display:inline-flex;align-items:center;justify-content:center;padding:2px;border-radius:50%;cursor:pointer;line-height:1;transition:transform .12s,box-shadow .15s,background .15s}
+.summary-mode-opt{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px;border-radius:50%;cursor:pointer;line-height:1;transition:transform .12s,box-shadow .15s,background .15s}
 .summary-mode-opt:hover{background:rgba(148,163,184,0.16)}
 .summary-mode-opt input[type="radio"]{color-scheme:dark;accent-color:#38bdf8;margin:0;width:13px;height:13px;cursor:pointer;display:block}
 .summary-mode-opt.vr input[type="radio"]{accent-color:#fbbf24}
@@ -221,6 +221,10 @@ h2{font-size:14px;font-weight:600;margin:0 0 8px}
 .summary-mode-opt.vr input[type="radio"]:focus-visible{outline-color:#fbbf24}
 .summary-mode-opt.active.real{box-shadow:0 0 8px rgba(56,189,248,0.35)}
 .summary-mode-opt.active.vr{box-shadow:0 0 8px rgba(251,191,36,0.38)}
+.summary-mode-opt[data-tip]::after{content:attr(data-tip);visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 9px;border-radius:7px;background:#0b0d11;border:1px solid var(--border);color:#f8fafc;font-size:11px;font-weight:600;line-height:1.3;box-shadow:0 8px 20px rgba(0,0,0,0.65);z-index:260;transition:opacity .12s}
+.summary-mode-opt:hover::after,.summary-mode-opt:focus-within::after{visibility:visible;opacity:1}
+.metric:first-child .summary-mode-opt[data-tip]::after{left:0;transform:none}
+.metric:nth-child(n+6) .summary-mode-opt[data-tip]::after{left:auto;right:0;transform:none}
 .comp-tbl .tier-sep{border-left:2px solid rgba(251,191,36,0.34) !important}
 .am-backdrop{display:none;position:fixed;inset:0;background:rgba(6,9,15,0.76);backdrop-filter:blur(8px);z-index:999;align-items:center;justify-content:center;padding:16px}
 .am-dialog{background:linear-gradient(155deg,rgba(24,30,44,0.98) 0%,rgba(12,16,24,0.99) 100%);border:1px solid rgba(56,189,248,0.32);border-top:1px solid rgba(148,163,184,0.3);border-radius:18px;padding:18px 20px;width:76vw;max-width:1200px;max-height:84vh;overflow-y:auto;display:flex;flex-direction:column;gap:11px;box-shadow:0 24px 80px rgba(0,0,0,0.78),0 0 42px rgba(45,189,133,0.18),inset 0 1px 0 rgba(255,255,255,0.08)}
@@ -843,80 +847,132 @@ function render(d,anim){
  const _fb=Math.max(0,d.bots.length-_pb-_lb);
  const _wflStr=Math.max(_pb,_fb,_lb)>=10?`${_pb}-${_fb}-${_lb}`:`${_pb}${_fb}${_lb}`;
  const _vrs = s.virtual_reset_summary || null;
- const _sumViewMode = (localStorage.getItem('summary_view_mode') === 'virtual_reset' && _vrs) ? 'virtual_reset' : 'real';
- const _dispEnt1 = _sumViewMode==='virtual_reset' ? _vrs.ent1 : _ent1;
- const _dispEnt4 = _sumViewMode==='virtual_reset' ? _vrs.ent4 : _ent4;
- const _dispEnt12 = _sumViewMode==='virtual_reset' ? _vrs.ent12 : _ent12;
- const _dispEnt24 = _sumViewMode==='virtual_reset' ? _vrs.ent24 : _ent24;
- const _dispSw = _sumViewMode==='virtual_reset' ? _vrs.sw : _sw;
- const _dispSl = _sumViewMode==='virtual_reset' ? _vrs.sl : _sl;
- const _dispW24 = _sumViewMode==='virtual_reset' ? _vrs.w24 : _w24;
- const _dispL24 = _sumViewMode==='virtual_reset' ? _vrs.l24 : _l24;
- const _dispW20 = _sumViewMode==='virtual_reset' ? _vrs.w20 : _w20;
- const _dispL20 = _sumViewMode==='virtual_reset' ? _vrs.l20 : _l20;
- const _dispPosBots = _sumViewMode==='virtual_reset' ? _vrs.pos_bots : _posBots;
- const _dispTotBots = _sumViewMode==='virtual_reset' ? _vrs.total_bots : d.bots.length;
- const _dispWflStr = _sumViewMode==='virtual_reset' ? _vrs.wfl_str : _wflStr;
- const _sumCardTitle = _sumViewMode==='virtual_reset'
+ const _cm = k => {
+  if(!_vrs) return 'real';
+  const lsKey = k==='ops' ? 'summary_view_mode' : ('summary_card_mode_' + k);
+  return localStorage.getItem(lsKey)==='virtual_reset' ? 'virtual_reset' : 'real';
+ };
+ const _sumToggle = (k, m) =>
+  `<span class="summary-mode-grp" role="radiogroup" aria-label="기준 선택" onclick="event.stopPropagation()">`+
+  `<label class="summary-mode-opt real${m==='real'?' active':''}" data-tip="기존 실자산 추이 기준" title="기존 실자산 추이 기준" onclick="event.stopPropagation()">`+
+  `<input type="radio" name="smode_${k}" value="real" aria-label="기존 실자산 추이 기준" ${m==='real'?'checked':''} onchange="setCardSummaryMode('${k}','real')">`+
+  `</label>`+
+  `<label class="summary-mode-opt vr${m==='virtual_reset'?' active':''}" data-tip="만약 지금 모든 봇 초기화한다면 기준" title="만약 지금 모든 봇 초기화한다면 기준" onclick="event.stopPropagation()">`+
+  `<input type="radio" name="smode_${k}" value="virtual_reset" aria-label="만약 지금 모든 봇 초기화한다면 기준" ${m==='virtual_reset'?'checked':''} onchange="setCardSummaryMode('${k}','virtual_reset')">`+
+  `</label></span>`;
+ const _lblRow = (txtHtml, k, m) =>
+  `<div class="lbl" style="display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap"><span>${txtHtml}</span>${_sumToggle(k,m)}</div>`;
+
+ const _mAssets = _cm('assets');
+ const _mCum = _cm('cum_ret');
+ const _mDaily = _cm('daily_ret');
+ const _mStatus = _cm('status');
+ const _mSinceWl = _cm('since_wl');
+ const _mTodayWl = _cm('today_wl');
+ const _mOps = _cm('ops');
+
+ const _vrCurve = (_vrs && Array.isArray(_vrs.spark_data) && _vrs.spark_data.length>=2) ? _vrs.spark_data : [];
+ const _vrSeed = (_vrs && _vrs.seed) ? _vrs.seed : 100;
+
+ // 1) 총 자산
+ const _dAssets = _mAssets==='virtual_reset' ? _vrs.assets : s.assets;
+ const _dSeedA = _mAssets==='virtual_reset' ? _vrSeed : seedSum;
+ const _dTotSpark = _mAssets==='virtual_reset'
+  ? buildSparkSvg(_vrCurve, (_vrs.cum_delta||0)>=0, _vrSeed, 132, 24)
+  : _totSpark;
+ // 2) 누적수익률
+ const _dCumRet = _mCum==='virtual_reset' ? _vrs.cum_ret : s.cum_ret;
+ const _dCumDelta = _mCum==='virtual_reset' ? _vrs.cum_delta : s.cum_delta;
+ const _dCumSeed = _mCum==='virtual_reset' ? _vrSeed : seedSum;
+ const _dCumAssets = _mCum==='virtual_reset' ? _vrs.assets : s.assets;
+ const _dGoalFill = Math.max(0, Math.min(100, ((Number(_dCumRet||0))/4.0)*100));
+ const _dGoalPctNum = Math.max(0, ((Number(_dCumRet||0))/4.0)*100);
+ // 3) 일 평균수익률
+ const _dDays = _mDaily==='virtual_reset' ? _vrs.days : s.days;
+ const _dDailyRet = _mDaily==='virtual_reset' ? _vrs.daily_ret : s.daily_ret;
+ const _dDrSpark = _mDaily==='virtual_reset'
+  ? buildSparkSvg(_vrCurve, (_vrs.daily_ret||0)>=0, _vrSeed, 132, 24)
+  : _drSpark;
+ // 4) 가동 중 · 등급분류
+ const _dPosCnt = _mStatus==='virtual_reset' ? _vrs.pos_bots : s.with_positions;
+ const _dR1 = (_mStatus==='virtual_reset' && Array.isArray(_vrs.r1)) ? _vrs.r1 : _r1;
+ const _dR2 = (_mStatus==='virtual_reset' && Array.isArray(_vrs.r2)) ? _vrs.r2 : _r2;
+ const _dR3 = (_mStatus==='virtual_reset' && Array.isArray(_vrs.r3)) ? _vrs.r3 : _r3;
+ // 5) 누적 주문·승률
+ const _dSo = _mSinceWl==='virtual_reset' ? _vrs.since_orders : _so;
+ const _dSwCard = _mSinceWl==='virtual_reset' ? _vrs.sw : _sw;
+ const _dSlCard = _mSinceWl==='virtual_reset' ? _vrs.sl : _sl;
+ const _dSwPct = (_dSwCard+_dSlCard)>0 ? (_dSwCard/(_dSwCard+_dSlCard)*100) : 50;
+ // 6) 당일 주문·승률
+ const _dOo = _mTodayWl==='virtual_reset' ? _vrs.today_orders : _oo;
+ const _dTw = _mTodayWl==='virtual_reset' ? _vrs.today_w : _tw;
+ const _dTl = _mTodayWl==='virtual_reset' ? _vrs.today_l : _tl;
+ const _dTwPct = (_dTw+_dTl)>0 ? (_dTw/(_dTw+_dTl)*100) : 50;
+ // 7) 진입·운용 요약
+ const _dispEnt1 = _mOps==='virtual_reset' ? _vrs.ent1 : _ent1;
+ const _dispEnt4 = _mOps==='virtual_reset' ? _vrs.ent4 : _ent4;
+ const _dispEnt12 = _mOps==='virtual_reset' ? _vrs.ent12 : _ent12;
+ const _dispEnt24 = _mOps==='virtual_reset' ? _vrs.ent24 : _ent24;
+ const _dispSw = _mOps==='virtual_reset' ? _vrs.sw : _sw;
+ const _dispSl = _mOps==='virtual_reset' ? _vrs.sl : _sl;
+ const _dispW24 = _mOps==='virtual_reset' ? _vrs.w24 : _w24;
+ const _dispL24 = _mOps==='virtual_reset' ? _vrs.l24 : _l24;
+ const _dispW20 = _mOps==='virtual_reset' ? _vrs.w20 : _w20;
+ const _dispL20 = _mOps==='virtual_reset' ? _vrs.l20 : _l20;
+ const _dispPosBots = _mOps==='virtual_reset' ? _vrs.pos_bots : _posBots;
+ const _dispTotBots = _mOps==='virtual_reset' ? _vrs.total_bots : d.bots.length;
+ const _dispWflStr = _mOps==='virtual_reset' ? _vrs.wfl_str : _wflStr;
+ const _sumCardTitle = _mOps==='virtual_reset'
   ? `디스코드 Total 통합 요약 [만약 지금 모든 봇 초기화한다면 ($10) 기준 · ${(_vrs&&_vrs.reset_at)||''}]`
   : '디스코드 Total 통합 요약 [기존 실자산 추이 기준]';
+ const _vrBorder = m => m==='virtual_reset' ? 'border-color:rgba(251,191,36,0.42);' : '';
 
  document.getElementById('summary').innerHTML=`
-  <div class="metric" onclick="openAssetModal()" style="cursor:pointer" title="클릭 → 총자산·BTC 정밀 퀀트 분석 그래프">
-   <div class="lbl">📈 총 자산 <span style="font-weight:400;color:var(--muted)">(합산)</span>${tip('Σ(각 봇 거래소 실시간 총잔고).<br>현재 합산: '+f2(s.assets)+' USDT<br><b>클릭하면 BTC 비교·알파·기여도 퀀트 분석</b>')}</div>
-   <div class="val">${s.assets===null?'—':s.assets.toFixed(2)} <span style="font-size:12px;color:var(--muted)">USDT</span></div>
-   <div style="display:flex;justify-content:center;margin-top:5px">${_totSpark}</div>
+  <div class="metric" onclick="openAssetModal()" style="cursor:pointer;${_vrBorder(_mAssets)}" title="${_mAssets==='virtual_reset'?'[가상 초기화 $10 기준] · 클릭 → 총자산·BTC 정밀 퀀트 분석':'클릭 → 총자산·BTC 정밀 퀀트 분석 그래프'}">
+   ${_lblRow('📈 총 자산 <span style="font-weight:400;color:var(--muted)">(합산)</span>'+tip((_mAssets==='virtual_reset'?'<b>[가상 초기화 $10 기준]</b><br>기준시드 '+f2(_dSeedA)+' → 현재 '+f2(_dAssets)+' USDT':'Σ(각 봇 거래소 실시간 총잔고).<br>현재 합산: '+f2(_dAssets)+' USDT')+'<br><b>클릭하면 BTC 비교·알파·기여도 퀀트 분석</b>'), 'assets', _mAssets)}
+   <div class="val">${_dAssets===null||_dAssets===undefined?'—':Number(_dAssets).toFixed(2)} <span style="font-size:12px;color:var(--muted)">USDT</span></div>
+   <div style="display:flex;justify-content:center;margin-top:5px">${_dTotSpark}</div>
   </div>
-  <div class="metric" onclick="openAssetModal('all')" style="cursor:pointer" title="클릭 → 초기화 이후 전체 누적 자산 & 월 +4% 목표 분석">
-   <div class="lbl">누적수익률${tip('기준금(Σseed) '+f2(seedSum)+' → 현재 '+f2(s.assets)+'<br>증감 '+fmt(s.cum_delta,1)+' USDT<br><b>클릭하면 전체 누적 자산 분석 그래프</b>')}</div>
-   <div class="val">${fmt(s.cum_ret,1)}<span style="font-size:12px;color:var(--muted)">%</span> <span style="font-size:12px;color:var(--muted);font-weight:600">(${fmt(s.cum_delta,1)}U)</span></div>
+  <div class="metric" onclick="openAssetModal('all')" style="cursor:pointer;${_vrBorder(_mCum)}" title="${_mCum==='virtual_reset'?'[가상 초기화 $10 기준] · 클릭 → 전체 누적 자산 분석':'클릭 → 초기화 이후 전체 누적 자산 & 월 +4% 목표 분석'}">
+   ${_lblRow('누적수익률'+tip((_mCum==='virtual_reset'?'<b>[가상 초기화 $10 기준]</b><br>':'')+'기준금(Σseed) '+f2(_dCumSeed)+' → 현재 '+f2(_dCumAssets)+'<br>증감 '+fmt(_dCumDelta,1)+' USDT<br><b>클릭하면 전체 누적 자산 분석 그래프</b>'), 'cum_ret', _mCum)}
+   <div class="val">${fmt(_dCumRet,1)}<span style="font-size:12px;color:var(--muted)">%</span> <span style="font-size:12px;color:var(--muted);font-weight:600">(${fmt(_dCumDelta,1)}U)</span></div>
    <div class="kpi-bar-wrap">
-    <div class="kpi-bar-lbl"><span>+4.0% 목표</span><span style="color:${_goalFill>=100?'#34d399':'#fca5a5'}">${_goalPctNum.toFixed(1)}%</span></div>
-    <div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:${_goalFill.toFixed(1)}%;background:linear-gradient(90deg,#ff5a5a,#fbbf24 70%,#34d399)"></div></div>
+    <div class="kpi-bar-lbl"><span>+4.0% 목표</span><span style="color:${_dGoalFill>=100?'#34d399':'#fca5a5'}">${_dGoalPctNum.toFixed(1)}%</span></div>
+    <div class="kpi-bar-track"><div class="kpi-bar-fill" style="width:${_dGoalFill.toFixed(1)}%;background:linear-gradient(90deg,#ff5a5a,#fbbf24 70%,#34d399)"></div></div>
    </div>
   </div>
-  <div class="metric" onclick="openRetModal()" style="cursor:pointer" title="클릭 → 일평균수익률·BTC 추이 그래프">
-   <div class="lbl">📊 일 평균수익률 <span style="font-weight:400">(<span style="display:inline-block;background:#a3e635;color:#052e16;font-size:122%;font-weight:800;padding:0 5px;border-radius:4px;line-height:1.15;margin-right:1px">${s.days}</span>일)</span>${tip('누적수익률 ÷ 경과일수.<br><b>클릭하면 일평균수익률 추이 그래프</b>')}</div>
-   <div class="val"><span style="animation:cardblink .5s ease-in-out infinite">${fmt(s.daily_ret,1)}</span><span style="font-size:12px;color:var(--muted)">%/일</span></div>
-   <div style="display:flex;justify-content:center;margin-top:5px">${_drSpark}</div>
+  <div class="metric" onclick="openRetModal()" style="cursor:pointer;${_vrBorder(_mDaily)}" title="${_mDaily==='virtual_reset'?'[가상 초기화 $10 기준] · 클릭 → 일평균수익률·BTC 추이':'클릭 → 일평균수익률·BTC 추이 그래프'}">
+   ${_lblRow('📊 일 평균수익률 <span style="font-weight:400">(<span style="display:inline-block;background:#a3e635;color:#052e16;font-size:122%;font-weight:800;padding:0 5px;border-radius:4px;line-height:1.15;margin-right:1px">'+_dDays+'</span>일)</span>'+tip((_mDaily==='virtual_reset'?'<b>[가상 초기화 $10 기준]</b><br>':'')+'누적수익률 ÷ 경과일수.<br><b>클릭하면 일평균수익률 추이 그래프</b>'), 'daily_ret', _mDaily)}
+   <div class="val"><span style="animation:cardblink .5s ease-in-out infinite">${fmt(_dDailyRet,1)}</span><span style="font-size:12px;color:var(--muted)">%/일</span></div>
+   <div style="display:flex;justify-content:center;margin-top:5px">${_dDrSpark}</div>
   </div>
-  <div class="metric">
-   <div class="lbl">가동 중 · 등급분류${tip('포트 응답 봇 수 / 전체 · (보유중).<br>🥇1순위: '+_r1.join(',')+'<br>🥈2순위: '+_r2.join(',')+'<br>🥉3순위: '+_r3.join(',')+'<br>'+staleTxt)}</div>
-   <div class="val" style="color:${s.alive===s.count?'var(--green)':'var(--red-dot)'}">${s.alive}/${s.count} <span style="color:#ff3b3b;font-size:16px">(${s.with_positions}/${s.count})</span></div>
+  <div class="metric" style="${_vrBorder(_mStatus)}" title="${_mStatus==='virtual_reset'?'[가상 초기화 T0 이후 수익 순위 기준] · 실가동/보유 상태':'실가동 봇 수 · 등급 분류'}">
+   ${_lblRow('가동 중 · 등급분류'+tip((_mStatus==='virtual_reset'?'<b>[가상 초기화 수익순위 기준]</b><br>':'')+'포트 응답 봇 수 / 전체 · (보유중).<br>🥇1순위: '+_dR1.join(',')+'<br>🥈2순위: '+_dR2.join(',')+'<br>🥉3순위: '+_dR3.join(',')+'<br>'+staleTxt), 'status', _mStatus)}
+   <div class="val" style="color:${s.alive===s.count?'var(--green)':'var(--red-dot)'}">${s.alive}/${s.count} <span style="color:#ff3b3b;font-size:16px">(${_dPosCnt}/${s.count})</span></div>
    <div class="rank-mini-pills">
-    <span class="rank-mini-chip" style="border-color:rgba(251,191,36,0.4);color:#fde047" title="1순위: ${_r1.join(', ')}">🥇 ${_r1.join('·')}</span>
-    <span class="rank-mini-chip" style="border-color:rgba(203,213,225,0.35);color:#e2e8f0" title="2순위: ${_r2.join(', ')}">🥈 ${_r2.join('·')}</span>
-    <span class="rank-mini-chip" style="border-color:rgba(249,115,22,0.35);color:#fdba74" title="3순위: ${_r3.join(', ')}">🥉 ${_r3.length}봇</span>
+    <span class="rank-mini-chip" style="border-color:rgba(251,191,36,0.4);color:#fde047" title="1순위: ${_dR1.join(', ')}">🥇 ${_dR1.join('·')}</span>
+    <span class="rank-mini-chip" style="border-color:rgba(203,213,225,0.35);color:#e2e8f0" title="2순위: ${_dR2.join(', ')}">🥈 ${_dR2.join('·')}</span>
+    <span class="rank-mini-chip" style="border-color:rgba(249,115,22,0.35);color:#fdba74" title="3순위: ${_dR3.join(', ')}">🥉 ${_dR3.length}봇</span>
    </div>
   </div>
-  <div class="metric">
-   <div class="lbl">🧾 누적 주문·승률${tip('전 봇 합산 누적 주문수 · 승률(전체 W/L)')}</div>
-   <div class="val" style="color:#5cc8ff">${_so}건 · ${_wrM(_sw,_sl)}<span style="font-size:12px;color:#8cd7ff">%</span></div>
+  <div class="metric" style="${_vrBorder(_mSinceWl)}" title="${_mSinceWl==='virtual_reset'?'[가상 초기화 $10 기준] · T0 이후 누적 주문·승률':'전 봇 합산 누적 주문수 · 승률'}">
+   ${_lblRow('🧾 누적 주문·승률'+tip((_mSinceWl==='virtual_reset'?'<b>[가상 초기화 T0 이후]</b> ':'')+'전 봇 합산 누적 주문수 · 승률(전체 W/L)'), 'since_wl', _mSinceWl)}
+   <div class="val" style="color:#5cc8ff">${_dSo}건 · ${_wrM(_dSwCard,_dSlCard)}<span style="font-size:12px;color:#8cd7ff">%</span></div>
    <div class="kpi-bar-wrap">
-    <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_sw}W</span><span style="color:var(--loss)">${_sl}L</span></div>
-    <div class="wl-bar"><div style="width:${_swPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_swPct).toFixed(1)}%;background:#4d9fff"></div></div>
+    <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_dSwCard}W</span><span style="color:var(--loss)">${_dSlCard}L</span></div>
+    <div class="wl-bar"><div style="width:${_dSwPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_dSwPct).toFixed(1)}%;background:#4d9fff"></div></div>
    </div>
   </div>
-  <div class="metric">
-   <div class="lbl">🧾 당일 주문·승률${tip('전 봇 합산 당일 주문수 · 승률(당일 W/L)')}</div>
-   <div class="val" style="color:var(--amber)">${_oo}건 · ${_wrM(_tw,_tl)}<span style="font-size:12px;color:#fcd162">%</span></div>
+  <div class="metric" style="${_vrBorder(_mTodayWl)}" title="${_mTodayWl==='virtual_reset'?'[가상 초기화 T0 이후 당일 주문·승률]':'전 봇 합산 당일 주문수 · 승률'}">
+   ${_lblRow('🧾 당일 주문·승률'+tip((_mTodayWl==='virtual_reset'?'<b>[가상 초기화 T0 이후 당일]</b> ':'')+'전 봇 합산 당일 주문수 · 승률(당일 W/L)'), 'today_wl', _mTodayWl)}
+   <div class="val" style="color:var(--amber)">${_dOo}건 · ${_wrM(_dTw,_dTl)}<span style="font-size:12px;color:#fcd162">%</span></div>
    <div class="kpi-bar-wrap">
-    <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_tw}W</span><span style="color:var(--loss)">${_tl}L</span></div>
-    <div class="wl-bar"><div style="width:${_twPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_twPct).toFixed(1)}%;background:#4d9fff"></div></div>
+    <div class="kpi-bar-lbl"><span style="color:var(--profit)">${_dTw}W</span><span style="color:var(--loss)">${_dTl}L</span></div>
+    <div class="wl-bar"><div style="width:${_dTwPct.toFixed(1)}%;background:#ff5a5a"></div><div style="width:${(100-_dTwPct).toFixed(1)}%;background:#4d9fff"></div></div>
    </div>
   </div>
-  <div class="metric" style="padding:12px 10px${_sumViewMode==='virtual_reset'?';border-color:rgba(251,191,36,0.42)':''}" title="${_sumCardTitle}">
-   <div class="lbl" style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap">
-    <span>📋 진입·운용 요약${tip('1줄: 1h/4h|12h/24h 진입건수 · 누적 W/L<br>2줄: 24h W/L, 최근20건 W/L : 보유봇/전체 · 승-보합-패 봇수<br>좌측 버튼: 📈 기존 실자산 기준<br>우측 버튼: 🔄 만약 지금 모든 봇 초기화한다면 ($10) 기준')}</span>
-    <span class="summary-mode-grp" role="radiogroup" aria-label="진입·운용 요약 기준 선택" onclick="event.stopPropagation()">
-     <label class="summary-mode-opt real${_sumViewMode==='real'?' active':''}" title="📈 기존 실자산 추이 기준">
-      <input type="radio" name="summaryViewMode" value="real" aria-label="기존 실자산 추이 기준" ${_sumViewMode==='real'?'checked':''} onchange="setSummaryViewMode('real')">
-     </label>
-     <label class="summary-mode-opt vr${_sumViewMode==='virtual_reset'?' active':''}" title="🔄 만약 지금 모든 봇 초기화한다면 ($10) 기준">
-      <input type="radio" name="summaryViewMode" value="virtual_reset" aria-label="만약 지금 모든 봇 초기화한다면 ($10) 기준" ${_sumViewMode==='virtual_reset'?'checked':''} onchange="setSummaryViewMode('virtual_reset')">
-     </label>
-    </span>
-   </div>
+  <div class="metric" style="padding:12px 10px;${_vrBorder(_mOps)}" title="${_sumCardTitle}">
+   ${_lblRow('📋 진입·운용 요약'+tip('1줄: 1h/4h|12h/24h 진입건수 · 누적 W/L<br>2줄: 24h W/L, 최근20건 W/L : 보유봇/전체 · 승-보합-패 봇수<br>좌측 버튼: 기존 실자산 추이 기준<br>우측 버튼: 만약 지금 모든 봇 초기화한다면 기준'), 'ops', _mOps)}
    <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;margin:auto 0;font-variant-numeric:tabular-nums">
     <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#e2e8f0;white-space:nowrap">${_p2(_dispEnt1)}/${_p2(_dispEnt4)}|${_p2(_dispEnt12)}/${_p2(_dispEnt24)} <span style="color:var(--profit)">${_p2(_dispSw)}W</span>/<span style="color:var(--loss)">${_p2(_dispSl)}L</span></div>
     <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#cbd5e1;white-space:nowrap">${_dispW24}/${_dispL24},${_dispW20}/${_dispL20} : <span style="color:#ff3b3b">${_dispPosBots}</span>/${_dispTotBots} <span style="color:#fde047">${_dispWflStr}</span></div>
@@ -1594,11 +1650,15 @@ window.setBotAssetTabSort=function(mode){
  const d=_lastData||window._FB_DATA;
  if(d)renderBotAssetSection(d,true);
 };
-window.setSummaryViewMode=function(mode){
+window.setCardSummaryMode=function(key, mode){
  const next=mode==='virtual_reset'?'virtual_reset':'real';
- localStorage.setItem('summary_view_mode', next);
+ const lsKey = key==='ops' ? 'summary_view_mode' : ('summary_card_mode_' + key);
+ localStorage.setItem(lsKey, next);
  const d=_lastData||window._FB_DATA;
  if(d)render(d);
+};
+window.setSummaryViewMode=function(mode){
+ window.setCardSummaryMode('ops', mode);
 };
 function _loadVirtualResetChart(cb){
  const now=Date.now();
@@ -1622,11 +1682,15 @@ window.setBotAssetViewMode=function(mode){
  }
  if(d)renderBotAssetSection(d,true);
 };
-window.setSummaryViewMode=function(mode){
+window.setCardSummaryMode=function(key, mode){
  const next=mode==='virtual_reset'?'virtual_reset':'real';
- localStorage.setItem('summary_view_mode', next);
+ const lsKey = key==='ops' ? 'summary_view_mode' : ('summary_card_mode_' + key);
+ localStorage.setItem(lsKey, next);
  const d=_lastData||window._FB_DATA;
  if(d)render(d);
+};
+window.setSummaryViewMode=function(mode){
+ window.setCardSummaryMode('ops', mode);
 };
 // ===== 총자산·BTC 정밀 퀀트 분석 모달 =====
 let _assetChart=null, _assetTf='1h', _assetBand='auto', _assetMode='area', _assetShowGoal=true, _assetShowSeed=true, _assetBaseline=null, _assetCacheData=null;

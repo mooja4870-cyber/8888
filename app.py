@@ -1773,23 +1773,29 @@ EXCLUDED_BOTS = [
 
 
 def _build_virtual_reset_summary(bots):
-    """Build aggregated virtual-reset ($10/bot) entry and W/L summary matching discord_alert.build_virtual_reset_data."""
+    """Build aggregated virtual-reset ($10/bot) metrics across all top KPI summary cards."""
     if not bots:
         return None
-    vb_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "virtual_reset_baseline.json")
+    app_dir = os.path.dirname(os.path.abspath(__file__))
+    vb_path = os.path.join(app_dir, "data", "virtual_reset_baseline.json")
     vb = safe_load_json(vb_path, {})
     if not isinstance(vb, dict) or not vb.get("reset_at"):
         return None
 
     t0_str = str(vb["reset_at"])[:19]
+    t0_prefix = t0_str[:16]
     sim_seed_unit = float(vb.get("virtual_seed_per_bot") or 10.0)
     seeds_map = vb.get("seeds") or {}
     sim_days = bot_days(t0_str)
 
     ent1 = ent4 = ent12 = ent24 = 0
-    sw = sl = w24 = l24 = w20_fb = l20_fb = 0
+    sw = sl = tw = tl = w24 = l24 = w20_fb = l20_fb = 0
     pb = lb = pos_bots = 0
+    tot_assets = 0.0
+    tot_seed = 0.0
+    sim_daily_num = 0.0
     all_events = []
+    bot_sim_rows = []
 
     for b in bots:
         bid = str(b.get("name") or "")
@@ -1807,6 +1813,13 @@ def _build_virtual_reset_summary(bots):
             t0_real = live_bal
         ratio = (live_bal / t0_real) if t0_real > 0 else 1.0
         sim_bal = round(sim_seed_unit * ratio, 4)
+        tot_assets += sim_bal
+        tot_seed += sim_seed_unit
+        b_cum = ((sim_bal - sim_seed_unit) / sim_seed_unit) * 100.0 if sim_seed_unit > 0 else 0.0
+        b_daily = (b_cum / sim_days) if sim_days else 0.0
+        sim_daily_num += b_daily * sim_seed_unit
+        bot_sim_rows.append((bid, sim_bal, b_cum))
+
         du = sim_bal - sim_seed_unit
         if du > 0.005:
             pb += 1
@@ -1828,6 +1841,8 @@ def _build_virtual_reset_summary(bots):
                 ent24 += int(ep.get("24h") or 0)
                 sw += int(hm.get("since_w") or 0)
                 sl += int(hm.get("since_l") or 0)
+                tw += int(hm.get("today_w") or 0)
+                tl += int(hm.get("today_l") or 0)
                 w24 += int(hm.get("w24") or 0)
                 l24 += int(hm.get("l24") or 0)
                 w20_fb += int(hm.get("w20") or 0)
@@ -1851,9 +1866,66 @@ def _build_virtual_reset_summary(bots):
 
     fb = max(0, len(bots) - pb - lb)
     wfl_str = f"{pb}-{fb}-{lb}" if max(pb, fb, lb) >= 10 else f"{pb}{fb}{lb}"
+
+    cum_delta = round(tot_assets - tot_seed, 2)
+    cum_ret = round(((tot_assets - tot_seed) / tot_seed) * 100.0, 2) if tot_seed > 0 else 0.0
+    daily_ret = round(sim_daily_num / tot_seed, 2) if tot_seed > 0 else 0.0
+
+    # Virtual-reset performance rank groups (Top 3 / Mid 3 / Rest)
+    ranked_bids = [r[0] for r in sorted(bot_sim_rows, key=lambda x: (-x[1], x[0]))]
+    r1 = ranked_bids[:3]
+    r2 = ranked_bids[3:6]
+    r3 = ranked_bids[6:]
+
+    # Lightweight sparkline series for virtual reset ($100 start -> snapshots -> live sim_tot)
+    spark_data = [round(tot_seed, 2)]
+    try:
+        snaps = safe_load_json(os.path.join(app_dir, "snapshots.json"), [])
+        for s in (snaps if isinstance(snaps, list) else []):
+            st_ts = str(s.get("ts") or "")
+            sbots = s.get("bots") or {}
+            tot_a = s.get("total_assets")
+            if not st_ts or st_ts[:16] < t0_prefix or not isinstance(sbots, dict) or tot_a is None:
+                continue
+            try:
+                sb_sum = sum(float(v) for v in sbots.values())
+                if abs(sb_sum - float(tot_a)) >= 0.30:
+                    continue
+                pt = 0.0
+                for b in bots:
+                    bid = str(b.get("name") or "")
+                    t0_r = float(seeds_map.get(bid) or 0)
+                    snap_b = sbots.get(bid)
+                    if snap_b is not None and t0_r > 0:
+                        pt += sim_seed_unit * (float(snap_b) / t0_r)
+                    else:
+                        pt += sim_seed_unit
+                spark_data.append(round(pt, 2))
+            except Exception:
+                continue
+    except Exception:
+        pass
+    spark_data.append(round(tot_assets, 2))
+    if len(spark_data) > 48:
+        step = max(1, (len(spark_data) - 2) // 46)
+        spark_data = [spark_data[0]] + spark_data[1:-1:step] + [spark_data[-1]]
+
     return {
         "reset_at": t0_str,
         "days": round(sim_days, 1) if sim_days is not None else 0.0,
+        "assets": round(tot_assets, 2),
+        "seed": round(tot_seed, 2),
+        "cum_delta": cum_delta,
+        "cum_ret": cum_ret,
+        "daily_ret": daily_ret,
+        "since_orders": sw + sl,
+        "today_orders": tw + tl,
+        "today_w": tw,
+        "today_l": tl,
+        "r1": r1,
+        "r2": r2,
+        "r3": r3,
+        "spark_data": spark_data,
         "ent1": ent1,
         "ent4": ent4,
         "ent12": ent12,
