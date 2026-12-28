@@ -608,12 +608,15 @@ def test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block():
             fleet_guard.BASE_PROJECT = orig_bp
             fleet_guard.DEFAULT_BOTS = orig_bots
 
-        # 3) Real 8403 AutoTrader W5 broken-breakout & chasing guard (clean subprocess so 8403 core pkg resolves cleanly)
+        # 3) Real 8403 AutoTrader W5 broken-breakout & chasing guard (isolated temp stats file, ZERO writes to live 8403/data/stats.json!)
         import subprocess
         script = """
-import asyncio, os, sys
+import asyncio, os, sys, tempfile
 from types import SimpleNamespace
 sys.path.insert(0, '/Users/l/project/8403')
+import core.stats as _stats_mod
+_tmp_dir = tempfile.TemporaryDirectory()
+_stats_mod.STATS_FILE = os.path.join(_tmp_dir.name, 'stats.json')
 from core.trader import AutoTrader
 from core.config import CFG
 tr = AutoTrader.__new__(AutoTrader)
@@ -647,6 +650,7 @@ tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.985), get_bal
 sig_mr = SimpleNamespace(symbol="PUMP/USDT:USDT", direction="long", strength=100, close=1.0, sl_price=0.96, atr=0.015, strategy_type="Mean Reversion", reason="BB_MR 역추세 반등")
 ok_mr, rsn_mr = asyncio.run(tr._risk_check(sig_mr))
 assert ok_mr or ("무효화" not in rsn_mr and "추격" not in rsn_mr), f"MR pullback must NOT be blocked: {(ok_mr, rsn_mr)}"
+_tmp_dir.cleanup()
 """
         proc = subprocess.run([sys.executable, "-c", script], cwd="/Users/l/project/8403", capture_output=True, text=True)
         assert proc.returncode == 0, f"8403 AutoTrader W5 check failed: {proc.stderr or proc.stdout}"

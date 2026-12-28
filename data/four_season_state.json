@@ -44,7 +44,7 @@
       "last_month": ""
     }
   },
-  "updated": "2026-12-28 19:24:34",
+  "updated": "2026-12-28 19:30:03",
   "season_code": "WINTER_BEAR",
   "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
   "atr_pct_rank": 20.0,
@@ -63,21 +63,21 @@
   "vault_per_bot": {
     "8401": {
       "seed": 15.95,
-      "live_bal": 16.21,
+      "live_bal": 16.22,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 16.21,
-      "unharvested_profit": 0.26,
+      "effective_seed": 16.22,
+      "unharvested_profit": 0.27,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "active_ok"
     },
     "8402": {
       "seed": 10.0,
-      "live_bal": 10.0,
+      "live_bal": 10.01,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 10.0,
-      "unharvested_profit": 0.0,
+      "effective_seed": 10.01,
+      "unharvested_profit": 0.01,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
     },
@@ -113,16 +113,6 @@
     },
     "8406": {
       "seed": 10.0,
-      "live_bal": 10.02,
-      "reserve_usdt": 0.0,
-      "withdrawn_usdt": 0.0,
-      "effective_seed": 10.02,
-      "unharvested_profit": 0.02,
-      "principal_recovered_pct": 0.0,
-      "sweep_perm": "ready"
-    },
-    "8407": {
-      "seed": 10.0,
       "live_bal": 10.03,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
@@ -131,17 +121,7 @@
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
     },
-    "8408": {
-      "seed": 10.0,
-      "live_bal": 9.92,
-      "reserve_usdt": 0.0,
-      "withdrawn_usdt": 0.0,
-      "effective_seed": 9.92,
-      "unharvested_profit": 0.0,
-      "principal_recovered_pct": 0.0,
-      "sweep_perm": "ready"
-    },
-    "8409": {
+    "8407": {
       "seed": 10.0,
       "live_bal": 10.04,
       "reserve_usdt": 0.0,
@@ -151,12 +131,32 @@
       "principal_recovered_pct": 0.0,
       "sweep_perm": "ready"
     },
-    "8410": {
-      "seed": 16.63,
-      "live_bal": 16.61,
+    "8408": {
+      "seed": 10.0,
+      "live_bal": 9.94,
       "reserve_usdt": 0.0,
       "withdrawn_usdt": 0.0,
-      "effective_seed": 16.61,
+      "effective_seed": 9.94,
+      "unharvested_profit": 0.0,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8409": {
+      "seed": 10.0,
+      "live_bal": 10.05,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 10.05,
+      "unharvested_profit": 0.05,
+      "principal_recovered_pct": 0.0,
+      "sweep_perm": "ready"
+    },
+    "8410": {
+      "seed": 16.63,
+      "live_bal": 16.62,
+      "reserve_usdt": 0.0,
+      "withdrawn_usdt": 0.0,
+      "effective_seed": 16.62,
       "unharvested_profit": 0.0,
       "principal_recovered_pct": 0.0,
       "sweep_perm": "permission_needed"

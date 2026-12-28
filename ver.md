@@ -9,10 +9,11 @@ Date: 2026-12-28
 * **1시간 정기 자율 점검(`iteration 130`) 적발 `8403` `peak_equity_usdt=100.0` 재오염 및 `R48`/`M9` 고점 정합성 영구 봉쇄**:
   1. [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py) (`R48` `remediate_epoch_perf_drift`): 전략·에포크 전환으로 `seed_money` 재설정 시 기존 오염된 `peak_equity_usdt`(`> max(new_seed, 10.0) * 2.5`)를 `new_seed`로 동시 재정렬하도록 보강.
   2. [autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py) (`M9`): `peak_equity_usdt` 누락뿐만 아니라 `> max(seed, 10.0) * 3.0` 이상 고점 오염까지 자동 탐지·교정하도록 강화하고 [8403/data/stats.json](file:///Users/l/project/8403/data/stats.json) `$100.0 → $9.8978` 즉시 복구.
+  3. [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py) (`test_v154`): 모의 잔고(`$100.0`)로 실서버 [8403/data/stats.json](file:///Users/l/project/8403/data/stats.json)의 `peak_equity_usdt`를 매 실행마다 `$100.0`으로 덮어쓰며 `Peak-MDD -90.1%` 킬스위치를 상시 발동시키던 근본 결함 격리(`core.stats.STATS_FILE` 임시 디렉토리 분리).
 
 ### 수정 파일
 
-* `core/auto_remediator.py`, `core/autonomous_auditor.py`, `ver.md`
+* `core/auto_remediator.py`, `core/autonomous_auditor.py`, `tests_watchdog_contracts.py`, `ver.md`
 
 ### 비고
 

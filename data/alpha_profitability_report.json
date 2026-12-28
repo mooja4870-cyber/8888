@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28 19:24:37",
-  "elapsed_sec": 6.06,
+  "updated": "2026-12-28 19:30:08",
+  "elapsed_sec": 6.28,
   "modules": [
     "M36",
     "M37",
@@ -1332,7 +1332,7 @@
         "live_pf_14d": 0.0
       },
       "8409": {
-        "shadow_eval_n": 28,
+        "shadow_eval_n": 8,
         "shadow_pf_4h": 9.99,
         "shadow_wr_4h_pct": 100.0,
         "dominant_filter": "ADX",
@@ -1350,21 +1350,7 @@
         "live_pf_14d": 0.0
       }
     },
-    "alerts": [
-      {
-        "bot_id": "8409",
-        "key": "prof_shadow_opp_cost",
-        "severity": "WARN",
-        "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 9.99>1.35 (주원인: ADX))",
-        "details": "섀도우 표본 28건 (가상승률 100.0% vs 실전PF 0.82), 청산후표류 6건",
-        "recommendation": "R23 과도 필터 완화 및 익절 여유폭 점검 연동",
-        "meta": {
-          "opp_hit": true,
-          "drift_hit": false,
-          "dominant_filter": "ADX"
-        }
-      }
-    ]
+    "alerts": []
   },
   "m51_m54_four_season": {
     "vol_regime": "NORMAL",
@@ -1412,7 +1398,7 @@
         "last_month": ""
       }
     },
-    "updated": "2026-12-28 19:24:34",
+    "updated": "2026-12-28 19:30:03",
     "season_code": "WINTER_BEAR",
     "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
     "atr_pct_rank": 20.0,
@@ -1431,21 +1417,21 @@
     "vault_per_bot": {
       "8401": {
         "seed": 15.95,
-        "live_bal": 16.21,
+        "live_bal": 16.22,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 16.21,
-        "unharvested_profit": 0.26,
+        "effective_seed": 16.22,
+        "unharvested_profit": 0.27,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "active_ok"
       },
       "8402": {
         "seed": 10.0,
-        "live_bal": 10.0,
+        "live_bal": 10.01,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 10.0,
-        "unharvested_profit": 0.0,
+        "effective_seed": 10.01,
+        "unharvested_profit": 0.01,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
@@ -1481,16 +1467,6 @@
       },
       "8406": {
         "seed": 10.0,
-        "live_bal": 10.02,
-        "reserve_usdt": 0.0,
-        "withdrawn_usdt": 0.0,
-        "effective_seed": 10.02,
-        "unharvested_profit": 0.02,
-        "principal_recovered_pct": 0.0,
-        "sweep_perm": "ready"
-      },
-      "8407": {
-        "seed": 10.0,
         "live_bal": 10.03,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
@@ -1499,17 +1475,7 @@
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
-      "8408": {
-        "seed": 10.0,
-        "live_bal": 9.92,
-        "reserve_usdt": 0.0,
-        "withdrawn_usdt": 0.0,
-        "effective_seed": 9.92,
-        "unharvested_profit": 0.0,
-        "principal_recovered_pct": 0.0,
-        "sweep_perm": "ready"
-      },
-      "8409": {
+      "8407": {
         "seed": 10.0,
         "live_bal": 10.04,
         "reserve_usdt": 0.0,
@@ -1519,12 +1485,32 @@
         "principal_recovered_pct": 0.0,
         "sweep_perm": "ready"
       },
-      "8410": {
-        "seed": 16.63,
-        "live_bal": 16.61,
+      "8408": {
+        "seed": 10.0,
+        "live_bal": 9.94,
         "reserve_usdt": 0.0,
         "withdrawn_usdt": 0.0,
-        "effective_seed": 16.61,
+        "effective_seed": 9.94,
+        "unharvested_profit": 0.0,
+        "principal_recovered_pct": 0.0,
+        "sweep_perm": "ready"
+      },
+      "8409": {
+        "seed": 10.0,
+        "live_bal": 10.05,
+        "reserve_usdt": 0.0,
+        "withdrawn_usdt": 0.0,
+        "effective_seed": 10.05,
+        "unharvested_profit": 0.05,
+        "principal_recovered_pct": 0.0,
+        "sweep_perm": "ready"
+      },
+      "8410": {
+        "seed": 16.63,
+        "live_bal": 16.62,
+        "reserve_usdt": 0.0,
+        "withdrawn_usdt": 0.0,
+        "effective_seed": 16.62,
         "unharvested_profit": 0.0,
         "principal_recovered_pct": 0.0,
         "sweep_perm": "permission_needed"
@@ -1933,8 +1919,21 @@
         },
         "8405": {
           "is_mean_reversion": false,
-          "toxic_watch_count": 0,
-          "toxic_held": []
+          "toxic_watch_count": 2,
+          "toxic_held": [
+            {
+              "exchange": "okx",
+              "symbol": "ENA/USDT:USDT",
+              "vpin": 0.254,
+              "obi": -0.736
+            },
+            {
+              "exchange": "okx",
+              "symbol": "BNB/USDT:USDT",
+              "vpin": 0.279,
+              "obi": -0.827
+            }
+          ]
         },
         "8406": {
           "is_mean_reversion": true,
@@ -1970,6 +1969,18 @@
         }
       },
       "toxic_symbols": [
+        {
+          "exchange": "okx",
+          "symbol": "ENA/USDT:USDT",
+          "vpin": 0.254,
+          "obi": -0.736
+        },
+        {
+          "exchange": "okx",
+          "symbol": "BNB/USDT:USDT",
+          "vpin": 0.279,
+          "obi": -0.827
+        },
         {
           "exchange": "binance",
           "symbol": "XPL/USDT:USDT",
@@ -2319,7 +2330,7 @@
           "top_block_reasons": []
         },
         "8402": {
-          "idle_hours": 67.6,
+          "idle_hours": 67.7,
           "trades_30d": 0,
           "scan_raw_signals": 2,
           "scan_blocked": 0,
@@ -2331,7 +2342,7 @@
           "top_block_reasons": []
         },
         "8403": {
-          "idle_hours": 1.0,
+          "idle_hours": 1.1,
           "trades_30d": 0,
           "scan_raw_signals": 3,
           "scan_blocked": 0,
@@ -2343,7 +2354,7 @@
           "top_block_reasons": []
         },
         "8404": {
-          "idle_hours": 67.6,
+          "idle_hours": 67.7,
           "trades_30d": 0,
           "scan_raw_signals": 0,
           "scan_blocked": 0,
@@ -2355,7 +2366,7 @@
           "top_block_reasons": []
         },
         "8405": {
-          "idle_hours": 14.4,
+          "idle_hours": 14.5,
           "trades_30d": 2,
           "scan_raw_signals": 6,
           "scan_blocked": 0,
@@ -2367,7 +2378,7 @@
           "top_block_reasons": []
         },
         "8406": {
-          "idle_hours": 1.0,
+          "idle_hours": 1.1,
           "trades_30d": 0,
           "scan_raw_signals": 3,
           "scan_blocked": 0,
@@ -2379,7 +2390,7 @@
           "top_block_reasons": []
         },
         "8407": {
-          "idle_hours": 14.4,
+          "idle_hours": 14.5,
           "trades_30d": 1,
           "scan_raw_signals": 5,
           "scan_blocked": 0,
@@ -2391,7 +2402,7 @@
           "top_block_reasons": []
         },
         "8408": {
-          "idle_hours": 67.6,
+          "idle_hours": 67.7,
           "trades_30d": 0,
           "scan_raw_signals": 2,
           "scan_blocked": 0,
@@ -2403,7 +2414,7 @@
           "top_block_reasons": []
         },
         "8409": {
-          "idle_hours": 16.4,
+          "idle_hours": 16.5,
           "trades_30d": 3,
           "scan_raw_signals": 2,
           "scan_blocked": 0,
@@ -2415,7 +2426,7 @@
           "top_block_reasons": []
         },
         "8410": {
-          "idle_hours": 22.1,
+          "idle_hours": 22.2,
           "trades_30d": 0,
           "scan_raw_signals": 2,
           "scan_blocked": 0,
@@ -2711,19 +2722,19 @@
     "m70_exec_funnel": {
       "per_bot": {
         "8401": {
-          "signals": 70,
+          "signals": 76,
           "orders": 2,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8402": {
-          "signals": 22,
+          "signals": 24,
           "orders": 1,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8403": {
-          "signals": 33,
+          "signals": 36,
           "orders": 0,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
@@ -2735,37 +2746,37 @@
           "skipped_min_symbols": []
         },
         "8405": {
-          "signals": 72,
+          "signals": 78,
           "orders": 0,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8406": {
-          "signals": 36,
+          "signals": 39,
           "orders": 2,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8407": {
-          "signals": 55,
+          "signals": 62,
           "orders": 1,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8408": {
-          "signals": 22,
+          "signals": 24,
           "orders": 0,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8409": {
-          "signals": 51,
+          "signals": 56,
           "orders": 1,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
         },
         "8410": {
-          "signals": 20,
+          "signals": 22,
           "orders": 1,
           "post_only_cancels": 0,
           "skipped_min_symbols": []
@@ -3021,12 +3032,12 @@
   },
   "m74_m78_monthly_alpha_edge": {
     "m74_sadf_squeeze": {
-      "btc_sadf": -0.12,
-      "btc_12h_pct": -2.6,
-      "btc_24h_pct": -3.02,
-      "eth_sadf": 0.22,
-      "eth_12h_pct": -3.35,
-      "eth_24h_pct": -3.69,
+      "btc_sadf": -0.11,
+      "btc_12h_pct": -2.61,
+      "btc_24h_pct": -3.03,
+      "eth_sadf": 0.14,
+      "eth_12h_pct": -3.25,
+      "eth_24h_pct": -3.59,
       "squeeze_active": false,
       "per_bot": {
         "8401": {
@@ -3198,7 +3209,7 @@
       "alerts": []
     },
     "m76_monthly_4pct_shifter": {
-      "fleet_total_balance": 112.81,
+      "fleet_total_balance": 112.78,
       "fleet_projected_monthly_pct": -0.47,
       "heavy_drags": [],
       "per_bot": {
@@ -3229,7 +3240,7 @@
           "tier": "NEUTRAL"
         },
         "8403": {
-          "balance": 9.89,
+          "balance": 9.9,
           "seed": 9.9,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
@@ -3255,7 +3266,7 @@
           "tier": "NEUTRAL"
         },
         "8405": {
-          "balance": 9.99,
+          "balance": 9.97,
           "seed": 10.0,
           "trades_30d": 2,
           "ret_30d_pct": -1.83,
@@ -3294,7 +3305,7 @@
           "tier": "NEUTRAL"
         },
         "8408": {
-          "balance": 9.96,
+          "balance": 9.94,
           "seed": 10.0,
           "trades_30d": 0,
           "ret_30d_pct": 0.0,
@@ -3411,7 +3422,7 @@
         },
         "8403": {
           "seed": 9.9,
-          "live_balance": 9.89,
+          "live_balance": 9.9,
           "expected_equity": 9.8956,
           "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
@@ -3433,7 +3444,7 @@
         },
         "8405": {
           "seed": 10.0,
-          "live_balance": 9.99,
+          "live_balance": 9.97,
           "expected_equity": 9.8124,
           "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
@@ -3466,7 +3477,7 @@
         },
         "8408": {
           "seed": 10.0,
-          "live_balance": 9.96,
+          "live_balance": 9.94,
           "expected_equity": 9.9936,
           "flat_ledger_drift": 0.0,
           "r7_emergency_48h": 0,
@@ -3886,7 +3897,7 @@
         "bandit_win_prob": 0.082
       },
       "m63": {
-        "idle_hours": 67.6,
+        "idle_hours": 67.7,
         "trades_30d": 0,
         "scan_raw_signals": 2,
         "scan_blocked": 0,
@@ -4102,7 +4113,7 @@
         "bandit_win_prob": 0.066
       },
       "m63": {
-        "idle_hours": 1.0,
+        "idle_hours": 1.1,
         "trades_30d": 0,
         "scan_raw_signals": 3,
         "scan_blocked": 0,
@@ -4130,7 +4141,7 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.89,
+        "balance": 9.9,
         "seed": 9.9,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
@@ -4148,7 +4159,7 @@
       },
       "m78": {
         "seed": 9.9,
-        "live_balance": 9.89,
+        "live_balance": 9.9,
         "expected_equity": 9.8956,
         "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
@@ -4318,7 +4329,7 @@
         "bandit_win_prob": 0.066
       },
       "m63": {
-        "idle_hours": 67.6,
+        "idle_hours": 67.7,
         "trades_30d": 0,
         "scan_raw_signals": 0,
         "scan_blocked": 0,
@@ -4508,8 +4519,21 @@
       },
       "m58": {
         "is_mean_reversion": false,
-        "toxic_watch_count": 0,
-        "toxic_held": []
+        "toxic_watch_count": 2,
+        "toxic_held": [
+          {
+            "exchange": "okx",
+            "symbol": "ENA/USDT:USDT",
+            "vpin": 0.254,
+            "obi": -0.736
+          },
+          {
+            "exchange": "okx",
+            "symbol": "BNB/USDT:USDT",
+            "vpin": 0.279,
+            "obi": -0.827
+          }
+        ]
       },
       "m59": {
         "n": 2
@@ -4541,7 +4565,7 @@
         "bandit_win_prob": 0.004
       },
       "m63": {
-        "idle_hours": 14.4,
+        "idle_hours": 14.5,
         "trades_30d": 2,
         "scan_raw_signals": 6,
         "scan_blocked": 0,
@@ -4569,7 +4593,7 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.99,
+        "balance": 9.97,
         "seed": 10.0,
         "trades_30d": 2,
         "ret_30d_pct": -1.83,
@@ -4587,7 +4611,7 @@
       },
       "m78": {
         "seed": 10.0,
-        "live_balance": 9.99,
+        "live_balance": 9.97,
         "expected_equity": 9.8124,
         "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
@@ -4757,7 +4781,7 @@
         "bandit_win_prob": 0.05
       },
       "m63": {
-        "idle_hours": 1.0,
+        "idle_hours": 1.1,
         "trades_30d": 0,
         "scan_raw_signals": 3,
         "scan_blocked": 0,
@@ -4980,7 +5004,7 @@
         "bandit_win_prob": 0.014
       },
       "m63": {
-        "idle_hours": 14.4,
+        "idle_hours": 14.5,
         "trades_30d": 1,
         "scan_raw_signals": 5,
         "scan_blocked": 0,
@@ -5203,7 +5227,7 @@
         "bandit_win_prob": 0.074
       },
       "m63": {
-        "idle_hours": 67.6,
+        "idle_hours": 67.7,
         "trades_30d": 0,
         "scan_raw_signals": 2,
         "scan_blocked": 0,
@@ -5231,7 +5255,7 @@
         "winner_clipping": false
       },
       "m76": {
-        "balance": 9.96,
+        "balance": 9.94,
         "seed": 10.0,
         "trades_30d": 0,
         "ret_30d_pct": 0.0,
@@ -5249,7 +5273,7 @@
       },
       "m78": {
         "seed": 10.0,
-        "live_balance": 9.96,
+        "live_balance": 9.94,
         "expected_equity": 9.9936,
         "flat_ledger_drift": 0.0,
         "r7_emergency_48h": 0,
@@ -5372,7 +5396,7 @@
         "weak_side": null
       },
       "m44": {
-        "shadow_eval_n": 28,
+        "shadow_eval_n": 8,
         "shadow_pf_4h": 9.99,
         "shadow_wr_4h_pct": 100.0,
         "dominant_filter": "ADX",
@@ -5426,7 +5450,7 @@
         "bandit_win_prob": 0.252
       },
       "m63": {
-        "idle_hours": 16.4,
+        "idle_hours": 16.5,
         "trades_30d": 3,
         "scan_raw_signals": 2,
         "scan_blocked": 0,
@@ -5642,7 +5666,7 @@
         "bandit_win_prob": 0.058
       },
       "m63": {
-        "idle_hours": 22.1,
+        "idle_hours": 22.2,
         "trades_30d": 0,
         "scan_raw_signals": 2,
         "scan_blocked": 0,
@@ -5701,19 +5725,6 @@
   },
   "alerts": [
     {
-      "bot_id": "8409",
-      "key": "prof_shadow_opp_cost",
-      "severity": "WARN",
-      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 9.99>1.35 (주원인: ADX))",
-      "details": "섀도우 표본 28건 (가상승률 100.0% vs 실전PF 0.82), 청산후표류 6건",
-      "recommendation": "R23 과도 필터 완화 및 익절 여유폭 점검 연동",
-      "meta": {
-        "opp_hit": true,
-        "drift_hit": false,
-        "dominant_filter": "ADX"
-      }
-    },
-    {
       "bot_id": "8401",
       "key": "season_four_season_mode",
       "severity": "WARN",
@@ -5727,7 +5738,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 16.2079,
+        "live_bal": 16.2179,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5745,7 +5756,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 10.0037,
+        "live_bal": 10.0097,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5763,7 +5774,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 9.8969,
+        "live_bal": 9.9029,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5799,7 +5810,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 9.9696,
+        "live_bal": 9.9746,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5817,7 +5828,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 10.019,
+        "live_bal": 10.0278,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5835,7 +5846,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 10.0339,
+        "live_bal": 10.0394,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5853,7 +5864,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 9.9226,
+        "live_bal": 9.9364,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5871,7 +5882,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 10.0379,
+        "live_bal": 10.0477,
         "avg_funding_pct": -0.00089
       }
     },
@@ -5889,7 +5900,7 @@
         "desired_blk_long": false,
         "desired_blk_short": false,
         "winter_cash_defense": true,
-        "live_bal": 16.6058,
+        "live_bal": 16.6201,
         "avg_funding_pct": -0.00089
       }
     },

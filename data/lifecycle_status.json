@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 19:24:31",
+  "updated": "2026-12-28 19:30:01",
   "baselines_version": "1.52.2",
   "bots": {
     "8401": {
@@ -9,11 +9,11 @@
       "approval_tier": 5,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 15.9518,
-      "current_asset": 16.2079,
+      "current_asset": 16.2179,
       "asset_source": "exchange_live",
       "peak_asset": 16.26,
       "peak_ts": "2026-12-28 19:12:17",
-      "peak_dd_pct": -0.32,
+      "peak_dd_pct": -0.26,
       "expected_mdd_pct": 22.6,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -37,7 +37,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8402": {
       "bot_id": "8402",
@@ -46,11 +46,11 @@
       "approval_tier": 5,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 10.0,
-      "current_asset": 10.0037,
+      "current_asset": 10.0097,
       "asset_source": "exchange_live",
       "peak_asset": 10.03,
       "peak_ts": "2026-12-28 19:02:13",
-      "peak_dd_pct": -0.26,
+      "peak_dd_pct": -0.2,
       "expected_mdd_pct": 23.7,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -74,7 +74,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8403": {
       "bot_id": "8403",
@@ -83,11 +83,11 @@
       "approval_tier": 5,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 9.8978,
-      "current_asset": 9.8969,
+      "current_asset": 9.9029,
       "asset_source": "exchange_live",
       "peak_asset": 9.91,
       "peak_ts": "2026-12-28 19:09:57",
-      "peak_dd_pct": -0.13,
+      "peak_dd_pct": -0.07,
       "expected_mdd_pct": 16.5,
       "peak_mdd_warn_pct": 12.0,
       "peak_mdd_kill_pct": 20.0,
@@ -111,7 +111,7 @@
       "max_loss_streak_kill": 10,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8404": {
       "bot_id": "8404",
@@ -148,7 +148,7 @@
       "max_loss_streak_kill": 12,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8405": {
       "bot_id": "8405",
@@ -157,11 +157,11 @@
       "approval_tier": 5,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 10.0,
-      "current_asset": 9.9696,
+      "current_asset": 9.9746,
       "asset_source": "exchange_live",
       "peak_asset": 10.14,
       "peak_ts": "2026-12-28 05:41:59",
-      "peak_dd_pct": -1.68,
+      "peak_dd_pct": -1.63,
       "expected_mdd_pct": 25.2,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -185,7 +185,7 @@
       "max_loss_streak_kill": 9,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8406": {
       "bot_id": "8406",
@@ -194,11 +194,11 @@
       "approval_tier": 2,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 10.0,
-      "current_asset": 10.019,
+      "current_asset": 10.0278,
       "asset_source": "exchange_live",
       "peak_asset": 10.06,
       "peak_ts": "2026-12-28 19:10:57",
-      "peak_dd_pct": -0.41,
+      "peak_dd_pct": -0.32,
       "expected_mdd_pct": 31.0,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -222,7 +222,7 @@
       "max_loss_streak_kill": 8,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8407": {
       "bot_id": "8407",
@@ -231,11 +231,11 @@
       "approval_tier": 1,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 10.0,
-      "current_asset": 10.0339,
+      "current_asset": 10.0394,
       "asset_source": "exchange_live",
       "peak_asset": 10.1,
       "peak_ts": "2026-12-28 05:41:59",
-      "peak_dd_pct": -0.65,
+      "peak_dd_pct": -0.6,
       "expected_mdd_pct": 18.5,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -259,7 +259,7 @@
       "max_loss_streak_kill": 9,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8408": {
       "bot_id": "8408",
@@ -268,11 +268,11 @@
       "approval_tier": 2,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 10.0,
-      "current_asset": 9.9226,
+      "current_asset": 9.9364,
       "asset_source": "exchange_live",
       "peak_asset": 10.01,
       "peak_ts": "2026-12-28 17:12:47",
-      "peak_dd_pct": -0.87,
+      "peak_dd_pct": -0.74,
       "expected_mdd_pct": 24.9,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -296,7 +296,7 @@
       "max_loss_streak_kill": 12,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8409": {
       "bot_id": "8409",
@@ -305,11 +305,11 @@
       "approval_tier": 1,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 10.0,
-      "current_asset": 10.0379,
+      "current_asset": 10.0477,
       "asset_source": "exchange_live",
       "peak_asset": 10.12,
       "peak_ts": "2026-12-28 17:34:07",
-      "peak_dd_pct": -0.81,
+      "peak_dd_pct": -0.71,
       "expected_mdd_pct": 24.9,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -333,7 +333,7 @@
       "max_loss_streak_kill": 14,
       "config_gaps": [],
       "active_alerts": [],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     },
     "8410": {
       "bot_id": "8410",
@@ -342,11 +342,11 @@
       "approval_tier": 1,
       "approval_label": "Level 2+ 자율 조치",
       "seed_money": 16.6285,
-      "current_asset": 16.6058,
+      "current_asset": 16.6201,
       "asset_source": "exchange_live",
       "peak_asset": 16.66,
       "peak_ts": "2026-12-28 19:11:57",
-      "peak_dd_pct": -0.33,
+      "peak_dd_pct": -0.24,
       "expected_mdd_pct": 27.5,
       "peak_mdd_warn_pct": 14.0,
       "peak_mdd_kill_pct": 22.0,
@@ -378,13 +378,13 @@
           "title": "생존 설정 1건 미비"
         }
       ],
-      "checked_at": "2026-12-28 19:24:31"
+      "checked_at": "2026-12-28 19:30:01"
     }
   },
   "alpha_suite_summary": {
-    "updated": "2026-12-28 19:24:37",
-    "elapsed_sec": 6.06,
-    "alerts_count": 13,
+    "updated": "2026-12-28 19:30:08",
+    "elapsed_sec": 6.28,
+    "alerts_count": 12,
     "avg_corr": 0.0,
     "hrp_weights": {
       "8401": 0.1,
@@ -414,7 +414,7 @@
       "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
       "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)",
       "first_seen": "2026-11-28 18:43:25",
-      "last_seen": "2026-12-28 19:21:11",
+      "last_seen": "2026-12-28 19:26:26",
       "last_notified_ts": 1796544546.7323,
       "escalation_count": 0
     },
@@ -431,19 +431,6 @@
       "last_notified_ts": 1798439291.401537,
       "escalation_count": 0
     },
-    "8409:prof_shadow_opp_cost": {
-      "key": "8409:prof_shadow_opp_cost",
-      "bot_id": "8409",
-      "alert_key": "prof_shadow_opp_cost",
-      "severity": "WARN",
-      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 9.99>1.35 (주원인: ADX))",
-      "details": "섀도우 표본 28건 (가상승률 100.0% vs 실전PF 0.82), 청산후표류 6건",
-      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
-      "first_seen": "2026-12-28 18:04:57",
-      "last_seen": "2026-12-28 19:24:37",
-      "last_notified_ts": 1798448697.673871,
-      "escalation_count": 0
-    },
     "8888:prof_m67_twin_overlap": {
       "key": "8888:prof_m67_twin_overlap",
       "bot_id": "8888",
@@ -451,9 +438,9 @@
       "severity": "WARN",
       "title": "M67 동일 거래소·동일 전략 중복 봇 감지 (1쌍)",
       "details": "('okx', 'FUSION_Hybrid_4h', '4h', 55): 8404, 8406",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39337.2s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39006.5s)",
       "first_seen": "2026-12-28 18:20:18",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449618.6460228,
       "escalation_count": 0
     },
@@ -466,7 +453,7 @@
       "details": "생존 안전장치 미비 항목: MAX_POSITIONS=3(8401 동급 2개 일치 필요)",
       "recommendation": "생존 설정 점검 결과 (no_actionable_gap)",
       "first_seen": "2026-12-28 18:23:46",
-      "last_seen": "2026-12-28 19:24:31",
+      "last_seen": "2026-12-28 19:30:01",
       "last_notified_ts": 1798449826.484123,
       "escalation_count": 0
     },
@@ -479,7 +466,7 @@
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
       "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "first_seen": "2026-12-28 18:23:50",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449830.201111,
       "escalation_count": 0
     },
@@ -490,9 +477,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10533.8s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10203.1s)",
       "first_seen": "2026-12-28 18:23:50",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449830.539037,
       "escalation_count": 0
     },
@@ -503,9 +490,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10534.2s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10203.5s)",
       "first_seen": "2026-12-28 18:23:51",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449831.004568,
       "escalation_count": 0
     },
@@ -516,9 +503,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10534.6s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10203.8s)",
       "first_seen": "2026-12-28 18:23:51",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449831.3401742,
       "escalation_count": 0
     },
@@ -529,9 +516,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10534.9s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10204.2s)",
       "first_seen": "2026-12-28 18:23:51",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449831.706909,
       "escalation_count": 0
     },
@@ -542,9 +529,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10535.3s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10204.6s)",
       "first_seen": "2026-12-28 18:23:52",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449832.0218508,
       "escalation_count": 0
     },
@@ -555,9 +542,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10535.6s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10204.9s)",
       "first_seen": "2026-12-28 18:23:52",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449832.349279,
       "escalation_count": 0
     },
@@ -568,9 +555,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10536.1s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10205.3s)",
       "first_seen": "2026-12-28 18:23:52",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449832.735744,
       "escalation_count": 0
     },
@@ -581,9 +568,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10536.5s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10205.7s)",
       "first_seen": "2026-12-28 18:23:53",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449833.119004,
       "escalation_count": 0
     },
@@ -594,9 +581,9 @@
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
       "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10536.9s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10206.1s)",
       "first_seen": "2026-12-28 18:23:53",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449833.467015,
       "escalation_count": 0
     },
@@ -607,9 +594,9 @@
       "severity": "WARN",
       "title": "M69 전 플릿 단일방향·종목 쏠림 경보 (SHORT 56%)",
       "details": "7일 방향쏠림: LONG 29건 vs SHORT 37건 (SHORT 56%), 시장효율(ER)=0.395 | 3봇+ 동일종목 동시보유: ONDO/USDT:USDT(8401,8402,8403,8406,8407,8409,8410), OP/USDT:USDT(8402,8406,8408,8410)",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39337.2s)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39006.5s)",
       "first_seen": "2026-12-28 18:23:54",
-      "last_seen": "2026-12-28 19:24:37",
+      "last_seen": "2026-12-28 19:30:08",
       "last_notified_ts": 1798449834.353951,
       "escalation_count": 0
     }
