@@ -652,6 +652,95 @@ assert ok_mr or ("무효화" not in rsn_mr and "추격" not in rsn_mr), f"MR pul
         assert proc.returncode == 0, f"8403 AutoTrader W5 check failed: {proc.stderr or proc.stdout}"
 
 
+def test_v155_mlp_antic_chase_and_m51_snapshot_safety():
+    import numpy as np
+    import pandas as pd
+    from types import SimpleNamespace
+
+    assert fleet_guard.MAX_SAME_SIDE_BOTS == 10
+    assert fleet_guard.MAX_SAME_SIDE_PIVOT_BOTS == 10
+    assert fleet_guard.MAX_SAME_SYMBOL_BOTS == 8
+    assert fleet_guard.MAX_EXCHANGE_SYMBOL_BOTS == 5
+
+    # Pure-NumPy MLP model inference works & Anti-Chase blocks hyper-extended ATR spikes
+    idx = np.arange(120, dtype=float)
+    closes = 100.0 + idx * 0.4 + np.sin(idx * 0.25) * 0.2
+    df_ok = pd.DataFrame({
+        "open": closes - 0.15,
+        "high": closes + 0.40,
+        "low": closes - 0.25,
+        "close": closes,
+        "volume": np.full(120, 1000.0),
+    })
+    cfg_ok = SimpleNamespace(
+        EXCHANGE_ID="binance", TIMEFRAME="4h",
+        QUANT_META_ENABLED=True, QUANT_MLP_ENABLED=True, QUANT_MLP_THRESHOLD=0.50,
+        QUANT_ANTI_CHASE_ENABLED=True, QUANT_ANTI_CHASE_MAX_ATR_PCT=0.042, QUANT_ANTI_CHASE_MAX_EMA_DIST=2.9,
+        QUANT_ER_MIN=0.18, QUANT_RS_MIN=-0.02, BTC_GOLDEN_CROSS_MODE="gc_long",
+    )
+    prob = quant_alpha_gate.score_mlp_meta(df_ok, "long", cfg=cfg_ok, btc_ret12=0.01, btc_ret24=0.02)
+    assert prob is not None and 0.0 < prob < 1.0, f"NumPy MetaMLP returned invalid prob: {prob}"
+
+    # Hyper-volatile spike (>5% ATR) must be blocked by Anti-Chase
+    df_spike = df_ok.copy()
+    df_spike.loc[df_spike.index[-15:], "high"] = df_spike["close"] * 1.09
+    df_spike.loc[df_spike.index[-15:], "low"] = df_spike["close"] * 0.91
+    ok_ac, _, rsn_ac, _ = quant_alpha_gate.evaluate_entry_meta(
+        df_spike, "SOL/USDT:USDT", "long", "TREND", cfg=cfg_ok, btc_ret12=0.0, btc_ret24=0.0
+    )
+    assert not ok_ac and "Anti-Chase" in rsn_ac, f"Anti-Chase failed to block extreme ATR spike: {(ok_ac, rsn_ac)}"
+
+    # M51 snapshot / restore must NEVER record or touch TP_ATR_MULT, BB_STD_DEV, BE_GUARD_TRIGGER_PCT
+    with tempfile.TemporaryDirectory() as tmp:
+        b5 = os.path.join(tmp, "8405")
+        os.makedirs(os.path.join(b5, "data"), exist_ok=True)
+        cfg_file = os.path.join(b5, "config.json")
+        fs_file = os.path.join(tmp, "four_season_state.json")
+        json.dump(
+            {
+                "VOL_REGIME_MODE": "HIGH_EXPLOSION",
+                "TP_ATR_MULT": 6.5,
+                "DON_TP_ATR_MULT": 6.5,
+                "BB_STD_DEV": 2.0,
+                "BE_GUARD_TRIGGER_PCT": 0.0,
+                "USE_BE_GUARD": False,
+                "COOLDOWN_HOURS": 6.0,
+            },
+            open(cfg_file, "w"),
+        )
+        json.dump(
+            {
+                "vol_baselines": {
+                    "8405": {
+                        "TP_ATR_MULT": 4.5,
+                        "DON_TP_ATR_MULT": 4.5,
+                        "BB_STD_DEV": 1.8,
+                        "BE_GUARD_TRIGGER_PCT": 0.03,
+                        "COOLDOWN_HOURS": 4.0,
+                    }
+                }
+            },
+            open(fs_file, "w"),
+        )
+        with patch.object(auto_remediator, "_FOUR_SEASON_STATE_FILE", fs_file), \
+             patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_apply_and_restart", side_effect=lambda bid, cwd, pb, title, acts, **kw: {"applied": True, "cfg": kw.get("cfg"), "actions": acts}):
+            res = auto_remediator.remediate_vol_spacing_adapt("8405", b5, {"key": "season_vol_regime_change", "expected_mode": "NORMAL"})
+            out_cfg = res.get("cfg") or {}
+            assert out_cfg.get("TP_ATR_MULT") == 6.5 and out_cfg.get("DON_TP_ATR_MULT") == 6.5, f"M51 reverted TP! {out_cfg}"
+            assert out_cfg.get("BB_STD_DEV") == 2.0 and out_cfg.get("BE_GUARD_TRIGGER_PCT") == 0.0, f"M51 reverted BB/BE! {out_cfg}"
+            assert out_cfg.get("COOLDOWN_HOURS") == 4.0, f"M51 failed safe cooldown restore: {out_cfg}"
+
+    # R33 WINTER_BEAR must preserve v1.55 Carver + DL MetaMLP MAX_POSITIONS=3
+    cfg_v155 = {
+        "QUANT_CARVER_ENABLED": True, "QUANT_META_ENABLED": True,
+        "QUANT_MLP_ENABLED": True, "RISK_PER_TRADE_PCT": 0.022,
+        "QUANT_MAX_MARGIN_FRAC": 0.38, "MAX_POSITIONS": 3,
+    }
+    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_v155, {"pf_30d": 0.8}, 10.0) == 3
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -669,7 +758,8 @@ def run_all():
     test_m80_never_unlocks_bear_longs()
     test_m47_r48_strategy_sig_auto_reset()
     test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (16/16)")
+    test_v155_mlp_antic_chase_and_m51_snapshot_safety()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (17/17)")
 
 
 if __name__ == "__main__":

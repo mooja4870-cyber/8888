@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28 11:36:04",
-  "elapsed_sec": 0.09,
+  "updated": "2026-12-28 18:22:03",
+  "elapsed_sec": 0.07,
   "modules": [
     "M45",
     "M46",
@@ -161,13 +161,59 @@
     "missing_registry": [],
     "seed_issues": [],
     "peak_lag": {},
-    "epoch_drift": {},
-    "alerts": []
+    "epoch_drift": {
+      "8403": {
+        "eff_since": "2026-12-28 18:22:03",
+        "perf_start": "2026-12-27 21:16:38",
+        "drift_hours": 0.0,
+        "prev_strategy_sig": "BBTS20_Trend_4h|4h",
+        "new_strategy_sig": "BBTS25_Trend_4h|4h"
+      },
+      "8406": {
+        "eff_since": "2026-12-28 18:22:03",
+        "perf_start": "2026-12-25 23:46:59",
+        "drift_hours": 0.0,
+        "prev_strategy_sig": "FUSION_Hybrid_2h|2h",
+        "new_strategy_sig": "FUSION_Hybrid_4h|4h"
+      }
+    },
+    "alerts": [
+      {
+        "bot_id": "8403",
+        "key": "hist_epoch_perf_drift",
+        "severity": "WARN",
+        "title": "M47 전략 교체일(2026-12-28) 대비 가동일수(2026-12-27) 미동기화",
+        "details": "[8403] strategy_effective_since=2026-12-28 18:22:03 vs stats.perf_start_time=2026-12-27 21:16:38 (괴리 0.0h)",
+        "recommendation": "R48 가동일수·기준시드 전략 교체 시점 자동 정렬",
+        "meta": {
+          "eff_since": "2026-12-28 18:22:03",
+          "perf_start": "2026-12-27 21:16:38",
+          "drift_hours": 0.0,
+          "prev_strategy_sig": "BBTS20_Trend_4h|4h",
+          "new_strategy_sig": "BBTS25_Trend_4h|4h"
+        }
+      },
+      {
+        "bot_id": "8406",
+        "key": "hist_epoch_perf_drift",
+        "severity": "WARN",
+        "title": "M47 전략 교체일(2026-12-28) 대비 가동일수(2026-12-25) 미동기화",
+        "details": "[8406] strategy_effective_since=2026-12-28 18:22:03 vs stats.perf_start_time=2026-12-25 23:46:59 (괴리 0.0h)",
+        "recommendation": "R48 가동일수·기준시드 전략 교체 시점 자동 정렬",
+        "meta": {
+          "eff_since": "2026-12-28 18:22:03",
+          "perf_start": "2026-12-25 23:46:59",
+          "drift_hours": 0.0,
+          "prev_strategy_sig": "FUSION_Hybrid_2h|2h",
+          "new_strategy_sig": "FUSION_Hybrid_4h|4h"
+        }
+      }
+    ]
   },
   "m48_config_hazards": {
     "per_bot": {
       "8401": {
-        "balance": 15.87,
+        "balance": 16.22,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -177,7 +223,7 @@
         "hazards": []
       },
       "8403": {
-        "balance": 9.98,
+        "balance": 9.9,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -187,7 +233,7 @@
         "hazards": []
       },
       "8405": {
-        "balance": 9.91,
+        "balance": 9.99,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -197,7 +243,7 @@
         "hazards": []
       },
       "8407": {
-        "balance": 9.84,
+        "balance": 10.05,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -207,7 +253,7 @@
         "hazards": []
       },
       "8409": {
-        "balance": 9.74,
+        "balance": 10.08,
         "eq_scale": 1.0,
         "hazards": []
       },
@@ -222,38 +268,38 @@
   "m49_scanner_drop": {
     "per_bot": {
       "8401": {
-        "wl_n": 15,
-        "scan_n": 15,
+        "wl_n": 29,
+        "scan_n": 29,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8402": {
-        "wl_n": 20,
-        "scan_n": 20,
+        "wl_n": 29,
+        "scan_n": 29,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8403": {
-        "wl_n": 15,
-        "scan_n": 15,
+        "wl_n": 29,
+        "scan_n": 29,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8404": {
-        "wl_n": 12,
-        "scan_n": 12,
+        "wl_n": 29,
+        "scan_n": 29,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8405": {
-        "wl_n": 16,
-        "scan_n": 16,
+        "wl_n": 29,
+        "scan_n": 29,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8406": {
-        "wl_n": 17,
-        "scan_n": 17,
+        "wl_n": 29,
+        "scan_n": 29,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
@@ -264,14 +310,14 @@
         "silent_drop": false
       },
       "8408": {
-        "wl_n": 14,
-        "scan_n": 14,
+        "wl_n": 23,
+        "scan_n": 23,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
       "8409": {
-        "wl_n": 22,
-        "scan_n": 22,
+        "wl_n": 23,
+        "scan_n": 23,
         "zero_vol_ratio": 0.0,
         "silent_drop": false
       },
@@ -287,10 +333,10 @@
   "m50_8888_liveness": {
     "http_ok": true,
     "app_pids": [
-      "43931"
+      "28775"
     ],
     "stale_files": [],
-    "last_discord_age_sec": 61250.9,
+    "last_discord_age_sec": 0.0,
     "alerts": []
   },
   "alerts": [
@@ -301,6 +347,36 @@
       "title": "M46 복수 봇 간 동일 API 키 중복 감지 (8407, 8408, 8409, 8410)",
       "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
       "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)"
+    },
+    {
+      "bot_id": "8403",
+      "key": "hist_epoch_perf_drift",
+      "severity": "WARN",
+      "title": "M47 전략 교체일(2026-12-28) 대비 가동일수(2026-12-27) 미동기화",
+      "details": "[8403] strategy_effective_since=2026-12-28 18:22:03 vs stats.perf_start_time=2026-12-27 21:16:38 (괴리 0.0h)",
+      "recommendation": "R48 가동일수·기준시드 전략 교체 시점 자동 정렬",
+      "meta": {
+        "eff_since": "2026-12-28 18:22:03",
+        "perf_start": "2026-12-27 21:16:38",
+        "drift_hours": 0.0,
+        "prev_strategy_sig": "BBTS20_Trend_4h|4h",
+        "new_strategy_sig": "BBTS25_Trend_4h|4h"
+      }
+    },
+    {
+      "bot_id": "8406",
+      "key": "hist_epoch_perf_drift",
+      "severity": "WARN",
+      "title": "M47 전략 교체일(2026-12-28) 대비 가동일수(2026-12-25) 미동기화",
+      "details": "[8406] strategy_effective_since=2026-12-28 18:22:03 vs stats.perf_start_time=2026-12-25 23:46:59 (괴리 0.0h)",
+      "recommendation": "R48 가동일수·기준시드 전략 교체 시점 자동 정렬",
+      "meta": {
+        "eff_since": "2026-12-28 18:22:03",
+        "perf_start": "2026-12-25 23:46:59",
+        "drift_hours": 0.0,
+        "prev_strategy_sig": "FUSION_Hybrid_2h|2h",
+        "new_strategy_sig": "FUSION_Hybrid_4h|4h"
+      }
     }
   ]
 }

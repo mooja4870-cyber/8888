@@ -3201,10 +3201,12 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     bb_keys = _bb_std_keys_for_bot(cfg)
 
     prev_mode = str(cfg.get("VOL_REGIME_MODE") or "NORMAL")
+    _m51_allowed_keys = {"COOLDOWN_HOURS", "MAX_POSITIONS", "SL_ATR_MULT", "DON_SL_ATR_MULT", "BBTS_SL_ATR_MULT"}
     if prev_mode == "NORMAL" and target_mode != "NORMAL":
         snap = {}
-        for k in set(sl_keys + tp_keys + bb_keys + ["BE_GUARD_TRIGGER_PCT", "COOLDOWN_HOURS", "MAX_POSITIONS"]):
-            if k in cfg:
+        # [v1.55.0] Record ONLY safe timing/sl keys that M51 actually adapts; NEVER touch TP/BB_STD/BE_GUARD.
+        for k in set(sl_keys + ["COOLDOWN_HOURS", "MAX_POSITIONS"]):
+            if k in cfg and k in _m51_allowed_keys:
                 snap[k] = cfg[k]
         vol_baselines[str(bot_id)] = snap
 
@@ -3273,7 +3275,7 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     elif target_mode == "NORMAL":
         saved = vol_baselines.get(str(bot_id)) or {}
         for k, orig_v in saved.items():
-            if orig_v is not None and not _is_action_blocked(bot_id, f"{pb}:{k}"):
+            if k in _m51_allowed_keys and orig_v is not None and not _is_action_blocked(bot_id, f"{pb}:{k}"):
                 cur_v = cfg.get(k)
                 if cur_v != orig_v:
                     prev_values[k] = cur_v
@@ -3535,7 +3537,8 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
                 prev_values["ROC_ADX_MIN"] = v
                 cfg["ROC_ADX_MIN"] = 25.0
                 actions.append(f"ROC_ADX_MIN: {v:g}→25 (겨울 B급 돌파 억제)")
-        if "DON_VOL_MULT" in cfg and "DON_VOL_MULT" not in snap_w:
+        _v155_ml = bool(cfg.get("QUANT_MLP_ENABLED", False)) or bool(cfg.get("QUANT_ANTI_CHASE_ENABLED", False))
+        if (not _v155_ml) and "DON_VOL_MULT" in cfg and "DON_VOL_MULT" not in snap_w:
             v = _safe_float(cfg.get("DON_VOL_MULT"), 1.2)
             if v < 1.40:
                 snap_w["DON_VOL_MULT"] = v

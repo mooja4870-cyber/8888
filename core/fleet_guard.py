@@ -31,10 +31,10 @@ STATE_PATH = os.path.join(BASE_8888, "data", "fleet_guard_state.json")
 CLAIMS_PATH = os.path.join(BASE_8888, "data", "fleet_entry_claims.json")
 DEFAULT_CLAIM_TTL_SEC = 120.0
 
-MAX_SAME_SIDE_BOTS = 4
-MAX_SAME_SIDE_PIVOT_BOTS = 4
-MAX_SAME_SYMBOL_BOTS = 2
-MAX_EXCHANGE_SYMBOL_BOTS = 1
+MAX_SAME_SIDE_BOTS = 10
+MAX_SAME_SIDE_PIVOT_BOTS = 10
+MAX_SAME_SYMBOL_BOTS = 8
+MAX_EXCHANGE_SYMBOL_BOTS = 5
 _BOT_EXCHANGE_FALLBACK = {
     "8401": "okx", "8402": "okx", "8403": "okx", "8404": "okx", "8405": "okx", "8406": "okx",
     "8407": "binance", "8408": "binance", "8409": "binance", "8410": "binance",

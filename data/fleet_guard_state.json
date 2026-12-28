@@ -1,11 +1,11 @@
 {
-  "updated_ts": 1798426225.27,
-  "updated": "2026-12-28 11:50:25",
-  "btc_ts": 1798426183.18,
-  "btc_price": 48453.8,
-  "btc_ret_1h_pct": -0.69,
-  "btc_ret_2h_pct": -1.49,
-  "btc_ret_4h_pct": -2.22,
+  "updated_ts": 1798449867.44,
+  "updated": "2026-12-28 18:24:27",
+  "btc_ts": 1798449827.14,
+  "btc_price": 48304.2,
+  "btc_ret_1h_pct": 0.23,
+  "btc_ret_2h_pct": 0.67,
+  "btc_ret_4h_pct": -0.19,
   "intraday_regime": "NORMAL",
   "override_until_ts": 0.0,
   "override_until": "",
@@ -13,26 +13,33 @@
   "freeze_until_ts": 0.0,
   "freeze_until": "",
   "blocked_repeat_symbols": {},
-  "max_same_side_bots": 4,
-  "max_same_symbol_bots": 2,
-  "max_exchange_symbol_bots": 1,
+  "max_same_side_bots": 10,
+  "max_same_symbol_bots": 8,
+  "max_exchange_symbol_bots": 5,
   "open_side_bots": {
-    "long": [
-      "8403",
-      "8405"
-    ],
+    "long": [],
     "short": [
-      "8401",
+      "8402",
+      "8403",
       "8405",
+      "8406",
       "8407",
-      "8409"
+      "8408",
+      "8409",
+      "8410"
     ]
   },
   "open_sym_bots": {
-    "DOT/USDT:USDT": {
+    "APT/USDT:USDT": {
       "long": [],
       "short": [
         "8409"
+      ]
+    },
+    "BNB/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8405"
       ]
     },
     "ENA/USDT:USDT": {
@@ -47,29 +54,43 @@
         "8409"
       ]
     },
+    "LINK/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8406"
+      ]
+    },
     "ONDO/USDT:USDT": {
       "long": [],
       "short": [
-        "8401",
-        "8407"
+        "8402",
+        "8403",
+        "8407",
+        "8410"
       ]
     },
-    "PUMP/USDT:USDT": {
-      "long": [
-        "8403"
-      ],
-      "short": []
+    "OP/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8408"
+      ]
     },
-    "UNI/USDT:USDT": {
-      "long": [
-        "8405"
-      ],
-      "short": []
+    "XPL/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8408"
+      ]
+    },
+    "XRP/USDT:USDT": {
+      "long": [],
+      "short": [
+        "8408"
+      ]
     }
   },
   "open_ex_sym_bots": {
     "binance": {
-      "DOT/USDT:USDT": {
+      "APT/USDT:USDT": {
         "long": [],
         "short": [
           "8409"
@@ -84,34 +105,54 @@
       "ONDO/USDT:USDT": {
         "long": [],
         "short": [
-          "8407"
+          "8407",
+          "8410"
+        ]
+      },
+      "OP/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8408"
+        ]
+      },
+      "XPL/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8408"
+        ]
+      },
+      "XRP/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8408"
         ]
       }
     },
     "okx": {
+      "BNB/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8405"
+        ]
+      },
       "ENA/USDT:USDT": {
         "long": [],
         "short": [
           "8405"
         ]
       },
+      "LINK/USDT:USDT": {
+        "long": [],
+        "short": [
+          "8406"
+        ]
+      },
       "ONDO/USDT:USDT": {
         "long": [],
         "short": [
-          "8401"
-        ]
-      },
-      "PUMP/USDT:USDT": {
-        "long": [
+          "8402",
           "8403"
-        ],
-        "short": []
-      },
-      "UNI/USDT:USDT": {
-        "long": [
-          "8405"
-        ],
-        "short": []
+        ]
       }
     }
   }

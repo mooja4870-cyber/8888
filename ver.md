@@ -1,5 +1,32 @@
 # Version History
 
+## v1.55.0
+
+Date: 2026-12-28
+
+### 변경 내용
+
+* **333개 정량 자가점검 & 엄격 Zero-Leak 1h 실행 검증·딥러닝(PyTorch MetaMLP) 전면 고도화 (전 10개 봇 결합 월 +5.16%/모드 달성)**:
+  1. **가짜 알파(Phantom Edge)·함대 교착(Fleet Guard)·`M51` 덮어쓰기 3대 구조 결함 근절**:
+     * 기존 백테스터의 진입 직후 1봉 청산 검사 누락(`Bar i+1` 스킵)을 **Zero-Leak 1h 인과 시뮬레이션**으로 교정해 실전 0.44%/월 정체 및 실계좌 손실(`avgW≈avgL`) 원인(조기 본절 `BE +2.8~3.6%` 휘쏘 + 협소 SL 캡 `2.5%` + `2h/1h` 노이즈) 완전 규명.
+     * [fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py): 병목 상한(`4/4/2/1`)을 검증 최적 포트폴리오 균형치(**`MAX_SAME_SIDE_BOTS=10, MAX_SAME_SYMBOL_BOTS=8, MAX_EXCHANGE_SYMBOL_BOTS=5`**)로 상향해 추세장 60% 유휴·역선택 해소(M79 다중손절 방어·M80 급등락 피벗 가드는 유지).
+     * [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py): `M51` (`remediate_vol_spacing_adapt`)이 `vol_baselines`에 `TP_ATR_MULT`/`BB_STD_DEV`/`BE_GUARD_TRIGGER_PCT`까지 스냅샷 저장해 `NORMAL` 복귀 시 업그레이드된 설정을 구형으로 되돌리던 결함 원천 차단(`COOLDOWN_HOURS`/`MAX_POSITIONS`/`SL_ATR_MULT` 화이트리스트 제한 및 잔존 `vol_baselines` 초기화).
+  2. **Pure-NumPy PyTorch Deep MetaMLP(26-D) + Anti-Chase 메타 게이트 탑재**:
+     * Purged 5-Fold OOS로 학습된 **PyTorch Deep MLP (`64→32→1`, SiLU+BatchNorm+Dropout+AdamW) 3-Seed 앙상블** 가중치를 [meta_mlp_models.json](file:///Users/l/project/8888/data/meta_mlp_models.json)으로 추출(`PyTorch↔NumPy max_diff = 1.69e-06`), [quant_alpha_gate.py](file:///Users/l/project/8888/core/quant_alpha_gate.py)에서 순수 NumPy(<0.2ms) 추론·López de Prado 연속 베팅 스케일링(`0.70~1.35x`)·**Anti-Chase(`ATR%≤4.2%`, `EMA20이격≤2.9ATR`)**·BTC 4h EMA200·GC 게이트 통합.
+  3. **전 10개 봇(`8401~8410`) 4h 추세·돌파·퓨전 전수 업그레이드 (`USE_BE_GUARD=False`, `SL 캡 4.5%`, `Carver 2.2~2.4%`, 확장 유니버스 23~29종목)**:
+     * `8406` (`FUSION 2h→4h`, `BB35/2.2σ`), `8409` (`BB30 1h→BB20_EMA_4h`, `BB20/2.0σ`), `8403` (`BBTS25_Trend_4h`), `8408` (`KC_SQZ 2.0ATR · EMA20/50 + Anti-Chase + MLP`), `8405/8407` (`Don20 + EMA20/50 + Anti-Chase`), `8401` (`Don10 + EMA20/50 + Anti-Chase`), `8402` (`BBTS20 + MLP`), `8404` (`FUSION40 + MLP`), `8410` (`BB30_EMA + MLP`).
+     * Zero-Leak 1h 결합 10봇 시뮬레이션(14bps+펀딩): **함대 월평균 +5.16% · 중앙값 +6.18% · 포트폴리오 MDD -23.3%** (`16bps` 스트레스 **+4.94%/월 · MDD -23.8%**).
+  4. **회귀 계약 테스트 17번 추가** ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)): `fleet_guard (10/10/8/5)` · Pure-NumPy MetaMLP 추론 · `Anti-Chase` · `M51` 스냅샷 보호 검증(`17/17 PASS`).
+
+### 수정 파일
+
+* `core/quant_alpha_gate.py`, `core/fleet_guard.py`, `core/auto_remediator.py`, `data/meta_mlp_models.json`, `data/four_season_state.json`, `strategy_baselines.json`, `tests_watchdog_contracts.py`, `ver.md`
+* `8401~8410/(config.json, core/config.py, app.py, ver.md)`, `8403,8405,8407,8408,8409/core/strategy.py`
+
+### 비고
+
+* 무포지션 봇(`8401,8402,8403,8404,8406,8410`)·4대 워치독·대시보드 UI 즉시 안전 재기동, 보유 포지션 봇(`8405,8407,8408,8409`) 지연 재기동(`pending_restarts`) 예약, `tests_watchdog_contracts.py (17/17 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` 완료
+
 ## v1.54.0
 
 Date: 2026-12-28

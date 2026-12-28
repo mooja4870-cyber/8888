@@ -1,41 +1,41 @@
 {
-  "updated": "2026-12-28 11:36:04",
-  "score": 98,
+  "updated": "2026-12-28 18:22:03",
+  "score": 94,
   "grade": "S (최적)",
   "breakdown": {
     "process_and_sync_30": 30,
-    "protection_and_margin_25": 25,
+    "protection_and_margin_25": 23,
     "infra_and_clock_15": 15,
-    "portfolio_exposure_15": 13,
-    "alpha_and_tca_15": 15
+    "portfolio_exposure_15": 15,
+    "alpha_and_tca_15": 11
   },
   "activity": {
     "open_bots": 5,
-    "open_positions": 6,
-    "since_orders": 5,
-    "net_pnl_usdt": -0.58,
-    "max_idle_h": 59.8
+    "open_positions": 7,
+    "since_orders": 10,
+    "net_pnl_usdt": 0.35,
+    "max_idle_h": 66.6
   },
   "active_critical": 0,
-  "active_warn": 1,
+  "active_warn": 3,
   "last_briefing_date": "2026-12-28",
   "briefed_now": false,
   "portfolio": {
     "m16_exposure": {
-      "total_equity": 111.96,
-      "gross_notional": 32.42,
-      "net_notional": -16.9,
-      "long_notional": 7.76,
-      "short_notional": 24.66,
-      "directional_bias_pct": 52.1,
-      "fleet_leverage": 0.29,
+      "total_equity": 112.87,
+      "gross_notional": 30.36,
+      "net_notional": -30.36,
+      "long_notional": 0.0,
+      "short_notional": 30.36,
+      "directional_bias_pct": 100.0,
+      "fleet_leverage": 0.27,
       "total_positions": 6,
       "crowded_symbol_sides": {},
       "fleet_24h_change_pct": null
     },
     "m21_tca": {
       "8401": {
-        "sample_n": 1,
+        "sample_n": 2,
         "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
@@ -49,7 +49,7 @@
         "dust_positions": 0
       },
       "8403": {
-        "sample_n": 0,
+        "sample_n": 1,
         "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
@@ -63,7 +63,7 @@
         "dust_positions": 0
       },
       "8405": {
-        "sample_n": 1,
+        "sample_n": 2,
         "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
@@ -91,7 +91,7 @@
         "dust_positions": 0
       },
       "8409": {
-        "sample_n": 2,
+        "sample_n": 3,
         "est_rt_fee_bps": null,
         "baseline_cost_bps": 12.0,
         "stale_open_orders": 0,
@@ -108,7 +108,7 @@
     "m22_alpha_regime": {
       "per_bot_alpha": {
         "8401": {
-          "sample_n": 1,
+          "sample_n": 2,
           "status": "insufficient_sample"
         },
         "8402": {
@@ -116,7 +116,7 @@
           "status": "insufficient_sample"
         },
         "8403": {
-          "sample_n": 0,
+          "sample_n": 1,
           "status": "insufficient_sample"
         },
         "8404": {
@@ -124,7 +124,7 @@
           "status": "insufficient_sample"
         },
         "8405": {
-          "sample_n": 1,
+          "sample_n": 2,
           "status": "insufficient_sample"
         },
         "8406": {
@@ -140,7 +140,7 @@
           "status": "insufficient_sample"
         },
         "8409": {
-          "sample_n": 2,
+          "sample_n": 3,
           "status": "insufficient_sample"
         },
         "8410": {
@@ -150,12 +150,12 @@
       },
       "btc_regime": {
         "ok": true,
-        "price": 48629.1,
-        "ret_1h_pct": -0.33,
-        "ret_2h_pct": -1.14,
-        "ret_4h_pct": -1.86,
-        "ret_24h_pct": -1.15,
-        "vol_ratio_6h_vs_48h": 1.13
+        "price": 48269.5,
+        "ret_1h_pct": 0.16,
+        "ret_2h_pct": 0.6,
+        "ret_4h_pct": -0.26,
+        "ret_24h_pct": -2.79,
+        "vol_ratio_6h_vs_48h": 1.14
       }
     },
     "m30_otr": {
@@ -185,9 +185,9 @@
         "otr_15m": 0.0
       },
       "8406": {
-        "order_events_15m": 0,
+        "order_events_15m": 1,
         "fills_15m": 0,
-        "otr_15m": 0.0
+        "otr_15m": 1.0
       },
       "8407": {
         "order_events_15m": 0,
@@ -196,7 +196,7 @@
       },
       "8408": {
         "order_events_15m": 0,
-        "fills_15m": 0,
+        "fills_15m": 2,
         "otr_15m": 0.0
       },
       "8409": {
@@ -205,16 +205,16 @@
         "otr_15m": 0.0
       },
       "8410": {
-        "order_events_15m": 0,
-        "fills_15m": 0,
-        "otr_15m": 0.0
+        "order_events_15m": 3,
+        "fills_15m": 1,
+        "otr_15m": 3.0
       }
     },
     "m31_parity": {
       "8401": {
-        "maker_attempts_24h": 1,
+        "maker_attempts_24h": 0,
         "maker_fills_24h": 0,
-        "maker_fill_ratio_pct": 0.0,
+        "maker_fill_ratio_pct": null,
         "adverse_selection_5m_pct": null
       },
       "8402": {
@@ -224,9 +224,9 @@
         "adverse_selection_5m_pct": null
       },
       "8403": {
-        "maker_attempts_24h": 1,
-        "maker_fills_24h": 1,
-        "maker_fill_ratio_pct": 100.0,
+        "maker_attempts_24h": 0,
+        "maker_fills_24h": 0,
+        "maker_fill_ratio_pct": null,
         "adverse_selection_5m_pct": null
       },
       "8404": {
@@ -236,9 +236,9 @@
         "adverse_selection_5m_pct": null
       },
       "8405": {
-        "maker_attempts_24h": 3,
-        "maker_fills_24h": 1,
-        "maker_fill_ratio_pct": 33.3,
+        "maker_attempts_24h": 0,
+        "maker_fills_24h": 0,
+        "maker_fill_ratio_pct": null,
         "adverse_selection_5m_pct": null
       },
       "8406": {
@@ -248,9 +248,9 @@
         "adverse_selection_5m_pct": null
       },
       "8407": {
-        "maker_attempts_24h": 2,
-        "maker_fills_24h": 1,
-        "maker_fill_ratio_pct": 50.0,
+        "maker_attempts_24h": 0,
+        "maker_fills_24h": 0,
+        "maker_fill_ratio_pct": null,
         "adverse_selection_5m_pct": null
       },
       "8408": {
@@ -260,15 +260,15 @@
         "adverse_selection_5m_pct": null
       },
       "8409": {
-        "maker_attempts_24h": 1,
-        "maker_fills_24h": 1,
-        "maker_fill_ratio_pct": 100.0,
-        "adverse_selection_5m_pct": null
-      },
-      "8410": {
         "maker_attempts_24h": 0,
         "maker_fills_24h": 0,
         "maker_fill_ratio_pct": null,
+        "adverse_selection_5m_pct": null
+      },
+      "8410": {
+        "maker_attempts_24h": 1,
+        "maker_fills_24h": 0,
+        "maker_fill_ratio_pct": 0.0,
         "adverse_selection_5m_pct": null
       }
     }

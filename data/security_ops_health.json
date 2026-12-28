@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-28 11:36:03",
+  "updated": "2026-12-28 18:22:01",
   "m28_usdt_peg": {
-    "usdt_usd_avg": 0.99945,
+    "usdt_usd_avg": 0.99924,
     "sources": {
-      "binance": 0.99945,
-      "okx": 0.99945
+      "binance": 0.99925,
+      "okx": 0.99924
     },
-    "max_dev_pct": 0.055
+    "max_dev_pct": 0.076
   },
   "m29_env_perms": {
     "8401": "600",
@@ -22,52 +22,52 @@
   },
   "m32_feed_freeze": {
     "8401": {
-      "age_sec": 142.7,
-      "pairs": 15,
+      "age_sec": 37.5,
+      "pairs": 29,
       "frozen_streak": 0
     },
     "8402": {
-      "age_sec": 179.6,
-      "pairs": 20,
+      "age_sec": 29.9,
+      "pairs": 29,
       "frozen_streak": 0
     },
     "8403": {
-      "age_sec": 271.8,
-      "pairs": 15,
+      "age_sec": 18.3,
+      "pairs": 29,
       "frozen_streak": 0
     },
     "8404": {
-      "age_sec": 282.3,
-      "pairs": 12,
+      "age_sec": 3.7,
+      "pairs": 29,
       "frozen_streak": 0
     },
     "8405": {
-      "age_sec": 158.4,
-      "pairs": 16,
+      "age_sec": 53.1,
+      "pairs": 29,
       "frozen_streak": 0
     },
     "8406": {
-      "age_sec": 185.4,
-      "pairs": 17,
+      "age_sec": 97.8,
+      "pairs": 29,
       "frozen_streak": 0
     },
     "8407": {
-      "age_sec": 222.7,
+      "age_sec": 31.7,
       "pairs": 23,
       "frozen_streak": 0
     },
     "8408": {
-      "age_sec": 295.6,
-      "pairs": 14,
+      "age_sec": 15.2,
+      "pairs": 23,
       "frozen_streak": 0
     },
     "8409": {
-      "age_sec": 102.3,
-      "pairs": 22,
+      "age_sec": 71.9,
+      "pairs": 23,
       "frozen_streak": 0
     },
     "8410": {
-      "age_sec": 143.4,
+      "age_sec": 68.4,
       "pairs": 25,
       "frozen_streak": 0
     }
@@ -81,7 +81,9 @@
   },
   "m34_canary_ledger_backup": {
     "canary": {
-      "checked": false
+      "checked": true,
+      "discord_ok": true,
+      "proactive_discord_ok": true
     },
     "corrupted_json": {},
     "truncated_csv": {},
