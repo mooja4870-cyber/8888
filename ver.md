@@ -1,5 +1,26 @@
 # Version History
 
+## v1.61.2
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* 8888 대시보드(`_build_virtual_reset_summary`) 및 디스코드 알림(`build_virtual_reset_data`)의 「기존 실자산 추이 기준」 vs 「만약 지금 모든 봇 초기화한다면 기준」 100% 일치 동기화
+* `data/virtual_reset_baseline.json` 기준 시각(`2026-12-29 20:47:20`) 및 초기 자본금(`8401=$13.711`, `8402~8410=$10.00`, 합계 `$103.711`) 동기화 + `use_actual_seeds: true` 적용
+* 구형 12-25 `discord_state_sim_*.json` 캐시 7개 정리로 신규 T0 기준 1:1 동등 스파크라인·누적·일평균 수익률 보장
+
+### 수정 파일
+
+* app.py
+* discord_alert.py
+* data/virtual_reset_baseline.json
+* ver.md
+
+### 비고
+
+* 실자산 기준(`summary`) vs 8888 초기화 기준(`virtual_reset_summary`) vs 디스코드 초기화 기준(`build_virtual_reset_data`) 1:1 일치 검증 완료
+
 ## v1.61.1
 
 Date: 2026-12-29

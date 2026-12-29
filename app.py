@@ -1796,6 +1796,7 @@ def _build_virtual_reset_summary(bots):
     t0_str = str(vb["reset_at"])[:19]
     t0_prefix = t0_str[:16]
     sim_seed_unit = float(vb.get("virtual_seed_per_bot") or 10.0)
+    use_actual_seeds = bool(vb.get("use_actual_seeds", False))
     seeds_map = vb.get("seeds") or {}
     sim_days = bot_days(t0_str)
 
@@ -1822,16 +1823,17 @@ def _build_virtual_reset_summary(bots):
             t0_real = float(seeds_map.get(bid) or live_bal or 0)
         except (TypeError, ValueError):
             t0_real = live_bal
+        sim_seed_bot = t0_real if (use_actual_seeds and t0_real > 0) else sim_seed_unit
         ratio = (live_bal / t0_real) if t0_real > 0 else 1.0
-        sim_bal = round(sim_seed_unit * ratio, 4)
+        sim_bal = round(sim_seed_bot * ratio, 4)
         tot_assets += sim_bal
-        tot_seed += sim_seed_unit
-        b_cum = ((sim_bal - sim_seed_unit) / sim_seed_unit) * 100.0 if sim_seed_unit > 0 else 0.0
+        tot_seed += sim_seed_bot
+        b_cum = ((sim_bal - sim_seed_bot) / sim_seed_bot) * 100.0 if sim_seed_bot > 0 else 0.0
         b_daily = (b_cum / sim_days) if sim_days else 0.0
-        sim_daily_num += b_daily * sim_seed_unit
+        sim_daily_num += b_daily * sim_seed_bot
         bot_sim_rows.append((bid, sim_bal, b_cum))
 
-        du = sim_bal - sim_seed_unit
+        du = sim_bal - sim_seed_bot
         if du > 0.005:
             pb += 1
         elif du < -0.005:
@@ -1906,11 +1908,12 @@ def _build_virtual_reset_summary(bots):
                 for b in bots:
                     bid = str(b.get("name") or "")
                     t0_r = float(seeds_map.get(bid) or 0)
+                    sim_sb = t0_r if (use_actual_seeds and t0_r > 0) else sim_seed_unit
                     snap_b = sbots.get(bid)
                     if snap_b is not None and t0_r > 0:
-                        pt += sim_seed_unit * (float(snap_b) / t0_r)
+                        pt += sim_sb * (float(snap_b) / t0_r)
                     else:
-                        pt += sim_seed_unit
+                        pt += sim_sb
                 spark_data.append(round(pt, 2))
             except Exception:
                 continue

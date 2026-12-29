@@ -902,6 +902,7 @@ def build_virtual_reset_data(data, baseline_path=VIRTUAL_RESET_FILE):
     t0_str = str(baseline["reset_at"])
     sim_days = app.bot_days(t0_str)
     sim_seed_unit = float(baseline.get("virtual_seed_per_bot") or 10.0)
+    use_actual_seeds = bool(baseline.get("use_actual_seeds", False))
 
     tot_assets = 0.0
     tot_seed = 0.0
@@ -910,7 +911,7 @@ def build_virtual_reset_data(data, baseline_path=VIRTUAL_RESET_FILE):
         live_bal = _bot_live_balance(b)
         t0_real = float(baseline["seeds"].get(bid) or live_bal)
         ratio = (live_bal / t0_real) if t0_real > 0 else 1.0
-        sim_seed = sim_seed_unit
+        sim_seed = t0_real if (use_actual_seeds and t0_real > 0) else sim_seed_unit
         sim_bal = round(sim_seed * ratio, 4)
         pnl = round(sim_bal - sim_seed, 4)
         b["perf_start"] = t0_str
