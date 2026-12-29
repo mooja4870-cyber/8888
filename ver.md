@@ -1,5 +1,28 @@
 # Version History
 
+## v1.61.7
+
+Date: 2026-12-30
+
+### 변경 내용
+
+* **iteration 165 중 포착된 M68 `VOL_REGIME_MODE` 오탐 핑퐁(`crit=10`, 스코어 `94→85`) & R30 라벨 전용 무의미 재기동 근본 해소**
+  * `core/structural_integrity_auditor.py` (`audit_watchdog_pingpong`): `VOL_REGIME_MODE` / `FOUR_SEASON_MODE` 등 시장 변동성 상태 라벨이 4시간 이상 간격으로 자연 순환(`NORMAL→ULTRA_LOW→NORMAL`, 8.2h 간격 등)하는 경우를 M68 자가충돌 핑퐁 오탐에서 제외 (`< 4h` 급속 스래싱 또는 24h 내 `4회+` 전환만 경보)
+  * `core/auto_remediator.py` (`remediate_vol_spacing_adapt`): `VOL_REGIME_MODE` 라벨만 단독 변경되고 실제 매매 파라미터(SL/TP/Cooldown/MaxPos) 변동이 없을 때 불필요한 전 봇 재기동을 생략하고 디스크·이력만 기록
+  * `data/proactive_alerts.json` 내 10개 봇의 `05:13` 오탐 `prof_m68_watchdog_pingpong` 경보 정리 + `watchdog_profitability.py`·`watchdog_entry.py` 재기동 반영
+* 회귀 계약 테스트 #22(`test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only`) 추가 (22/22 PASS)
+
+### 수정 파일
+
+* core/structural_integrity_auditor.py
+* core/auto_remediator.py
+* tests_watchdog_contracts.py
+* ver.md
+
+### 비고
+
+* 스코어카드 CRITICAL `10건 → 0건`, 스코어 `85(A) → 94(S 최적)` 복원 및 `verify_all.py` 10/10 PASS 검증 완료
+
 ## v1.61.6
 
 Date: 2026-12-30

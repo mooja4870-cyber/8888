@@ -295,6 +295,7 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
     alerts: List[Dict[str, Any]] = []
     per_bot: Dict[str, Dict[str, Any]] = {}
 
+    _REGIME_STATE_FIELDS = {"VOL_REGIME_MODE", "FOUR_SEASON_MODE"}
     oscillating: Dict[str, List[Dict[str, Any]]] = {}
     for (bid, fld), ops in field_ops.items():
         dirs = {o[1] for o in ops}
@@ -302,6 +303,11 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
         str_flips = {d for d in dirs if "->" in d}
         has_bool_flip = len(str_flips) >= 2 and any(f"{b}->{a}" in str_flips for s in str_flips for a, b in [s.split("->", 1)])
         if has_numeric_flip or has_bool_flip or len(ops) >= 6:
+            if fld in _REGIME_STATE_FIELDS:
+                sorted_ts = sorted(o[0] for o in ops)
+                min_gap = min((b - a for a, b in zip(sorted_ts, sorted_ts[1:])), default=999999.0)
+                if len(ops) < 4 and min_gap >= 14400.0:
+                    continue
             pbs = sorted({o[2] for o in ops})
             emerg_pbs = {"R11_loss_streak_kill", "R58_sudden_drawdown_guard", "R2_safety_guard", "R50_m71_carver_pace"}
             non_emerg = [p for p in pbs if p not in emerg_pbs]

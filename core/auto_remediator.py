@@ -3300,6 +3300,17 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
         vol_baselines.pop(str(bot_id), None)
 
     _atomic_write_json(_FOUR_SEASON_STATE_FILE, fs_state)
+    if len(actions) == 1 and actions[0].startswith("VOL_REGIME_MODE:"):
+        _save_bot_config_with_backup(cfg_path, cfg)
+        _check_and_mark_cooldown(bot_id, pb, cooldown_sec=cd_sec, dry_run=False)
+        _append_history_event(
+            str(bot_id), pb, f"M51 변동성 상태 라벨 갱신 ({target_mode})",
+            actions + ["라벨 전용 갱신 (엔진 재기동 생략)"],
+            str(alert.get("details") or pb), severity="INFO", notify_discord=False,
+            extra={"eval_status": "skipped_na", "prev_values": prev_values},
+        )
+        return {"applied": True, "restarted": False, "restart_detail": "label_only_no_restart", "actions": actions}
+
     return _apply_and_restart(
         bot_id, cwd, pb, f"M51 변동성 주기·비대칭 적응 ({target_mode})", actions,
         reason=str(alert.get("details") or pb), cfg_path=cfg_path, cfg=cfg,

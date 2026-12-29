@@ -987,6 +987,43 @@ def test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns():
         assert st_after["symbol_loss_streak"] == {}
 
 
+def test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only():
+    """Contract 22: Natural >4h VOL_REGIME_MODE transitions must not trigger M68 ping-pong or pointless restarts."""
+    import core.structural_integrity_auditor as structural_integrity_auditor
+    import core.auto_remediator as auto_remediator
+
+    with tempfile.TemporaryDirectory() as tmp:
+        hp = os.path.join(tmp, "hist.json")
+        now = time.time()
+        json.dump(
+            {
+                "events": [
+                    {"ts": now - 29500, "bot_id": "8401", "playbook": "R30_vol_spacing_adapt", "actions": ["VOL_REGIME_MODE: NORMAL→ULTRA_LOW"]},
+                    {"ts": now - 600, "bot_id": "8401", "playbook": "R30_vol_spacing_adapt", "actions": ["VOL_REGIME_MODE: ULTRA_LOW→NORMAL"]},
+                    {"ts": now - 300, "bot_id": "8402", "playbook": "R30_vol_spacing_adapt", "actions": ["VOL_REGIME_MODE: NORMAL→ULTRA_LOW"]},
+                    {"ts": now - 60, "bot_id": "8402", "playbook": "R30_vol_spacing_adapt", "actions": ["VOL_REGIME_MODE: ULTRA_LOW→NORMAL"]},
+                ]
+            },
+            open(hp, "w"),
+        )
+        with patch.object(structural_integrity_auditor, "HISTORY_FILE", hp):
+            rep = structural_integrity_auditor.audit_watchdog_pingpong(["8401", "8402"])
+        assert not rep["per_bot"]["8401"]["oscillating_fields"], f"8h VOL_REGIME_MODE round-trip must not flag M68: {rep}"
+        assert rep["per_bot"]["8402"]["oscillating_fields"], f"<4h VOL_REGIME_MODE thrashing must flag M68: {rep}"
+
+        bdir = os.path.join(tmp, "8405")
+        os.makedirs(bdir, exist_ok=True)
+        json.dump({"VOL_REGIME_MODE": "ULTRA_LOW", "COOLDOWN_HOURS": 5.0}, open(os.path.join(bdir, "config.json"), "w"))
+        fs_p = os.path.join(tmp, "fs.json")
+        json.dump({"vol_regime": "NORMAL", "vol_baselines": {}}, open(fs_p, "w"))
+        with patch.object(auto_remediator, "_FOUR_SEASON_STATE_FILE", fs_p), \
+             patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_append_history_event"), \
+             patch.object(auto_remediator, "_apply_and_restart", side_effect=AssertionError("label-only R30 must not restart")):
+            res = auto_remediator.remediate_vol_spacing_adapt("8405", bdir, {"meta": {"vol_regime": "NORMAL"}})
+        assert res["applied"] is True and res["restarted"] is False and res["restart_detail"] == "label_only_no_restart"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -1009,7 +1046,8 @@ def run_all():
     test_cooldown_mutex_and_m79_epoch_reset_cutoff()
     test_discord_reset_clears_prereset_locks()
     test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (21/21)")
+    test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (22/22)")
 
 
 if __name__ == "__main__":
