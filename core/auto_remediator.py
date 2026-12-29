@@ -2603,13 +2603,8 @@ def remediate_oi_crowding_or_shadow_filter(
     elif key == "prof_shadow_opp_cost":
         meta = alert.get("meta") if isinstance(alert.get("meta"), dict) else {}
         if meta.get("opp_hit") and meta.get("dominant_filter") == "쿨다운" and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
-            # Mutual exclusion: do not relax cooldown if a defensive cooldown tightening ran within 24h
-            hist_doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
-            now_ts = time.time()
-            for def_pb in ("R2_mdd_warn", "R2_mdd_kill", "R3_alpha_tune", "R11_loss_streak_warn", "R11_loss_streak_kill", "R21_prof_session_seasonality", "R21_prof_funding_carry_drain"):
-                last_def = _safe_float((hist_doc.get("cooldowns") or {}).get(f"{bot_id}:{def_pb}"), 0.0)
-                if (now_ts - last_def) < 86400:
-                    return {"applied": False, "skipped": f"cooldown_hardened_recently_{def_pb}"}
+            if _has_cooldown_defense_lock(bot_id, hours=48.0):
+                return {"applied": False, "skipped": "cooldown_hardened_recently"}
             cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
             if cur_cd > 4.0:
                 new_cd = max(4.0, round(cur_cd - 2.0, 1))
@@ -3246,7 +3241,11 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
                 )
                 else 5.0
             )
-        if cur_cd > _cd_floor_30 + 0.1 and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS"):
+        if (
+            cur_cd > _cd_floor_30 + 0.1
+            and not _is_action_blocked(bot_id, f"{pb}:COOLDOWN_HOURS")
+            and not _has_cooldown_defense_lock(bot_id, hours=48.0)
+        ):
             new_cd = max(_cd_floor_30, round(cur_cd - 1.0, 1))
             if new_cd < cur_cd - 0.1:
                 prev_values["COOLDOWN_HOURS"] = orig_cfg.get("COOLDOWN_HOURS")
@@ -3290,6 +3289,8 @@ def remediate_vol_spacing_adapt(bot_id: str, cwd: str, alert: Dict[str, Any]) ->
     elif target_mode == "NORMAL":
         saved = vol_baselines.get(str(bot_id)) or {}
         for k, orig_v in saved.items():
+            if k == "COOLDOWN_HOURS" and _has_cooldown_defense_lock(bot_id, hours=48.0):
+                continue
             if k in _m51_allowed_keys and orig_v is not None and not _is_action_blocked(bot_id, f"{pb}:{k}"):
                 cur_v = cfg.get(k)
                 if cur_v != orig_v:
@@ -3519,7 +3520,10 @@ def remediate_four_season_mode(bot_id: str, cwd: str, alert: Dict[str, Any]) -> 
             actions.append(f"MAX_POSITIONS: {cur_mp}→{_max_winter_mp} (겨울 하락장 현금비중 확대)")
         cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
         _pa_r33 = load_proactive_alerts().get("active") or {}
-        _starved_r33 = f"{bot_id}:prof_m63_zero_trade_starvation" in _pa_r33
+        _starved_r33 = (
+            f"{bot_id}:prof_m63_zero_trade_starvation" in _pa_r33
+            or _has_recent_playbook_field(bot_id, ("R44_m63_starvation", "R23_shadow_relax"), "COOLDOWN_HOURS", hours=24.0)
+        )
         _w_cd_floor = 4.5 if (
             str(cfg.get("TIMEFRAME") or "").lower() == "1h"
             and (bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)) or int(_safe_float(_sc33.get("n_30d"), 0)) < 10)
@@ -4176,6 +4180,32 @@ _QUANT_ALPHA_PB_MAP = {
 }
 
 
+_DEFENSE_COOLDOWN_PBS = (
+    "R58_sudden_drawdown_guard",
+    "R33_four_season_mode",
+    "R23_oi_crowding",
+    "R3_alpha_tune",
+    "R11_loss_streak_warn",
+    "R11_loss_streak_kill",
+    "R2_mdd_warn",
+    "R2_mdd_kill",
+    "R21_prof_session_seasonality",
+    "R21_prof_funding_carry_drain",
+    "R51_m72_stability_guard",
+    "R53_m74_squeeze_shield",
+)
+
+
+def _has_cooldown_defense_lock(bot_id: str, hours: float = 48.0) -> bool:
+    """Return True if a defensive/regime playbook hardened COOLDOWN_HOURS recently or holds an active block."""
+    if _has_recent_playbook_field(bot_id, _DEFENSE_COOLDOWN_PBS, "COOLDOWN_HOURS", hours=hours):
+        return True
+    return any(
+        _is_action_blocked(bot_id, f"{dpb}:COOLDOWN_HOURS")
+        for dpb in ("R58_sudden_drawdown_guard", "R33_four_season_mode", "R23_oi_crowding", "R3_alpha_tune")
+    )
+
+
 def _has_recent_playbook_field(
     bot_id: str, playbooks: Tuple[str, ...], field_name: str, hours: float = 24.0
 ) -> bool:
@@ -4379,7 +4409,7 @@ def remediate_quant_alpha_alert(
                 for ak in ("fee_ratio", "alpha_decay_early", "prof_m57_fee_edge_gate")
             )
             m57_net = _safe_float((((qa.get("m57_fee_edge_gate") or {}).get("per_bot") or {}).get(bot_id) or {}).get("net_20"), 0.0)
-            if not has_fee_def and m57_net >= 0.0:
+            if not has_fee_def and m57_net >= 0.0 and not _has_cooldown_defense_lock(bot_id, hours=48.0):
                 cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 6.0)
                 _set_field("COOLDOWN_HOURS", max(4.0, round(cur_cd - 2.0, 1)), "과도 쿨다운 2h 완화")
 
@@ -4956,21 +4986,34 @@ def audit_and_remediate_sudden_drawdown(
     now_ts = time.time()
     cutoff_dt = dt.datetime.now() - dt.timedelta(hours=window_hours)
     cutoff_str = cutoff_dt.strftime("%Y-%m-%d %H:%M")
+    bot_strs = [str(b) for b in bots if not os.path.exists(os.path.join(BASE_PROJECT, str(b), ".stopped"))]
 
-    # 1) Measure fleet rolling 8h peak-to-latest drop from asset_history.json
+    # Clamp M79 drawdown window at post-reset epoch boundaries so manual flatten/reset never emits phantom crashes
+    seeds_doc = _load_json(os.path.join(BASE_8888, "seeds.json"), {}) or {}
+    bot_cutoff_map: Dict[str, str] = {}
+    for bid in bot_strs:
+        ps = str(((seeds_doc.get(bid) or {}) if isinstance(seeds_doc, dict) else {}).get("perf_start") or "").strip()[:16]
+        bot_cutoff_map[bid] = max(cutoff_str, ps) if len(ps) >= 16 else cutoff_str
+    all_reset_recent = bool(bot_strs) and all(
+        bid in seeds_doc and str((seeds_doc[bid] or {}).get("perf_start") or "").strip()[:16] > cutoff_str
+        for bid in bot_strs
+    )
+    fleet_cutoff_str = max(cutoff_str, min(bot_cutoff_map.values())) if all_reset_recent else cutoff_str
+
+    # 1) Measure fleet rolling 8h peak-to-latest drop from asset_history.json (clamped to epoch reset)
     ah_path = os.path.join(BASE_8888, "asset_history.json")
     ah_rows = _load_json(ah_path, []) or []
     recent_pts = [
         (str(r.get("ts") or ""), _safe_float(r.get("v"), 0.0))
         for r in ah_rows
-        if isinstance(r, dict) and str(r.get("ts") or "") >= cutoff_str and _safe_float(r.get("v"), 0.0) > 0
+        if isinstance(r, dict) and str(r.get("ts") or "") >= fleet_cutoff_str and _safe_float(r.get("v"), 0.0) > 0
     ]
     fleet_drop_pct = 0.0
     fleet_drop_usd = 0.0
     fleet_peak_val = 0.0
     fleet_cur_val = 0.0
     fleet_peak_ts = ""
-    if recent_pts:
+    if len(recent_pts) >= 2:
         peak_pt = max(recent_pts, key=lambda x: x[1])
         fleet_peak_ts, fleet_peak_val = peak_pt[0], peak_pt[1]
         fleet_cur_val = recent_pts[-1][1]
@@ -4978,17 +5021,21 @@ def audit_and_remediate_sudden_drawdown(
             fleet_drop_usd = fleet_cur_val - fleet_peak_val
             fleet_drop_pct = (fleet_drop_usd / fleet_peak_val) * 100.0
 
-    # 2) Measure per-bot 8h peak-to-latest drop from snapshots.json + live_ex_bots
+    # 2) Measure per-bot 8h peak-to-latest drop from snapshots.json + live_ex_bots (clamped per bot epoch)
     if snapshots is None:
         snapshots = _load_json(os.path.join(BASE_8888, "snapshots.json"), []) or []
-    bot_strs = [str(b) for b in bots if not os.path.exists(os.path.join(BASE_PROJECT, str(b), ".stopped"))]
     bot_peak: Dict[str, float] = {}
     bot_cur: Dict[str, float] = {}
     for sn in snapshots:
-        if not isinstance(sn, dict) or str(sn.get("ts") or "") < cutoff_str:
+        if not isinstance(sn, dict):
+            continue
+        sn_ts = str(sn.get("ts") or "")
+        if sn_ts < cutoff_str:
             continue
         bmap = sn.get("bots") or {}
         for bid in bot_strs:
+            if sn_ts < bot_cutoff_map.get(bid, cutoff_str):
+                continue
             v = bmap.get(bid)
             val = _safe_float(v.get("ex_balance") or v.get("asset") if isinstance(v, dict) else v, 0.0)
             if val > 0:

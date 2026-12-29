@@ -568,6 +568,64 @@ def test_m47_r48_strategy_sig_auto_reset():
             hia._active_bot_dirs = orig_active_fn
 
 
+def test_cooldown_mutex_and_m79_epoch_reset_cutoff():
+    import datetime as _dt
+    with tempfile.TemporaryDirectory() as tmp:
+        b88 = os.path.join(tmp, "8888")
+        os.makedirs(os.path.join(b88, "data"), exist_ok=True)
+        b1 = os.path.join(tmp, "8495")
+        os.makedirs(os.path.join(b1, "data"), exist_ok=True)
+
+        now_ts = time.time()
+        hist_p = os.path.join(b88, "data", "auto_remediation_history.json")
+        json.dump({
+            "events": [{
+                "ts": now_ts - 1800,
+                "bot_id": "8495",
+                "playbook": "R58_sudden_drawdown_guard",
+                "actions": ["COOLDOWN_HOURS: 5.0h→6.0h (SHORT 100% 동시쏠림 과열 완충)"],
+            }],
+            "cooldowns": {},
+            "blocked_actions": {},
+        }, open(hist_p, "w"))
+        json.dump({"COOLDOWN_HOURS": 6.0, "VOL_REGIME_MODE": "NORMAL"}, open(os.path.join(b1, "config.json"), "w"))
+
+        with patch.object(auto_remediator, "BASE_8888", b88), \
+             patch.object(auto_remediator, "HISTORY_FILE", hist_p), \
+             patch.object(auto_remediator, "HISTORY_LOCK", hist_p + ".lock"), \
+             patch.object(auto_remediator, "_FOUR_SEASON_STATE_FILE", os.path.join(b88, "data", "four_season_state.json")), \
+             patch.object(auto_remediator, "load_proactive_alerts", return_value={"active": {}}):
+            assert auto_remediator._has_cooldown_defense_lock("8495", hours=48.0) is True
+            with patch.object(auto_remediator, "_apply_and_restart", return_value={"applied": True}) as mock_apply:
+                auto_remediator.remediate_vol_spacing_adapt("8495", b1, {"meta": {"vol_regime": "ULTRA_LOW"}})
+                if mock_apply.called:
+                    _, kw = mock_apply.call_args
+                    cfg_sent = kw.get("cfg") or {}
+                    assert cfg_sent.get("COOLDOWN_HOURS") == 6.0, f"R30 must not cut R58 cooldown: {cfg_sent}"
+            r23 = auto_remediator.remediate_oi_crowding_or_shadow_filter(
+                "8495", b1, {"key": "prof_shadow_opp_cost", "meta": {"opp_hit": True, "dominant_filter": "쿨다운"}}
+            )
+            assert not r23.get("applied") and r23.get("skipped") == "cooldown_hardened_recently"
+
+        now_dt = _dt.datetime.now()
+        pre_ts = (now_dt - _dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
+        reset_ts = (now_dt - _dt.timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
+        post1_ts = (now_dt - _dt.timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M")
+        post2_ts = (now_dt - _dt.timedelta(minutes=5)).strftime("%Y-%m-%d %H:%M")
+        json.dump({"8495": {"seed": 10.0, "perf_start": reset_ts}}, open(os.path.join(b88, "seeds.json"), "w"))
+        json.dump([{"ts": pre_ts, "v": 115.0}, {"ts": post1_ts, "v": 100.0}, {"ts": post2_ts, "v": 99.8}], open(os.path.join(b88, "asset_history.json"), "w"))
+        snaps = [
+            {"ts": pre_ts, "bots": {"8495": 11.5}},
+            {"ts": post1_ts, "bots": {"8495": 10.0}},
+            {"ts": post2_ts, "bots": {"8495": 9.98}},
+        ]
+        with patch.object(auto_remediator, "BASE_8888", b88), \
+             patch.object(auto_remediator, "BASE_PROJECT", tmp), \
+             patch.object(auto_remediator, "clear_proactive_alert"):
+            res_m79 = auto_remediator.audit_and_remediate_sudden_drawdown(["8495"], snapshots=snaps, window_hours=8.0)
+            assert not res_m79.get("triggered") and abs(res_m79.get("fleet_drop_pct", 0.0)) < 0.5, f"M79 leaked pre-reset peak: {res_m79}"
+
+
 def test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block():
     """Verify (1) config.json triggers stale-code sync, (2) fleet_guard preserves & enforces M79 repeat SL bans, and (3) W5 blocks broken-breakout / chasing entries."""
     import asyncio
@@ -726,7 +784,9 @@ def test_v155_mlp_antic_chase_and_m51_snapshot_safety():
             },
             open(fs_file, "w"),
         )
+        hist_tmp = os.path.join(tmp, "hist_m51.json")
         with patch.object(auto_remediator, "_FOUR_SEASON_STATE_FILE", fs_file), \
+             patch.object(auto_remediator, "HISTORY_FILE", hist_tmp), \
              patch.object(auto_remediator, "_is_action_blocked", return_value=False), \
              patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
              patch.object(auto_remediator, "_apply_and_restart", side_effect=lambda bid, cwd, pb, title, acts, **kw: {"applied": True, "cfg": kw.get("cfg"), "actions": acts}):
@@ -806,6 +866,64 @@ def test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2():
             hia._active_bot_dirs = orig_active_fn
 
 
+def test_cooldown_mutex_and_m79_epoch_reset_cutoff():
+    import datetime as _dt
+    with tempfile.TemporaryDirectory() as tmp:
+        b88 = os.path.join(tmp, "8888")
+        os.makedirs(os.path.join(b88, "data"), exist_ok=True)
+        b1 = os.path.join(tmp, "8495")
+        os.makedirs(os.path.join(b1, "data"), exist_ok=True)
+
+        now_ts = time.time()
+        hist_p = os.path.join(b88, "data", "auto_remediation_history.json")
+        json.dump({
+            "events": [{
+                "ts": now_ts - 1800,
+                "bot_id": "8495",
+                "playbook": "R58_sudden_drawdown_guard",
+                "actions": ["COOLDOWN_HOURS: 5.0h→6.0h (SHORT 100% 동시쏠림 과열 완충)"],
+            }],
+            "cooldowns": {},
+            "blocked_actions": {},
+        }, open(hist_p, "w"))
+        json.dump({"COOLDOWN_HOURS": 6.0, "VOL_REGIME_MODE": "NORMAL"}, open(os.path.join(b1, "config.json"), "w"))
+
+        with patch.object(auto_remediator, "BASE_8888", b88), \
+             patch.object(auto_remediator, "HISTORY_FILE", hist_p), \
+             patch.object(auto_remediator, "HISTORY_LOCK", hist_p + ".lock"), \
+             patch.object(auto_remediator, "_FOUR_SEASON_STATE_FILE", os.path.join(b88, "data", "four_season_state.json")), \
+             patch.object(auto_remediator, "load_proactive_alerts", return_value={"active": {}}):
+            assert auto_remediator._has_cooldown_defense_lock("8495", hours=48.0) is True
+            with patch.object(auto_remediator, "_apply_and_restart", return_value={"applied": True}) as mock_apply:
+                auto_remediator.remediate_vol_spacing_adapt("8495", b1, {"meta": {"vol_regime": "ULTRA_LOW"}})
+                if mock_apply.called:
+                    _, kw = mock_apply.call_args
+                    cfg_sent = kw.get("cfg") or {}
+                    assert cfg_sent.get("COOLDOWN_HOURS") == 6.0, f"R30 must not cut R58 cooldown: {cfg_sent}"
+            r23 = auto_remediator.remediate_oi_crowding_or_shadow_filter(
+                "8495", b1, {"key": "prof_shadow_opp_cost", "meta": {"opp_hit": True, "dominant_filter": "쿨다운"}}
+            )
+            assert not r23.get("applied") and r23.get("skipped") == "cooldown_hardened_recently"
+
+        now_dt = _dt.datetime.now()
+        pre_ts = (now_dt - _dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
+        reset_ts = (now_dt - _dt.timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
+        post1_ts = (now_dt - _dt.timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M")
+        post2_ts = (now_dt - _dt.timedelta(minutes=5)).strftime("%Y-%m-%d %H:%M")
+        json.dump({"8495": {"seed": 10.0, "perf_start": reset_ts}}, open(os.path.join(b88, "seeds.json"), "w"))
+        json.dump([{"ts": pre_ts, "v": 115.0}, {"ts": post1_ts, "v": 100.0}, {"ts": post2_ts, "v": 99.8}], open(os.path.join(b88, "asset_history.json"), "w"))
+        snaps = [
+            {"ts": pre_ts, "bots": {"8495": 11.5}},
+            {"ts": post1_ts, "bots": {"8495": 10.0}},
+            {"ts": post2_ts, "bots": {"8495": 9.98}},
+        ]
+        with patch.object(auto_remediator, "BASE_8888", b88), \
+             patch.object(auto_remediator, "BASE_PROJECT", tmp), \
+             patch.object(auto_remediator, "clear_proactive_alert"):
+            res_m79 = auto_remediator.audit_and_remediate_sudden_drawdown(["8495"], snapshots=snaps, window_hours=8.0)
+            assert not res_m79.get("triggered") and abs(res_m79.get("fleet_drop_pct", 0.0)) < 0.5, f"M79 leaked pre-reset peak: {res_m79}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -825,7 +943,8 @@ def run_all():
     test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block()
     test_v155_mlp_antic_chase_and_m51_snapshot_safety()
     test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (18/18)")
+    test_cooldown_mutex_and_m79_epoch_reset_cutoff()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (19/19)")
 
 
 if __name__ == "__main__":

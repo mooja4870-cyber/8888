@@ -1,5 +1,24 @@
 # Version History
 
+## v1.60.2
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **`M68` `COOLDOWN_HOURS` 워치독 자가핑퐁 근절 & `M79` 초기화 경계 클램프 ([auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+  1. **워치독 `COOLDOWN_HOURS` 상호배제 락 (`_has_cooldown_defense_lock`) 탑재**: `R58_sudden_drawdown_guard`·`R33_four_season_mode`·`R23_oi_crowding`·`R11`·`R2` 등 방어/국면 플레이북이 48시간 이내 `COOLDOWN_HOURS`를 상향 또는 동결한 경우, `R30_vol_spacing_adapt`(저변동 완화/NORMAL 복구)·`R44_m63_starvation`·`R23_shadow_relax`가 `COOLDOWN_HOURS`를 다시 하향 덮어쓰는 핑퐁(`8401, 8404~8407` `DOWN/UP/UP`)을 원천 차단(`R33`도 최근 24h 완화 봇 재상향 유예).
+  2. **`M79` (`audit_and_remediate_sudden_drawdown`) 에포크 초기화 경계 클램프**: `seeds.json` `perf_start` 이후 구간만 8h 낙폭·개별 봇 낙폭으로 집계하도록 개선해 `09:58:29` 일괄 청산·초기화 직전 새벽 고점(`$113.59`) 대비 허위 `-3.25% CRITICAL` 경보 및 연쇄 `R58` 오작동 해소 (`fleet_drop_pct=-0.34%, triggered=False`).
+  3. **회귀 계약 19번 추가 및 격리 보완**: `test_cooldown_mutex_and_m79_epoch_reset_cutoff` 추가(`19/19 PASS`) 및 `test_v155_mlp_antic_chase_and_m51_snapshot_safety` `HISTORY_FILE` 격리.
+
+### 수정 파일
+
+* `core/auto_remediator.py`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `py_compile`, `watchdog_profitability` & `8888/app.py` 재기동, `tests_watchdog_contracts.py (19/19 PASS)`, `hourly_self_audit.py (issues=0)`, `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.60.1
 
 Date: 2026-12-29
