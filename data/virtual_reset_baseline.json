@@ -2,7 +2,6 @@
   "reset_at": "2026-12-29 20:47:20",
   "reset_ts": 1798544840.0,
   "virtual_seed_per_bot": 10.0,
-  "use_actual_seeds": true,
   "seeds": {
     "8401": 13.711,
     "8402": 10.0,

@@ -1,5 +1,27 @@
 # Version History
 
+## v1.61.3
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* 「만약 지금 모든 봇 초기화한다면...」 가상 초기화 기준 초기자본금을 보스 원칙대로 전 봇 `$10.00/봇` (합계 `$100.00`)으로 복원 고정
+* `data/virtual_reset_baseline.json`의 `use_actual_seeds` 오버라이드 제거(`reset_at: 2026-12-29 20:47:20`, `virtual_seed_per_bot: 10.0`, `seeds` 실측 비율 기준점은 유지해 수익률·경과일·주문/승패 1:1 동등)
+* `app.py` (`_build_virtual_reset_summary`) 및 `discord_alert.py` (`build_virtual_reset_data`)에서 `use_actual_seeds` 분기를 제거해 `_build_virtual_reset_chart`와 동일하게 항상 `$10.00/봇`(`$100.00`) 기준으로 산출되도록 일원화
+* `discord_state_sim_*.json` 7개 캐시 정리 후 8888 재기동
+
+### 수정 파일
+
+* app.py
+* discord_alert.py
+* data/virtual_reset_baseline.json
+* ver.md
+
+### 비고
+
+* 실자산 기준(`seed=$103.71`) vs 가상 초기화 기준(`seed=$100.00`, `$10/봇`) 간 수익률(`cum_ret`, `daily_ret`), 경과일(`days`), 주문·승패 동등 + 가상 초기시드 `$100.00` 고정 검증 완료
+
 ## v1.61.2
 
 Date: 2026-12-29

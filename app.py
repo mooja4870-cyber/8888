@@ -1796,7 +1796,6 @@ def _build_virtual_reset_summary(bots):
     t0_str = str(vb["reset_at"])[:19]
     t0_prefix = t0_str[:16]
     sim_seed_unit = float(vb.get("virtual_seed_per_bot") or 10.0)
-    use_actual_seeds = bool(vb.get("use_actual_seeds", False))
     seeds_map = vb.get("seeds") or {}
     sim_days = bot_days(t0_str)
 
@@ -1823,7 +1822,7 @@ def _build_virtual_reset_summary(bots):
             t0_real = float(seeds_map.get(bid) or live_bal or 0)
         except (TypeError, ValueError):
             t0_real = live_bal
-        sim_seed_bot = t0_real if (use_actual_seeds and t0_real > 0) else sim_seed_unit
+        sim_seed_bot = sim_seed_unit
         ratio = (live_bal / t0_real) if t0_real > 0 else 1.0
         sim_bal = round(sim_seed_bot * ratio, 4)
         tot_assets += sim_bal
@@ -1908,7 +1907,7 @@ def _build_virtual_reset_summary(bots):
                 for b in bots:
                     bid = str(b.get("name") or "")
                     t0_r = float(seeds_map.get(bid) or 0)
-                    sim_sb = t0_r if (use_actual_seeds and t0_r > 0) else sim_seed_unit
+                    sim_sb = sim_seed_unit
                     snap_b = sbots.get(bid)
                     if snap_b is not None and t0_r > 0:
                         pt += sim_sb * (float(snap_b) / t0_r)
