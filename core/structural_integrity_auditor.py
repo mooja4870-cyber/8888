@@ -306,7 +306,8 @@ def audit_watchdog_pingpong(bots: List[str]) -> Dict[str, Any]:
             emerg_pbs = {"R11_loss_streak_kill", "R58_sudden_drawdown_guard", "R2_safety_guard", "R50_m71_carver_pace"}
             non_emerg = [p for p in pbs if p not in emerg_pbs]
             check_pbs = non_emerg if non_emerg else pbs
-            max_op_ts = max(o[0] for o in ops)
+            check_ops = [o for o in ops if o[2] in check_pbs] or ops
+            max_op_ts = max(o[0] for o in check_ops)
             already_frozen = (
                 max_op_ts <= last_freeze_ts.get(bid, 0.0)
                 and all(_safe_float(blocked.get(f"{bid}:{op_pb}:{fld}"), 0.0) > now for op_pb in check_pbs)

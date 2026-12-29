@@ -1,5 +1,25 @@
 # Version History
 
+## v1.60.3
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **`M79` 초기화 전 체결·실현손실 누출 차단 및 `R58`↔`M68` 핑퐁 교착 완전 해소 ([auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py), [structural_integrity_auditor.py](file:///Users/l/project/8888/core/structural_integrity_auditor.py), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+  1. **`M79` `trade_history.csv` 에포크 경계 클램프 보완**: `audit_and_remediate_sudden_drawdown` 내 실현손실·반복손절 심볼 스캔(`ts_s >= cutoff_str`)이 `bot_cutoff_map` (`perf_start` `09:58:29`) 이전 청산 내역까지 집계해 `realized_loss_count=19` 및 허위 `ONDO/USDT:USDT` 2h 차단을 유발하던 결함 수정. 기존 허위 `ONDO` 차단(`fleet_guard_state.json`, `8401~8410/data/stats.json`) 및 `sudden_drawdown_state.json` 즉시 정화.
+  2. **`R58` `COOLDOWN_HOURS` 핑퐁·동결 존중 (`_has_any_field_blocked`)**: `R58_sudden_drawdown_guard`가 `M68` 동결 중이거나 `R44`/`R30`/`R23_shadow_relax`가 최근 48h 내 완화한 `COOLDOWN_HOURS`를 다시 상향(`8402`, `8408` 신규 핑퐁 유발)하지 않도록 상호배제 가드 추가.
+  3. **`M68` `already_frozen` 비상 브레이크 교착 해소**: `audit_watchdog_pingpong`이 `non_emerg` 플레이북 전체가 `R47`로 이미 동결된 상태에서 직후 비상 브레이크(`R58` 등) 이력까지 `max_op_ts`에 포함해 `CRITICAL` 해제가 불가능하던 데드락 수정 (`M68_ACTIVE: 7건 → 0건`, `active_critical: 5 → 0`).
+  4. **회귀 계약 테스트 보강**: 중복 정의된 `test_cooldown_mutex_and_m79_epoch_reset_cutoff` 정리 및 `M79` `perf_start` 체결 클램프·`R58` 동결 존중·`M68` 비상브레이크 교착 방지 단언 추가 (`19/19 PASS`).
+
+### 수정 파일
+
+* `core/auto_remediator.py`, `core/structural_integrity_auditor.py`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `watchdog_profitability.py` 재기동(PID 61190, 스탈 코드 제거), `tests_watchdog_contracts.py (19/19 PASS)`, `hourly_self_audit.py (issues=0, contracts=14/14 PASS)`, `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.60.2
 
 Date: 2026-12-29

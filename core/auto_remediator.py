@@ -4196,6 +4196,22 @@ _DEFENSE_COOLDOWN_PBS = (
 )
 
 
+def _has_any_field_blocked(bot_id: str, field_name: str) -> bool:
+    """Return True if any active M68 ping-pong freeze covers `(bot_id, field_name)`."""
+    now = time.time()
+    prefix = f"{bot_id}:"
+    suffix = f":{field_name}"
+    try:
+        doc = _ensure_history_shape(_load_json(HISTORY_FILE, {}))
+        blocked = doc.get("blocked_actions") or {}
+        for k, exp in blocked.items():
+            if k.startswith(prefix) and k.endswith(suffix) and _safe_float(exp, 0.0) > now:
+                return True
+    except Exception:
+        pass
+    return False
+
+
 def _has_cooldown_defense_lock(bot_id: str, hours: float = 48.0) -> bool:
     """Return True if a defensive/regime playbook hardened COOLDOWN_HOURS recently or holds an active block."""
     if _has_recent_playbook_field(bot_id, _DEFENSE_COOLDOWN_PBS, "COOLDOWN_HOURS", hours=hours):
@@ -5101,7 +5117,8 @@ def audit_and_remediate_sudden_drawdown(
                         if "진입" in typ and sym_r:
                             raw_sd = str(r.get("방향") or r.get("side") or "").lower()
                             last_entry_side[sym_r] = "LONG" if raw_sd in ("buy", "long") else ("SHORT" if raw_sd in ("sell", "short") else "")
-                        if ts_s >= cutoff_str and "청산" in typ:
+                        bot_cut_s = bot_cutoff_map.get(bid, cutoff_str)
+                        if ts_s >= bot_cut_s and "청산" in typ:
                             pnl = _safe_float(r.get("수익(USDT)") or r.get("pnl"), 0.0)
                             if pnl < -0.05:
                                 sym = sym_r.replace("/USDT:USDT", "")
@@ -5201,7 +5218,18 @@ def audit_and_remediate_sudden_drawdown(
                 actions.append(f"BE_GUARD_TRIGGER_PCT: +{cur_be*100:.2f}%→+{new_be*100:.2f}% (반등 휩쏘 본절 방어)")
 
         # Slow down re-entry crowding on lagging bots during 85%+ same-direction squeeze (cap 6.5h)
-        if dom_pct >= 85.0 and not _is_action_blocked(bid, f"{pb}:COOLDOWN_HOURS"):
+        # Never bump COOLDOWN_HOURS while M68 frozen or R44/R30 recently relaxed it (prevents ping-pong).
+        if (
+            dom_pct >= 85.0
+            and not _is_action_blocked(bid, f"{pb}:COOLDOWN_HOURS")
+            and not _has_any_field_blocked(bid, "COOLDOWN_HOURS")
+            and not _has_recent_playbook_field(
+                bid,
+                ("R44_m63_starvation", "R30_vol_spacing_adapt", "R23_shadow_relax"),
+                "COOLDOWN_HOURS",
+                hours=48.0,
+            )
+        ):
             cur_cd = _safe_float(cfg.get("COOLDOWN_HOURS"), 4.0)
             if cur_cd < 6.5:
                 new_cd = min(6.5, round(cur_cd + 1.0, 1))

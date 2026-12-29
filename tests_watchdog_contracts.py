@@ -568,64 +568,6 @@ def test_m47_r48_strategy_sig_auto_reset():
             hia._active_bot_dirs = orig_active_fn
 
 
-def test_cooldown_mutex_and_m79_epoch_reset_cutoff():
-    import datetime as _dt
-    with tempfile.TemporaryDirectory() as tmp:
-        b88 = os.path.join(tmp, "8888")
-        os.makedirs(os.path.join(b88, "data"), exist_ok=True)
-        b1 = os.path.join(tmp, "8495")
-        os.makedirs(os.path.join(b1, "data"), exist_ok=True)
-
-        now_ts = time.time()
-        hist_p = os.path.join(b88, "data", "auto_remediation_history.json")
-        json.dump({
-            "events": [{
-                "ts": now_ts - 1800,
-                "bot_id": "8495",
-                "playbook": "R58_sudden_drawdown_guard",
-                "actions": ["COOLDOWN_HOURS: 5.0h→6.0h (SHORT 100% 동시쏠림 과열 완충)"],
-            }],
-            "cooldowns": {},
-            "blocked_actions": {},
-        }, open(hist_p, "w"))
-        json.dump({"COOLDOWN_HOURS": 6.0, "VOL_REGIME_MODE": "NORMAL"}, open(os.path.join(b1, "config.json"), "w"))
-
-        with patch.object(auto_remediator, "BASE_8888", b88), \
-             patch.object(auto_remediator, "HISTORY_FILE", hist_p), \
-             patch.object(auto_remediator, "HISTORY_LOCK", hist_p + ".lock"), \
-             patch.object(auto_remediator, "_FOUR_SEASON_STATE_FILE", os.path.join(b88, "data", "four_season_state.json")), \
-             patch.object(auto_remediator, "load_proactive_alerts", return_value={"active": {}}):
-            assert auto_remediator._has_cooldown_defense_lock("8495", hours=48.0) is True
-            with patch.object(auto_remediator, "_apply_and_restart", return_value={"applied": True}) as mock_apply:
-                auto_remediator.remediate_vol_spacing_adapt("8495", b1, {"meta": {"vol_regime": "ULTRA_LOW"}})
-                if mock_apply.called:
-                    _, kw = mock_apply.call_args
-                    cfg_sent = kw.get("cfg") or {}
-                    assert cfg_sent.get("COOLDOWN_HOURS") == 6.0, f"R30 must not cut R58 cooldown: {cfg_sent}"
-            r23 = auto_remediator.remediate_oi_crowding_or_shadow_filter(
-                "8495", b1, {"key": "prof_shadow_opp_cost", "meta": {"opp_hit": True, "dominant_filter": "쿨다운"}}
-            )
-            assert not r23.get("applied") and r23.get("skipped") == "cooldown_hardened_recently"
-
-        now_dt = _dt.datetime.now()
-        pre_ts = (now_dt - _dt.timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
-        reset_ts = (now_dt - _dt.timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
-        post1_ts = (now_dt - _dt.timedelta(minutes=20)).strftime("%Y-%m-%d %H:%M")
-        post2_ts = (now_dt - _dt.timedelta(minutes=5)).strftime("%Y-%m-%d %H:%M")
-        json.dump({"8495": {"seed": 10.0, "perf_start": reset_ts}}, open(os.path.join(b88, "seeds.json"), "w"))
-        json.dump([{"ts": pre_ts, "v": 115.0}, {"ts": post1_ts, "v": 100.0}, {"ts": post2_ts, "v": 99.8}], open(os.path.join(b88, "asset_history.json"), "w"))
-        snaps = [
-            {"ts": pre_ts, "bots": {"8495": 11.5}},
-            {"ts": post1_ts, "bots": {"8495": 10.0}},
-            {"ts": post2_ts, "bots": {"8495": 9.98}},
-        ]
-        with patch.object(auto_remediator, "BASE_8888", b88), \
-             patch.object(auto_remediator, "BASE_PROJECT", tmp), \
-             patch.object(auto_remediator, "clear_proactive_alert"):
-            res_m79 = auto_remediator.audit_and_remediate_sudden_drawdown(["8495"], snapshots=snaps, window_hours=8.0)
-            assert not res_m79.get("triggered") and abs(res_m79.get("fleet_drop_pct", 0.0)) < 0.5, f"M79 leaked pre-reset peak: {res_m79}"
-
-
 def test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block():
     """Verify (1) config.json triggers stale-code sync, (2) fleet_guard preserves & enforces M79 repeat SL bans, and (3) W5 blocks broken-breakout / chasing entries."""
     import asyncio
@@ -922,6 +864,53 @@ def test_cooldown_mutex_and_m79_epoch_reset_cutoff():
              patch.object(auto_remediator, "clear_proactive_alert"):
             res_m79 = auto_remediator.audit_and_remediate_sudden_drawdown(["8495"], snapshots=snaps, window_hours=8.0)
             assert not res_m79.get("triggered") and abs(res_m79.get("fleet_drop_pct", 0.0)) < 0.5, f"M79 leaked pre-reset peak: {res_m79}"
+
+        # Also verify M79 trade_history.csv scan clamps to perf_start (ignoring pre-reset flatten losses)
+        b2 = os.path.join(tmp, "8496")
+        os.makedirs(os.path.join(b2, "data"), exist_ok=True)
+        json.dump(
+            {"8495": {"seed": 10.0, "perf_start": reset_ts}, "8496": {"seed": 10.0, "perf_start": reset_ts}},
+            open(os.path.join(b88, "seeds.json"), "w"),
+        )
+        json.dump({"ONDO/USDT:USDT": {"side": "long"}}, open(os.path.join(b1, "data", "active_positions.json"), "w"))
+        json.dump({"ONDO/USDT:USDT": {"side": "long"}}, open(os.path.join(b2, "data", "active_positions.json"), "w"))
+        json.dump({}, open(os.path.join(b1, "data", "stats.json"), "w"))
+        json.dump({}, open(os.path.join(b2, "data", "stats.json"), "w"))
+        for bd in (b1, b2):
+            with open(os.path.join(bd, "data", "trade_history.csv"), "w", encoding="utf-8-sig") as f:
+                f.write("시간,유형,심볼,방향,수익(USDT)\n")
+                f.write(f"{pre_ts}:00,청산,ONDO/USDT:USDT,sell,-0.50\n")
+        snaps2 = [
+            {"ts": post1_ts, "bots": {"8495": 10.0, "8496": 10.0}},
+            {"ts": post2_ts, "bots": {"8495": 9.80, "8496": 9.80}},
+        ]
+        json.dump([{"ts": post1_ts, "v": 20.0}, {"ts": post2_ts, "v": 19.6}], open(os.path.join(b88, "asset_history.json"), "w"))
+        with patch.object(auto_remediator, "BASE_8888", b88), \
+             patch.object(auto_remediator, "BASE_PROJECT", tmp), \
+             patch.object(auto_remediator, "record_proactive_alert"), \
+             patch.object(auto_remediator, "_has_any_field_blocked", return_value=True), \
+             patch.object(auto_remediator, "_apply_and_restart", side_effect=AssertionError("R58 must not mutate frozen COOLDOWN_HOURS")):
+            res_m79_csv = auto_remediator.audit_and_remediate_sudden_drawdown(["8495", "8496"], snapshots=snaps2, window_hours=8.0)
+            assert res_m79_csv.get("triggered") is True
+            assert res_m79_csv.get("shielded_syms") == [], f"Pre-reset closes leaked into repeat_losers: {res_m79_csv}"
+
+        # Also verify M68 keeps already_frozen=True when non_emerg playbooks are frozen and R58 acted earlier
+        hp2 = os.path.join(b88, "hist_m68.json")
+        json.dump({
+            "events": [
+                {"ts": now_ts - 7200, "bot_id": "8495", "playbook": "R44_m63_starvation", "actions": ["COOLDOWN_HOURS: 6.5→4.5"]},
+                {"ts": now_ts - 7000, "bot_id": "8495", "playbook": "R30_vol_spacing_adapt", "actions": ["COOLDOWN_HOURS: 4.5→5.5"]},
+                {"ts": now_ts - 6800, "bot_id": "8495", "playbook": "R47_m68_pingpong_freeze", "actions": ["핑퐁 동결"]},
+                {"ts": now_ts - 3600, "bot_id": "8495", "playbook": "R58_sudden_drawdown_guard", "actions": ["COOLDOWN_HOURS: 5.5→6.5"]},
+            ],
+            "blocked_actions": {
+                "8495:R44_m63_starvation:COOLDOWN_HOURS": now_ts + 86400,
+                "8495:R30_vol_spacing_adapt:COOLDOWN_HOURS": now_ts + 86400,
+            },
+        }, open(hp2, "w"))
+        with patch.object(structural_integrity_auditor, "HISTORY_FILE", hp2):
+            rep_m68 = structural_integrity_auditor.audit_watchdog_pingpong(["8495"])
+            assert not rep_m68["per_bot"]["8495"]["oscillating_fields"], f"Emergency brake after freeze caused M68 deadlock: {rep_m68}"
 
 
 def run_all():
