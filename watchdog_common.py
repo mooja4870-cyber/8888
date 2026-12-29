@@ -778,21 +778,6 @@ _SKIP_REASON_KR = {
 }
 
 
-def get_fixed_compound_pct(bot_id: str) -> Optional[float]:
-    """Return boss-mandated fixed slot compound % (e.g. 25.0 for 3-slot, 40.0 for 2-slot) if locked in strategy_baselines.json."""
-    try:
-        bl_path = os.path.join(BASE_8888, "strategy_baselines.json")
-        with open(bl_path, "r", encoding="utf-8") as f:
-            bl = json.load(f) or {}
-        bot_bl = (bl.get("bots") or {}).get(str(bot_id)) or {}
-        val = bot_bl.get("fixed_compound_pct")
-        if val is not None and float(val) > 0:
-            return float(val)
-    except Exception:
-        pass
-    return None
-
-
 def build_entry_param_sig(cfg: dict) -> str:
     """Canonical entry-core signature for Tier-1 auto-epoch reset (excludes Tier-2 protection/sizing guards)."""
     if not isinstance(cfg, dict) or not cfg:

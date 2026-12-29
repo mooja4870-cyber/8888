@@ -745,41 +745,6 @@ def test_v155_mlp_antic_chase_and_m51_snapshot_safety():
     assert profitability_phase4_auditor.compute_winter_max_positions(cfg_v155, {"pf_30d": 0.8}, 10.0) == 3
 
 
-def test_fixed_slot_compound_3x25_and_2x40_preserved():
-    # R33 WINTER_BEAR must preserve boss-mandated fixed compound slots (3x25% and 2x40%, RISK_PER_TRADE_PCT=0.0)
-    cfg_3x25 = {
-        "QUANT_CARVER_ENABLED": True, "QUANT_META_ENABLED": True,
-        "QUANT_MLP_ENABLED": True, "USE_AUTO_COMPOUND": True,
-        "AUTO_COMPOUND_PCT": 25.0, "RISK_PER_TRADE_PCT": 0.0,
-        "MAX_POSITIONS": 3, "EQUITY_SCALE_FACTOR": 1.0,
-    }
-    cfg_2x40 = {
-        "QUANT_CARVER_ENABLED": True, "QUANT_META_ENABLED": True,
-        "QUANT_ANTI_CHASE_ENABLED": True, "USE_AUTO_COMPOUND": True,
-        "AUTO_COMPOUND_PCT": 40.0, "RISK_PER_TRADE_PCT": 0.0,
-        "MAX_POSITIONS": 2, "EQUITY_SCALE_FACTOR": 1.0,
-    }
-    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_3x25, {"pf_30d": 0.8}, 10.0) == 3
-    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_2x40, {"pf_30d": 0.8}, 10.0) == 2
-
-    # R42/R50/R41 must never downgrade or turn off fixed-slot compound bots
-    with tempfile.TemporaryDirectory() as tmp:
-        b1 = os.path.join(tmp, "8401")
-        os.makedirs(b1, exist_ok=True)
-        json.dump(cfg_2x40, open(os.path.join(b1, "config.json"), "w"))
-        with patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
-             patch.object(auto_remediator, "_apply_and_restart", side_effect=AssertionError("R42/R50 must preserve fixed 2x40% compound!")):
-            r42 = auto_remediator.remediate_quant_alpha_alert(
-                "8401", b1, {"bot_id": "8401", "key": "prof_m61_vol_kelly", "severity": "WARN"},
-                suite_report={"m57_m63_quant_alpha": {"m61_vol_kelly": {"per_bot": {"8401": {"target_compound_pct": 18.0}}}}},
-            )
-            assert not r42.get("applied") and r42.get("skipped") == "fixed_slot_compound_locked"
-            r50 = auto_remediator.remediate_structural_integrity_alert(
-                "8401", b1, {"bot_id": "8401", "key": "prof_m71_carver_pace", "severity": "WARN", "meta": {"ret_14d_pct": -5.0}},
-            )
-            assert not r50.get("applied") and r50.get("skipped") == "fixed_slot_compound_locked"
-
-
 def test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2():
     from core import historical_incident_auditor as hia
     from watchdog_common import build_entry_param_sig
@@ -859,9 +824,8 @@ def run_all():
     test_m47_r48_strategy_sig_auto_reset()
     test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block()
     test_v155_mlp_antic_chase_and_m51_snapshot_safety()
-    test_fixed_slot_compound_3x25_and_2x40_preserved()
     test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (19/19)")
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (18/18)")
 
 
 if __name__ == "__main__":

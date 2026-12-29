@@ -1,5 +1,29 @@
 # Version History
 
+## v1.60.0
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **`v1.56.0` 슬롯 고정 복리(`3×25%`/`2×40%`) 지침 전면 원상복귀 → `v1.55.0` Carver `M4` 변동성 타게팅 복원**:
+  1. **전 10개 봇(`8401~8410/config.json`) 설정 원복** (기존 `v1.56.2`/`v1.57.0` 이후 전략·UI 개선은 유지):
+     * `8401~8407, 8409`: `RISK_PER_TRADE_PCT: 0.0 → 0.022 (2.2%)`, `QUANT_MAX_MARGIN_FRAC: 0.40 → 0.38`
+     * `8408, 8410`: `RISK_PER_TRADE_PCT: 0.0 → 0.024 (2.4%)`, `QUANT_MAX_MARGIN_FRAC: 0.40`
+     * `USE_AUTO_COMPOUND` / `AUTO_COMPOUND_PCT`: 봇별 `v1.55.0` 직전 설정(`8401` False/`23.2%`, `8402` False/`16.0%`, `8403` False/`18.0%`, `8404` False/`18.0%`, `8405` False/`21.9%`, `8406` True/`20.0%`, `8407` True/`18.4%`, `8408` False/`22.9%`, `8409` False/`22.0%`, `8410` True/`19.0%`) 복원.
+     * 보유 포지션 10개 봇 모두 안전 재기동(`pending_restarts`) 예약 완료.
+  2. **중앙 관제·워치독(`8888`) 잠금 로직 원복**:
+     * [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json) 내 `fixed_compound_pct` 제거, [watchdog_common.py](file:///Users/l/project/8888/watchdog_common.py) `get_fixed_compound_pct()` 제거, [profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py) (`compute_winter_max_positions` `use_v155_fixed_cmp` 분기 제거), [quant_alpha_auditor.py](file:///Users/l/project/8888/core/quant_alpha_auditor.py) & [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py) 고정복리 우회 가드 14건 원복.
+  3. **회귀 계약 정비**: [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py) `test_fixed_slot_compound_3x25_and_2x40_preserved` 제거 (`18/18 PASS`, `v1.57.0` `M47/R48` 계약 유지).
+
+### 수정 파일
+
+* `watchdog_common.py`, `core/profitability_phase4_auditor.py`, `core/quant_alpha_auditor.py`, `core/auto_remediator.py`, `strategy_baselines.json`, `tests_watchdog_contracts.py`, `ver.md` (+ `8401~8410/config.json`, `8401~8410/ver.md`)
+
+### 비고
+
+* `py_compile`, 4대 워치독 & `8888/app.py` 재기동, `tests_watchdog_contracts.py (18/18 PASS)`, `hourly_self_audit.py (issues=0, integrity=77)`, `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.59.6
 
 Date: 2026-12-29

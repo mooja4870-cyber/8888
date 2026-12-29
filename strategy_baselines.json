@@ -66,7 +66,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.05,
       "trailing_callback_pct": 0.014,
-      "fixed_compound_pct": 40.0,
       "fixed_max_positions": 2
     },
     "8402": {
@@ -128,7 +127,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 40.0,
       "fixed_max_positions": 2
     },
     "8403": {
@@ -198,7 +196,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 25.0,
       "fixed_max_positions": 3
     },
     "8404": {
@@ -260,7 +257,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.05,
       "trailing_callback_pct": 0.014,
-      "fixed_compound_pct": 25.0,
       "fixed_max_positions": 3
     },
     "8405": {
@@ -326,7 +322,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 40.0,
       "fixed_max_positions": 2
     },
     "8406": {
@@ -387,7 +382,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 25.0,
       "fixed_max_positions": 3
     },
     "8407": {
@@ -448,7 +442,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 40.0,
       "fixed_max_positions": 2
     },
     "8408": {
@@ -518,7 +511,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 25.0,
       "fixed_max_positions": 3
     },
     "8409": {
@@ -580,7 +572,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 25.0,
       "fixed_max_positions": 3
     },
     "8410": {
@@ -642,7 +633,6 @@
       "be_guard_trigger_pct": 0.0,
       "trailing_activate_pct": 0.052,
       "trailing_callback_pct": 0.015,
-      "fixed_compound_pct": 25.0,
       "fixed_max_positions": 3
     }
   }

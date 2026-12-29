@@ -42,7 +42,6 @@ from watchdog_common import (
     BASE_PROJECT,
     bot_restart_locked,
     clear_proactive_alert,
-    get_fixed_compound_pct,
     load_proactive_alerts,
     record_proactive_alert,
     send_autonomous_action_report,
@@ -617,7 +616,7 @@ def remediate_peak_mdd(
     ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
     min_cmp = 22.0 if ex_id == "binance" else 18.0
 
-    if cfg.get("USE_AUTO_COMPOUND") and get_fixed_compound_pct(bot_id) is None:
+    if cfg.get("USE_AUTO_COMPOUND"):
         cur_cmp = float(cfg.get("AUTO_COMPOUND_PCT", 25.0) or 25.0)
         new_cmp = max(min_cmp, round(cur_cmp * 0.80, 1))
         if new_cmp < cur_cmp - 0.5:
@@ -794,7 +793,6 @@ def remediate_fee_or_alpha_decay(
             not changed
             and bool(cfg.get("USE_AUTO_COMPOUND", False))
             and cfg.get("AUTO_COMPOUND_PCT")
-            and get_fixed_compound_pct(bot_id) is None
             and not _is_action_blocked(bot_id, "R3_alpha_tune:AUTO_COMPOUND_PCT")
         ):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
@@ -1404,7 +1402,7 @@ def remediate_loss_streak_or_fee_warn(
             cfg["MAX_POSITIONS"] = floor_mp
             actions.append(f"MAX_POSITIONS: {cur_mp}→{floor_mp} (최대 연패 방어)")
 
-        if cfg.get("USE_AUTO_COMPOUND") and get_fixed_compound_pct(bot_id) is None:
+        if cfg.get("USE_AUTO_COMPOUND"):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
             min_cmp = 22.0 if ex_id == "binance" else 18.0
             cur_cmp = float(cfg.get("AUTO_COMPOUND_PCT", 25.0) or 25.0)
@@ -1888,7 +1886,7 @@ def remediate_portfolio_or_blackswan(
             cfg["MAX_POSITIONS"] = floor_mp
             b_acts.append(f"MP {cur_mp}→{floor_mp}")
 
-        if cfg.get("USE_AUTO_COMPOUND") and get_fixed_compound_pct(bid) is None:
+        if cfg.get("USE_AUTO_COMPOUND"):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
             min_cmp = 22.0 if ex_id == "binance" else 18.0
             cur_cmp = float(cfg.get("AUTO_COMPOUND_PCT", 25.0) or 25.0)
@@ -2352,7 +2350,7 @@ def remediate_cusum_sprt_edge_decay(
         cfg["USE_DYNAMIC_REGIME"] = True
         actions.append("USE_DYNAMIC_REGIME: False→True (연패 시드 방어 활성)")
 
-    if cfg.get("USE_AUTO_COMPOUND") and get_fixed_compound_pct(bot_id) is None:
+    if cfg.get("USE_AUTO_COMPOUND"):
         _fs20 = _load_json(_FOUR_SEASON_STATE_FILE, {}) or {}
         _sc20 = (((_fs20.get("m55_monthly_scorecard") or {}).get("per_bot") or {}).get(str(bot_id)) or {})
         _ace_30d = (_safe_float(_sc20.get("pf_30d"), 0.0) >= 1.30 and _safe_float(_sc20.get("net_30d_usdt"), 0.0) >= 1.0)
@@ -2528,7 +2526,7 @@ def remediate_corr_spike_and_hrp_budget(
             cfg["MAX_POSITIONS"] = floor_mp22
             b_acts.append(f"MP {cur_mp}→{floor_mp22}")
 
-        if cfg.get("USE_AUTO_COMPOUND") and get_fixed_compound_pct(bid) is None:
+        if cfg.get("USE_AUTO_COMPOUND"):
             ex_id = str(cfg.get("EXCHANGE_ID", "")).lower()
             min_cmp = 22.0 if ex_id == "binance" else 18.0
             cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
@@ -3644,7 +3642,7 @@ def remediate_monthly_meta_rebalance(alert: Dict[str, Any], bots: List[Any]) -> 
         or _is_action_blocked(bid, "R50_m71_carver_pace:AUTO_COMPOUND_PCT")
         or _has_recent_playbook_field(bid, ("R50_m71_carver_pace", "R20_cusum_decay", "R58_sudden_drawdown_guard"), "AUTO_COMPOUND_PCT", hours=48.0)
     )
-    if act_type == "boost" and get_fixed_compound_pct(bid) is None and not _r34_carver_suppressed and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
+    if act_type == "boost" and not _r34_carver_suppressed and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT"):
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
         tgt_cmp = _safe_float(meta.get("target_cmp"), cur_cmp)
         if tgt_cmp > cur_cmp + 0.4:
@@ -3654,7 +3652,7 @@ def remediate_monthly_meta_rebalance(alert: Dict[str, Any], bots: List[Any]) -> 
     elif act_type == "compress":
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
         tgt_cmp = _safe_float(meta.get("target_cmp"), cur_cmp)
-        if cfg.get("USE_AUTO_COMPOUND") and get_fixed_compound_pct(bid) is None and tgt_cmp < cur_cmp - 0.4:
+        if cfg.get("USE_AUTO_COMPOUND") and tgt_cmp < cur_cmp - 0.4:
             prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
             cfg["AUTO_COMPOUND_PCT"] = tgt_cmp
             actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{tgt_cmp:.1f}% (M55 월간 부진 압축)")
@@ -4139,7 +4137,7 @@ def remediate_checkpoint_verdict_and_transplant(
         exch = str(cfg.get("EXCHANGE_ID") or ("okx" if int(bot_id) <= 8406 else "binance")).lower()
         min_cmp = 22.0 if exch == "binance" else 18.0
         cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), min_cmp)
-        if get_fixed_compound_pct(bot_id) is None and cfg.get("USE_AUTO_COMPOUND") and cur_cmp > min_cmp:
+        if cfg.get("USE_AUTO_COMPOUND") and cur_cmp > min_cmp:
             prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
             cfg["AUTO_COMPOUND_PCT"] = min_cmp
             actions.append(f"AUTO_COMPOUND_PCT: {cur_cmp:.1f}%→{min_cmp:.1f}% (리스크 최소축소)")
@@ -4308,8 +4306,6 @@ def remediate_quant_alpha_alert(
                 hours=48.0,
             )
         )
-        if get_fixed_compound_pct(bot_id) is not None:
-            return {"applied": False, "skipped": "fixed_slot_compound_locked"}
         if tier == "VERIFIED_ALPHA" and not cfg.get("USE_AUTO_COMPOUND", False) and not has_pace_or_decay:
             _set_field("USE_AUTO_COMPOUND", True, "PSR/DSR 검증 진성 알파 자동복리 승격")
         elif (
@@ -4351,8 +4347,6 @@ def remediate_quant_alpha_alert(
                 hours=48.0,
             )
         )
-        if get_fixed_compound_pct(bot_id) is not None:
-            return {"applied": False, "skipped": "fixed_slot_compound_locked"}
         if key == "prof_m61_vol_kelly":
             m61_bot = ((qa.get("m61_vol_kelly") or {}).get("per_bot") or {}).get(bot_id) or {}
             tgt = _safe_float(m61_bot.get("target_compound_pct"), cur_cmp)
@@ -4661,8 +4655,6 @@ def remediate_structural_integrity_alert(
         orig_cfg = copy.deepcopy(cfg)
         prev_values = {}
         actions = []
-        if get_fixed_compound_pct(bot_id) is not None:
-            return {"applied": False, "skipped": "fixed_slot_compound_locked"}
         if bool(cfg.get("USE_AUTO_COMPOUND", False)) and not _is_action_blocked(bot_id, "R20_cusum_decay:AUTO_COMPOUND_PCT") and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
             cur_cmp = _safe_float(cfg.get("AUTO_COMPOUND_PCT"), 25.0)
             if cur_cmp > 18.0:
@@ -4853,7 +4845,7 @@ def remediate_monthly_alpha_edge_alert(
                 prev_values["MAX_POSITIONS"] = orig_cfg.get("MAX_POSITIONS")
                 cfg["MAX_POSITIONS"] = 2
                 actions.append(f"MAX_POSITIONS: 1→2 (검증 에이스 승자 자본가동률 상향, 잔고 ${bal:.2f})")
-            elif _use_cmp and _cur_cmp < 25.0 and get_fixed_compound_pct(bot_id) is None and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
+            elif _use_cmp and _cur_cmp < 25.0 and not _is_action_blocked(bot_id, f"{pb}:AUTO_COMPOUND_PCT"):
                 new_cmp = min(26.0, round(_cur_cmp + 2.5, 1))
                 prev_values["AUTO_COMPOUND_PCT"] = orig_cfg.get("AUTO_COMPOUND_PCT")
                 cfg["AUTO_COMPOUND_PCT"] = new_cmp
@@ -5118,7 +5110,6 @@ def audit_and_remediate_sudden_drawdown(
         # Cap single-trade compounding only when fixed-compound sizing is active (M4 RISK_PER_TRADE_PCT > 0 overrides margin)
         if (
             dp <= -2.0
-            and get_fixed_compound_pct(bid) is None
             and _safe_float(cfg.get("RISK_PER_TRADE_PCT"), 0.0) <= 0.0
             and bool(cfg.get("USE_AUTO_COMPOUND", False))
             and not _is_action_blocked(bid, f"{pb}:AUTO_COMPOUND_PCT")
