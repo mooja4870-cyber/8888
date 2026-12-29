@@ -10,6 +10,7 @@ autonomous_auditor.py — 8888 10대 AI 자율 발굴·자가 치유 감사 엔�
 import ast
 import csv
 import json
+import math
 import os
 import re
 import subprocess
@@ -367,14 +368,22 @@ def check_log_fd_and_pid_lock_integrity(bot_id: int, cwd: str) -> Tuple[bool, st
 
 # ── [모듈 7] 쿨다운 · 손절 한정 재진입 차단 정합성 자동 감사/청소 ──────────
 def check_cooldown_and_reentry_integrity(bot_id: int, cwd: str) -> Tuple[bool, str, bool]:
-    """만료 쿨다운 청소, 익절 후 오작동 심볼 쿨다운 자동 해제, engine.py 가드를 점검한다."""
+    """만료 쿨다운 청소, 초기화 이전(perf_start_time) 잔존 일손실·연패·쿨다운 자동 복구, engine.py 가드를 점검한다."""
     stats_file = os.path.join(cwd, "data", "stats.json")
     stats = _load_json(stats_file)
     if not isinstance(stats, dict):
         return False, "stats.json 없음", False
 
+    cfg = _load_json(os.path.join(cwd, "config.json"), {}) or {}
     now = datetime.now()
+    now_kst = _now_kst()
+    today_kst_str = now_kst.strftime("%Y-%m-%d")
+    st_perf = str(stats.get("perf_start_time") or "").strip()[:19].replace("T", " ")
+    today_start_str = f"{today_kst_str} 00:00:00"
+    eff_today_start = max(today_start_str, st_perf) if st_perf else today_start_str
+
     changed = False
+    needs_mem_reload = False
     healed: List[str] = []
 
     g_cd = stats.get("global_cooldown_until")
@@ -404,41 +413,110 @@ def check_cooldown_and_reentry_integrity(bot_id: int, cwd: str) -> Tuple[bool, s
             stats["m79_shield_until"] = cleaned_m79
             changed = True
 
+    # 초기화(perf_start_time) 이후 실체결 CSV만 집계 (초기화 이전 손실·연패·쿨다운 재오염 차단)
+    post_reset_exits = 0
+    post_reset_loss_syms: Set[str] = set()
+    last_exit_pnl: Dict[str, float] = {}
+    today_order_pnls: Dict[str, float] = {}
+    csv_file = os.path.join(cwd, "data", "trade_history.csv")
+    if os.path.exists(csv_file):
+        try:
+            with open(csv_file, "r", encoding="utf-8-sig") as cf:
+                all_rows = list(csv.DictReader(cf))
+            entry_oids = {
+                str(r.get("주문ID") or r.get("order_id") or "").strip()
+                for r in all_rows
+                if str(r.get("유형") or r.get("category") or "").strip() in ("진입", "*진입")
+                and str(r.get("주문ID") or r.get("order_id") or "").strip()
+            }
+            for idx, row in enumerate(all_rows):
+                ts_s = str(row.get("시간") or row.get("timestamp") or "").strip()[:19].replace("T", " ")
+                kind = str(row.get("유형") or row.get("category") or "").strip()
+                side_s = str(row.get("side") or "").lower()
+                if not ts_s or (st_perf and ts_s < st_perf):
+                    continue
+                if kind not in ("청산", "청산(로테이션)") and side_s != "exit":
+                    continue
+                try:
+                    pnl_val = float(row.get("수익(USDT)") or row.get("pnl") or 0.0)
+                except (TypeError, ValueError):
+                    pnl_val = 0.0
+                if math.isnan(pnl_val):
+                    pnl_val = 0.0
+                oid = str(row.get("주문ID") or row.get("order_id") or "").strip()
+                if oid and oid in entry_oids and abs(pnl_val) <= 1e-12:
+                    continue
+                post_reset_exits += 1
+                sym = str(row.get("심볼") or row.get("symbol") or "").strip()
+                if sym:
+                    last_exit_pnl[sym] = pnl_val
+                    if pnl_val < -1e-6:
+                        post_reset_loss_syms.add(sym)
+                if ts_s >= eff_today_start:
+                    key = oid if oid else f"_uniq_{idx}"
+                    today_order_pnls[key] = today_order_pnls.get(key, 0.0) + pnl_val
+        except Exception:
+            pass
+
+    eff_today_pnl = round(sum(today_order_pnls.values()), 4)
+    eff_orders_today = len(today_order_pnls)
+    cur_daily_pnl = float(stats.get("daily_pnl_usdt") or 0.0)
+    if cur_daily_pnl < eff_today_pnl - 0.02:
+        stats["daily_pnl_usdt"] = eff_today_pnl
+        stats["orders_today"] = eff_orders_today
+        stats["today_date"] = today_kst_str
+        changed = True
+        needs_mem_reload = True
+        healed.append(f"초기화 이전 일손실 잠금 복구({cur_daily_pnl:.2f}→{eff_today_pnl:.2f}U)")
+
+    if st_perf and post_reset_exits == 0:
+        orphan_hits = []
+        if int(stats.get("daily_consec_sl") or 0) != 0:
+            stats["daily_consec_sl"] = 0
+            stats["consec_sl_count"] = 0
+            orphan_hits.append("daily_consec_sl")
+        if stats.get("halted_by_consec_sl") is True:
+            stats["halted_by_consec_sl"] = False
+            orphan_hits.append("halted_by_consec_sl")
+        if stats.get("global_cooldown_until"):
+            stats["global_cooldown_until"] = None
+            orphan_hits.append("global_cooldown")
+        if stats.get("symbol_loss_streak"):
+            stats["symbol_loss_streak"] = {}
+            stats["loss_streak"] = 0
+            stats["consecutive_losses"] = 0
+            orphan_hits.append("symbol_loss_streak")
+        if orphan_hits:
+            changed = True
+            needs_mem_reload = True
+            healed.append(f"초기화 이후 무청산 잔존 정지/연패 해제({','.join(orphan_hits)})")
+
     s_cd = stats.get("symbol_cooldown_until")
     if isinstance(s_cd, dict) and s_cd:
-        # 최근 종목별 청산 손익 확인 (익절 청산인데 장기 쿨다운 걸린 경우 해제 — 단, M79 플릿 방어 차단 심볼은 보존)
-        last_exit_pnl: Dict[str, float] = {}
-        csv_file = os.path.join(cwd, "data", "trade_history.csv")
-        if os.path.exists(csv_file):
-            try:
-                with open(csv_file, "r", encoding="utf-8-sig") as cf:
-                    for row in csv.DictReader(cf):
-                        kind = row.get("유형") or row.get("category") or ""
-                        if "청산" in kind:
-                            sym = row.get("심볼") or row.get("symbol") or ""
-                            pnl_val = float(row.get("수익(USDT)") or row.get("pnl") or 0.0)
-                            if sym:
-                                last_exit_pnl[sym] = pnl_val
-            except Exception:
-                pass
-
         kept_cd = {}
+        cd_changed = False
         for sym, iso_s in s_cd.items():
             try:
                 dt = datetime.fromisoformat(str(iso_s).split("+")[0])
                 rem_sec = (dt - now).total_seconds()
                 if rem_sec <= 0:
-                    changed = True
+                    cd_changed = True
                     healed.append(f"{sym} 만료 쿨다운 청소")
+                elif st_perf and sym not in post_reset_loss_syms and sym not in active_m79_syms:
+                    cd_changed = True
+                    needs_mem_reload = True
+                    healed.append(f"{sym} 초기화 이전 잔존 쿨다운 해제")
                 elif rem_sec > 1800 and last_exit_pnl.get(sym, -1.0) > 0 and sym not in active_m79_syms:
-                    changed = True
+                    cd_changed = True
+                    needs_mem_reload = True
                     healed.append(f"{sym} 익절 후 오작동 쿨다운 자동 해제")
                 else:
                     kept_cd[sym] = iso_s
             except Exception:
-                changed = True
-        if changed:
+                cd_changed = True
+        if cd_changed:
             stats["symbol_cooldown_until"] = kept_cd
+            changed = True
 
     if changed:
         _atomic_write_json(stats_file, stats)
@@ -452,8 +530,12 @@ def check_cooldown_and_reentry_integrity(bot_id: int, cwd: str) -> Tuple[bool, s
         except Exception:
             pass
 
+    dll_val = float(cfg.get("DAILY_LOSS_LIMIT_USDT", 999.0) or 999.0)
+    if dll_val > 0 and eff_today_pnl <= -dll_val:
+        return True, f"당일 실손실 한도 도달({eff_today_pnl:.2f} ≤ -{dll_val:.2f}U) 신규 진입 정지", False
+
     if healed:
-        return False, ", ".join(healed), True
+        return False, ", ".join(healed), needs_mem_reload
     return False, "쿨다운/재진입 규칙 정상", False
 
 
@@ -888,7 +970,7 @@ def run_all_autonomous_audits(bot_id: int, cwd: str) -> Dict[str, Any]:
     cd_err, cd_msg, cd_rst = check_cooldown_and_reentry_integrity(bot_id, cwd)
     if cd_err:
         issues.append(("ai_cooldown_reentry", cd_msg))
-    elif "해제" in cd_msg or "청소" in cd_msg:
+    elif "해제" in cd_msg or "청소" in cd_msg or "복구" in cd_msg:
         healed.append(cd_msg)
         needs_restart = needs_restart or cd_rst
 

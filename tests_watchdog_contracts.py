@@ -942,6 +942,51 @@ def test_discord_reset_clears_prereset_locks():
         assert "max(today_start_str, perf_start_str)" in ahs_src, "auto_heal_stats must clamp today_start_str to perf_start_str"
 
 
+def test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns():
+    """Contract 21: 5-min watchdog autonomous_auditor auto-heals pre-reset daily_pnl_usdt & orphaned cooldowns and triggers restart."""
+    from datetime import datetime, timedelta, timezone
+    import core.autonomous_auditor as autonomous_auditor
+
+    with tempfile.TemporaryDirectory() as tmp:
+        bdir = os.path.join(tmp, "8499")
+        ddir = os.path.join(bdir, "data")
+        cdir = os.path.join(bdir, "core")
+        os.makedirs(ddir, exist_ok=True)
+        os.makedirs(cdir, exist_ok=True)
+        now_kst = datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(hours=9)
+        today_str = now_kst.strftime("%Y-%m-%d")
+        pre_ts = (now_kst - timedelta(hours=3)).strftime("%Y-%m-%d %H:%M:%S")
+        perf_ts = (now_kst - timedelta(minutes=30)).strftime("%Y-%m-%d %H:%M:%S")
+        future_iso = (datetime.now() + timedelta(hours=3)).isoformat()
+
+        json.dump({"DAILY_LOSS_LIMIT_USDT": 0.73}, open(os.path.join(bdir, "config.json"), "w"))
+        open(os.path.join(cdir, "engine.py"), "w").write("if pnl < 0: pass\n")
+        with open(os.path.join(ddir, "trade_history.csv"), "w", encoding="utf-8-sig") as f:
+            f.write("시간,유형,심볼,방향,수익(USDT),주문ID\n")
+            f.write(f"{pre_ts},청산,PUMP/USDT:USDT,sell,-0.9973,OID_PRE\n")
+
+        json.dump({
+            "today_date": today_str,
+            "perf_start_time": perf_ts,
+            "daily_pnl_usdt": -0.9973,
+            "orders_today": 5,
+            "daily_consec_sl": 1,
+            "halted_by_consec_sl": False,
+            "symbol_cooldown_until": {"PUMP/USDT:USDT": future_iso},
+            "symbol_loss_streak": {"OP/USDT:USDT": 1},
+        }, open(os.path.join(ddir, "stats.json"), "w"))
+
+        err, msg, rst = autonomous_auditor.check_cooldown_and_reentry_integrity(8499, bdir)
+        assert not err, f"Expected auto-heal without fatal error, got: {err} {msg}"
+        assert rst is True, f"Expected needs_restart=True to clear in-memory trader locks, got rst={rst} ({msg})"
+        st_after = json.load(open(os.path.join(ddir, "stats.json")))
+        assert st_after["daily_pnl_usdt"] == 0.0
+        assert st_after["orders_today"] == 0
+        assert st_after["daily_consec_sl"] == 0
+        assert st_after["symbol_cooldown_until"] == {}
+        assert st_after["symbol_loss_streak"] == {}
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -963,7 +1008,8 @@ def run_all():
     test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2()
     test_cooldown_mutex_and_m79_epoch_reset_cutoff()
     test_discord_reset_clears_prereset_locks()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (20/20)")
+    test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (21/21)")
 
 
 if __name__ == "__main__":

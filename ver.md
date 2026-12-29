@@ -1,5 +1,26 @@
 # Version History
 
+## v1.61.6
+
+Date: 2026-12-30
+
+### 변경 내용
+
+* **5분 주기 상시 워치독([watchdog_entry.py](file:///Users/l/project/8888/watchdog_entry.py) + [core/autonomous_auditor.py](file:///Users/l/project/8888/core/autonomous_auditor.py) 모듈 7) 선제 자가적발·자동치유 강화**
+  * 기존 5분 주기 무포지션 감사 및 AI 14대 자율감사가 `today_date == today` 조건만 보고 초기화(`perf_start_time`) 이전 손실·연패·쿨다운 재오염을 놓치던 사각지대를 완전히 제거
+  * 매 5분마다 자동으로: ① `trade_history.csv` 에서 `max(today_00:00, perf_start_time)` 이후 실청산만 합산해 `daily_pnl_usdt` 가 초기화 이전 손실로 오염·잠금(`-0.9973 <= -0.73` 등)된 경우 즉시 정정 + 재기동 트리거 ② `perf_start_time` 이후 무청산인데 잔존한 `daily_consec_sl` / `halted_by_consec_sl` / `global_cooldown_until` / `symbol_loss_streak` 일괄 해제 ③ 초기화 이전 손실 이력 없는 고아 `symbol_cooldown_until` 즉시 해제 + 메모리 재로딩(`needs_restart=True`) ④ 실거래 당일 손실 한도 도달 시 명시 경보
+* 회귀 계약 테스트 #21(`test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns`) 추가 (21/21 PASS)
+
+### 수정 파일
+
+* core/autonomous_auditor.py
+* tests_watchdog_contracts.py
+* ver.md
+
+### 비고
+
+* `watchdog_entry.py` 자가 리로드 및 `watchdog_keeper` 생존·`verify_all.py` 10/10 PASS 확인 완료
+
 ## v1.61.5
 
 Date: 2026-12-29
