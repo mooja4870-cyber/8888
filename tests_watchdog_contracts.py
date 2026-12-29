@@ -661,10 +661,10 @@ def test_v155_mlp_antic_chase_and_m51_snapshot_safety():
     import pandas as pd
     from types import SimpleNamespace
 
-    assert fleet_guard.MAX_SAME_SIDE_BOTS == 10
-    assert fleet_guard.MAX_SAME_SIDE_PIVOT_BOTS == 10
-    assert fleet_guard.MAX_SAME_SYMBOL_BOTS == 8
-    assert fleet_guard.MAX_EXCHANGE_SYMBOL_BOTS == 5
+    assert fleet_guard.MAX_SAME_SIDE_BOTS == 4
+    assert fleet_guard.MAX_SAME_SIDE_PIVOT_BOTS == 4
+    assert fleet_guard.MAX_SAME_SYMBOL_BOTS == 2
+    assert fleet_guard.MAX_EXCHANGE_SYMBOL_BOTS == 1
 
     # Pure-NumPy MLP model inference works & Anti-Chase blocks hyper-extended ATR spikes
     idx = np.arange(120, dtype=float)
@@ -737,14 +737,6 @@ def test_v155_mlp_antic_chase_and_m51_snapshot_safety():
             assert out_cfg.get("TP_ATR_MULT") == 6.5 and out_cfg.get("DON_TP_ATR_MULT") == 6.5, f"M51 reverted TP! {out_cfg}"
             assert out_cfg.get("BB_STD_DEV") == 2.0 and out_cfg.get("BE_GUARD_TRIGGER_PCT") == 0.0, f"M51 reverted BB/BE! {out_cfg}"
             assert out_cfg.get("COOLDOWN_HOURS") == 4.0, f"M51 failed safe cooldown restore: {out_cfg}"
-
-    # R33 WINTER_BEAR must preserve v1.55 Carver + DL MetaMLP MAX_POSITIONS=3
-    cfg_v155 = {
-        "QUANT_CARVER_ENABLED": True, "QUANT_META_ENABLED": True,
-        "QUANT_MLP_ENABLED": True, "RISK_PER_TRADE_PCT": 0.022,
-        "QUANT_MAX_MARGIN_FRAC": 0.38, "MAX_POSITIONS": 3,
-    }
-    assert profitability_phase4_auditor.compute_winter_max_positions(cfg_v155, {"pf_30d": 0.8}, 10.0) == 3
 
 
 def test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2():

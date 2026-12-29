@@ -1,5 +1,29 @@
 # Version History
 
+## v1.61.0
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **원상복귀(`v1.54.0`)된 10개 봇 상태 기준 `8888` 중앙 관제 화면·기준표·워치독 관리 항목 전면 동기화**:
+  1. **[strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json) (`⚔️ 매매기법 비교`·포트폴리오 역할·허용 상한 복원)**:
+     * `8401~8410`의 `strategy_id`, `strategy_label`, `timeframe`, `backtest`(3Y 12bps), `thresholds`를 `v1.54.0` 기준(`8403 BBTS20_Trend_4h`, `8406 FUSION_Hybrid_2h`, `8409 BB30_EMA_1h_BNC_M4`, `8401/8407 max_positions_cap=1`, `8409=2` 등, `DL MetaMLP`/`Anti-Chase`/`BBTS25`/`FUSION35`/`BB20_EMA_4h` 제거)으로 복원 (`v1.60.1` 초기화 시점 체크포인트 앵커는 유지).
+  2. **[dashboard.html](file:///Users/l/project/8888/dashboard.html) & [app.py](file:///Users/l/project/8888/app.py) 동적 정합화 및 정지 상태 실자산 오집계 해소**:
+     * `v1.58~v1.59` 7대 KPI 라디오 토글·호버 툴팁·88%/66% 컴팩트 UI는 그대로 보존하면서, `리스크 사이징 (M4)` 비교 행이 `QUANT_MLP_ENABLED`/`QUANT_ANTI_CHASE_ENABLED` 비활성 시 `'Carver 변동성·Meta 스케일'` 대신 `'M4 변동성 타게팅'`으로 정확히 분기 표기되도록 수정.
+     * OKX 서브계좌 잔고 `0.00` 조회(`ok=True, balance=None`) 시 `seed+total` 폴백으로 실자산이 `$151.52`로 이중 계상되던 결함 수정(`fetch_account` `0.0` 정규화 → 실계좌 합계 `$103.71` 정확 표기) 및 오염된 `asset_history.json`/`snapshots.json`/`peak_assets.json`(`$151.52`) 정화.
+  3. **워치독·가드·상태 정합화 ([fleet_guard.py](file:///Users/l/project/8888/core/fleet_guard.py), [profitability_phase4_auditor.py](file:///Users/l/project/8888/core/profitability_phase4_auditor.py), [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+     * `fleet_guard` 동시 진입 상한(`10/10/8/5` → `4/4/2/1`) 및 `compute_winter_max_positions` `use_v155_ml` 분기 제거 등 `v1.54.0` 기준 복원.
+     * 전 10개 봇 `stats.json`(`perf_strategy_sig`/`perf_entry_sig`) 및 `four_season_state.json`(`m56_checkpoints`) 동기화 완료.
+
+### 수정 파일
+
+* `strategy_baselines.json`, `dashboard.html`, `app.py`, `core/fleet_guard.py`, `core/profitability_phase4_auditor.py`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `8888/app.py` · 4대 워치독 재기동(스탈 코드 제거), `py_compile`, `node --check`, 브라우저 UI 실측 검증, `tests_watchdog_contracts.py (19/19 PASS)`, `hourly_self_audit.py (issues=0, contracts=14/14 PASS)`, `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.60.3
 
 Date: 2026-12-29

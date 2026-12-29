@@ -1340,7 +1340,8 @@ function render(d,anim){
         const compPct = Math.round(rawComp > 0 && rawComp <= 1 ? rawComp * 100 : rawComp);
         if (rp > 0) {
           const rpTxt = (rp * 100).toFixed(2) + '% M4';
-          const sub = 'Carver 변동성·Meta 스케일 (복리 ' + compPct + '%)';
+          const isMl = Boolean(c.quant_mlp_enabled || c.quant_anti_chase_enabled);
+          const sub = (isMl ? 'Carver 변동성·Meta 스케일' : 'M4 변동성 타게팅') + ' (복리 ' + compPct + '%)';
           return { key: 'M4_' + rpTxt, val: '<span style="color:#38bdf8">' + rpTxt + ' · ' + mp + '포지션</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">' + sub + '</span>' };
         }
         return { key: 'COMP_' + compPct, val: '<span style="color:#fb923c">복리 ' + compPct + '% · ' + mp + '포지션</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">동시 ' + mp + '포지션 유지</span>' };

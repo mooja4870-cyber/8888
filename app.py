@@ -881,6 +881,8 @@ def read_bot_config(folder):
             "use_funding_entry_gate": bool(cfg.get("USE_FUNDING_ENTRY_GATE", True)),
             "block_bear_long": bool(cfg.get("BLOCK_COUNTER_TREND_LONG_IN_BEAR", False)),
             "block_bull_short": bool(cfg.get("BLOCK_COUNTER_TREND_SHORT_IN_BULL", False)),
+            "quant_mlp_enabled": bool(cfg.get("QUANT_MLP_ENABLED", False)),
+            "quant_anti_chase_enabled": bool(cfg.get("QUANT_ANTI_CHASE_ENABLED", False)),
             "last_baseline_reset_at": str(cfg.get("LAST_BASELINE_RESET_AT", "") or ""),
         }
     except (OSError, json.JSONDecodeError, ValueError):
@@ -1106,8 +1108,17 @@ def fetch_account(cred):
                     pos_symbols.append(sym)
     except Exception:
         pass
-    return {"balance": usdt.get("total"), "free": usdt.get("free"),
-            "used": usdt.get("used"), "upnl": round(upnl, 4),
+    _bal_total = usdt.get("total")
+    _bal_free = usdt.get("free")
+    _bal_used = usdt.get("used")
+    if _bal_total is None and isinstance(bal, dict) and bal.get("info") is not None:
+        _bal_total = 0.0
+        if _bal_free is None:
+            _bal_free = 0.0
+        if _bal_used is None:
+            _bal_used = 0.0
+    return {"balance": _bal_total, "free": _bal_free,
+            "used": _bal_used, "upnl": round(upnl, 4),
             "poscount": poscount, "poslong": poslong, "posshort": posshort,
             "pos_symbols": pos_symbols,
             "ok": True, "err": None}

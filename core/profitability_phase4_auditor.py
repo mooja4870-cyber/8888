@@ -637,15 +637,6 @@ def compute_winter_max_positions(cfg: Dict[str, Any], sc: Dict[str, Any], live_b
     mgn = _safe_float(cfg.get("MARGIN_USDT"), 2.5)
     risk_pct = _safe_float(cfg.get("RISK_PER_TRADE_PCT"), 0.0)
     max_mf = _safe_float(cfg.get("QUANT_MAX_MARGIN_FRAC"), 0.28)
-    use_v155_ml = (
-        bool(cfg.get("QUANT_CARVER_ENABLED", False))
-        and bool(cfg.get("QUANT_META_ENABLED", False))
-        and (bool(cfg.get("QUANT_MLP_ENABLED", False)) or bool(cfg.get("QUANT_ANTI_CHASE_ENABLED", False)))
-        and 0.0 < risk_pct <= 0.030
-        and max_mf <= 0.42
-    )
-    if use_v155_ml:
-        return min(3, max(2, int(_safe_float(cfg.get("MAX_POSITIONS"), 2))))
     use_carver_meta = (
         bool(cfg.get("QUANT_CARVER_ENABLED", False))
         and bool(cfg.get("QUANT_META_ENABLED", False))
