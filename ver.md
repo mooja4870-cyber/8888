@@ -1,5 +1,27 @@
 # Version History
 
+## v1.61.1
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **현재 실거래소 10개 봇(`8401~8410`) 초기 자본금(`$103.7110`) 기준 가동 일수·체크포인트 완전 초기화 (`2026-12-29 20:47:20`)**:
+  1. **실거래소 최신 잔고 기준 `seed_money` · `perf_start` 일괄 재설정**:
+     * `8401`: **`$13.7110`**, `8402~8410` (9개 봇): 각 **`$10.0000`** (합계 **`$103.7110`**, `perf_start=2026-12-29 20:47:20`).
+     * [seeds.json](file:///Users/l/project/8888/seeds.json), [peak_assets.json](file:///Users/l/project/8888/peak_assets.json) (`ALL=$103.71`), `8401~8410/data/stats.json` (누적/금일 손익 `0.0`, 승/패/거래수 `0`, `peak_equity_usdt` 동기화, `perf_strategy_sig`/`perf_entry_sig` 정합) 일괄 초기화.
+  2. **관제 체크포인트 및 캐시 정화**:
+     * [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json) (`strategy_effective_since`, `checkpoint.since=2026-12-29 20:47:20`, `eval_date=2027-01-28`, `status=OBSERVING`) 및 [four_season_state.json](file:///Users/l/project/8888/data/four_season_state.json) (`m56_checkpoints`, `n=0`) 동기화.
+     * `data/exchange_pnl_cache.json`, `data/sentinel_live_cache.json`, `data/live_balances.json` 동기화 및 `8888:sudden_drawdown_8h` 잔존 경보 해소(`SC=100 S 최적`, `crit=0`, `warn=0`).
+
+### 수정 파일
+
+* `seeds.json`, `peak_assets.json`, `strategy_baselines.json`, `data/four_season_state.json`, `ver.md` (+ `8401~8410/data/stats.json`, `data/sentinel_live_cache.json`, `data/live_balances.json`, `data/exchange_pnl_cache.json`)
+
+### 비고
+
+* `8888/app.py` 재기동 → `/api/status` (`assets=103.71`, 전 10봇 `cum_ret=0.0%`, `orders=0`, `SC=100 S`) · `tests_watchdog_contracts.py (19/19 PASS)` · `hourly_self_audit.py` · `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.61.0
 
 Date: 2026-12-29
