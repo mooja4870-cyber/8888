@@ -1,5 +1,24 @@
 # Version History
 
+## v1.60.1
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* **전 10개 봇(`8401~8410`) 보유 포지션 전체 청산 및 가동일수 완전 초기화 (`2026-12-29 09:58:29`)**:
+  1. **전 봇 일괄 청산 (`23/23` → `0` 포지션)**: OKX(`8401~8406`) · Binance(`8407~8410`) 실거래소 보유 포지션 전체 청산 및 `bot_sentinel` 장부 동기화·고아/잔여 주문 `0건` 검증 완료.
+  2. **정산 잔고 기준 가동일수·기준시드·고점 일괄 초기화**: [seeds.json](file:///Users/l/project/8888/seeds.json), [peak_assets.json](file:///Users/l/project/8888/peak_assets.json) (`ALL=$109.95`), [strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json), [four_season_state.json](file:///Users/l/project/8888/data/four_season_state.json) (`m56_checkpoints`) 및 각 봇 `data/stats.json` · `data/active_positions.json`을 `2026-12-29 09:58:29` 에포크로 동시 초기화(`16.0283 / 9.8169 / 9.5925 / 9.6905 / 9.7615 / 9.7874 / 9.7078 / 9.7141 / 9.8294 / 16.0225`, 합계 `$109.9509`).
+  3. **전 봇 안전 재기동(`v1.60.0` Carver `M4` 설정 즉시 활성)**: 10개 봇 모두 `bot_restart_locked` 재기동 및 `pending_restarts` 해소 완료.
+
+### 수정 파일
+
+* `seeds.json`, `peak_assets.json`, `strategy_baselines.json`, `data/four_season_state.json`, `data/auto_remediation_history.json`, `ver.md` (+ `8401~8410/data/stats.json`, `8401~8410/data/active_positions.json`)
+
+### 비고
+
+* 전 봇 청산·센티넬 정합 검증 · 10개 봇 `bot_restart_locked` 기동 · `8888/api/status` 및 `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.60.0
 
 Date: 2026-12-29
