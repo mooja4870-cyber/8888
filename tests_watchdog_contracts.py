@@ -936,6 +936,10 @@ def test_discord_reset_clears_prereset_locks():
     assert clean["m79_shield_until"] == {}
     assert clean["m79_recent_shield_ts"] == {}
     assert clean["peak_equity"] == 10.0 and clean["peak_equity_usdt"] == 10.0
+    ahs_p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "auto_heal_stats.py")
+    if os.path.exists(ahs_p):
+        ahs_src = open(ahs_p, "r", encoding="utf-8").read()
+        assert "max(today_start_str, perf_start_str)" in ahs_src, "auto_heal_stats must clamp today_start_str to perf_start_str"
 
 
 def run_all():
