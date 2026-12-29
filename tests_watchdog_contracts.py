@@ -905,6 +905,39 @@ def test_cooldown_mutex_and_m79_epoch_reset_cutoff():
             assert not rep_m68["per_bot"]["8495"]["oscillating_fields"], f"Emergency brake after freeze caused M68 deadlock: {rep_m68}"
 
 
+def test_discord_reset_clears_prereset_locks():
+    """Contract 20: Resetting a bot must clear pre-reset daily loss, consec SL, and symbol cooldowns."""
+    import discord_bot_listener
+    dirty = {
+        "seed_money": 10.0,
+        "daily_pnl_usdt": -0.9973,
+        "orders_today": 5,
+        "daily_consec_sl": 2,
+        "consec_sl_count": 2,
+        "halted_by_consec_sl": True,
+        "loss_streak": 3,
+        "consecutive_losses": 3,
+        "global_cooldown_until": "2026-12-30T01:00:00",
+        "symbol_cooldown_until": {"PUMP/USDT:USDT": "2026-12-30T02:34:37"},
+        "symbol_loss_streak": {"OP/USDT:USDT": 1, "BNB/USDT:USDT": 2},
+        "m79_shield_until": {"FIL/USDT:USDT": 1999999999.0},
+        "m79_recent_shield_ts": {"FIL/USDT:USDT": 1798523827.0},
+        "peak_equity": 16.0,
+        "peak_equity_usdt": 16.0,
+    }
+    clean = discord_bot_listener.reset_bot_stats_dict(dirty, 10.0, "2026-12-29 20:47:20")
+    assert clean["daily_pnl_usdt"] == 0.0
+    assert clean["orders_today"] == 0
+    assert clean["daily_consec_sl"] == 0
+    assert clean["halted_by_consec_sl"] is False
+    assert clean["global_cooldown_until"] is None
+    assert clean["symbol_cooldown_until"] == {}
+    assert clean["symbol_loss_streak"] == {}
+    assert clean["m79_shield_until"] == {}
+    assert clean["m79_recent_shield_ts"] == {}
+    assert clean["peak_equity"] == 10.0 and clean["peak_equity_usdt"] == 10.0
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -925,7 +958,8 @@ def run_all():
     test_v155_mlp_antic_chase_and_m51_snapshot_safety()
     test_entry_param_sig_auto_epoch_reset_tier1_vs_tier2()
     test_cooldown_mutex_and_m79_epoch_reset_cutoff()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (19/19)")
+    test_discord_reset_clears_prereset_locks()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (20/20)")
 
 
 if __name__ == "__main__":

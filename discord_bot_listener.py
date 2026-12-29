@@ -36,6 +36,41 @@ def send_discord_reply(content):
     """디스코드 답신 (Webhook 또는 API 이용)"""
     return discord_alert._post(content)
 
+
+def reset_bot_stats_dict(st_data: dict, new_seed: float, now_str: str) -> dict:
+    """Reset bot statistics and all daily/cooldown/streak locks on initialization."""
+    st = dict(st_data or {})
+    seed_r = round(float(new_seed), 4)
+    st["seed_money"] = seed_r
+    st["initial_seed"] = seed_r
+    st["peak_equity_usdt"] = seed_r
+    st["peak_equity"] = seed_r
+    st["perf_start_time"] = now_str
+    st["today_date"] = now_str[:10]
+    st["orders_today"] = 0
+    st["daily_pnl_usdt"] = 0.0
+    st["total_trades"] = 0
+    st["total_wins"] = 0
+    st["total_losses"] = 0
+    st["wins"] = 0
+    st["losses"] = 0
+    st["win_rate"] = 0.0
+    st["total_pnl_usdt"] = 0.0
+    st["total_pnl"] = 0.0
+    st["net_pnl"] = 0.0
+    st["daily_consec_sl"] = 0
+    st["consec_sl_count"] = 0
+    st["halted_by_consec_sl"] = False
+    st["loss_streak"] = 0
+    st["consecutive_losses"] = 0
+    st["global_cooldown_until"] = None
+    st["symbol_cooldown_until"] = {}
+    st["symbol_loss_streak"] = {}
+    st["m79_shield_until"] = {}
+    st["m79_recent_shield_ts"] = {}
+    return st
+
+
 def handle_command(cmd_text):
     """명령어 파싱 및 실행 핸들러"""
     cmd_text = cmd_text.strip()
@@ -113,11 +148,7 @@ def handle_command(cmd_text):
             if os.path.exists(stats_p):
                 with open(stats_p, encoding="utf-8") as f:
                     st_data = json.load(f)
-            st_data["seed_money"] = round(new_seed, 4)
-            st_data["perf_start_time"] = now_str
-            st_data["total_wins"] = 0
-            st_data["total_losses"] = 0
-            st_data["total_pnl_usdt"] = 0.0
+            st_data = reset_bot_stats_dict(st_data, new_seed, now_str)
 
             with open(stats_p, "w", encoding="utf-8") as f:
                 json.dump(st_data, f, ensure_ascii=False, indent=2)

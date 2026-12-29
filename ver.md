@@ -1,5 +1,27 @@
 # Version History
 
+## v1.61.4
+
+Date: 2026-12-29
+
+### 변경 내용
+
+* 무포지션 8개 봇(`8401~8404, 8406~8408, 8410`) 포지션 진입 정밀 검증 중 적발된 **초기화 이전(`20:47` 전) 잔존 `stats.json` 진입차단 결함** 전면 해소
+  * `8410`의 초기화 이전 누적 손실(`daily_pnl_usdt: -0.9973 <= -DAILY_LOSS_LIMIT_USDT 0.73`) 당일 손실한도 잠금 및 `PUMP/USDT:USDT` 쿨다운(`2026-12-30T02:34:37`) 해제
+  * `8401`(`daily_consec_sl=1`), `8402`(`-0.4018`), `8404`(`-0.4987`), `8407`(`BNB 2연패`) 등 전 봇 `stats.json` 구세션 일손실·연패·쿨다운·M79 카운터 `0`/빈값 정리 후 무포지션 8개 봇 안전 재기동(`8405`·`8409` 보유 포지션 무중단)
+* 재발 방지: `discord_bot_listener.py`의 `!초기화` 경로에서도 `reset_bot_stats_dict()`로 `daily_pnl_usdt`, `orders_today`, `daily_consec_sl`, `halted_by_consec_sl`, `global_cooldown_until`, `symbol_cooldown_until`, `symbol_loss_streak`, `m79_*`, `peak_equity*`까지 일괄 초기화하도록 보강 및 계약 테스트 #20(`test_discord_reset_clears_prereset_locks`) 추가
+
+### 수정 파일
+
+* discord_bot_listener.py
+* tests_watchdog_contracts.py
+* ver.md
+
+### 비고
+
+* `8401·8407·8408`: `DOGE SHORT` 시그널 발생 및 `[RISK OK]` 통과 후 `fleet_guard`(`DOGE SHORT 2/2봇`) 정상 방어 확인
+* `8402·8403·8404·8406·8410`: 실측 캔들 ADX·거래량·BB 돌파 전략 대기 상태 및 거래소 최소단위·증거금 정상 확인 + `verify_all.py` 10/10 PASS
+
 ## v1.61.3
 
 Date: 2026-12-29
