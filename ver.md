@@ -1,5 +1,30 @@
 # Version History
 
+## v1.62.0
+
+Date: 2026-12-31
+
+### 변경 내용
+
+* **`2026-12-16` 흑자 구간 매매전략으로 복귀된 10개 봇(`8401~8410`) 기준 `8888` 중앙 관제·워치독 관리 항목 동기화 및 실자산·`$10/봇` 가상 초기화 동시 완료 (`2026-12-31 00:36:42`)**:
+  1. **기준표 및 관제 UI 동기화 ([strategy_baselines.json](file:///Users/l/project/8888/strategy_baselines.json), [app.py](file:///Users/l/project/8888/app.py), [dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+     * `strategy_baselines.json` 10개 봇(`8401~8410`)의 `strategy_id`, `strategy_label`, `timeframe`, `thresholds.max_positions_cap=1`, `backtest`, `checkpoint`(`eval_date=2027-01-30`, `OBSERVING`)를 복원된 `2026-12-16` 전략(`8401 EMA_PullbackV2 4h`, `8402 ROC16_Momentum 4h`, `8403 BB_MR_1h`, `8404 FUSION_1h_OKX`, `8405 Donchian_Breakout_4h`, `8406 Adaptive_AllWeather_Ensemble 1h`, `8407 Donchian_Breakout_1h`, `8408 FUSION_1h_BNC`, `8409 EMA_PullbackV2 4h`, `8410 Donchian30_1h`)으로 전면 동기화.
+     * `app.py` (`read_bot_config` 손익비/본절 계산: `8403 BB MR` `BB중심 / 1.5R`, `8408 FUSION` `MR 1.5R+ / BBTS 1:1.8`, `8406` 앙상블, `8410 Donchian30` `1:2.25`) 및 `dashboard.html` (`⚔️ 매매기법 비교` 전략 배지 색상·골든크로스/메타게이트 표기) 정합화.
+  2. **워치독 회귀 계약 정합화 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py))**:
+     * `test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block` 내 `8403 AutoTrader` 계약을 `2026-12-16` 복원 `BB MR 1h` 구조와 호환되도록 정비 (`22/22 PASS`, `hourly_self_audit.py` `integrity=100 S 최적`).
+  3. **실자산 기준 & 가상 초기화(`$10.00/봇`, 합계 `$100.00`) 기준 동시 완전 초기화 (`T0 = 2026-12-31 00:36:42`)**:
+     * **실자산 기준**: 거래소 API 실시간 잔고(`8401=$13.3763`, `8402~8410=$10.0000`, 합계 **`$103.3763`**) 기준으로 [seeds.json](file:///Users/l/project/8888/seeds.json), [peak_assets.json](file:///Users/l/project/8888/peak_assets.json), `8401~8410/data/stats.json`(`perf_start_time=T0`, 누적/당일 손익 `0`, 승패 `0`, `perf_strategy_sig`/`perf_entry_sig` 정렬), [four_season_state.json](file:///Users/l/project/8888/data/four_season_state.json), [exchange_pnl_cache.json](file:///Users/l/project/8888/data/exchange_pnl_cache.json), [asset_history.json](file:///Users/l/project/8888/asset_history.json), [snapshots.json](file:///Users/l/project/8888/snapshots.json) 일괄 초기화 및 잔존 경보·잠금 정화.
+     * **가상 초기화 기준**: [virtual_reset_baseline.json](file:///Users/l/project/8888/data/virtual_reset_baseline.json)을 `reset_at=T0`, `virtual_seed_per_bot=10.0` (`$10.00/봇`, 합계 **`$100.00`**), 실측 비율 기준점(`seeds`)으로 동시 재설정하고 `discord_state_*.json` 캐시 14건 정리 (`8888`·디스코드 양측 모두 `0.00%`, `0건` 출발).
+     * *(10개 봇은 직전 지시에 따라 `.stopped` 가동 중단 상태 유지)*
+
+### 수정 파일
+
+* `app.py`, `dashboard.html`, `strategy_baselines.json`, `tests_watchdog_contracts.py`, `seeds.json`, `peak_assets.json`, `asset_history.json`, `snapshots.json`, `data/virtual_reset_baseline.json`, `data/four_season_state.json`, `data/exchange_pnl_cache.json`, `data/live_balances.json`, `data/sentinel_live_cache.json`, `data/proactive_alerts.json`, `data/auto_remediation_history.json`, `ver.md` (+ `8401~8410/data/stats.json`)
+
+### 비고
+
+* `8888/app.py`·4대 워치독 재기동(HTTP 200 · `JS_SYNTAX_OK`), `REAL_SUMMARY($103.38 / 0.0%)`·`VR_SUMMARY($100.00 / $10 per bot / 0.0%)` 일치, `tests_watchdog_contracts.py (22/22 PASS)`, `hourly_self_audit.py (issues=0, integrity=100 S 최적)`, `verify_all.py (10/10 PASS)` 검증 완료
+
 ## v1.61.7
 
 Date: 2026-12-30

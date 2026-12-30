@@ -1294,6 +1294,10 @@ function render(d,anim){
         const s = ((b.config && b.config.strategy) || '스캐너');
         let k = s;
         if (/Don10|Donchian/i.test(s)) k = 'DONCHIAN';
+        else if (/EMA|눌림목/i.test(s)) k = 'EMA_PB';
+        else if (/ROC16|모멘텀/i.test(s)) k = 'ROC16';
+        else if (/BB MR|평균회귀/i.test(s)) k = 'BB_MR';
+        else if (/앙상블|AllWeather/i.test(s)) k = 'ENSEMBLE';
         else if (/KC/i.test(s) || /TTM/i.test(s)) k = 'TTM';
         else if (/BBTS|BB30/i.test(s) && !/퓨전|Fusion/i.test(s)) k = 'BBTS';
         else if (/퓨전|Fusion/i.test(s)) k = 'FUSION';
@@ -1301,6 +1305,10 @@ function render(d,anim){
       }, {
         explicitMap: {
           'DONCHIAN': '#34d399',
+          'EMA_PB': '#38bdf8',
+          'ROC16': '#a78bfa',
+          'BB_MR': '#f472b6',
+          'ENSEMBLE': '#2dd4bf',
           'TTM': '#c084fc',
           'BBTS': '#fbbf24',
           'FUSION': '#fb923c'
@@ -1322,11 +1330,16 @@ function render(d,anim){
       ${_cRow("1패 즉시전환 / 자동반전", "var(--card)", b => ((b.config && b.config.use_auto_mode_switch) ? 'O' : 'X'), { isOx: true })}
       ${_cRow("BTC 4h 골든크로스 · 서지", "var(--card)", b => {
         const c = b.config || {};
+        const s = String(c.strategy || '');
+        const tf = String(c.timeframe || '1h');
         const gc = String(c.btc_golden_cross_mode || 'none').toLowerCase();
         if (gc === 'gc_long') return { key: 'gc_long', val: '<span style="color:#34d399">GC 롱예외</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">EMA20&gt;50 추세 롱 허용</span>' };
         if (gc === 'gc_dual') return { key: 'gc_dual', val: '<span style="color:#38bdf8">GC 롱전환+숏보류</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">반등 데드존 해소</span>' };
-        const slTxt = c.use_surge_long === false ? '서지롱 OFF' : '스퀴즈 숏방어';
-        return { key: 'fusion_' + slTxt, val: '<span style="color:#fbbf24">Fusion 독립 4h</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">' + slTxt + '</span>' };
+        if (/퓨전|Fusion/i.test(s) || /앙상블|AllWeather/i.test(s)) {
+          const slTxt = c.use_surge_long ? '서지롱 ON' : '독립 ' + tf;
+          return { key: 'fusion_' + slTxt, val: '<span style="color:#fbbf24">독립 게이트</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">' + slTxt + '</span>' };
+        }
+        return { key: 'gc_none', val: '<span style="color:#94a3b8">표준 EMA200</span><br><span style="font-size:10px;color:#64748b;font-weight:400">골든크로스 미사용</span>' };
       })}
       ${_cRow("다이렉트 즉각 익절", "var(--card2)", b => ((b.config && b.config.ui_direct_tp) ? 'O' : 'X'), { isOx: true })}
       ${_cRow("즉각 조기 손절", "var(--card2)", b => ((b.config && b.config.ui_early_sl) ? 'O' : 'X'), { isOx: true })}
@@ -1358,7 +1371,8 @@ function render(d,anim){
       ${_cRow("연패·인스턴스·진입 가드", "var(--card)", b => {
         const c = b.config || {}, n = (b.name || '').trim();
         const dyn = c.use_dynamic_regime ? '3연패 50%축소' : '비중축소 꺼짐';
-        const btcTxt = c.use_btc_trend_filter !== false ? 'BTC200EMA + ER/RS' : 'ER/RS 메타게이트';
+        const hasMeta = Boolean(c.quant_mlp_enabled || c.quant_anti_chase_enabled);
+        const btcTxt = c.use_btc_trend_filter !== false ? (hasMeta ? 'BTC200EMA + ER/RS' : 'BTC 4h EMA200') : (hasMeta ? 'ER/RS 메타게이트' : 'BEAR 롱차단');
         const col = c.use_btc_trend_filter !== false ? 'var(--green)' : '#38bdf8';
         return { key: n, val: '<span style="color:' + col + '">' + btcTxt + '</span><br><span style="font-size:10px;color:#8b93a5;font-weight:400">flock · ' + dyn + '</span>' };
       })}

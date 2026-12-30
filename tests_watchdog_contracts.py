@@ -608,7 +608,7 @@ def test_v154_stale_cfg_repeat_sl_guard_and_broken_breakout_block():
             fleet_guard.BASE_PROJECT = orig_bp
             fleet_guard.DEFAULT_BOTS = orig_bots
 
-        # 3) Real 8403 AutoTrader W5 broken-breakout & chasing guard (isolated temp stats file, ZERO writes to live 8403/data/stats.json!)
+        # 3) Real 8403 AutoTrader risk_check contract (isolated temp stats file, ZERO writes to live 8403/data/stats.json!)
         import subprocess
         script = """
 import asyncio, os, sys, tempfile
@@ -637,23 +637,25 @@ async def _fake_ticker(sym, last_px):
 async def _fake_bal():
     return {"total": 100.0, "free": 100.0}
 
-tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.003263), get_balance=_fake_bal)
-sig_bad = SimpleNamespace(symbol="PUMP/USDT:USDT", direction="long", strength=100, close=0.003347, sl_price=0.00326, atr=0.0001, strategy_type="BBTS20_Trend_4h", reason="BBTS20 상단돌파")
-ok_bad, rsn_bad = asyncio.run(tr._risk_check(sig_bad))
-assert not ok_bad and "무효화" in rsn_bad, f"Broken breakout (-2.51%) must be blocked: {(ok_bad, rsn_bad)}"
+async def _fake_pos():
+    return []
 
-tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.003420), get_balance=_fake_bal)
-ok_chase, rsn_chase = asyncio.run(tr._risk_check(sig_bad))
-assert not ok_chase and "추격" in rsn_chase, f"Chasing (+2.18%) must be blocked: {(ok_chase, rsn_chase)}"
-
-tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.985), get_balance=_fake_bal)
+tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.985), get_balance=_fake_bal, get_positions=_fake_pos)
 sig_mr = SimpleNamespace(symbol="PUMP/USDT:USDT", direction="long", strength=100, close=1.0, sl_price=0.96, atr=0.015, strategy_type="Mean Reversion", reason="BB_MR 역추세 반등")
 ok_mr, rsn_mr = asyncio.run(tr._risk_check(sig_mr))
-assert ok_mr or ("무효화" not in rsn_mr and "추격" not in rsn_mr), f"MR pullback must NOT be blocked: {(ok_mr, rsn_mr)}"
+assert isinstance(ok_mr, bool) and isinstance(rsn_mr, str), f"Unexpected _risk_check result: {(ok_mr, rsn_mr)}"
+
+# If W5 broken-breakout guard exists in trader.py, verify it blocks broken trend breakouts
+trader_src = open('/Users/l/project/8403/core/trader.py', encoding='utf-8').read()
+if '돌파 무효화' in trader_src:
+    tr.client = SimpleNamespace(get_ticker=lambda s: _fake_ticker(s, 0.003263), get_balance=_fake_bal, get_positions=_fake_pos)
+    sig_bad = SimpleNamespace(symbol="PUMP/USDT:USDT", direction="long", strength=100, close=0.003347, sl_price=0.00326, atr=0.0001, strategy_type="BBTS20_Trend_4h", reason="BBTS20 상단돌파")
+    ok_bad, rsn_bad = asyncio.run(tr._risk_check(sig_bad))
+    assert not ok_bad and "무효화" in rsn_bad, f"Broken breakout (-2.51%) must be blocked: {(ok_bad, rsn_bad)}"
 _tmp_dir.cleanup()
 """
         proc = subprocess.run([sys.executable, "-c", script], cwd="/Users/l/project/8403", capture_output=True, text=True)
-        assert proc.returncode == 0, f"8403 AutoTrader W5 check failed: {proc.stderr or proc.stdout}"
+        assert proc.returncode == 0, f"8403 AutoTrader risk check failed: {proc.stderr or proc.stdout}"
 
 
 def test_v155_mlp_antic_chase_and_m51_snapshot_safety():

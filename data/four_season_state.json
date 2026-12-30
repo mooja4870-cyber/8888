@@ -4,7 +4,7 @@
   "anchor_set_ts": 1796122065.940203,
   "harvest_state": {
     "8401": {
-      "watermark": 15.9518,
+      "watermark": 13.3763,
       "last_month": ""
     },
     "8402": {
@@ -40,30 +40,58 @@
       "last_month": ""
     },
     "8410": {
-      "watermark": 16.6285,
+      "watermark": 10.0,
       "last_month": ""
     }
   },
-  "updated": "2026-12-29 20:39:11",
+  "updated": "2026-12-31 00:37:05",
   "season_code": "WINTER_BEAR",
   "season_label": "❄️ 겨울 (하락·고변동 현금방어)",
-  "atr_pct_rank": 9.0,
-  "yz_vol_pct": 1.025,
-  "vol_of_vol": 0.063,
-  "hurst": 0.626,
-  "er": 0.165,
+  "atr_pct_rank": 3.5,
+  "yz_vol_pct": 1.004,
+  "vol_of_vol": 0.028,
+  "hurst": 0.594,
+  "er": 0.019,
   "macro_event_active": false,
   "macro_event_name": null,
   "btc_regime": "BEAR",
-  "btc_adx": 28.96,
-  "avg_funding_pct": 0.00676,
+  "btc_adx": 27.48,
+  "avg_funding_pct": 0.00968,
   "total_reserved_usdt": 0.0,
   "range_60d_high": 81953.7,
   "range_60d_low": 40797.1,
   "vault_per_bot": {},
   "winter_baselines": {
     "8408": {
-      "COOLDOWN_HOURS": 4.5
+      "COOLDOWN_HOURS": 4.5,
+      "DON_VOL_MULT": 1.25
+    },
+    "8401": {
+      "DON_VOL_MULT": 1.3
+    },
+    "8402": {
+      "DON_VOL_MULT": 1.2
+    },
+    "8403": {
+      "DON_VOL_MULT": 1.2
+    },
+    "8404": {
+      "DON_VOL_MULT": 1.1
+    },
+    "8405": {
+      "DON_VOL_MULT": 1.35
+    },
+    "8406": {
+      "DON_VOL_MULT": 1.2
+    },
+    "8407": {
+      "DON_VOL_MULT": 1.35
+    },
+    "8409": {
+      "DON_VOL_MULT": 1.3
+    },
+    "8410": {
+      "DON_VOL_MULT": 1.15
     }
   },
   "withdrawn_by_bot": {
@@ -91,131 +119,10 @@
     "per_bot": {}
   },
   "monthly_report_ym": "2026-12",
-  "m56_checkpoints": {
-    "8401": {
-      "strategy_id": "Don10_EMA_4h_M4",
-      "label": "v1.54 Don10_EMA_4h_M4 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 20,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8402": {
-      "strategy_id": "BBTS20_Trend_4h",
-      "label": "v1.54 BBTS20_Trend_4h 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 15,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8403": {
-      "strategy_id": "BBTS20_Trend_4h",
-      "label": "v1.54 BBTS20_Trend_4h 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 10,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8404": {
-      "strategy_id": "FUSION_4h_OKX",
-      "label": "v1.54 FUSION_4h_OKX 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 15,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8405": {
-      "strategy_id": "Donchian20_Vol1.2_BTC200EMA_4h_M4",
-      "label": "v1.54 Donchian20_Vol1.2_BTC200EMA_4h_M4 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 15,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8406": {
-      "strategy_id": "FUSION_Hybrid_2h",
-      "label": "v1.54 FUSION_Hybrid_2h 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 15,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8407": {
-      "strategy_id": "Donchian20_Vol1.35_ADX22_4h_M4",
-      "label": "v1.54 Donchian20_Vol1.35_ADX22_4h_M4 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 15,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8408": {
-      "strategy_id": "KC_SQZ_4h",
-      "label": "v1.54 KC_SQZ_4h 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 10,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8409": {
-      "strategy_id": "BB30_EMA_1h_BNC_M4",
-      "label": "v1.54 BB30_EMA_1h_BNC_M4 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 30,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    },
-    "8410": {
-      "strategy_id": "BB30_EMA_4h",
-      "label": "v1.54 BB30_EMA_4h 30일 검증",
-      "since": "2026-12-29 20:47:20",
-      "eval_date": "2027-01-28",
-      "days_left": 30,
-      "n": 0,
-      "min_trades": 20,
-      "pf": null,
-      "net_usdt": 0.0,
-      "status": "OBSERVING"
-    }
-  },
+  "m56_checkpoints": {},
   "vol_baselines": {},
   "last_range_reset_ts": 1796429840.0425339,
   "last_range_reset_at": "2026-12-05 09:17:20",
   "harvest_protect_until": "2026-12-07 09:17:20",
-  "btc_price": 48996.6
+  "btc_price": 48052.4
 }

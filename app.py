@@ -809,28 +809,31 @@ def read_bot_config(folder):
         be_trig = float(cfg.get("BE_GUARD_TRIGGER_PCT", 0.0) or 0.0)
         be_str = f"{be_trig * 100:.1f}%" if use_be and be_trig > 0 else "미사용"
         
-        if folder in ["8405", "8407"]:
-            _don_sl = float(cfg.get("DON_SL_ATR_MULT", 2.0) or 2.0)
-            _don_tp = float(cfg.get("DON_TP_ATR_MULT", 4.5) or 4.5)
+        if "Donchian" in strategy or "Don" in strategy or folder in ["8405", "8407", "8410"]:
+            _don_sl = float(cfg.get("DON_SL_ATR_MULT", cfg.get("SL_ATR_MULT", 2.0)) or 2.0)
+            _don_tp = float(cfg.get("DON_TP_ATR_MULT", cfg.get("TP_ATR_MULT", 4.5)) or 4.5)
             _rr_ratio = round(_don_tp / _don_sl, 2) if _don_sl > 0 else 2.25
             rr_str = f"1:{_rr_ratio:g} (ATR×{_don_tp:g})"
-        elif folder in ["8404", "8406"]:
-            _bbsl = float(cfg.get("BBTS_SL_ATR_MULT", 2.8) or 2.8)
+        elif "퓨전" in strategy or "FUSION" in strategy.upper() or folder in ["8404", "8408"]:
+            _bbsl = float(cfg.get("BBTS_SL_ATR_MULT", 2.5) or 2.5)
             _bbtp = float(cfg.get("BBTS_TP_ATR_MULT", 4.5) or 4.5)
-            _bb_rr = round(_bbtp / _bbsl, 2) if _bbsl > 0 else 1.61
+            _bb_rr = round(_bbtp / _bbsl, 2) if _bbsl > 0 else 1.8
             _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.5) or 1.5)
             rr_str = f"MR {_mr_rr_v:g}R+ / BBTS 1:{_bb_rr:g}"
-        elif folder in ["8401", "8402", "8403", "8408", "8409", "8410"]:
-            if folder in ["8402", "8403", "8410"]:
-                _sl_m = float(cfg.get("BBTS_SL_ATR_MULT", cfg.get("SL_ATR_MULT", 2.2)) or 2.2)
-                _tp_m = float(cfg.get("BBTS_TP_ATR_MULT", cfg.get("TP_ATR_MULT", 5.2)) or 5.2)
-            else:
-                _sl_m = float(cfg.get("SL_ATR_MULT", 2.1) or 2.1)
-                _tp_m = float(cfg.get("TP_ATR_MULT", 5.2) or 5.2)
-            _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.48
+        elif "앙상블" in strategy or "AllWeather" in strategy or folder == "8406":
+            _tsl = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
+            _ttp = float(cfg.get("TP_ATR_MULT", 4.1) or 4.1)
+            _trr = round(_ttp / _tsl, 2) if _tsl > 0 else 2.05
+            _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.6) or 1.6)
+            rr_str = f"추세 1:{_trr:g} / 횡보 {_mr_rr_v:g}R+"
+        elif "BB MR" in strategy or "평균회귀" in strategy or "SMA" in tp_str or "BB Mid" in tp_str:
+            _mr_rr_v = float(cfg.get("MR_TP_MIN_RR", 1.5) or 1.5)
+            rr_str = f"BB중심 / {_mr_rr_v:g}R"
+        elif folder in ["8401", "8402", "8409"]:
+            _sl_m = float(cfg.get("SL_ATR_MULT", 2.0) or 2.0)
+            _tp_m = float(cfg.get("TP_ATR_MULT", 4.5) or 4.5)
+            _rr_r = round(_tp_m / _sl_m, 2) if _sl_m > 0 else 2.25
             rr_str = f"1:{_rr_r:g} (ATR×{_tp_m:g})"
-        elif "SMA" in tp_str or "BB Mid" in tp_str:
-            rr_str = "SMA(동적)"
         elif "(1:3)" in tp_str or "(1:3.0)" in tp_str:
             rr_str = "1:3.0"
         elif "(1:2)" in tp_str or "(1:2.0)" in tp_str:

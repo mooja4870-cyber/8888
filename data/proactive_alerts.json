@@ -1,1552 +1,1356 @@
 {
-  "active": {
-    "8888:hist_duplicate_api_key": {
-      "key": "8888:hist_duplicate_api_key",
-      "bot_id": "8888",
-      "alert_key": "hist_duplicate_api_key",
-      "severity": "INFO",
-      "title": "M46 복수 봇 간 동일 API 키 중복 감지 (8407, 8408, 8409, 8410)",
-      "details": "키 지문 binance:8f7d457567가 ['8407', '8408', '8409', '8410']에서 공동 사용 중 — 단일 바이낸스 공용계정 운용(교차 포지션 주의)",
-      "recommendation": "[정보] 바이낸스 공용계정 운용 중(동일 심볼 동시진입 주의)",
-      "first_seen": "2026-11-28 18:43:25",
-      "last_seen": "2026-12-28 19:26:26",
-      "last_notified_ts": 1796544546.7323,
-      "escalation_count": 0
-    },
-    "8409:sentinel_adl_risk": {
-      "key": "8409:sentinel_adl_risk",
-      "bot_id": "8409",
-      "alert_key": "sentinel_adl_risk",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "INJ/USDT:USDT(adl=4/4, basis=0.091%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "first_seen": "2026-12-28 15:28:11",
-      "last_seen": "2026-12-28 18:14:54",
-      "last_notified_ts": 1798439291.401537,
-      "escalation_count": 0
-    },
-    "8888:prof_m67_twin_overlap": {
-      "key": "8888:prof_m67_twin_overlap",
-      "bot_id": "8888",
-      "alert_key": "prof_m67_twin_overlap",
-      "severity": "WARN",
-      "title": "M67 동일 거래소·동일 전략 중복 봇 감지 (1쌍)",
-      "details": "('okx', 'FUSION_Hybrid_4h', '4h', 55): 8404, 8406",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39006.5s)",
-      "first_seen": "2026-12-28 18:20:18",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449618.6460228,
-      "escalation_count": 0
-    },
-    "8410:config_gap": {
-      "key": "8410:config_gap",
-      "bot_id": "8410",
-      "alert_key": "config_gap",
-      "severity": "WARN",
-      "title": "생존 설정 미비 1건 감지",
-      "details": "생존 안전장치 미비 항목: MAX_POSITIONS=3(8401 동급 2개 일치 필요)",
-      "recommendation": "생존 설정 점검 결과 (no_actionable_gap)",
-      "first_seen": "2026-12-28 18:23:46",
-      "last_seen": "2026-12-28 19:30:01",
-      "last_notified_ts": 1798449826.484123,
-      "escalation_count": 0
-    },
-    "8401:season_four_season_mode": {
-      "key": "8401:season_four_season_mode",
-      "bot_id": "8401",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
-      "first_seen": "2026-12-28 18:23:50",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449830.201111,
-      "escalation_count": 0
-    },
-    "8402:season_four_season_mode": {
-      "key": "8402:season_four_season_mode",
-      "bot_id": "8402",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10203.1s)",
-      "first_seen": "2026-12-28 18:23:50",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449830.539037,
-      "escalation_count": 0
-    },
-    "8403:season_four_season_mode": {
-      "key": "8403:season_four_season_mode",
-      "bot_id": "8403",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10203.5s)",
-      "first_seen": "2026-12-28 18:23:51",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449831.004568,
-      "escalation_count": 0
-    },
-    "8404:season_four_season_mode": {
-      "key": "8404:season_four_season_mode",
-      "bot_id": "8404",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10203.8s)",
-      "first_seen": "2026-12-28 18:23:51",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449831.3401742,
-      "escalation_count": 0
-    },
-    "8405:season_four_season_mode": {
-      "key": "8405:season_four_season_mode",
-      "bot_id": "8405",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10204.2s)",
-      "first_seen": "2026-12-28 18:23:51",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449831.706909,
-      "escalation_count": 0
-    },
-    "8406:season_four_season_mode": {
-      "key": "8406:season_four_season_mode",
-      "bot_id": "8406",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10204.6s)",
-      "first_seen": "2026-12-28 18:23:52",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449832.0218508,
-      "escalation_count": 0
-    },
-    "8407:season_four_season_mode": {
-      "key": "8407:season_four_season_mode",
-      "bot_id": "8407",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10204.9s)",
-      "first_seen": "2026-12-28 18:23:52",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449832.349279,
-      "escalation_count": 0
-    },
-    "8408:season_four_season_mode": {
-      "key": "8408:season_four_season_mode",
-      "bot_id": "8408",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10205.3s)",
-      "first_seen": "2026-12-28 18:23:52",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449832.735744,
-      "escalation_count": 0
-    },
-    "8409:season_four_season_mode": {
-      "key": "8409:season_four_season_mode",
-      "bot_id": "8409",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10205.7s)",
-      "first_seen": "2026-12-28 18:23:53",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449833.119004,
-      "escalation_count": 0
-    },
-    "8410:season_four_season_mode": {
-      "key": "8410:season_four_season_mode",
-      "bot_id": "8410",
-      "alert_key": "season_four_season_mode",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=-0.0009% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_10206.1s)",
-      "first_seen": "2026-12-28 18:23:53",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449833.467015,
-      "escalation_count": 0
-    },
-    "8888:prof_m69_fleet_concentration": {
-      "key": "8888:prof_m69_fleet_concentration",
-      "bot_id": "8888",
-      "alert_key": "prof_m69_fleet_concentration",
-      "severity": "WARN",
-      "title": "M69 전 플릿 단일방향·종목 쏠림 경보 (SHORT 56%)",
-      "details": "7일 방향쏠림: LONG 29건 vs SHORT 37건 (SHORT 56%), 시장효율(ER)=0.395 | 3봇+ 동일종목 동시보유: ONDO/USDT:USDT(8401,8402,8403,8406,8407,8409,8410), OP/USDT:USDT(8402,8406,8408,8410)",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39006.5s)",
-      "first_seen": "2026-12-28 18:23:54",
-      "last_seen": "2026-12-28 19:30:08",
-      "last_notified_ts": 1798449834.353951,
-      "escalation_count": 0
-    }
-  },
+  "active": {},
   "history": [
     {
-      "ts": "2026-12-25 18:04:15",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M75 조기 익절(손익비 붕괴) 감지 (승률 64%, 손익비 0.56:1)",
-      "details": "30일 14건: 평균익절 $+0.1339 vs 평균손절 $-0.2388 (필요손익분기 승률 64%). 본절(BE=3.6%)·TP(5.5x)가 이기는 거래를 너무 빨리 잘라 순수익($+0.01) 정체",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_unclipped_or_blocked)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 18:29:31",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M79 단기 8h 자산 급락 감지 (-0.30%, -0.38$)",
-      "details": "고점($124.86, 10:30)→현재($124.48) | 하락 기여: 8409(-2.63%/$-0.25), 8401(-0.56%/$-0.05) | 손절청산: 8407(DOT -0.14$), 8401(SUI -0.11$) | 방향쏠림: SHORT 100% (2포지션)",
-      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:04:57",
-      "bot_id": "8409",
-      "severity": "CRITICAL",
-      "title": "화이트리스트 외 비인가 종목 보유 감지",
-      "details": "TIA/USDT:USDT",
-      "recommendation": "비인가 매매·API 키 도용·수동 오조작 여부 즉시 확인 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:05:17",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M42 플릿 상관관계 급등 (평균 상관 ρ=0.56)",
-      "details": "24일 기준 2봇 평균 상관계수 0.559 | HRP 권장 비중 상위: 8405:59.4%, 8404:40.6%, 8401:10.0%, 8402:10.0%",
-      "recommendation": "Level 2+ 자율 감시 유지 (warn_hrp_monitoring_only)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:05:18",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M63 기회 기근(과도 필터링) 감지 (999h 무진입, 차단률 100%)",
-      "details": "최근 진입 경과 999.0h | 주 차단원인: 장기재진입차단/쿨다운 | 쿨다운=6.5h | 재진입차단=240m | 제외=7종목",
-      "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 6.5→4.5 (과도 쿨다운 2h 완화), 엔진 안전 재기동 완료 (→ 엔진 PID: 98524 | ✅ 2026-12-25 19:05:14,690 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:10:21",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M79 단기 8h 자산 급락 심화 (-0.34%, -0.42$)",
-      "details": "고점($124.86, 12:12)→현재($124.44) | 하락 기여: 8409(-3.00%/$-0.29), 8401(-0.56%/$-0.05) | 손절청산: 8409(SUI -0.27$), 8409(TIA -0.23$), 8407(DOT -0.14$) | 방향쏠림: SHORT 0% (0포지션)",
-      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:14:29",
-      "bot_id": "8409",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:15:31",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0073% | 변경: 겨울쿨다운 4.5h→5.0h",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_5823.1s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:15:31",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8409봇)",
-      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN, R44_m63_starvation·R58_sudden_drawdown_guard)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R44_m63_starvation:COOLDOWN_HOURS",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:26:54",
-      "bot_id": "8409",
+      "ts": "2026-12-29 10:40:12",
+      "bot_id": "8401",
       "severity": "CRITICAL",
       "title": "AI 선제 자폭/오염 긴급 경보",
-      "details": "자가치유 핑퐁 루프 감지: 잔고 괴리 감지 (6회/30m)",
+      "details": "동일 오류 반복 재기동 감지: 전체보유포지션청산및가동일수초기화 (2회/60m)",
       "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 19:30:37",
-      "bot_id": "8404",
-      "severity": "CRITICAL",
-      "title": "최대 연패 임계 초과 (13연패)",
-      "details": "현재 13연패 진행 중 (역대 기대 한계 12연패 도달/초과)",
-      "recommendation": "Level 2+ R11 연패 방어 적용 상태 유지 (already_hardened)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:40:46",
-      "bot_id": "8405",
-      "severity": "CRITICAL",
-      "title": "누적 수수료 적자 (Gross<=0 적자)",
-      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.30/Fee $0.15, 7d 적자(Gross<=0) Gross $-0.10/Fee $0.01)",
-      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 19:45:51",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: AAVE/USDT:USDT(VPIN=0.66,OBI=-0.30), ARB/USDT:USDT(VPIN=0.62,OBI=-0.46) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_34668.4s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 21:42:02",
-      "bot_id": "8405",
-      "severity": "CRITICAL",
-      "title": "누적 수수료 적자 (Gross<=0 적자)",
-      "details": "누적 수수료 비중 적자(Gross<=0) (누적 Gross $-0.30/Fee $0.15, 7d 적자(Gross<=0) Gross $-0.10/Fee $0.01)",
-      "recommendation": "수익 대비 수수료 잠식 >=100% (자율 튜닝 대기/유예: no_further_safe_tuning)",
-      "escalated": true
-    },
-    {
-      "ts": "2026-12-25 22:17:28",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: ARB/USDT:USDT(VPIN=0.52,OBI=-0.86), BNB/USDT:USDT(VPIN=0.42,OBI=-0.95) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_25572.2s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 22:28:39",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M79 단기 8h 자산 급락 감지 (-0.23%, -0.29$)",
-      "details": "고점($124.73, 16:27)→현재($124.44) | 하락 기여: 8409(-2.59%/$-0.25) | 손절청산: 8409(SUI -0.27$), 8409(TIA -0.23$), 8401(SUI -0.11$) | 방향쏠림: SHORT 0% (0포지션)",
-      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 22:37:43",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M47 전략 교체일(2026-12-25) 대비 가동일수(2026-12-25) 미동기화",
-      "details": "[8404] strategy_effective_since=2026-12-25 22:27:32 vs stats.perf_start_time=2026-12-25 19:40:40 (괴리 2.8h)",
-      "recommendation": "Level 2+ 자율 조치 완료: 가동 시작일 자동 정렬: 2026-12-25 19:40:40→2026-12-25 22:27:32, 기준 시드 역산 동기화: $10.8988→$10.8988 (교체 후 순손익 $+0.0000, 0W/0L)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 22:43:45",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M79 단기 8h 자산 급락 감지 (-0.23%, -0.29$)",
-      "details": "고점($124.73, 16:27)→현재($124.44) | 하락 기여: 8409(-2.59%/$-0.25) | 손절청산: 8409(SUI -0.27$), 8409(TIA -0.23$), 8401(SUI -0.11$) | 방향쏠림: SHORT 0% (0포지션)",
-      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:34:59",
+      "ts": "2026-12-29 10:49:42",
       "bot_id": "8401",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울현금비중 Scale 1.00→0.80",
-      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:35:03",
-      "bot_id": "8402",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-9.4712) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:35:16",
-      "bot_id": "8403",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-9.6564) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:35:27",
-      "bot_id": "8404",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-0.8988) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:35:39",
-      "bot_id": "8406",
-      "severity": "CRITICAL",
-      "title": "자동매매 스위치 OFF 감지",
-      "details": "config.json AUTO_TRADING=False 상태 (신규 진입 중단)",
-      "recommendation": "보스 의도적 OFF가 아니라면 UI 또는 승인 후 ON 전환 검토 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:35:49",
-      "bot_id": "8406",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-18.6105) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:37:47",
-      "bot_id": "8401",
-      "severity": "CRITICAL",
-      "title": "자동매매 스위치 OFF 감지",
-      "details": "config.json AUTO_TRADING=False 상태 (신규 진입 중단)",
-      "recommendation": "보스 의도적 OFF가 아니라면 UI 또는 승인 후 ON 전환 검토 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:38:28",
-      "bot_id": "8404",
-      "severity": "CRITICAL",
-      "title": "자동매매 스위치 OFF 감지",
-      "details": "config.json AUTO_TRADING=False 상태 (신규 진입 중단)",
-      "recommendation": "보스 의도적 OFF가 아니라면 UI 또는 승인 후 ON 전환 검토 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:39:13",
-      "bot_id": "8407",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-10.9215) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:39:28",
-      "bot_id": "8408",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-9.6512) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:39:43",
-      "bot_id": "8409",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-9.2542) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:40:00",
-      "bot_id": "8401",
-      "severity": "CRITICAL",
-      "title": "Peak-MDD 한계 초과 (-64.3%)",
-      "details": "전고점($77.81, 2026-12-25 23:34:41) 대비 현재자산 $15.95 (-64.26% / 허용 킬선 -22.0% 초과)",
-      "recommendation": "자율 방어 이미 적용됨/대기(already_hardened)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:40:01",
-      "bot_id": "8410",
-      "severity": "CRITICAL",
-      "title": "계정 보안 / 비거래 자금유출 경보",
-      "details": "무포지션 상태 설명불가 잔고 급감 ($-16.8016) — 비인가 출금/이체 점검 필요",
-      "recommendation": "거래소 API 출금권한 및 입출금/이체 내역 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:40:13",
-      "bot_id": "8404",
-      "severity": "CRITICAL",
-      "title": "Peak-MDD 한계 초과 (-45.1%)",
-      "details": "전고점($20.00, 2026-12-25 23:35:45) 대비 현재자산 $10.00 (-45.15% / 허용 킬선 -22.0% 초과)",
-      "recommendation": "자율 긴급방어 완료: MAX_POSITIONS: 2→1, 엔진 안전 재기동 완료 (→ 엔진 PID: 98437 | ✅ 2026-12-25 23:40:10,412 [INFO] ✅ API 연결 성공)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:40:24",
-      "bot_id": "8406",
-      "severity": "CRITICAL",
-      "title": "Peak-MDD 한계 초과 (-65.6%)",
-      "details": "전고점($29.04, 2026-12-25 01:19:43) 대비 현재자산 $10.00 (-65.56% / 허용 킬선 -22.0% 초과)",
-      "recommendation": "자율 긴급방어 완료: AUTO_COMPOUND_PCT: 20.0%→18.0% (MDD 방어 감축), MAX_POSITIONS: 2→1, 엔진 안전 재기동 완료 (→ 엔진 PID: 98555 | ✅ 2026-12-25 23:40:21,130 [INFO] ✅ API 연결 성공)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:40:25",
-      "bot_id": "8888",
-      "severity": "CRITICAL",
-      "title": "M79 단기 8h 자산 급락 심화 (-50.83%, -78.52$)",
-      "details": "고점($154.47, 23:34)→현재($75.95) | 하락 기여: 8406(-65.05%/$-18.61), 8407(-8.42%/$-0.92), 8404(-8.26%/$-0.90), 8409(-2.63%/$-0.25) | 손절청산: 8409(SUI -0.27$), 8409(TIA -0.23$), 8401(SUI -0.11$) | 방향쏠림: SHORT 0% (0포지션)",
-      "recommendation": "R58 자율 방어 조치: 8407(AUTO_COMPOUND_PCT: 18.4%→16.0% (단기 급락 1회 손실폭 억제), 설정 디스크 반영 완료 (재기동 보류: global_cooldown_49s_by_watchdog_exit)) | 다중손절심볼 2h차단(SUI)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:41:28",
-      "bot_id": "8402",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:41:39",
-      "bot_id": "8403",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:41:51",
-      "bot_id": "8404",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m), 보안 잔고급감 경보(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:42:03",
-      "bot_id": "8405",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:42:12",
-      "bot_id": "8406",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m), 보안 잔고급감 경보(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:42:13",
-      "bot_id": "8407",
-      "severity": "CRITICAL",
-      "title": "자동매매 스위치 OFF 감지",
-      "details": "config.json AUTO_TRADING=False 상태 (신규 진입 중단)",
-      "recommendation": "보스 의도적 OFF가 아니라면 UI 또는 승인 후 ON 전환 검토 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:44:39",
-      "bot_id": "8401",
-      "severity": "CRITICAL",
-      "title": "자가치유 무한 반복(핑퐁 루프) 감지",
-      "details": "잔고 괴리 감지(3회/30m)",
-      "recommendation": "서로 다른 치유/집계 모듈 충돌 가능 — 즉시 점검 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:44:40",
-      "bot_id": "8402",
-      "severity": "CRITICAL",
-      "title": "AI 선제 자폭/오염 긴급 경보",
-      "details": "자가치유 핑퐁 루프 감지: 잔고 괴리 감지 (3회/30m)",
-      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:44:54",
-      "bot_id": "8403",
-      "severity": "CRITICAL",
-      "title": "AI 선제 자폭/오염 긴급 경보",
-      "details": "자가치유 핑퐁 루프 감지: 잔고 괴리 감지 (3회/30m)",
-      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:45:06",
-      "bot_id": "8404",
-      "severity": "CRITICAL",
-      "title": "AI 선제 자폭/오염 긴급 경보",
-      "details": "자가치유 핑퐁 루프 감지: 잔고 괴리 감지 (3회/30m)",
-      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:45:18",
-      "bot_id": "8405",
-      "severity": "CRITICAL",
-      "title": "AI 선제 자폭/오염 긴급 경보",
-      "details": "자가치유 핑퐁 루프 감지: 잔고 괴리 감지 (3회/30m)",
-      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:45:30",
-      "bot_id": "8406",
-      "severity": "CRITICAL",
-      "title": "AI 선제 자폭/오염 긴급 경보",
-      "details": "자가치유 핑퐁 루프 감지: 잔고 괴리 감지 (3회/30m)",
-      "recommendation": "Level 2+ 자율 감시 지속 (자동 복구 조건 충족 시 즉시 조치)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:46:55",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M45 개별 봇 UI 장애 감지 (포트 8409 HTTP=0)",
-      "details": "Streamlit UI 응답=0, 로그구문오류=False (매매엔진 무관 UI 단독 재기동 필요)",
-      "recommendation": "Level 2+ 자율 조치 완료: Streamlit UI 단독 재기동 완료 (PID 3720, 포트 8409, bot.py 무중단)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:46:55",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M48 잠재 설정 위험 감지 (small_account_equity_scale_lt1)",
-      "details": "잔고=$10.00, EQUITY_SCALE=0.8, OVERLAY=False, WS=None, AUTO=False",
-      "recommendation": "Level 2+ 자율 조치 완료: EQUITY_SCALE_FACTOR: 0.8→1.0 (소액 최소주문 충돌 방지), 엔진 안전 재기동 완료 (→ 엔진 PID: 3794 | ✅ 2026-12-25 23:46:51,719 [INFO] ✅ API 연결 성공)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:46:56",
-      "bot_id": "8407",
-      "severity": "WARN",
-      "title": "M48 잠재 설정 위험 감지 (stale_auto_trading_false)",
-      "details": "잔고=$10.00, EQUITY_SCALE=1.0, OVERLAY=False, WS=None, AUTO=False",
-      "recommendation": "Level 2+ 자율 조치 완료: AUTO_TRADING: False→True (정상 회복 후 장기 정지 해제), 설정 디스크 반영 완료 (재기동 보류: global_cooldown_42s_by_aegis_v8_R33_four_season_mode)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:47:04",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: DON_VOL_MULT: 1.30→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 1966 | ✅ 2026-12-25 23:45:40,800 [INFO] ✅ OKX API 연결 성공)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-25 23:47:05",
+      "ts": "2026-12-29 10:49:43",
       "bot_id": "8402",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 ROC_ADX_MIN↑, 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: ROC_ADX_MIN: 22→25 (겨울 B급 돌파 억제), DON_VOL_MULT: 1.20→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 2313 | ✅ 2026-12-25 23:45:54,597 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:47:05",
+      "ts": "2026-12-29 10:49:43",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 10:49:43",
       "bot_id": "8404",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: DON_VOL_MULT: 1.10→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 2745 | ✅ 2026-12-25 23:46:07,956 [INFO] ✅ API 연결 성공)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:47:06",
+      "ts": "2026-12-29 10:49:44",
       "bot_id": "8405",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: DON_VOL_MULT: 1.35→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 3078 | ✅ 2026-12-25 23:46:21,412 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:47:06",
+      "ts": "2026-12-29 10:49:44",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 10:49:45",
       "bot_id": "8407",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: DON_VOL_MULT: 1.35→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 3415 | ✅ 2026-12-25 23:46:35,655 [INFO] ✅ Binance API 연결 성공)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:47:06",
+      "ts": "2026-12-29 10:49:45",
       "bot_id": "8409",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 PB_ADX_MIN↑, 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: PB_ADX_MIN: 18→23 (겨울 B급 진입 억제), DON_VOL_MULT: 1.30→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 3780 | ✅ 2026-12-25 23:46:48,198 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:47:07",
+      "ts": "2026-12-29 10:49:46",
       "bot_id": "8410",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=37.8, 30d=-17.8%) | 평균펀딩비=+0.0106% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 조치 완료: DON_VOL_MULT: 1.15→1.40 (겨울 가짜돌파 차단), 엔진 안전 재기동 완료 (→ 엔진 PID: 4103 | ✅ 2026-12-25 23:47:01,574 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0052% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:47:07",
+      "ts": "2026-12-29 11:30:08",
       "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M78 실전장부·보호주문 안정성 점검 (8401봇)",
-      "details": "무포지션 장부-잔고 괴리 $+11.858 (기대 $4.09 vs 실잔고 $15.95)",
-      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
       "escalated": false
     },
     {
-      "ts": "2026-12-25 23:50:28",
+      "ts": "2026-12-29 11:30:09",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 11:30:09",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 11:30:10",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 11:40:17",
       "bot_id": "8407",
-      "severity": "WARN",
+      "severity": "CRITICAL",
       "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
-      "details": "2시간 내 과다 재기동 3회",
-      "recommendation": "Level 2+ 자율 조치 완료: 2시간 내 과다 재기동(3회) 경보 기록 및 진정",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
       "escalated": false
     },
     {
-      "ts": "2026-12-26 00:00:34",
+      "ts": "2026-12-29 12:00:26",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:00:26",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:00:26",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:00:27",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:10:31",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:30:40",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:30:41",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:30:41",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:30:41",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 12:40:49",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:00:57",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:00:58",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:00:58",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:00:59",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:11:03",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:17:37",
+      "bot_id": "8888",
+      "severity": "WARN",
+      "title": "전 봇 동일종목 집중 주의 (UNI/USDT:USDT:long × 6봇)",
+      "details": "참여 봇: 8401, 8402, 8404, 8405, 8406, 8410",
+      "recommendation": "Level 2+ 포트폴리오 집중 감시 중 (Peak-MDD/R14 방어 자동 연동)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:31:16",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:31:16",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:31:16",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:31:17",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 13:41:22",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:01:32",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:01:32",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:01:33",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:01:33",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:01:34",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:11:39",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:19:58",
+      "bot_id": "8888",
+      "severity": "WARN",
+      "title": "전 봇 동일종목 집중 주의 (PUMP/USDT:USDT:long × 5봇)",
+      "details": "참여 봇: 8402, 8403, 8408, 8409, 8410",
+      "recommendation": "Level 2+ 포트폴리오 집중 감시 중 (Peak-MDD/R14 방어 자동 연동)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:31:51",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:31:51",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:31:52",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:31:53",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:41:58",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:52:03",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 14:52:04",
       "bot_id": "8402",
       "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.56,OBI=-0.84), XRP/USDT:USDT(VPIN=0.63,OBI=-0.31) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-26 07:08:26",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.66,OBI=+0.47), UNI/USDT:USDT(VPIN=0.68,OBI=+0.33) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-26 07:18:31",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TIA/USDT:USDT(8.01bps)])",
-      "details": "평균 스프레드 2.62bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-26 07:18:32",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.69,OBI=+0.24), DOGE/USDT:USDT(VPIN=0.65,OBI=+0.08), XRP/USDT:USDT(VPIN=0.69,OBI=-0.36) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-26 08:19:01",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TIA/USDT:USDT(8.01bps)])",
-      "details": "평균 스프레드 2.61bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-26 11:50:57",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.4bps)])",
-      "details": "평균 스프레드 2.41bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-26 11:50:58",
+      "ts": "2026-12-29 14:52:04",
       "bot_id": "8403",
       "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.4bps)])",
-      "details": "평균 스프레드 1.79bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-26 11:50:58",
+      "ts": "2026-12-29 14:52:04",
       "bot_id": "8404",
       "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.4bps)])",
-      "details": "평균 스프레드 1.53bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-26 11:50:59",
+      "ts": "2026-12-29 14:52:05",
       "bot_id": "8405",
       "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.4bps)])",
-      "details": "평균 스프레드 1.93bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-26 13:41:53",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=+0.16), XRP/USDT:USDT(VPIN=0.64,OBI=+0.22), UNI/USDT:USDT(VPIN=0.62,OBI=+0.03) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-26 13:41:53",
+      "ts": "2026-12-29 14:52:05",
       "bot_id": "8406",
       "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=+0.16), XRP/USDT:USDT(VPIN=0.64,OBI=+0.22) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:16:31",
-      "bot_id": "8402",
+      "ts": "2026-12-29 14:52:05",
+      "bot_id": "8407",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=35.1, 30d=-17.5%) | 평균펀딩비=+0.0045% | 변경: 겨울쿨다운 4.0h→5.0h",
-      "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 4.0h→5.0h (하락장 신중 진입), ROC_ADX_MIN: 22→25 (겨울 B급 돌파 억제), 엔진 안전 재기동 완료 (→ 엔진 PID: 33530 | ✅ 2026-12-27 01:16:00,169 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:16:32",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=35.1, 30d=-17.5%) | 평균펀딩비=+0.0045% | 변경: 겨울쿨다운 4.0h→5.0h",
-      "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 4.0h→5.0h (하락장 신중 진입), 엔진 안전 재기동 완료 (→ 엔진 PID: 33869 | ✅ 2026-12-27 01:16:13,353 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 01:16:32",
+      "ts": "2026-12-29 14:52:06",
       "bot_id": "8409",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=35.1, 30d=-17.5%) | 평균펀딩비=+0.0045% | 변경: 겨울쿨다운 4.0h→4.5h",
-      "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 4.0h→4.5h (하락장 신중 진입), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:16:33",
+      "ts": "2026-12-29 14:52:06",
       "bot_id": "8410",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=35.1, 30d=-17.5%) | 평균펀딩비=+0.0045% | 변경: 겨울쿨다운 4.0h→5.0h",
-      "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 4.0h→5.0h (하락장 신중 진입), 엔진 안전 재기동 완료 (→ 엔진 PID: 34228 | ✅ 2026-12-27 01:16:27,216 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0057% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:26:39",
+      "ts": "2026-12-29 14:57:07",
+      "bot_id": "8888",
+      "severity": "WARN",
+      "title": "M79 단기 8h 자산 급락 감지 (-1.25%, -1.38$)",
+      "details": "고점($110.24, 10:47)→현재($108.86) | 하락 기여: 8410(-2.31%/$-0.37), 8402(-1.81%/$-0.18), 8409(-1.23%/$-0.12), 8408(-1.20%/$-0.12) | 손절청산: 8407(FIL -0.25$), 8410(XLM -0.24$), 8404(FIL -0.21$) | 방향쏠림: LONG 100% (10포지션) · 중복종목[PUMP(8402,8403,8408,8409,8410), UNI(8402,8404,8405,8406,8410)]",
+      "recommendation": "R58 자율 방어 조치: 8402(COOLDOWN_HOURS: 5.5h→6.5h (LONG 100% 동시쏠림 과열 완충), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)) | 8408(COOLDOWN_HOURS: 6.0h→6.5h (LONG 100% 동시쏠림 과열 완충), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)) | 다중손절심볼 2h차단(OP,FIL,ONDO)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 15:02:13",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 15:02:13",
       "bot_id": "8402",
       "severity": "WARN",
       "title": "M68 워치독 자가충돌·핑퐁 감지 (8402봇)",
-      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP, R30_vol_spacing_adapt·R33_four_season_mode)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R30_vol_spacing_adapt:COOLDOWN_HOURS, R33_four_season_mode:COOLDOWN_HOURS",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP/UP, R23_oi_crowding·R44_m63_starvation·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_30474.2s)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:26:39",
-      "bot_id": "8403",
+      "ts": "2026-12-29 15:02:14",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 15:02:14",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 15:02:15",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 15:02:15",
+      "bot_id": "8408",
       "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8403봇)",
-      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP, R30_vol_spacing_adapt·R33_four_season_mode)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R30_vol_spacing_adapt:COOLDOWN_HOURS, R33_four_season_mode:COOLDOWN_HOURS",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8408봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/DOWN/UP/UP/UP, R30_vol_spacing_adapt·R33_four_season_mode·R44_m63_starvation·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_30474.7s)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:26:40",
-      "bot_id": "8409",
+      "ts": "2026-12-29 15:12:21",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: COOLDOWN_HOURS(UP/DOWN/UP/UP, R23_oi_crowding·R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 16:46:05",
+      "bot_id": "8888",
       "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8409봇)",
-      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP, R30_vol_spacing_adapt·R33_four_season_mode)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R30_vol_spacing_adapt:COOLDOWN_HOURS, R33_four_season_mode:COOLDOWN_HOURS",
+      "title": "M79 단기 8h 자산 급락 심화 (-1.90%, -2.09$)",
+      "details": "고점($110.24, 10:47)→현재($108.15) | 하락 기여: 8410(-3.77%/$-0.61), 8402(-2.95%/$-0.29), 8404(-2.03%/$-0.20), 8406(-1.96%/$-0.19) | 손절청산: 8401(UNI -0.10$) | 방향쏠림: LONG 100% (10포지션) · 중복종목[PUMP(8402,8403,8408,8409,8410), UNI(8402,8404,8405,8406,8410)]",
+      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 01:26:40",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8410봇)",
-      "details": "설정 핑퐁: COOLDOWN_HOURS(DOWN/UP, R30_vol_spacing_adapt·R33_four_season_mode)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R30_vol_spacing_adapt:COOLDOWN_HOURS, R33_four_season_mode:COOLDOWN_HOURS",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 09:31:59",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.05bps)])",
-      "details": "평균 스프레드 2.33bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 09:31:59",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.05bps)])",
-      "details": "평균 스프레드 1.79bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 09:32:00",
+      "ts": "2026-12-29 17:11:21",
       "bot_id": "8404",
       "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.05bps)])",
-      "details": "평균 스프레드 1.52bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 09:32:00",
-      "bot_id": "8405",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [TRX/USDT:USDT(1.05bps)])",
-      "details": "평균 스프레드 1.93bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 11:43:02",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.65,OBI=+0.16), DOGE/USDT:USDT(VPIN=0.65,OBI=-0.05) — 역추세 지정가 역선택(물림) 주의",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
+      "details": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.65,OBI=+0.96), SOL/USDT:USDT(VPIN=0.62,OBI=+0.26), XRP/USDT:USDT(VPIN=0.63,OBI=-0.42) — 역추세 지정가 역선택(물림) 주의",
       "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 12:14:50",
-      "bot_id": "8409",
+      "ts": "2026-12-29 17:11:21",
+      "bot_id": "8406",
       "severity": "WARN",
-      "title": "고율 불리 펀딩비 주의 (1000PEPE/USDT:USDT short)",
-      "details": "펀딩비 -0.0615% (불리 0.0615% / 8h 주기)",
-      "recommendation": "Level 2+ 자율 감시 유지 (warn_monitoring)",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
+      "details": "세력 일방향 쏠림 감지: ETH/USDT:USDT(VPIN=0.65,OBI=+0.96), SOL/USDT:USDT(VPIN=0.62,OBI=+0.26), XRP/USDT:USDT(VPIN=0.63,OBI=-0.42) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 13:03:41",
-      "bot_id": "8401",
+      "ts": "2026-12-29 17:28:27",
+      "bot_id": "8888",
       "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.55bps)])",
-      "details": "평균 스프레드 2.30bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
+      "title": "전 봇 동일종목 집중 주의 (UNI/USDT:USDT:long × 5봇)",
+      "details": "참여 봇: 8402, 8404, 8405, 8406, 8410",
+      "recommendation": "Level 2+ 포트폴리오 집중 감시 중 (Peak-MDD/R14 방어 자동 연동)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 13:03:41",
-      "bot_id": "8407",
+      "ts": "2026-12-29 17:51:44",
+      "bot_id": "8404",
       "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.55bps)])",
-      "details": "평균 스프레드 2.11bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: UNI/USDT:USDT(VPIN=0.63,OBI=-0.14) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 13:03:41",
+      "ts": "2026-12-29 17:51:44",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (1종목)",
+      "details": "세력 일방향 쏠림 감지: UNI/USDT:USDT(VPIN=0.63,OBI=-0.14) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:01:50",
       "bot_id": "8408",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.55bps)])",
-      "details": "평균 스프레드 2.08bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 13:03:42",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.55bps)])",
-      "details": "평균 스프레드 2.16bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 조치 완료: 고스프레드/저유동성 종목 제외: ONDO/USDT:USDT (25→24개), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 13:03:42",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.55bps)])",
-      "details": "평균 스프레드 2.15bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 15:37:06",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "고율 불리 펀딩비 주의 (1000PEPE/USDT:USDT short)",
-      "details": "펀딩비 -0.0500% (불리 0.0500% / 8h 주기)",
-      "recommendation": "Level 2+ 자율 감시 유지 (warn_monitoring)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 17:05:45",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.56bps)])",
-      "details": "평균 스프레드 2.29bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 17:05:45",
-      "bot_id": "8407",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.56bps)])",
-      "details": "평균 스프레드 2.10bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 17:05:46",
-      "bot_id": "8408",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.56bps)])",
-      "details": "평균 스프레드 2.07bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 17:05:46",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.56bps)])",
-      "details": "평균 스프레드 2.14bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 19:46:01",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "고율 불리 펀딩비 주의 (1000PEPE/USDT:USDT short)",
-      "details": "펀딩비 -0.0581% (불리 0.0581% / 8h 주기)",
-      "recommendation": "Level 2+ 자율 감시 유지 (warn_monitoring)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 21:07:49",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 2종목 [ONDO/USDT:USDT(6.49bps), TIA/USDT:USDT(8.24bps)])",
-      "details": "평균 스프레드 2.65bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 21:07:49",
-      "bot_id": "8408",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.49bps)])",
-      "details": "평균 스프레드 2.06bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 21:07:50",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "M37 체결 슬리피지·스프레드 비효율 (고스프레드/저유동성 1종목 [ONDO/USDT:USDT(6.49bps)])",
-      "details": "평균 스프레드 2.13bps | 실전 IS +0.00bps (N=0)",
-      "recommendation": "Level 2+ 자율 감시 유지 (whitelist_min_floor)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-27 21:07:50",
-      "bot_id": "8410",
       "severity": "WARN",
       "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=32.8, 30d=-18.5%) | 평균펀딩비=+0.0029% | 변경: BEAR롱차단→False",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0065% | 변경: 겨울선별강화 DON_VOL_MULT↑",
       "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 21:19:51",
-      "bot_id": "8407",
-      "severity": "CRITICAL",
-      "title": "진입 주문 이상 감지 (NOTIONAL_MIN_ERROR)",
-      "details": "진입 주문 장애 감지 (2회 발생: 최소 주문 명목가치(Notional < 5 USDT) 미달 거절)",
-      "recommendation": "NOTIONAL_MIN_ERROR 감지 (margin=3.5, lev=3.0, risk=0.015, skip=already_safe)",
+      "ts": "2026-12-29 18:30:54",
+      "bot_id": "8888",
+      "severity": "WARN",
+      "title": "전 봇 동일종목 집중 주의 (PUMP/USDT:USDT:long × 5봇)",
+      "details": "참여 봇: 8402, 8403, 8408, 8409, 8410",
+      "recommendation": "Level 2+ 포트폴리오 집중 감시 중 (Peak-MDD/R14 방어 자동 연동)",
       "escalated": false
     },
     {
-      "ts": "2026-12-27 23:57:25",
+      "ts": "2026-12-29 18:52:17",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:18",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:18",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:19",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:19",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:20",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:20",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 18:52:20",
       "bot_id": "8409",
       "severity": "WARN",
-      "title": "고율 불리 펀딩비 주의 (1000PEPE/USDT:USDT short)",
-      "details": "펀딩비 -0.0589% (불리 0.0589% / 8h 주기)",
-      "recommendation": "Level 2+ 자율 감시 유지 (warn_monitoring)",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 01:00:08",
+      "ts": "2026-12-29 18:52:21",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0067% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 20:12:57",
       "bot_id": "8888",
       "severity": "CRITICAL",
-      "title": "BINANCE 시계 오차/지연 심각",
-      "details": "clock_drift=-996.2ms, rtt=2277.2ms",
-      "recommendation": "[외부 계정/OS 개입 필요] macOS NTP 시계 동기화(sntp) 및 네트워크 상태 즉시 점검 필요",
+      "title": "M79 단기 8h 자산 급락 심화 (-3.04%, -4.75$)",
+      "details": "고점($156.27, 20:09)→현재($151.52) | 하락 기여:  | 손절청산: 없음 | 방향쏠림: SHORT 0% (0포지션)",
+      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 03:07:59",
+      "ts": "2026-12-29 20:39:10",
+      "bot_id": "8888",
+      "severity": "CRITICAL",
+      "title": "M79 단기 8h 자산 급락 감지 (-3.04%, -4.75$)",
+      "details": "고점($156.27, 20:09)→현재($151.52) | 하락 기여:  | 손절청산: 없음 | 방향쏠림: SHORT 0% (0포지션)",
+      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 20:41:16",
+      "bot_id": "8888",
+      "severity": "CRITICAL",
+      "title": "M79 단기 2h 자산 급락 감지 (-4.63%, -5.04$)",
+      "details": "고점($108.75, 19:28)→현재($103.71) | 하락 기여:  | 손절청산: 없음 | 방향쏠림: SHORT 0% (0포지션)",
+      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 20:48:47",
+      "bot_id": "8888",
+      "severity": "CRITICAL",
+      "title": "M79 단기 2h 자산 급락 감지 (-4.63%, -5.04$)",
+      "details": "고점($108.75, 19:28)→현재($103.71) | 하락 기여:  | 손절청산: 없음 | 방향쏠림: SHORT 0% (0포지션)",
+      "recommendation": "R58 자율 방어 조치: 쿨다운/기강화 완료(감시 유지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:19",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:19",
+      "bot_id": "8402",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:20",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:20",
+      "bot_id": "8404",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:20",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:21",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:21",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:21",
+      "bot_id": "8408",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:22",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:22",
+      "bot_id": "8410",
+      "severity": "WARN",
+      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
+      "details": "BTC 1d=BEAR(ADX=29.0, 30d=-17.4%) | 평균펀딩비=+0.0070% | 변경: 겨울선별강화 DON_VOL_MULT↑",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:23",
+      "bot_id": "8888",
+      "severity": "WARN",
+      "title": "M67 동일 거래소·동일 전략 중복 봇 감지 (1쌍)",
+      "details": "('okx', 'BBTS20_Trend_4h', '4h', 20): 8402, 8403",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_34248.6s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:01:23",
+      "bot_id": "8401",
+      "severity": "WARN",
+      "title": "M78 실전장부·보호주문 안정성 점검 (8401봇)",
+      "details": "무포지션 장부-잔고 괴리 $+49.999 (기대 $13.71 vs 실잔고 $63.71)",
+      "recommendation": "Level 2+ 금회 사이클 이미 1건 자율 조치 완료 (핑퐁 방지)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:13:13",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DOGE/USDT:USDT(basis=-4.5bps, OI_Z=+3.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-29 21:13:13",
       "bot_id": "8409",
       "severity": "WARN",
       "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
-      "details": "OI/베이시스 과열 구간 보유: PUMP/USDT:USDT(basis=-8.6bps, OI_Z=+33.5)",
-      "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 4.5h→6.0h (OI/베이시스 과열 추격 억제), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "details": "OI/베이시스 과열 구간 보유: DOGE/USDT:USDT(basis=-4.5bps, OI_Z=+3.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 03:18:00",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M79 단기 8h 자산 급락 감지 (-0.24%, -0.27$)",
-      "details": "고점($112.48, 21:35)→현재($112.21) | 하락 기여: 8409(-2.69%/$-0.27), 8401(-1.02%/$-0.16) | 손절청산: 8409(1000PEPE -0.15$), 8401(UNI -0.12$) | 방향쏠림: LONG 67% (3포지션)",
-      "recommendation": "R58 자율 방어 조치: 8409(BE_GUARD_TRIGGER_PCT: +3.40%→+3.10% (반등 휩쏘 본절 방어), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예))",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 06:29:43",
+      "ts": "2026-12-29 23:34:25",
       "bot_id": "8404",
       "severity": "WARN",
       "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.62,OBI=+0.46), XRP/USDT:USDT(VPIN=0.63,OBI=+0.07) — 역추세 지정가 역선택(물림) 주의",
+      "details": "세력 일방향 쏠림 감지: XRP/USDT:USDT(VPIN=0.62,OBI=-0.26), UNI/USDT:USDT(VPIN=0.66,OBI=+0.20) — 역추세 지정가 역선택(물림) 주의",
       "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 06:29:43",
+      "ts": "2026-12-29 23:44:33",
       "bot_id": "8406",
       "severity": "WARN",
       "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.62,OBI=+0.46), XRP/USDT:USDT(VPIN=0.63,OBI=+0.07) — 역추세 지정가 역선택(물림) 주의",
+      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.62,OBI=+0.09), XRP/USDT:USDT(VPIN=0.66,OBI=+0.14) — 역추세 지정가 역선택(물림) 주의",
       "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 09:11:08",
-      "bot_id": "8401",
+      "ts": "2026-12-30 01:20:25",
+      "bot_id": "8405",
       "severity": "WARN",
       "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
-      "details": "OI/베이시스 과열 구간 보유: ONDO/USDT:USDT(basis=-14.7bps, OI_Z=+76.5)",
+      "details": "OI/베이시스 과열 구간 보유: DOGE/USDT:USDT(basis=-4.8bps, OI_Z=+3.2)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 01:20:25",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DOGE/USDT:USDT(basis=-4.8bps, OI_Z=+3.2)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:01",
+      "bot_id": "8405",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DOGE/USDT:USDT(basis=-5.8bps, OI_Z=+3.1)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:01",
+      "bot_id": "8409",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: DOGE/USDT:USDT(basis=-5.8bps, OI_Z=+3.1)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:02",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:02",
+      "bot_id": "8402",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8402봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:03",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8403봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:03",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:03",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:04",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:04",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:04",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8408봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:05",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8409봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:24:05",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8410봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:20",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:21",
+      "bot_id": "8402",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8402봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:21",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8403봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:21",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:22",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:22",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:23",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:23",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8408봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:23",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8409봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 05:54:24",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8410봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:41",
+      "bot_id": "8401",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8401봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:41",
+      "bot_id": "8402",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8402봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:42",
+      "bot_id": "8403",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8403봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:42",
+      "bot_id": "8404",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8404봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:43",
+      "bot_id": "8405",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8405봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:43",
+      "bot_id": "8406",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8406봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:43",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8407봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:44",
+      "bot_id": "8408",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8408봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:44",
+      "bot_id": "8409",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8409봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 06:24:44",
+      "bot_id": "8410",
+      "severity": "CRITICAL",
+      "title": "M68 워치독 자가충돌·핑퐁 감지 (8410봇)",
+      "details": "설정 핑퐁: VOL_REGIME_MODE(NORMAL->ULTRA_LOW/ULTRA_LOW->NORMAL, R30_vol_spacing_adapt)",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_frozen)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 07:38:51",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: DOGE/USDT:USDT(VPIN=0.63,OBI=-0.02), SOL/USDT:USDT(VPIN=0.62,OBI=+0.39) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 10:50:31",
+      "bot_id": "8406",
+      "severity": "WARN",
+      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
+      "details": "세력 일방향 쏠림 감지: DOGE/USDT:USDT(VPIN=0.64,OBI=+0.14), SOL/USDT:USDT(VPIN=0.62,OBI=+0.34) — 역추세 지정가 역선택(물림) 주의",
+      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 17:03:49",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: PENGU/USDT:USDT(basis=-6.6bps, OI_Z=+5.5)",
       "recommendation": "Level 2+ 자율 조치 완료: COOLDOWN_HOURS: 5.0h→6.0h (OI/베이시스 과열 추격 억제), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 11:02:05",
-      "bot_id": "8888",
-      "severity": "WARN",
-      "title": "M79 단기 8h 자산 급락 감지 (-0.37%, -0.41$)",
-      "details": "고점($112.32, 05:41)→현재($111.91) | 하락 기여: 8407(-2.52%/$-0.25), 8405(-2.12%/$-0.21) | 손절청산: 8407(PUMP -0.16$), 8409(PUMP -0.14$), 8405(PUMP -0.08$) | 방향쏠림: SHORT 67% (6포지션) · 중복종목[ONDO(8401,8407)]",
-      "recommendation": "R58 자율 방어 조치: 8407(AUTO_COMPOUND_PCT: 18.4%→16.0% (단기 급락 1회 손실폭 억제), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예))",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 13:22:30",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "DOT/USDT:USDT(adl=4/4, basis=0.212%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 13:34:56",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "DOT/USDT:USDT(adl=4/4, basis=0.061%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 13:44:29",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "DOT/USDT:USDT(adl=4/4, basis=0.14%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 14:53:21",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "DOT/USDT:USDT(adl=4/4, basis=0.255%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 14:59:46",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "DOT/USDT:USDT(adl=4/4, basis=0.071%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 15:12:32",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "DOT/USDT:USDT(adl=4/4, basis=0.133%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 15:21:54",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "INJ/USDT:USDT(adl=4/4, basis=0.095%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 15:28:11",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "ADL(자동 디레버리징) 우선순위 고위험",
-      "details": "INJ/USDT:USDT(adl=4/4, basis=0.109%)",
-      "recommendation": "거래소 강제 디레버리징 대상 근접 — 익절/청산 타이밍 예의주시 필요",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 16:22:31",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
-      "details": "OI/베이시스 과열 구간 보유: INJ/USDT:USDT(basis=-2.8bps, OI_Z=+4.5)",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_38726.8s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 16:32:39",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (2종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=-0.03), XRP/USDT:USDT(VPIN=0.70,OBI=+0.19) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 16:32:39",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M58 독성 주문흐름(VPIN/OBI) 역추세 경보 (3종목)",
-      "details": "세력 일방향 쏠림 감지: SOL/USDT:USDT(VPIN=0.64,OBI=-0.03), DOGE/USDT:USDT(VPIN=0.66,OBI=+0.30), XRP/USDT:USDT(VPIN=0.70,OBI=+0.19) — 역추세 지정가 역선택(물림) 주의",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_optimal_or_blocked)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 17:04:17",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
-      "details": "OI/베이시스 과열 구간 보유: INJ/USDT:USDT(basis=-8.1bps, OI_Z=+2.6)",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_36299.5s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 17:14:25",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8403봇)",
-      "details": "설정 핑퐁: BE_GUARD_TRIGGER_PCT(DOWN/UP, R17_peer_be_sync·R30_vol_spacing_adapt)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R17_peer_be_sync:BE_GUARD_TRIGGER_PCT, R30_vol_spacing_adapt:BE_GUARD_TRIGGER_PCT",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 17:14:25",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8409봇)",
-      "details": "설정 핑퐁: BE_GUARD_TRIGGER_PCT(DOWN/UP, R30_vol_spacing_adapt·R58_sudden_drawdown_guard)",
-      "recommendation": "Level 2+ 자율 조치 완료: 핑퐁 진동 설정 48시간 상호 동결 완료: R30_vol_spacing_adapt:BE_GUARD_TRIGGER_PCT",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 17:24:31",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 1.42>1.35 (주원인: ADX))",
-      "details": "섀도우 표본 283건 (가상승률 53.0% vs 실전PF 0.82), 청산후표류 6건",
-      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 17:44:43",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 9.99>1.35 (주원인: ADX))",
-      "details": "섀도우 표본 15건 (가상승률 100.0% vs 실전PF 0.00), 청산후표류 16건",
-      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:04:57",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M44 미진입 기회비용·조기청산 표류 감지 (탈락 시그널 4h 가상 PF 324.43>1.35 (주원인: ADX))",
-      "details": "섀도우 표본 105건 (가상승률 98.1% vs 실전PF 0.82), 청산후표류 6건",
-      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_drift_or_filter_adjustment)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:06",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "생존 설정 미비 1건 감지",
-      "details": "생존 안전장치 미비 항목: MAX_POSITIONS=3(8401 동급 2개 일치 필요)",
-      "recommendation": "생존 설정 점검 결과 (no_actionable_gap)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:14",
-      "bot_id": "8402",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 2→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (재기동 보류: global_cooldown_16s_by_v155_upgrade)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:15",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 3→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 3→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (재기동 보류: global_cooldown_28s_by_v155_upgrade)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:15",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 3→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 3→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (재기동 보류: global_cooldown_41s_by_v155_upgrade)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:15",
-      "bot_id": "8405",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 2→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:16",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 3→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 3→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (재기동 보류: global_cooldown_50s_by_v155_upgrade)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:16",
+      "ts": "2026-12-30 17:03:49",
       "bot_id": "8407",
       "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 2→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 2→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: PENGU/USDT:USDT(basis=-6.6bps, OI_Z=+5.5)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 18:20:17",
-      "bot_id": "8408",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 3→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 3→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:17",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 3→1",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 3→1 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:20:18",
+      "ts": "2026-12-30 17:12:00",
       "bot_id": "8410",
       "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울현금방어 MP 3→2",
-      "recommendation": "Level 2+ 자율 조치 완료: MAX_POSITIONS: 3→2 (겨울 하락장 현금비중 확대), 설정 디스크 반영 완료 (재기동 보류: restart_lock_held)",
+      "title": "HTTP 429/RateLimit 반복 (3회/5분)",
+      "details": "최근 5분 내 Rate Limit 로그 3회 관측",
+      "recommendation": "거래소 API 가중치 여유분 추이 확인 권고",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 18:20:18",
+      "ts": "2026-12-30 19:07:05",
+      "bot_id": "8407",
+      "severity": "CRITICAL",
+      "title": "보호주문 수량·방향·청산가 내측 정합 이상",
+      "details": "PENGU/USDT:USDT: TP만 존재하고 SL 손절주문 누락",
+      "recommendation": "포지션 전량 보호 및 SL 가격이 청산가 안쪽에 있는지 즉시 확인 필요",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 20:36:08",
+      "bot_id": "8888",
+      "severity": "WARN",
+      "title": "M79 단기 8h 자산 급락 감지 (-0.92%, -0.95$)",
+      "details": "고점($103.82, 13:05)→현재($102.87) | 하락 기여: 8409(-2.50%/$-0.25), 8405(-2.28%/$-0.23), 8407(-2.00%/$-0.20), 8403(-1.37%/$-0.14) | 손절청산: 8407(PENGU -0.20$), 8403(PENGU -0.12$) | 방향쏠림: SHORT 100% (5포지션) · 중복종목[DOGE(8405,8409), XRP(8405,8409)]",
+      "recommendation": "R58 자율 방어 조치: 8409(BE_GUARD_TRIGGER_PCT: +3.60%→+3.30% (반등 휩쏘 본절 방어), COOLDOWN_HOURS: 6.0h→6.5h (SHORT 100% 동시쏠림 과열 완충), 설정 디스크 반영 완료 (보유 포지션 보호로 재기동 유예)) | 8403(COOLDOWN_HOURS: 6.0h→6.5h (SHORT 100% 동시쏠림 과열 완충), 엔진 안전 재기동 완료 (→ 엔진 PID: 25131 | ✅ 2026-12-30 20:36:05,476 [INFO] 🤖 자동매매 + 스캐너 가동 완료 — 상시 운영 시작)) | 다중손절심볼 2h차단(PENGU)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 21:06:29",
       "bot_id": "8888",
       "severity": "WARN",
       "title": "M67 동일 거래소·동일 전략 중복 봇 감지 (1쌍)",
-      "details": "('okx', 'FUSION_Hybrid_4h', '4h', 55): 8404, 8406",
-      "recommendation": "Level 2+ 자율 조치 완료: 플릿 구조 점검: ('okx', 'FUSION_Hybrid_4h', '4h', 55): 8404, 8406",
+      "details": "('okx', 'BBTS20_Trend_4h', '4h', 20): 8402, 8403",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_34696.2s)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 18:22:04",
+      "ts": "2026-12-30 21:56:58",
       "bot_id": "8403",
       "severity": "WARN",
-      "title": "M47 전략 교체일(2026-12-28) 대비 가동일수(2026-12-27) 미동기화",
-      "details": "[8403] strategy_effective_since=2026-12-28 18:22:03 vs stats.perf_start_time=2026-12-27 21:16:38 (괴리 0.0h)",
-      "recommendation": "Level 2+ 자율 조치 완료: 가동 시작일 자동 정렬: 2026-12-27 21:16:38→2026-12-28 18:22:03, 기준 시드 역산 동기화: $10.0000→$9.8978 (교체 후 순손익 $+0.0000, 0W/0L)",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=-4.3bps, OI_Z=+3.6)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_68810.7s)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 18:22:04",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M47 전략 교체일(2026-12-28) 대비 가동일수(2026-12-25) 미동기화",
-      "details": "[8406] strategy_effective_since=2026-12-28 18:22:03 vs stats.perf_start_time=2026-12-25 23:46:59 (괴리 0.0h)",
-      "recommendation": "Level 2+ 자율 조치 완료: 가동 시작일 자동 정렬: 2026-12-25 23:46:59→2026-12-28 18:22:03, 기준 시드 역산 동기화: $10.0000→$10.0000 (교체 후 순손익 $+0.0000, 0W/0L)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:46",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "생존 설정 미비 1건 감지",
-      "details": "생존 안전장치 미비 항목: MAX_POSITIONS=3(8401 동급 2개 일치 필요)",
-      "recommendation": "생존 설정 점검 결과 (no_actionable_gap)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:50",
-      "bot_id": "8401",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (already_synced_with_season)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:50",
-      "bot_id": "8402",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14180.9s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:51",
-      "bot_id": "8403",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14181.3s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:51",
-      "bot_id": "8404",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14181.7s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:51",
-      "bot_id": "8405",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14182.1s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:52",
-      "bot_id": "8406",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14182.5s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:52",
+      "ts": "2026-12-30 21:56:58",
       "bot_id": "8407",
       "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14182.8s)",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=-4.3bps, OI_Z=+3.6)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 18:23:52",
-      "bot_id": "8408",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14183.2s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:53",
-      "bot_id": "8409",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14183.6s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:53",
-      "bot_id": "8410",
-      "severity": "WARN",
-      "title": "M54 4계절 펀딩·방향·현금비중 전환 (❄️ 겨울 (하락·고변동 현금방어))",
-      "details": "BTC 1d=BEAR(ADX=30.6, 30d=-17.8%) | 평균펀딩비=+0.0000% | 변경: 겨울선별강화 DON_VOL_MULT↑",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_14184.0s)",
-      "escalated": false
-    },
-    {
-      "ts": "2026-12-28 18:23:53",
+      "ts": "2026-12-30 23:07:37",
       "bot_id": "8403",
       "severity": "WARN",
-      "title": "M68 워치독 자가충돌·핑퐁 감지 (8403봇)",
-      "details": "2시간 내 과다 재기동 3회",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_39034.1s)",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=-2.5bps, OI_Z=+3.0)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_64571.1s)",
       "escalated": false
     },
     {
-      "ts": "2026-12-28 18:23:54",
-      "bot_id": "8888",
+      "ts": "2026-12-30 23:07:38",
+      "bot_id": "8407",
       "severity": "WARN",
-      "title": "M69 전 플릿 단일방향·종목 쏠림 경보 (SHORT 56%)",
-      "details": "7일 방향쏠림: LONG 29건 vs SHORT 37건 (SHORT 56%), 시장효율(ER)=0.395 | 3봇+ 동일종목 동시보유: ONDO/USDT:USDT(8402,8403,8407,8410)",
-      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_42984.4s)",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=-2.5bps, OI_Z=+3.0)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 23:27:48",
+      "bot_id": "8403",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=+0.2bps, OI_Z=+2.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (cooldown_63360.3s)",
+      "escalated": false
+    },
+    {
+      "ts": "2026-12-30 23:27:48",
+      "bot_id": "8407",
+      "severity": "WARN",
+      "title": "M41 추격돌파 봇 과열 포지션 감지 (1종목)",
+      "details": "OI/베이시스 과열 구간 보유: NEAR/USDT:USDT(basis=+0.2bps, OI_Z=+2.9)",
+      "recommendation": "Level 2+ 자율 감시 유지 (no_safe_adjustment)",
       "escalated": false
     }
   ],
-  "updated": "2026-12-28 19:30:08"
+  "updated": "2026-12-30 23:58:04"
 }

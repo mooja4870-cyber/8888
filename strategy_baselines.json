@@ -1,30 +1,33 @@
 {
   "_meta": {
-    "version": "1.61.0",
-    "generated_at": "2026-12-29",
+    "version": "1.1.0",
+    "generated_at": "2026-11-28",
     "source": "Phase 1 Binance 5y (1h/4h 21-coin common span 2021-11-11~2026-11-11) & 3y (15m 18-coin 2023-11-11~2026-11-11) + OKX 3y OOS",
-    "policy": "Aligned with reverted v1.54.0 10-bot configurations.",
-    "last_range_reset": "2026-12-05 09:17:20 (DOWN_BREAKDOWN: BTC $45474.3)"
+    "policy": "Detect breaches proactively and remit autonomous Level 2+ optimization within safety clamps.",
+    "last_range_reset": "2026-12-05 09:17:20 (DOWN_BREAKDOWN: BTC $45474.3)",
+    "updated": "2026-12-31 00:36:42",
+    "note": "2026-12-16 흑자 유지 구간 전략 복원 동기화 및 T0(2026-12-31 00:36:42) 기준 리셋"
   },
   "bots": {
     "8401": {
-      "strategy_id": "Don10_EMA_4h_M4",
+      "strategy_id": "EMA_PullbackV2_4h_M4",
       "timeframe": "4h",
       "exchange": "okx",
       "approval_tier": 5,
       "backtest": {
-        "horizon_years": 3.0,
+        "horizon_years": 5.0,
         "cost_bps_rt": 12,
-        "trades": 714,
-        "net_pf": 1.47,
-        "net_ret_pct": 330.6,
-        "expected_mdd_pct": 22.6,
-        "expected_max_loss_streak": 9,
-        "note": "v1.52.0 Don10_EMA_4h 15sym: 3Y 12bps +9.18%/m (중앙 +7.02%/m) PF1.47 MDD-22.6% | 16bps+Funding PF1.43 | OOS +6.91%/m (PF1.39) DSR 0.99",
-        "win_rate_pct": 41.9,
-        "fee_ratio_pct": 14.5,
-        "stress_16bps_pf": 1.43,
-        "stress_16bps_ret_pct": 307.4
+        "trades": 1110,
+        "win_rate_pct": 68.6,
+        "net_pf": 1.18,
+        "net_ret_pct": 70.3,
+        "expected_mdd_pct": 26.8,
+        "expected_max_loss_streak": 6,
+        "fee_ratio_pct": 35.0,
+        "stress_16bps_pf": 1.13,
+        "stress_16bps_ret_pct": 52.8,
+        "corr_vs_8405": 0.237,
+        "corr_vs_roc16": 0.11
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -40,12 +43,12 @@
         "require_dynamic_regime": true,
         "max_positions_cap": 1
       },
-      "previous_strategy_id": "EMA_PullbackV2_4h_M4",
-      "strategy_effective_since": "2026-12-29 20:47:20",
+      "previous_strategy_id": "QVT_Pullback_1h",
+      "strategy_effective_since": "2026-12-31 00:36:42",
       "checkpoint": {
-        "label": "v1.54 Don10_EMA_4h_M4 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
+        "label": "12/16 복귀 EMA_PullbackV2_4h_M4 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
         "grace_days": 7,
         "min_trades": 20,
         "pass_pf": 1.0,
@@ -60,26 +63,27 @@
         "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_label": "Don10×EMA 추세돌파 (4h)"
+      "strategy_label": "EMA 추세 눌림목 V2 (4h)"
     },
     "8402": {
-      "strategy_id": "BBTS20_Trend_4h",
+      "strategy_id": "ROC16_Momentum_4h_M4",
       "timeframe": "4h",
       "exchange": "okx",
       "approval_tier": 5,
       "backtest": {
-        "horizon_years": 3.0,
+        "horizon_years": 5.0,
         "cost_bps_rt": 12,
-        "trades": 1328,
-        "win_rate_pct": 41.6,
-        "net_pf": 1.31,
-        "net_ret_pct": 373.1,
-        "expected_mdd_pct": 23.7,
-        "expected_max_loss_streak": 14,
-        "note": "v1.52.0 BBTS20_Trend_4h 20sym: 3Y 12bps +10.36%/m (중앙 +5.58%/m) PF1.31 MDD-23.7% | 16bps+Funding PF1.27 | OOS +5.06%/m (PF1.15) DSR 0.93",
-        "fee_ratio_pct": 20.3,
-        "stress_16bps_pf": 1.27,
-        "stress_16bps_ret_pct": 337.8
+        "trades": 1176,
+        "win_rate_pct": 70.4,
+        "net_pf": 1.25,
+        "net_ret_pct": 122.2,
+        "expected_mdd_pct": 22.2,
+        "expected_max_loss_streak": 5,
+        "fee_ratio_pct": 27.0,
+        "stress_16bps_pf": 1.21,
+        "stress_16bps_ret_pct": 99.4,
+        "corr_vs_8405": 0.34,
+        "corr_vs_pullback_v2": 0.11
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -92,48 +96,47 @@
         "review_target_days": 60,
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
-      "previous_strategy_id": "ROC16_Momentum_4h_M4",
-      "strategy_effective_since": "2026-12-29 20:47:20",
+      "previous_strategy_id": "QVT_Pullback_1h",
+      "strategy_effective_since": "2026-12-31 00:36:42",
       "checkpoint": {
-        "label": "v1.54 BBTS20_Trend_4h 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
+        "label": "12/16 복귀 ROC16_Momentum_4h_M4 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
         "grace_days": 7,
-        "min_trades": 15,
+        "min_trades": 20,
         "pass_pf": 1.0,
         "pass_min_net_usdt": 0.0,
         "on_fail": "transplant_best_compatible",
         "candidate_sources": [
-          "8405",
           "8404",
           "8407",
+          "8405",
           "8401"
         ],
         "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_label": "BBTS20 추세 돌파 (4h)"
+      "strategy_label": "ROC16 모멘텀 돌파 (4h)"
     },
     "8403": {
-      "strategy_id": "BBTS20_Trend_4h",
-      "timeframe": "4h",
+      "strategy_id": "BB_MR_1h",
+      "timeframe": "1h",
       "exchange": "okx",
       "approval_tier": 5,
       "backtest": {
         "horizon_years": 3.0,
-        "cost_bps_rt": 12,
-        "trades": 1159,
-        "win_rate_pct": 46.8,
-        "net_pf": 1.39,
-        "net_ret_pct": 367.1,
-        "expected_mdd_pct": 16.5,
-        "expected_max_loss_streak": 14,
-        "note": "v1.52.0 BBTS20_Trend_4h 15sym: 3Y 12bps +10.20%/m (중앙 +8.22%/m) PF1.39 MDD-16.5% | 16bps+Funding PF1.35 | OOS +3.98%/m (PF1.15) DSR 0.97",
-        "fee_ratio_pct": 24.4,
-        "stress_16bps_pf": 1.35,
-        "stress_16bps_ret_pct": 337.5
+        "cost_bps_rt": 10,
+        "trades": 2206,
+        "win_rate_pct": 40.8,
+        "net_pf": 0.85,
+        "net_ret_pct": -95.1,
+        "expected_mdd_pct": 95.4,
+        "expected_max_loss_streak": 17,
+        "fee_ratio_pct": 1592.0,
+        "note": "BB MR (볼린저 밴드 평균회귀) 1h — 2026-12-16 복원 기준"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 12.0,
@@ -146,14 +149,15 @@
         "review_target_days": 45,
         "recommend_max_drawdown_pct": 0.2,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
       "checkpoint": {
-        "label": "v1.54 BBTS20_Trend_4h 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
-        "grace_days": 5,
-        "min_trades": 10,
+        "label": "12/16 복귀 BB_MR_1h 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
+        "grace_days": 7,
+        "min_trades": 20,
         "pass_pf": 1.0,
         "pass_min_net_usdt": 0.0,
         "on_fail": "transplant_best_compatible",
@@ -163,41 +167,30 @@
           "8407",
           "8401"
         ],
-        "status": "OBSERVING",
-        "resolved_at": "2026-12-16 00:01:58",
-        "resolved_for_since": "2026-11-30 11:00:00",
-        "verdict_metrics": {
-          "n": 20,
-          "pf": 2.84,
-          "net_usdt": 0.7541,
-          "wr_pct": 70.0
-        }
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_effective_since": "2026-12-29 20:47:20",
-      "previous_strategy_id": "BBTS20_Trend_2h",
-      "strategy_label": "BBTS20 추세 돌파 (4h)"
+      "strategy_label": "BB MR (볼린저 밴드 평균회귀) (1h)",
+      "strategy_effective_since": "2026-12-31 00:36:42"
     },
     "8404": {
-      "strategy_id": "FUSION_4h_OKX",
-      "timeframe": "4h",
+      "strategy_id": "FUSION_1h_OKX",
+      "timeframe": "1h",
       "exchange": "okx",
       "approval_tier": 2,
       "backtest": {
-        "horizon_years": 3.0,
+        "horizon_years": 5.0,
         "cost_bps_rt": 12,
-        "trades": 992,
-        "win_rate_pct": 44.4,
-        "net_pf": 1.35,
-        "net_ret_pct": 282.9,
-        "expected_mdd_pct": 23.0,
-        "expected_max_loss_streak": 8,
-        "fee_ratio_pct": 17.7,
+        "trades": 2130,
+        "win_rate_pct": 45.4,
+        "net_pf": 0.87,
+        "net_ret_pct": -95.1,
+        "expected_mdd_pct": 96.9,
+        "expected_max_loss_streak": 13,
+        "fee_ratio_pct": 861.0,
         "static_5y_pf": 0.9,
         "static_5y_mdd_pct": 97.5,
-        "note": "v1.52.0 FUSION_Hybrid_4h 12sym: 3Y 12bps +7.86%/m (중앙 +4.73%/m) PF1.35 MDD-23.0% | 16bps+Funding PF1.30 | OOS +7.97%/m (PF1.38) DSR 0.99",
-        "stress_16bps_pf": 1.3,
-        "stress_16bps_ret_pct": 252.2
+        "note": "Collect 30~60d live sample before judging Static vs 5-of-3 AutoSwitch"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -210,17 +203,18 @@
         "review_target_days": 60,
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
       "checkpoint": {
-        "label": "v1.54 FUSION_4h_OKX 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
+        "label": "12/16 복귀 FUSION_1h_OKX 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
         "grace_days": 7,
-        "min_trades": 15,
-        "pass_pf": 1.05,
+        "min_trades": 20,
+        "pass_pf": 1.0,
         "pass_min_net_usdt": 0.0,
-        "on_fail": "defend_and_alert",
+        "on_fail": "transplant_best_compatible",
         "candidate_sources": [
           "8405",
           "8407",
@@ -228,9 +222,9 @@
         ],
         "status": "OBSERVING"
       },
-      "last_range_reanchor": "2026-12-25 19:40:40",
-      "strategy_effective_since": "2026-12-29 20:47:20",
-      "strategy_label": "유형2+유형3 퓨전 (MR+BBTS) (4h)"
+      "last_range_reanchor": "2026-12-05 09:17:20",
+      "strategy_label": "유형2+유형3 퓨전 (MR+BBTS) (1h)",
+      "strategy_effective_since": "2026-12-31 00:36:42"
     },
     "8405": {
       "strategy_id": "Donchian20_Vol1.2_BTC200EMA_4h_M4",
@@ -238,129 +232,20 @@
       "exchange": "okx",
       "approval_tier": 5,
       "backtest": {
-        "horizon_years": 3.0,
+        "horizon_years": 5.0,
         "cost_bps_rt": 12,
-        "trades": 1225,
-        "win_rate_pct": 41.9,
-        "net_pf": 1.34,
-        "net_ret_pct": 364.8,
-        "expected_mdd_pct": 25.2,
+        "trades": 1633,
+        "win_rate_pct": 68.6,
+        "net_pf": 1.19,
+        "net_ret_pct": 159.1,
+        "expected_mdd_pct": 22.8,
         "expected_max_loss_streak": 8,
-        "fee_ratio_pct": 20.6,
+        "fee_ratio_pct": 33.0,
         "corr_vs_8401": 0.072,
         "corr_vs_8404": 0.065,
         "okx_3y_wl_pf": 1.07,
         "okx_3y_wl_ret_pct": 24.7,
-        "okx_3y_wl_mdd_pct": 21.7,
-        "note": "v1.54.0 Donchian_Breakout_4h 16sym (TP5.0/BE3.6/TS4.4·1.2): 3Y 12bps +10.29%/m (중앙 +3.75%/m, WinM 24/37) PF1.35 MDD-27.0% | 16bps+Funding PF1.31 | OOS +3.23%/m (PF1.11) DSR 0.94",
-        "stress_16bps_pf": 1.3,
-        "stress_16bps_ret_pct": 327.6
-      },
-      "thresholds": {
-        "peak_mdd_warn_pct": 14.0,
-        "peak_mdd_kill_pct": 22.0,
-        "max_loss_streak_warn": 6,
-        "max_loss_streak_kill": 9,
-        "max_fee_ratio_warn_pct": 50.0,
-        "max_fee_ratio_kill_pct": 100.0,
-        "min_sample_days": 30,
-        "review_target_days": 60,
-        "recommend_max_drawdown_pct": 0.22,
-        "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
-      },
-      "previous_strategy_id": "BB_MR_15m",
-      "checkpoint": {
-        "label": "v1.54 Donchian20_Vol1.2_BTC200EMA_4h_M4 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
-        "grace_days": 7,
-        "min_trades": 15,
-        "pass_pf": 1.05,
-        "pass_min_net_usdt": 0.0,
-        "on_fail": "transplant_best_compatible",
-        "candidate_sources": [
-          "8407",
-          "8404",
-          "8401"
-        ],
-        "status": "OBSERVING"
-      },
-      "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_effective_since": "2026-12-29 20:47:20",
-      "strategy_label": "Donchian20 돌파 (4h)"
-    },
-    "8406": {
-      "strategy_id": "FUSION_Hybrid_2h",
-      "timeframe": "2h",
-      "exchange": "okx",
-      "approval_tier": 2,
-      "backtest": {
-        "horizon_years": 3.0,
-        "cost_bps_rt": 12,
-        "trades": 1992,
-        "win_rate_pct": 47.2,
-        "net_pf": 1.27,
-        "net_ret_pct": 419.3,
-        "expected_mdd_pct": 31.0,
-        "expected_max_loss_streak": 17,
-        "note": "v1.52.0 FUSION_Hybrid_2h 17sym: 3Y 12bps +11.65%/m (중앙 +4.82%/m) PF1.27 MDD-31.0% | 16bps+Funding PF1.23 | OOS +4.43%/m (PF1.10) DSR 0.99",
-        "fee_ratio_pct": 25.7,
-        "stress_16bps_pf": 1.23,
-        "stress_16bps_ret_pct": 366.2
-      },
-      "thresholds": {
-        "peak_mdd_warn_pct": 14.0,
-        "peak_mdd_kill_pct": 22.0,
-        "max_loss_streak_warn": 5,
-        "max_loss_streak_kill": 8,
-        "max_fee_ratio_warn_pct": 50.0,
-        "max_fee_ratio_kill_pct": 100.0,
-        "min_sample_days": 30,
-        "review_target_days": 60,
-        "recommend_max_drawdown_pct": 0.22,
-        "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
-      },
-      "strategy_effective_since": "2026-12-29 20:47:20",
-      "checkpoint": {
-        "label": "v1.54 FUSION_Hybrid_2h 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
-        "grace_days": 7,
-        "min_trades": 15,
-        "pass_pf": 1.0,
-        "pass_min_net_usdt": 0.0,
-        "on_fail": "transplant_best_compatible",
-        "candidate_sources": [
-          "8404",
-          "8407",
-          "8405",
-          "8401"
-        ],
-        "status": "OBSERVING"
-      },
-      "previous_strategy_id": "FUSION_1h_OKX_TRANSPLANT_8404",
-      "strategy_label": "FUSION 퓨전 하이브리드 (2h)"
-    },
-    "8407": {
-      "strategy_id": "Donchian20_Vol1.35_ADX22_4h_M4",
-      "timeframe": "4h",
-      "exchange": "binance",
-      "approval_tier": 1,
-      "backtest": {
-        "horizon_years": 3.0,
-        "cost_bps_rt": 12,
-        "trades": 856,
-        "net_pf": 1.31,
-        "net_ret_pct": 264.6,
-        "expected_mdd_pct": 18.5,
-        "expected_max_loss_streak": 7,
-        "note": "v1.52.2 Donchian20_4h 23sym( stepSize준수): 3Y 12bps +7.35%/m (중앙 +6.24%/m) PF1.31 MDD-18.5% | 16bps+Funding PF1.28 | OOS +4.96%/m (PF1.22) DSR 0.96",
-        "win_rate_pct": 43.8,
-        "fee_ratio_pct": 17.3,
-        "stress_16bps_pf": 1.28,
-        "stress_16bps_ret_pct": 254.4
+        "okx_3y_wl_mdd_pct": 21.7
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -376,113 +261,52 @@
         "require_dynamic_regime": true,
         "max_positions_cap": 1
       },
-      "previous_strategy_id": "Donchian24_Vol1.35_ADX22_2h_M4",
+      "previous_strategy_id": "BB_MR_15m",
       "checkpoint": {
-        "label": "v1.54 Donchian20_Vol1.35_ADX22_4h_M4 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
+        "label": "12/16 복귀 Donchian20_Vol1.2_BTC200EMA_4h_M4 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
         "grace_days": 7,
-        "min_trades": 15,
-        "pass_pf": 1.05,
-        "pass_min_net_usdt": 0.0,
-        "on_fail": "defend_and_alert",
-        "candidate_sources": [
-          "8405",
-          "8404",
-          "8401"
-        ],
-        "status": "OBSERVING"
-      },
-      "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_effective_since": "2026-12-29 20:47:20",
-      "strategy_label": "Donchian20 돌파 (4h)"
-    },
-    "8408": {
-      "strategy_id": "KC_SQZ_4h",
-      "timeframe": "4h",
-      "exchange": "binance",
-      "approval_tier": 2,
-      "backtest": {
-        "horizon_years": 3.0,
-        "cost_bps_rt": 12,
-        "trades": 1272,
-        "win_rate_pct": 42.8,
-        "net_pf": 1.35,
-        "net_ret_pct": 366.5,
-        "expected_mdd_pct": 24.9,
-        "expected_max_loss_streak": 20,
-        "note": "v1.54.0 KC_SQZ_4h 14sym (Vol×1.25 정합화, TP4.5): 3Y 12bps +10.89%/m (중앙 +4.57%/m) PF1.34 MDD-30.1% | 16bps+Funding PF1.30 | OOS +5.01%/m (PF1.18) DSR 0.96",
-        "fee_ratio_pct": 18.9,
-        "stress_16bps_pf": 1.31,
-        "stress_16bps_ret_pct": 328.6
-      },
-      "thresholds": {
-        "peak_mdd_warn_pct": 14.0,
-        "peak_mdd_kill_pct": 22.0,
-        "max_loss_streak_warn": 8,
-        "max_loss_streak_kill": 12,
-        "max_fee_ratio_warn_pct": 50.0,
-        "max_fee_ratio_kill_pct": 100.0,
-        "min_sample_days": 30,
-        "review_target_days": 60,
-        "recommend_max_drawdown_pct": 0.22,
-        "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
-      },
-      "checkpoint": {
-        "label": "v1.54 KC_SQZ_4h 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
-        "grace_days": 5,
-        "min_trades": 10,
+        "min_trades": 20,
         "pass_pf": 1.0,
         "pass_min_net_usdt": 0.0,
         "on_fail": "transplant_best_compatible",
         "candidate_sources": [
           "8407",
-          "8405",
-          "8410",
-          "8409"
+          "8404",
+          "8401",
+          "8402"
         ],
-        "status": "OBSERVING",
-        "resolved_at": "2026-12-16 00:01:59",
-        "resolved_for_since": "2026-11-30 11:00:00",
-        "verdict_metrics": {
-          "n": 27,
-          "pf": 1.9,
-          "net_usdt": 1.05,
-          "wr_pct": 55.6
-        }
+        "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-05 09:17:20",
-      "previous_strategy_id": "FUSION_1h_BNC",
-      "strategy_effective_since": "2026-12-29 20:47:20",
-      "strategy_label": "Keltner 스퀴즈 확장 돌파 (4h)"
+      "strategy_label": "Donchian20 돌파 (4h)",
+      "strategy_effective_since": "2026-12-31 00:36:42"
     },
-    "8409": {
-      "strategy_id": "BB30_EMA_1h_BNC_M4",
+    "8406": {
+      "strategy_id": "Adaptive_AllWeather_Ensemble_1h_4h",
       "timeframe": "1h",
-      "exchange": "binance",
-      "approval_tier": 1,
+      "exchange": "okx",
+      "approval_tier": 2,
       "backtest": {
         "horizon_years": 3.0,
         "cost_bps_rt": 12,
-        "trades": 2116,
-        "win_rate_pct": 44.1,
-        "net_pf": 1.24,
-        "net_ret_pct": 407.5,
-        "expected_mdd_pct": 24.9,
-        "expected_max_loss_streak": 17,
-        "fee_ratio_pct": 32.5,
-        "stress_16bps_pf": 1.2,
-        "stress_16bps_ret_pct": 270.9,
-        "note": "v1.52.2 BB30_EMA_1h 22sym( stepSize준수·gc_dual): 3Y 12bps +11.32%/m (중앙 +9.26%/m) PF1.24 MDD-24.9% | 16bps+Funding PF1.20 | OOS +9.20%/m (PF1.20) DSR 0.98"
+        "trades": 808,
+        "win_rate_pct": 69.3,
+        "net_pf": 1.29,
+        "net_ret_pct": 270.3,
+        "expected_mdd_pct": 31.4,
+        "expected_max_loss_streak": 6,
+        "fee_ratio_pct": 30.0,
+        "stress_16bps_pf": 1.26,
+        "compounded_ret_pct": 841.2,
+        "note": "3y(2023.12~2026.12) MTF(4h ROC16+EMA눌림목+BB_MR + 1h BE/TS): 2024 PF 1.23 / 2025 PF 1.34 / 2026 PF 1.34 / BULL·BEAR·RANGE 전 국면 흑자"
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
         "peak_mdd_kill_pct": 22.0,
-        "max_loss_streak_warn": 9,
-        "max_loss_streak_kill": 14,
+        "max_loss_streak_warn": 5,
+        "max_loss_streak_kill": 8,
         "max_fee_ratio_warn_pct": 50.0,
         "max_fee_ratio_kill_pct": 100.0,
         "min_sample_days": 30,
@@ -490,16 +314,15 @@
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
         "require_dynamic_regime": true,
-        "max_positions_cap": 2
+        "max_positions_cap": 1
       },
-      "previous_strategy_id": "Don10_EMA_4h_BNC_M4",
-      "strategy_effective_since": "2026-12-29 20:47:20",
+      "strategy_effective_since": "2026-12-31 00:36:42",
       "checkpoint": {
-        "label": "v1.54 BB30_EMA_1h_BNC_M4 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
+        "label": "12/16 복귀 Adaptive_AllWeather_Ensemble_1h_4h 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
         "grace_days": 7,
-        "min_trades": 30,
+        "min_trades": 20,
         "pass_pf": 1.0,
         "pass_min_net_usdt": 0.0,
         "on_fail": "transplant_best_compatible",
@@ -507,33 +330,32 @@
           "8404",
           "8407",
           "8405",
-          "8410"
+          "8402"
         ],
         "status": "OBSERVING"
       },
-      "last_range_reanchor": "2026-12-05 09:17:20",
-      "strategy_label": "BB30×EMA 추세돌파 (1h)"
+      "strategy_label": "적응형 올인원 앙상블 (1h)"
     },
-    "8410": {
-      "strategy_id": "BB30_EMA_4h",
-      "previous_strategy_id": "BB30_TrendOnly_2h",
-      "timeframe": "4h",
+    "8407": {
+      "strategy_id": "Donchian20_Vol1.2_BTC200EMA_1h_M4",
+      "timeframe": "1h",
       "exchange": "binance",
       "approval_tier": 1,
-      "strategy_effective_since": "2026-12-29 20:47:20",
       "backtest": {
-        "horizon_years": 3.0,
-        "cost_bps_rt": 12,
-        "trades": 1628,
-        "win_rate_pct": 45.7,
-        "net_pf": 1.38,
-        "net_ret_pct": 517.0,
-        "expected_mdd_pct": 27.5,
-        "expected_max_loss_streak": 15,
-        "note": "v1.52.0 BB30_EMA_4h 25sym: 3Y 12bps +14.36%/m (중앙 +10.37%/m) PF1.38 MDD-27.5% | 16bps+Funding PF1.34 | OOS +10.10%/m (PF1.27) DSR 0.99",
-        "fee_ratio_pct": 26.6,
-        "stress_16bps_pf": 1.34,
-        "stress_16bps_ret_pct": 473.9
+        "horizon_years": 5.0,
+        "cost_bps_rt": 10,
+        "trades": 1633,
+        "win_rate_pct": 68.6,
+        "net_pf": 1.19,
+        "net_ret_pct": 159.1,
+        "expected_mdd_pct": 22.8,
+        "expected_max_loss_streak": 8,
+        "fee_ratio_pct": 33.0,
+        "corr_vs_8401": 0.072,
+        "corr_vs_8404": 0.065,
+        "okx_3y_wl_pf": 1.07,
+        "okx_3y_wl_ret_pct": 24.7,
+        "okx_3y_wl_mdd_pct": 21.7
       },
       "thresholds": {
         "peak_mdd_warn_pct": 14.0,
@@ -546,12 +368,67 @@
         "review_target_days": 60,
         "recommend_max_drawdown_pct": 0.22,
         "recommend_daily_loss_limit_pct_of_seed": 0.06,
-        "require_dynamic_regime": true
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
+      },
+      "previous_strategy_id": "QVT_Pullback_15m",
+      "checkpoint": {
+        "label": "12/16 복귀 Donchian20_Vol1.2_BTC200EMA_1h_M4 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": [
+          "8405",
+          "8404",
+          "8401"
+        ],
+        "status": "OBSERVING"
+      },
+      "last_range_reanchor": "2026-12-05 09:17:20",
+      "strategy_label": "Donchian20 돌파 (1h)",
+      "strategy_effective_since": "2026-12-31 00:36:42"
+    },
+    "8408": {
+      "strategy_id": "FUSION_1h_BNC",
+      "timeframe": "1h",
+      "exchange": "binance",
+      "approval_tier": 2,
+      "backtest": {
+        "horizon_years": 5.0,
+        "cost_bps_rt": 12,
+        "trades": 2130,
+        "win_rate_pct": 45.4,
+        "net_pf": 0.87,
+        "net_ret_pct": -95.1,
+        "expected_mdd_pct": 96.9,
+        "expected_max_loss_streak": 13,
+        "fee_ratio_pct": 861.0,
+        "static_5y_pf": 0.9,
+        "static_5y_mdd_pct": 97.5,
+        "note": "Collect 30~60d live sample before judging Static vs 5-of-3 AutoSwitch"
+      },
+      "thresholds": {
+        "peak_mdd_warn_pct": 14.0,
+        "peak_mdd_kill_pct": 22.0,
+        "max_loss_streak_warn": 8,
+        "max_loss_streak_kill": 12,
+        "max_fee_ratio_warn_pct": 50.0,
+        "max_fee_ratio_kill_pct": 100.0,
+        "min_sample_days": 30,
+        "review_target_days": 60,
+        "recommend_max_drawdown_pct": 0.22,
+        "recommend_daily_loss_limit_pct_of_seed": 0.06,
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
       },
       "checkpoint": {
-        "label": "v1.54 BB30_EMA_4h 30일 검증",
-        "since": "2026-12-29 20:47:20",
-        "eval_date": "2027-01-28",
+        "label": "12/16 복귀 FUSION_1h_BNC 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
         "grace_days": 7,
         "min_trades": 20,
         "pass_pf": 1.0,
@@ -559,14 +436,129 @@
         "on_fail": "transplant_best_compatible",
         "candidate_sources": [
           "8407",
+          "8405",
+          "8410",
+          "8409"
+        ],
+        "status": "OBSERVING"
+      },
+      "last_range_reanchor": "2026-12-05 09:17:20",
+      "strategy_label": "유형2+유형3 퓨전 (MR+BBTS) (1h)",
+      "strategy_effective_since": "2026-12-31 00:36:42"
+    },
+    "8409": {
+      "strategy_id": "EMA_PullbackV2_4h_M4",
+      "timeframe": "4h",
+      "exchange": "binance",
+      "approval_tier": 1,
+      "backtest": {
+        "horizon_years": 5.0,
+        "cost_bps_rt": 12,
+        "trades": 1110,
+        "win_rate_pct": 68.6,
+        "net_pf": 1.18,
+        "net_ret_pct": 70.3,
+        "expected_mdd_pct": 26.8,
+        "expected_max_loss_streak": 6,
+        "fee_ratio_pct": 35.0,
+        "stress_16bps_pf": 1.13,
+        "stress_16bps_ret_pct": 52.8,
+        "corr_vs_8405": 0.237,
+        "corr_vs_roc16": 0.11
+      },
+      "thresholds": {
+        "peak_mdd_warn_pct": 14.0,
+        "peak_mdd_kill_pct": 22.0,
+        "max_loss_streak_warn": 5,
+        "max_loss_streak_kill": 8,
+        "max_fee_ratio_warn_pct": 50.0,
+        "max_fee_ratio_kill_pct": 100.0,
+        "min_sample_days": 30,
+        "review_target_days": 60,
+        "recommend_max_drawdown_pct": 0.22,
+        "recommend_daily_loss_limit_pct_of_seed": 0.06,
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
+      },
+      "previous_strategy_id": "QVT_Pullback_1h",
+      "strategy_effective_since": "2026-12-31 00:36:42",
+      "checkpoint": {
+        "label": "12/16 복귀 EMA_PullbackV2_4h_M4 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": [
+          "8404",
+          "8407",
+          "8405",
+          "8410"
+        ],
+        "status": "OBSERVING"
+      },
+      "last_range_reanchor": "2026-12-05 09:17:20",
+      "strategy_label": "EMA 추세 눌림목 V2 (4h)"
+    },
+    "8410": {
+      "strategy_id": "Donchian30_Vol1.2_BTC200EMA_1h_M4",
+      "previous_strategy_id": "ROC16_Momentum_4h_M4",
+      "timeframe": "1h",
+      "exchange": "binance",
+      "approval_tier": 1,
+      "strategy_effective_since": "2026-12-31 00:36:42",
+      "backtest": {
+        "horizon_years": 5.0,
+        "cost_bps_rt": 10,
+        "trades": 1633,
+        "win_rate_pct": 68.6,
+        "net_pf": 1.19,
+        "net_ret_pct": 159.1,
+        "expected_mdd_pct": 22.8,
+        "expected_max_loss_streak": 8,
+        "fee_ratio_pct": 33.0,
+        "corr_vs_8401": 0.072,
+        "corr_vs_8404": 0.065,
+        "okx_3y_wl_pf": 1.07,
+        "okx_3y_wl_ret_pct": 24.7,
+        "okx_3y_wl_mdd_pct": 21.7,
+        "note": "Donchian30 돌파 1h (8407 이식 + DON_LEN=30 v1.26.0) — 2026-12-16 복원 기준"
+      },
+      "thresholds": {
+        "peak_mdd_warn_pct": 14.0,
+        "peak_mdd_kill_pct": 22.0,
+        "max_loss_streak_warn": 6,
+        "max_loss_streak_kill": 9,
+        "max_fee_ratio_warn_pct": 50.0,
+        "max_fee_ratio_kill_pct": 100.0,
+        "min_sample_days": 30,
+        "review_target_days": 60,
+        "recommend_max_drawdown_pct": 0.22,
+        "recommend_daily_loss_limit_pct_of_seed": 0.06,
+        "require_dynamic_regime": true,
+        "max_positions_cap": 1
+      },
+      "checkpoint": {
+        "label": "12/16 복귀 Donchian30_Vol1.2_BTC200EMA_1h_M4 30일 검증",
+        "since": "2026-12-31 00:36:42",
+        "eval_date": "2027-01-30",
+        "grace_days": 7,
+        "min_trades": 20,
+        "pass_pf": 1.0,
+        "pass_min_net_usdt": 0.0,
+        "on_fail": "transplant_best_compatible",
+        "candidate_sources": [
           "8404",
           "8405",
+          "8402",
           "8401"
         ],
         "status": "OBSERVING"
       },
       "last_range_reanchor": "2026-12-10 10:23:43",
-      "strategy_label": "BB30×EMA 추세돌파 (4h)"
+      "strategy_label": "Donchian30 돌파 (1h)"
     }
   }
 }
