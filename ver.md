@@ -1,5 +1,29 @@
 # Version History
 
+## v1.62.1
+
+Date: 2026-12-31
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(`hourly_self_audit`) 적발 3대 구조 결함 자율 수정 및 무결성 100점 회복**:
+  1. **`8402`·`8405` `MAX_SPREAD_PCT: 0.002 → 0.3` 복구 및 `M48/R27` 영구 가드 탑재**:
+     * `config.json`에 퍼센트(`0.3%`) 대신 `0.002`(`0.002%`)가 오기입되어 스캐너가 `0/20`·`1/27`종목만 스캔하고 무한 재기동되던 치명적 진입·스캔 차단 결함을 복구.
+     * [historical_incident_auditor.py](file:///Users/l/project/8888/core/historical_incident_auditor.py)(`M48`: `spread_unit_too_tight`) 및 [auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py)(`R27`)에 `MAX_SPREAD_PCT < 0.05` 자동 탐지·`0.3` 복구 가드 추가.
+  2. **`M66` 손절 후 뇌동 재진입 방어선(`8401·8402·8403·8405·8407·8408·8409·8410`) 전수 복구 및 `R45` 패처 업그레이드**:
+     * `12/16` 복귀 시 잔존한 `trigger_symbol_cooldown` 단기 덮어쓰기(장기 쿨다운을 60초로 축소하는 역전 버그)를 단조 증가(`_cur > _new`) 가드로 패치하고, `8403·8405·8407·8408·8410`의 데드 `if False ... QUARANTINE RELEASE` 조기 삭제 코드를 정리.
+     * `R45_m66_revenge_guard`([auto_remediator.py](file:///Users/l/project/8888/core/auto_remediator.py))가 `if False and USE_DYNAMIC_QUARANTINE` 및 비단조 `trigger_symbol_cooldown`까지 자동 패치하도록 강화.
+  3. **회귀 계약 #23 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)) 및 `8402` 기준일 정렬 (`23/23 PASS`)**:
+     * `test_m48_spread_unit_and_r45_monotonic_cooldown_patch` 계약 추가, `8402` `perf_start_time`·`seeds.json`·`strategy_baselines.json`을 `T0(2026-12-31 00:36:42)`로 재정렬.
+
+### 수정 파일
+
+* `core/historical_incident_auditor.py`, `core/auto_remediator.py`, `tests_watchdog_contracts.py`, `seeds.json`, `strategy_baselines.json`, `ver.md` (+ `8402/config.json`, `8405/config.json`, `8401·8402·8403·8405·8407·8408·8409·8410` `core/trader.py`)
+
+### 비고
+
+* `tests_watchdog_contracts.py (23/23 PASS)`, `hourly_self_audit.py`, `verify_all.py (10/10 PASS)` 3중 검증 및 수정 봇 안전 핫리로드 완료
+
 ## v1.62.0
 
 Date: 2026-12-31

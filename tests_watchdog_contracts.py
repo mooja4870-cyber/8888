@@ -1026,6 +1026,59 @@ def test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only():
         assert res["applied"] is True and res["restarted"] is False and res["restart_detail"] == "label_only_no_restart"
 
 
+def test_m48_spread_unit_and_r45_monotonic_cooldown_patch():
+    """Contract 23: M48/R27 catches MAX_SPREAD_PCT<0.05% unit typo; R45 heals dead quarantine & non-monotonic cooldown."""
+    import core.historical_incident_auditor as hist_aud
+    import core.auto_remediator as auto_remediator
+
+    with tempfile.TemporaryDirectory() as tmp:
+        b88 = os.path.join(tmp, "8888")
+        bdir = os.path.join(tmp, "8405")
+        os.makedirs(os.path.join(b88, "data"), exist_ok=True)
+        os.makedirs(os.path.join(bdir, "core"), exist_ok=True)
+        os.makedirs(os.path.join(bdir, "data"), exist_ok=True)
+        json.dump({"MAX_SPREAD_PCT": 0.002, "EQUITY_SCALE_FACTOR": 1.0, "USE_EQUITY_CURVE_OVERLAY": False, "REENTRY_BLOCK_MIN": 480.0}, open(os.path.join(bdir, "config.json"), "w"))
+        json.dump({"seed_money": 10.0}, open(os.path.join(bdir, "data", "stats.json"), "w"))
+        trader_src = (
+            "class Trader:\n"
+            "    def trigger_symbol_cooldown(self, symbol: str, seconds: int = 60):\n"
+            "        self.symbol_cooldown_until[symbol] = datetime.now() + timedelta(seconds=seconds)\n"
+            "        logger.info('cd')\n"
+            "        self.save_cooldowns()\n"
+            "    def check_cd(self, sig, until, now):\n"
+            "        if now < until:\n"
+            "            if False and getattr(self.cfg, \"USE_DYNAMIC_QUARANTINE\", True) and getattr(sig, \"adx\", 0.0) > 0:\n"
+            "                logger.info(f\"[QUARANTINE RELEASE] {sig.symbol}\")\n"
+            "                self.symbol_cooldown_until.pop(sig.symbol, None)\n"
+            "            else:\n"
+            "                remaining = (until - now).total_seconds()\n"
+            "                return False, f\"{sig.symbol} 종목별 쿨다운/격리 진행 중 (남은 시간: {remaining:.1f}초)\"\n"
+        )
+        open(os.path.join(bdir, "core", "trader.py"), "w").write(trader_src)
+        with patch.object(hist_aud, "BASE_PROJECT", tmp), \
+             patch.object(hist_aud, "SENTINEL_CACHE_FILE", os.path.join(b88, "sc.json")), \
+             patch.object(hist_aud, "LIFECYCLE_STATUS_FILE", os.path.join(b88, "lc.json")), \
+             patch.object(hist_aud, "AUTO_REMED_HISTORY_FILE", os.path.join(b88, "ah.json")), \
+             patch.object(hist_aud, "load_proactive_alerts", return_value={"active": {}}):
+            rep = hist_aud.check_config_hazards_and_stale_halt(["8405"])
+        assert "spread_unit_too_tight" in rep["per_bot"]["8405"]["hazards"], f"M48 missed 0.002% spread: {rep}"
+
+        with patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_apply_and_restart", return_value={"applied": True, "actions": ["MAX_SPREAD_PCT: 0.002→0.3"]}) as mock_ar:
+            r27 = auto_remediator.remediate_config_hazards("8405", bdir, {"meta": {"hazards": ["spread_unit_too_tight"]}})
+        assert r27.get("applied") and mock_ar.called and mock_ar.call_args.kwargs["cfg"]["MAX_SPREAD_PCT"] == 0.3
+
+        with patch.object(auto_remediator, "_check_and_mark_cooldown", return_value=(True, 0)), \
+             patch.object(auto_remediator, "_append_history_event"), \
+             patch.object(auto_remediator, "load_proactive_alerts", return_value={"active": {}}):
+            r45 = auto_remediator.remediate_structural_integrity_alert(
+                "8405", bdir, {"key": "prof_m66_revenge_reentry", "severity": "CRITICAL", "meta": {"revenge_hits_count": 0}}
+            )
+        assert r45.get("applied"), f"R45 failed to patch trader.py: {r45}"
+        patched = open(os.path.join(bdir, "core", "trader.py")).read()
+        assert "self.symbol_cooldown_until.pop" not in patched and "_cur > _new" in patched
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -1049,7 +1102,8 @@ def run_all():
     test_discord_reset_clears_prereset_locks()
     test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns()
     test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (22/22)")
+    test_m48_spread_unit_and_r45_monotonic_cooldown_patch()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (23/23)")
 
 
 if __name__ == "__main__":

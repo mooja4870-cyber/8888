@@ -3002,6 +3002,11 @@ def remediate_config_hazards(bot_id: str, cwd: str, alert: Dict[str, Any]) -> Di
         cfg["USE_WEBSOCKET"] = False
         actions.append("USE_WEBSOCKET: True→False (WS 크래시 부채 차단)")
 
+    if "spread_unit_too_tight" in hazards and _safe_float(cfg.get("MAX_SPREAD_PCT"), 0.3) < 0.05:
+        prev_values["MAX_SPREAD_PCT"] = orig_cfg.get("MAX_SPREAD_PCT")
+        cfg["MAX_SPREAD_PCT"] = 0.3
+        actions.append(f"MAX_SPREAD_PCT: {orig_cfg.get('MAX_SPREAD_PCT')}→0.3 (퍼센트 단위 오기입 0.002% 차단 복구)")
+
     if "small_account_equity_scale_lt1" in hazards or "small_account_overlay_unprotected" in hazards:
         if _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0) < 0.99:
             prev_values["EQUITY_SCALE_FACTOR"] = orig_cfg.get("EQUITY_SCALE_FACTOR")
@@ -4579,29 +4584,53 @@ def remediate_structural_integrity_alert(
 
         actions: List[str] = []
         trader_p = os.path.join(cwd, "core", "trader.py")
+        trader_patched = False
         if os.path.exists(trader_p):
             try:
                 with open(trader_p, "r", encoding="utf-8", errors="ignore") as f:
                     txt = f.read()
                 orig_txt = txt
+                bak = f"{trader_p}.auto_bak_r45_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}"
+                backed_up = False
                 if "QUARANTINE RELEASE" in txt and "self.symbol_cooldown_until.pop" in txt:
-                    bak = f"{trader_p}.auto_bak_r45_{dt.datetime.now().strftime('%Y%m%d_%H%M%S')}"
                     shutil.copy2(trader_p, bak)
+                    backed_up = True
                     txt = re.sub(
-                        r'if getattr\(self\.cfg,\s*"USE_DYNAMIC_QUARANTINE".*?return False,\s*f"\{sig\.symbol\} 종목별 쿨다운/격리 진행 중 \(남은 시간: \{remaining:\.1f\}초\)"',
-                        'remaining = (until - now).total_seconds()\n                return False, f"{sig.symbol} 종목별 쿨다운 진행 중 (남은 시간: {remaining:.1f}초)"',
+                        r'([ \t]*)if (?:False and )?getattr\(self\.cfg,\s*"USE_DYNAMIC_QUARANTINE".*?return False,\s*f"\{sig\.symbol\} 종목별 쿨다운/격리 진행 중 \(남은 시간: \{remaining:\.1f\}초\)"',
+                        r'\1remaining = (until - now).total_seconds()\n\1return False, f"{sig.symbol} 종목별 쿨다운 진행 중 (남은 시간: {remaining:.1f}초)"',
                         txt,
                         flags=re.S,
                     )
                     if txt != orig_txt:
+                        actions.append("QUARANTINE_RELEASE 쿨다운 조기삭제 버그 자동 패치")
+                trig_pat = re.compile(
+                    r"(    def trigger_symbol_cooldown\(self, symbol: str, seconds: int = 60\):\n)"
+                    r"        self\.symbol_cooldown_until\[symbol\] = datetime\.now\(\) \+ timedelta\(seconds=seconds\)\n",
+                )
+                if trig_pat.search(txt):
+                    if not backed_up:
+                        shutil.copy2(trader_p, bak)
+                        backed_up = True
+                    txt = trig_pat.sub(
+                        r"\1"
+                        "        _new = datetime.now() + timedelta(seconds=seconds)\n"
+                        "        _cur = self.symbol_cooldown_until.get(symbol)\n"
+                        "        if _cur and _cur > _new:\n"
+                        "            return\n"
+                        "        self.symbol_cooldown_until[symbol] = _new\n",
+                        txt,
+                        count=1,
+                    )
+                    actions.append("trigger_symbol_cooldown 단기 덮어쓰기 차단(단조 증가 패치)")
+                if txt != orig_txt:
+                    with open(trader_p, "w", encoding="utf-8") as f:
+                        f.write(txt)
+                    try:
                         py_compile.compile(trader_p, doraise=True)
-                        with open(trader_p, "w", encoding="utf-8") as f:
-                            f.write(txt)
-                        try:
-                            py_compile.compile(trader_p, doraise=True)
-                            actions.append("QUARANTINE_RELEASE 쿨다운 조기삭제 버그 자동 패치")
-                        except Exception:
-                            shutil.copy2(bak, trader_p)
+                        trader_patched = True
+                    except Exception:
+                        shutil.copy2(bak, trader_p)
+                        actions = [a for a in actions if "QUARANTINE_RELEASE" not in a and "trigger_symbol_cooldown" not in a]
             except Exception:
                 pass
 

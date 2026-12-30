@@ -404,6 +404,10 @@ def check_config_hazards_and_stale_halt(bots: List[Any]) -> Dict[str, Any]:
         if cfg.get("USE_WEBSOCKET") is True:
             hazards.append("use_websocket_true")
 
+        spread_pct = _safe_float(cfg.get("MAX_SPREAD_PCT"), 0.3)
+        if 0.0 <= spread_pct < 0.05:
+            hazards.append("spread_unit_too_tight")
+
         eq_scale = _safe_float(cfg.get("EQUITY_SCALE_FACTOR"), 1.0)
         if bal > 0 and bal < 20.0 and eq_scale < 0.99:
             hazards.append("small_account_equity_scale_lt1")
