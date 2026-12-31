@@ -3526,7 +3526,7 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-_WATCH_FILES = ["app.py", "discord_alert.py"]
+_WATCH_FILES = ["app.py", "discord_alert.py", "exchange_pnl.py"]
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 _FILE_MTIMES = {
     fname: os.path.getmtime(os.path.join(_BASE_DIR, fname))

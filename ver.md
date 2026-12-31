@@ -1,5 +1,28 @@
 # Version History
 
+## v1.62.5
+
+Date: 2027-01-01
+
+### 변경 내용
+
+* **대시보드 수익률·거래소 원장 정합성 상시 자동 감시·자가치유 영구 내재화 (재발 방지)**:
+  1. **5분·1시간 주기 실시간 대시보드 ROI 정합성 감사 (`audit_live_dashboard_roi_parity`) 신설 ([hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py), [watchdog_profitability.py](file:///Users/l/project/8888/watchdog_profitability.py))**:
+     * 매 5분(`watchdog_profitability.py`) 및 매 1시간(`hourly_self_audit.py`)마다 `http://127.0.0.1:8888/api/status`와 [exchange_pnl_cache.json](file:///Users/l/project/8888/data/exchange_pnl_cache.json)을 전수 대조해 `ex_balance != seed`인데 `cum_ret=0.0%`로 고정되거나 `cum_delta`·`daily_ret`·요약 `daily_ret`가 실잔고와 괴리되는 현상, 또는 10개 봇(`8401~8410`) 원장 캐시 누락·30분 초과 정체를 자동 적발해 캐시 즉시 재수집·`8888` 서버 자동 복구·`CRITICAL` 경보(`roi_parity_mismatch`) 발동.
+     * `hourly_self_audit.py` 계약 카운트 표기를 실제 테스트 수(`contracts=27/27 PASS`)로 동적 정합화.
+  2. **`8888/app.py` 모듈 변경 감시 확대**:
+     * `_WATCH_FILES`에 `exchange_pnl.py`를 추가해 원장 조회 모듈 수정 시 메모리 스탈 없이 즉시 자동 재기동되도록 보강.
+  3. **회귀 계약 #27 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)) (`27/27 PASS`)**:
+     * `8407`처럼 `ex_balance != seed`인데 `cum_ret=0.0%/daily_ret=0.0%`로 고정된 페이로드를 `audit_live_dashboard_roi_parity`가 정확히 적발하고, 정상 페이로드에서는 통과함을 검증하는 계약 테스트 추가.
+
+### 수정 파일
+
+* `hourly_self_audit.py`, `watchdog_profitability.py`, `app.py`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `tests_watchdog_contracts.py (27/27 PASS)`, `hourly_self_audit.py` (`roi_parity=10/10 OK`), `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.62.4
 
 Date: 2027-01-01

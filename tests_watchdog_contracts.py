@@ -1184,6 +1184,37 @@ def test_all_10_bots_exchange_pnl_and_live_roi_precedence():
         app.EX_CACHE.update(saved_cache)
 
 
+def test_roi_parity_auditor_catches_zero_roi_freeze():
+    """Contract 27: hourly_self_audit.audit_live_dashboard_roi_parity catches frozen 0.00% ROI on bots with real balance drift."""
+    import hourly_self_audit
+
+    # Mock /api/status where 8407 has ex_balance=9.59, seed=10.0, but cum_ret=0.0, daily_ret=0.0 (exact bug pattern)
+    fake_payload = {
+        "bots": [
+            {"name": "8407", "ex_ok": True, "ex_stale": False, "ex_balance": 9.59, "seed": 10.0,
+             "days": 1.08, "cum_delta": 0.0, "cum_ret": 0.0, "daily_ret": 0.0},
+            {"name": "8408", "ex_ok": True, "ex_stale": False, "ex_balance": 10.23, "seed": 10.0,
+             "days": 1.08, "cum_delta": 0.23, "cum_ret": 2.30, "daily_ret": 2.13},
+        ],
+        "summary": {"daily_ret": 1.07},
+    }
+    iss, _heal, note = hourly_self_audit.audit_live_dashboard_roi_parity(auto_heal=False, status_payload=fake_payload)
+    assert any("roi_parity_mismatch" in x and "8407" in x for x in iss), f"Did not catch frozen 8407 ROI: {iss}, {note}"
+
+    # Clean payload must pass parity check with zero mismatch
+    clean_payload = {
+        "bots": [
+            {"name": "8407", "ex_ok": True, "ex_stale": False, "ex_balance": 9.59, "seed": 10.0,
+             "days": 1.08, "cum_delta": -0.41, "cum_ret": -4.10, "daily_ret": -3.80},
+            {"name": "8408", "ex_ok": True, "ex_stale": False, "ex_balance": 10.23, "seed": 10.0,
+             "days": 1.08, "cum_delta": 0.23, "cum_ret": 2.30, "daily_ret": 2.13},
+        ],
+        "summary": {"daily_ret": -0.84},
+    }
+    iss2, _heal2, note2 = hourly_self_audit.audit_live_dashboard_roi_parity(auto_heal=False, status_payload=clean_payload)
+    assert not any("roi_parity_mismatch" in x for x in iss2), f"Clean payload flagged mismatch: {iss2}, {note2}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -1211,7 +1242,8 @@ def run_all():
     test_prereset_regime_manager_and_preflight_skip_alert()
     test_seek_boundary_split_and_tracker_self_heal_and_devnull_subprocess()
     test_all_10_bots_exchange_pnl_and_live_roi_precedence()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (26/26)")
+    test_roi_parity_auditor_catches_zero_roi_freeze()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (27/27)")
 
 
 if __name__ == "__main__":

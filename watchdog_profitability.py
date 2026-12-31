@@ -824,6 +824,13 @@ def main():
             run_once(run_alpha_suite=(cycle == 1 or cycle % 2 == 1))
         except Exception as exc:
             _log(f"❌ 점검 루프 예외: {exc}")
+        try:
+            import hourly_self_audit as _hsa_roi
+            _rp_iss, _rp_heal, _rp_note = _hsa_roi.audit_live_dashboard_roi_parity(auto_heal=True)
+            if _rp_iss or _rp_heal:
+                _log(f"🔎 [5분 ROI 정합성 감사] {_rp_note} | heal={_rp_heal} | issues={_rp_iss}")
+        except Exception as _rpe:
+            _log(f"⚠️ 5분 ROI 정합성 감사 예외: {_rpe}")
         if cycle == 1 or cycle % 12 == 0:
             try:
                 import hourly_self_audit
