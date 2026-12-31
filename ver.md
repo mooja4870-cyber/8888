@@ -1,5 +1,28 @@
 # Version History
 
+## v1.62.4
+
+Date: 2027-01-01
+
+### 변경 내용
+
+* **`8406·8407·8409·8410` 봇 누적수익률·일평균수익률 `0.00%` 고정 및 전체 일평균수익률 왜곡 버그 근본 수정**:
+  1. **`exchange_pnl.py` 전 10개 봇(`8401~8410`) 원장 조회 확장 및 스탈 캐시 차단**:
+     * 기존 `VENUE`에 6개 봇(`8401~8405, 8408`)만 등록돼 있어 `8406(okx)·8407(binance)·8409(binance)·8410(binance)`의 원장 갱신이 스킵되고 초기화 직후 `exchange_pnl_cache.json`의 더미 스냅샷(`total=10.0, real=0.0`)이 25시간 이상 고정 반환되던 결함을 10개 봇 전수 등록으로 복구.
+     * `_cache_entry_valid()`를 신설해 `stats.json`의 `perf_start_time` 불일치(초기화 이전 캐시) 또는 30분(`MAX_STALE_AGE=1800s`) 초과 낡은 캐시 반환을 차단하고 `stdin=subprocess.DEVNULL` 적용. ([loop_report.py](file:///Users/l/project/8888/loop_report.py) `VENUE`도 10봇 일치화)
+  2. **`8888/app.py` 실시간 거래소 잔고(`EX_CACHE`) 최우선 수익률 산출 정합화**:
+     * `bot_status()`가 실시간 `EX_CACHE(ex_balance - seed)`로 산출한 `since_pnl`을 5분 캐시인 `exchange_pnl`의 낡은 `total`로 덮어쓰던 우선순위 역전 결함을 수정해 `총잔고`·`누적수익`·`일평균수익률`·`월환산수익률`·요약 `일 수익률`이 100% 실시간 일치하도록 복구(`8407` `-4.18%(-0.42U)` / `-3.87%/일`, 요약 `일 수익률` `-0.07%/일 → -0.86%/일`).
+  3. **회귀 계약 #26 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)) (`26/26 PASS`)**:
+     * 10봇 전수 `VENUE` 등록, 스탈 캐시 거부, `EX_CACHE` 실시간 우선순위 보장 계약 테스트 추가.
+
+### 수정 파일
+
+* `exchange_pnl.py`, `app.py`, `loop_report.py`, `tests_watchdog_contracts.py`, `ver.md` (+ `data/exchange_pnl_cache.json` 10봇 실측 갱신)
+
+### 비고
+
+* `tests_watchdog_contracts.py (26/26 PASS)`, `http://127.0.0.1:8888/api/status` 10봇 전수 실측 및 브라우저 UI 렌더링 확인, `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.62.3
 
 Date: 2026-12-31

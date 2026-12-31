@@ -34,10 +34,14 @@ import time
 
 BASE = "/Users/l/project"
 HELPER = os.path.join(BASE, "8888", "lab", "_one_bot_report.py")
-# [2026-11-11] 가동 6개 봇 전수 동기화 (8405 추가, 미기동 8409 제외).
-VENUE = {"8401": "okx", "8402": "okx", "8403": "okx", "8404": "okx",
-         "8405": "okx", "8408": "binance"}
+# [2027-01-01] 전 10개 봇(8401~8406 OKX, 8407~8410 Binance) 원장 조회 전수 지원
+VENUE = {
+    "8401": "okx", "8402": "okx", "8403": "okx",
+    "8404": "okx", "8405": "okx", "8406": "okx",
+    "8407": "binance", "8408": "binance", "8409": "binance", "8410": "binance",
+}
 CACHE_TTL = 60.0          # 초. 거래소 호출 억제용
+MAX_STALE_AGE = 1800.0    # 30분 이상 낡은 캐시는 반환 금지 (실시간 EX_CACHE 폴백 유도)
 PERSIST_CACHE_PATH = os.path.join(BASE, "8888", "data", "exchange_pnl_cache.json")
 _cache = {}
 _lock = threading.Lock()
@@ -98,6 +102,7 @@ def fetch_one(bot, timeout=90):
             env.pop(k, None)
     try:
         r = subprocess.run([py, HELPER, os.path.join(BASE, bot), venue],
+                           stdin=subprocess.DEVNULL,
                            capture_output=True, text=True, timeout=timeout, env=env)
     except (subprocess.TimeoutExpired, OSError):
         return None
@@ -110,12 +115,38 @@ def fetch_one(bot, timeout=90):
     return None
 
 
+def _current_perf_start(bot):
+    try:
+        st_path = os.path.join(BASE, str(bot), "data", "stats.json")
+        if os.path.exists(st_path):
+            with open(st_path, "r", encoding="utf-8") as f:
+                return str(json.load(f).get("perf_start_time") or "")[:19]
+    except Exception:
+        pass
+    return ""
+
+
+def _cache_entry_valid(bot, hit, max_stale_age=MAX_STALE_AGE):
+    if not hit or not isinstance(hit[1], dict):
+        return False
+    ts_val, rec = hit
+    if (time.time() - float(ts_val or 0.0)) > max_stale_age:
+        return False
+    cur_ps = _current_perf_start(bot)
+    rec_ps = str(rec.get("ps") or "")[:19]
+    if cur_ps and rec_ps and cur_ps != rec_ps:
+        return False
+    return True
+
+
 def _refresh_bot_sync(bot):
+    if bot not in VENUE:
+        return None
     bot_lock = _get_bot_lock(bot)
     with bot_lock:
         with _lock:
             hit = _cache.get(bot)
-        if hit and time.time() - hit[0] < 30.0:
+        if hit and _cache_entry_valid(bot, hit) and time.time() - hit[0] < 30.0:
             return hit[1]
         fresh = fetch_one(bot)
         if fresh is not None:
@@ -123,14 +154,18 @@ def _refresh_bot_sync(bot):
                 _cache[bot] = (time.time(), fresh)
             _save_persist_cache()
             return fresh
-        return hit[1] if hit else None
+        return hit[1] if _cache_entry_valid(bot, hit) else None
 
 
 def get(bot, max_age=CACHE_TTL, allow_stale=True):
     """캐시된 성과. 단일-비행 락 + 백그라운드 Stale-While-Revalidate로 HTTP 블로킹·스탬피드 차단."""
+    if bot not in VENUE:
+        return None
     _load_persist_cache()
     with _lock:
         hit = _cache.get(bot)
+    if hit and not _cache_entry_valid(bot, hit):
+        hit = None
     if hit and time.time() - hit[0] < max_age:
         return hit[1]
     if hit and allow_stale:

@@ -1146,6 +1146,44 @@ def test_seek_boundary_split_and_tracker_self_heal_and_devnull_subprocess():
     assert "stdin=subprocess.DEVNULL" in hsa_src, "hourly_self_audit.py Popen must pass stdin=subprocess.DEVNULL!"
 
 
+def test_all_10_bots_exchange_pnl_and_live_roi_precedence():
+    """Contract 26: exchange_pnl covers all 10 bots (8401~8410), rejects stale cache, and app.bot_status never lets stale ledger overwrite live ex_balance."""
+    import exchange_pnl
+    import app
+
+    expected_okx = {"8401", "8402", "8403", "8404", "8405", "8406"}
+    expected_bnc = {"8407", "8408", "8409", "8410"}
+    assert set(exchange_pnl.VENUE.keys()) == (expected_okx | expected_bnc), (
+        f"exchange_pnl.VENUE incomplete: {exchange_pnl.VENUE}"
+    )
+    for b in expected_okx:
+        assert exchange_pnl.VENUE[b] == "okx"
+    for b in expected_bnc:
+        assert exchange_pnl.VENUE[b] == "binance"
+
+    # Stale cache (> MAX_STALE_AGE or ps mismatch) must be rejected instead of serving frozen reset 10.0
+    old_hit = (time.time() - 7200, {"bot": "8407", "seed": 10.0, "total": 10.0, "ps": "2026-12-31 00:36:42"})
+    assert not exchange_pnl._cache_entry_valid("8407", old_hit), "Old cache > MAX_STALE_AGE must be invalid!"
+
+    # app.bot_status must prefer fresh EX_CACHE (ex_balance - seed) over a stale _led total=10.0
+    saved_cache = dict(app.EX_CACHE)
+    try:
+        app.EX_CACHE["8407"] = {
+            "balance": 9.59, "free": 7.59, "used": 2.0, "upnl": -0.02,
+            "poscount": 1, "poslong": 0, "posshort": 1, "pos_symbols": ["CRV"],
+            "ok": True, "stale": False, "err": None,
+        }
+        stale_led = {"bot": "8407", "seed": 10.0, "total": 10.0, "real": 0.0, "unreal": 0.0, "fee": 0.0, "wins": 0, "losses": 0, "ps": "2026-12-31 00:36:42"}
+        with patch.object(exchange_pnl, "get", return_value=stale_led):
+            r = app.bot_status("8407", 8407, "BNC")
+        assert r["cum_delta"] is not None and r["cum_delta"] < -0.30, f"Stale ledger clobbered 8407 cum_delta: {r['cum_delta']}"
+        assert r["cum_ret"] is not None and r["cum_ret"] < -3.0, f"Stale ledger clobbered 8407 cum_ret: {r['cum_ret']}"
+        assert r["daily_ret"] is not None and r["daily_ret"] < -1.0, f"Stale ledger clobbered 8407 daily_ret: {r['daily_ret']}"
+    finally:
+        app.EX_CACHE.clear()
+        app.EX_CACHE.update(saved_cache)
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -1172,7 +1210,8 @@ def run_all():
     test_m48_spread_unit_and_r45_monotonic_cooldown_patch()
     test_prereset_regime_manager_and_preflight_skip_alert()
     test_seek_boundary_split_and_tracker_self_heal_and_devnull_subprocess()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (25/25)")
+    test_all_10_bots_exchange_pnl_and_live_roi_precedence()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (26/26)")
 
 
 if __name__ == "__main__":

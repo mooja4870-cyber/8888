@@ -1476,14 +1476,23 @@ def bot_status(folder, port, ex):
     # 8403 실측: ZEC +1.69 · SATS +0.63 · BNB +0.32 (08-22 09:01) 3건이 CSV에 통째로 없다.
     # 그래서 CSV 승패는 **실제보다 보수적**이다. 손익(since_pnl)만은 돈이 걸린 값이므로
     # 계속 원장을 쓴다 — 승패는 CSV, 금액은 원장.
+    _ex_live_fresh = bool(
+        r.get("ex_ok")
+        and not r.get("ex_stale")
+        and r.get("ex_balance") is not None
+        and float(r.get("ex_balance") or 0) > 0
+    )
     try:
         import exchange_pnl
         _led = exchange_pnl.get(str(r.get("name", "")), max_age=300)
     except Exception:
         _led = None
     r["ledger_src"] = False               # 승패 출처 = CSV
-    if _led and _led.get("total") is not None and r.get("seed"):
-        r["since_pnl"] = round(float(_led["total"]) - float(r["seed"]), 4)
+    if (not _ex_live_fresh) and _led and _led.get("total") is not None and r.get("seed"):
+        _ps_cur = str(r.get("perf_start") or "")[:19]
+        _ps_led = str(_led.get("ps") or "")[:19]
+        if not _ps_cur or not _ps_led or _ps_cur == _ps_led:
+            r["since_pnl"] = round(float(_led["total"]) - float(r["seed"]), 4)
 
     r["entries_24h"] = m["entries_24h"]   # 24시간 내 진입 수 (청산 무관, 롤링 윈도우)
     r["entries_by_period"] = m["entries_by_period"]   # 기간별 진입 수(1h~1w 롤링)
@@ -1533,7 +1542,7 @@ def bot_status(folder, port, ex):
         # 성과 판정은 ex_* 값으로 해야 한다. CSV 값은 대조용으로만 남긴다.
         try:
             import exchange_pnl
-            _x = exchange_pnl.get(r["name"])
+            _x = _led or exchange_pnl.get(r["name"])
             if _x:
                 r["ex_real"] = round(_x["real"], 4)          # 실현손익(수수료·펀딩 포함)
                 r["ex_unreal"] = round(_x["unreal"], 4)

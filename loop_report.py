@@ -59,8 +59,11 @@ COMPLETED_EXPERIMENTS = [
 SHORT_BOT, SHORT_START = "8402", "2026-08-23 01:38:00"
 MAX_PAIRS, MAX_DAYS, STALL_DAYS, STALL_MIN = 200, 14, 3, 10
 PAIR_WINDOW_H = 6
-VENUE = {"8401": "okx", "8402": "okx", "8403": "okx", "8404": "okx",
-         "8408": "binance", "8409": "binance"}
+VENUE = {
+    "8401": "okx", "8402": "okx", "8403": "okx",
+    "8404": "okx", "8405": "okx", "8406": "okx",
+    "8407": "binance", "8408": "binance", "8409": "binance", "8410": "binance",
+}
 
 
 def ledger(bot, since_str):
