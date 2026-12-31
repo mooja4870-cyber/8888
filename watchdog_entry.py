@@ -258,6 +258,19 @@ def _track_sentinel_actions(
     return active_loops, bool(triggered_buckets)
 
 
+def _is_valid_entry_err_record(e: dict) -> bool:
+    if not isinstance(e, dict):
+        return False
+    msg_low = str(e.get("msg") or "").lower()
+    if "예방 스킵" in msg_low or "-5022" in msg_low or "could not be executed as maker" in msg_low:
+        return False
+    log_ts = str(e.get("log_ts") or "")
+    if e.get("err_type") in ("NOTIONAL_MIN_ERROR", "MARGIN_SETTING_ERROR"):
+        if not re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$", log_ts):
+            return False
+    return True
+
+
 def _record_and_count_entry_errors(bot_id: str, events: list, window_sec: int = 3600) -> tuple:
     """Persist hard entry rejection events across restarts and return (count, latest_type, latest_msg)."""
     now = time.time()
@@ -265,11 +278,15 @@ def _record_and_count_entry_errors(bot_id: str, events: list, window_sec: int = 
     brec = tracker.get(bot_id)
     if not isinstance(brec, list):
         brec = []
-    brec = [e for e in brec if isinstance(e, dict) and (now - float(e.get("ts") or 0.0)) <= window_sec]
+    brec = [
+        e for e in brec
+        if _is_valid_entry_err_record(e) and (now - float(e.get("ts") or 0.0)) <= window_sec
+    ]
     existing_keys = {(e.get("log_ts"), e.get("err_type")) for e in brec}
     for log_ts, err_type, msg in (events or []):
-        if (log_ts, err_type) not in existing_keys:
-            brec.append({"ts": now, "log_ts": log_ts, "err_type": err_type, "msg": msg[:180]})
+        rec = {"ts": now, "log_ts": log_ts, "err_type": err_type, "msg": str(msg)[:180]}
+        if _is_valid_entry_err_record(rec) and (log_ts, err_type) not in existing_keys:
+            brec.append(rec)
             existing_keys.add((log_ts, err_type))
     tracker[bot_id] = brec[-30:]
     try:
@@ -293,6 +310,7 @@ def audit_trade_reconciliation(b: int, cwd: str) -> None:
         res = subprocess.run(
             [sys.executable, sentinel_script, str(b)],
             cwd=cwd,
+            stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
             timeout=25
@@ -591,7 +609,11 @@ def check_entry_failure_readiness(b: int, cwd: str) -> tuple:
                 tail_data = lf.read().decode("utf-8", errors="ignore")
             
             seen_lines = set()
-            for line in tail_data.split("\n"):
+            tail_lines = tail_data.split("\n")
+            if seek_pos > 0 and len(tail_lines) > 1:
+                tail_lines = tail_lines[1:]  # 48KB seek 경계에서 잘린 첫 반쪽 라인 폐기
+            last_log_dt = None
+            for line in tail_lines:
                 line_str = line.strip()
                 if not line_str or line_str in seen_lines:
                     continue
@@ -601,17 +623,20 @@ def check_entry_failure_readiness(b: int, cwd: str) -> tuple:
                 try:
                     ts_str = line_str[:19]
                     log_dt = datetime.strptime(ts_str, "%Y-%m-%d %H:%M:%S")
-                    diff_sec = abs((now_kst - log_dt).total_seconds())
-                    if diff_sec >= 900:
-                        continue  # 15분 초과 로그는 무시
+                    last_log_dt = log_dt
                 except Exception:
-                    pass
+                    log_dt = last_log_dt
+                if log_dt is None:
+                    continue  # 타임스탬프 이전 미정렬 조각 무시
+                diff_sec = abs((now_kst - log_dt).total_seconds())
+                if diff_sec >= 900:
+                    continue  # 15분 초과 로그는 무시
 
                 lower_line = line_str.lower()
                 # 정상 포스트온리 폴백(-5022), 사전 안전 스킵([SKIP] 예방 스킵), 및 정상 리스크 방어 차단은 장애 카운트에서 제외
                 if "-5022" in lower_line or "could not be executed as maker" in lower_line:
                     continue
-                if "[skip]" in lower_line and "예방 스킵" in lower_line:
+                if "예방 스킵" in lower_line or "[skip]" in lower_line:
                     continue
                 if "[risk block]" in lower_line or "[entry block]" in lower_line:
                     if any(ok_blk in lower_line for ok_blk in ("일일 손실 한도", "종목별 쿨다운", "최대 포지션 수", "이미 포지션 보유")):
@@ -809,7 +834,7 @@ def check_flat_bot_readiness(b: int, cwd: str) -> tuple:
 def run_entry_recovery_global():
     script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry_recovery.py")
     if os.path.exists(script):
-        subprocess.run(["python3", script], capture_output=True)
+        subprocess.run(["python3", script], stdin=subprocess.DEVNULL, capture_output=True)
 
 def check_and_fix_bot(b: int, do_config_check: bool = True, do_flat_check: bool = False, do_audit_33: bool = False):
     cwd = f"/Users/l/project/{b}"
@@ -863,7 +888,7 @@ def check_and_fix_bot(b: int, do_config_check: bool = True, do_flat_check: bool 
                 action_taken.append(f"33대 자체점검 복구({anom_desc[:45]})")
                 
                 py_cmd = f"import sys; sys.path.insert(0, '{cwd}'); import core.alert as alert; alert.send_telegram_alert('{alert_msg}')"
-                subprocess.run(["python3", "-c", py_cmd], cwd=cwd)
+                subprocess.run(["python3", "-c", py_cmd], cwd=cwd, stdin=subprocess.DEVNULL)
             else:
                 logger.info(f"[{b}] ✅ 33대 자체점검 All Clear")
         except Exception as e:
@@ -1127,7 +1152,7 @@ def check_and_fix_bot(b: int, do_config_check: bool = True, do_flat_check: bool 
         try:
             alert_msg = f"⚠️ **[워치독 진입 이상 감지 (재기동 유예): {b}]**\\n\\n감지 내역: {', '.join(action_taken)}\\n상태: 보유 포지션 보호를 위해 재기동 유예."
             py_cmd = f"import sys; sys.path.insert(0, '{cwd}'); import core.alert as alert; alert.send_telegram_alert('{alert_msg}')"
-            subprocess.run(["python3", "-c", py_cmd], cwd=cwd)
+            subprocess.run(["python3", "-c", py_cmd], cwd=cwd, stdin=subprocess.DEVNULL)
         except Exception as e:
             logger.error(f"[{b}] 텔레그램 알림 발송 실패: {e}")
 
@@ -1153,7 +1178,7 @@ def check_and_fix_bot(b: int, do_config_check: bool = True, do_flat_check: bool 
             try:
                 alert_msg = f"🚨 **[워치독 긴급 조치: {b}]**\\n\\n발견된 문제: {', '.join(action_taken)}\\n조치: 공유 락 2-Step Graceful 재기동 완료."
                 py_cmd = f"import sys; sys.path.insert(0, '{cwd}'); import core.alert as alert; alert.send_telegram_alert('{alert_msg}')"
-                subprocess.run(["python3", "-c", py_cmd], cwd=cwd, timeout=15)
+                subprocess.run(["python3", "-c", py_cmd], cwd=cwd, stdin=subprocess.DEVNULL, timeout=15)
             except Exception as e:
                 logger.error(f"[{b}] 텔레그램 알림 발송 실패: {e}")
     else:
@@ -1313,7 +1338,21 @@ def _run_aegis_v7_global_audit(cycle: int) -> None:
             logger.error(f"⚠️ [Aegis V10.5 역대사고사각감사] 예외: {e}")
 
 
+def _ensure_valid_stdin():
+    try:
+        os.fstat(0)
+    except OSError:
+        try:
+            devnull_fd = os.open(os.devnull, os.O_RDONLY)
+            if devnull_fd != 0:
+                os.dup2(devnull_fd, 0)
+                os.close(devnull_fd)
+        except Exception:
+            pass
+
+
 def main():
+    _ensure_valid_stdin()
     logger.info("==========================================")
     logger.info("🐶 Watchdog System Started (Aegis V9 Full Autonomous Remediation Active)")
     logger.info("==========================================")

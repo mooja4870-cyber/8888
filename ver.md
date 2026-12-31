@@ -1,5 +1,28 @@
 # Version History
 
+## v1.62.3
+
+Date: 2026-12-31
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(`iteration 201`) 적발 `watchdog_entry.py` 48KB Seek 경계 오탐 및 `Bad file descriptor` 자식 프로세스 중단 근본 수정**:
+  1. **`watchdog_entry.py` 48KB Seek 경계 라인 절단 오탐 수정 및 오염 트래커 자동 치유**:
+     * `check_entry_failure_readiness`가 최근 48KB(`seek_pos > 0`)로 이동해 로그를 읽을 때 파일 중간에서 잘린 첫 반쪽 라인(`"($2.97) — -4164 예방 스킵"`, `"NB/USDT:USDT 최소 명목가..."`)을 버리지 않고, 타임스탬프 파싱 실패 라인도 통과시켜 `[SKIP] ... -4164 예방 스킵` 필터와 15분 컷오프를 동시에 우회하던 버그 수정(`seek_pos > 0` 시 첫 반쪽 라인 폐기, 타임스탬프 미정렬 조각 스킵, `예방 스킵`/`[skip]` 단독 차단).
+     * `_record_and_count_entry_errors`가 기존 `data/entry_error_tracker.json` 내 비정상 `log_ts`·`예방 스킵` 오염 레코드를 자동 정화(`_is_valid_entry_err_record`)하도록 개선하여 `8410:entry_notional_min_error` 허위 `CRITICAL` 경보 근절.
+  2. **`Fatal Python error: init_sys_streams: OSError: [Errno 9] Bad file descriptor` 재발 방지**:
+     * [watchdog_entry.py](file:///Users/l/project/8888/watchdog_entry.py) 시작 시 `_ensure_valid_stdin()`으로 손상된 fd 0을 `/dev/null`로 안전 보정하고, 내부 모든 `subprocess.run(...)` 호출과 [hourly_self_audit.py](file:///Users/l/project/8888/hourly_self_audit.py)의 데몬 재기동 `subprocess.Popen`에 `stdin=subprocess.DEVNULL`을 강제 적용해 텔레그램 알림 등 자식 Python 프로세스 `init_sys_streams` 크래시 원천 차단.
+  3. **회귀 계약 #25 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)) (`25/25 PASS`)**:
+     * 48KB seek 경계 분할 시나리오 비오탐·오염 트래커 자동 정화·`stdin=subprocess.DEVNULL` 강제 계약 테스트 추가.
+
+### 수정 파일
+
+* `watchdog_entry.py`, `hourly_self_audit.py`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `tests_watchdog_contracts.py (25/25 PASS)`, `8410` `entry_error_tracker.json` 자동 정화 및 `watchdog_entry.py` 무에러 순찰 재기동, `hourly_self_audit.py`, `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.62.2
 
 Date: 2026-12-31

@@ -98,7 +98,7 @@ def run_hourly_cycle(auto_heal: bool = True, notify_on_action: bool = True) -> d
                         subprocess.run(["pkill", "-f", f"{role}\\.py"], check=False)
                         time.sleep(1)
                         with open(log_p, "a", encoding="utf-8") as lf:
-                            subprocess.Popen([py_bin, script_p], cwd=BASE_8888, stdout=lf, stderr=lf, start_new_session=True)
+                            subprocess.Popen([py_bin, script_p], cwd=BASE_8888, stdin=subprocess.DEVNULL, stdout=lf, stderr=lf, start_new_session=True)
                         healed.append(f"데몬 자동재기동({role}, stale={int(age)}s)")
                 else:
                     issues.append(f"stale_hb:{role}({int(age)}s)")

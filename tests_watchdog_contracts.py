@@ -1104,6 +1104,48 @@ def test_prereset_regime_manager_and_preflight_skip_alert():
         assert not issue, f"Safe preflight [SKIP] triggered false entry error: {(issue, reason, etype)}"
 
 
+def test_seek_boundary_split_and_tracker_self_heal_and_devnull_subprocess():
+    """Contract 25: seek>0 boundary splits do not poison entry_error_tracker, invalid records self-heal, and subprocess calls pass stdin=DEVNULL."""
+    import datetime as _dt
+    import watchdog_entry
+
+    # 1) Create a >49KB bot_engine.log whose 48KB seek boundary slices straight through a [SKIP] -4164 예방 스킵 line
+    with tempfile.TemporaryDirectory() as tmp:
+        bdir = os.path.join(tmp, "8499")
+        os.makedirs(bdir, exist_ok=True)
+        now_s = _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        skip_line = f"{now_s},111 [INFO] [SKIP] BNB/USDT:USDT 최소 명목가($5.10) 충족 필요증거금($3.19) > 상한($2.97) — -4164 예방 스킵\n"
+        pad_line = f"{now_s},000 [INFO] heartbeat scan ok\n"
+        # Build tail around 49152 bytes from end so seek_pos splits inside skip_line
+        filler = skip_line * 600  # ~68KB of skip lines so seek boundary cuts mid-line
+        with open(os.path.join(bdir, "bot_engine.log"), "w", encoding="utf-8") as lf:
+            lf.write(pad_line * 10 + filler)
+
+        tracker_path = os.path.join(tmp, "tracker.json")
+        # Seed corrupted legacy entries like the real 8410 bug
+        with open(tracker_path, "w", encoding="utf-8") as tf:
+            json.dump({
+                "8499": [
+                    {"ts": time.time(), "log_ts": "($2.97) — -4164 예방 ", "err_type": "NOTIONAL_MIN_ERROR", "msg": "($2.97) — -4164 예방 스킵"},
+                    {"ts": time.time(), "log_ts": "NB/USDT:USDT 최소 명목", "err_type": "NOTIONAL_MIN_ERROR", "msg": "NB/USDT:USDT 최소 명목가($5.10)"}
+                ]
+            }, tf)
+
+        with patch.object(watchdog_entry, "_ENTRY_ERR_TRACKER_FILE", tracker_path):
+            issue, reason, etype = watchdog_entry.check_entry_failure_readiness(8499, bdir)
+            assert not issue, f"Seek-boundary split triggered false entry error: {(issue, reason, etype)}"
+            cleaned = json.load(open(tracker_path, encoding="utf-8")).get("8499", [])
+            assert cleaned == [], f"Legacy corrupted tracker records were not pruned: {cleaned}"
+
+    # 2) All subprocess.run calls in watchdog_entry.py and Popen daemon restarts in hourly_self_audit.py must pass stdin=subprocess.DEVNULL
+    we_src = open("/Users/l/project/8888/watchdog_entry.py", encoding="utf-8").read()
+    assert we_src.count("subprocess.run(") == we_src.count("stdin=subprocess.DEVNULL"), (
+        "Not all subprocess.run calls in watchdog_entry.py set stdin=subprocess.DEVNULL!"
+    )
+    hsa_src = open("/Users/l/project/8888/hourly_self_audit.py", encoding="utf-8").read()
+    assert "stdin=subprocess.DEVNULL" in hsa_src, "hourly_self_audit.py Popen must pass stdin=subprocess.DEVNULL!"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -1129,7 +1171,8 @@ def run_all():
     test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only()
     test_m48_spread_unit_and_r45_monotonic_cooldown_patch()
     test_prereset_regime_manager_and_preflight_skip_alert()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (24/24)")
+    test_seek_boundary_split_and_tracker_self_heal_and_devnull_subprocess()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (25/25)")
 
 
 if __name__ == "__main__":
