@@ -1,5 +1,27 @@
 # Version History
 
+## v1.62.2
+
+Date: 2026-12-31
+
+### 변경 내용
+
+* **1시간 정기 자율 점검(`iteration 193`) 적발 `8408` 연패 오탐(`9연패` 시드 반감) 및 `-4164 예방 스킵` 허위 CRITICAL 경보 근본 수정**:
+  1. **전 봇 `RegimeManager` 초기화 경계(`perf_start_time`) 누락 일괄 복구 (`8401·8402·8403·8405·8406·8407·8408·8409·8410`)**:
+     * `8404`를 제외한 9개 봇의 `core/regime_manager.py`가 `stats.json`의 `perf_start_time`(`2026-12-31 00:36:42`)을 읽지 않고 `trade_history.csv`의 초기화 이전(`12/25~12/30`) 손실까지 집계해, `8408`에서 `0W/0L` 상태임에도 `9연패 감지! 시드 50% 축소($2.50→$1.25→$1.73)`가 발동해 `BNB` 최소주문 부족 스킵까지 연쇄 유발하던 버그를 `8404` 동일 기준의 `perf_start_time` 필터로 일괄 복구.
+  2. **`watchdog_entry.py` `[SKIP] ... 예방 스킵` 오탐 제거**:
+     * [watchdog_entry.py](file:///Users/l/project/8888/watchdog_entry.py)의 `check_entry_failure_readiness`가 안전 사전 스킵 로그(`[INFO] [SKIP] ... -4164 예방 스킵`)를 실제 API 거절(`NOTIONAL_MIN_ERROR CRITICAL`)로 오탐하던 분기를 제외 처리하여 허위 경보 및 스코어 하락(`77 B → A`) 원인 제거.
+  3. **회귀 계약 #24 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)) (`24/24 PASS`)**:
+     * 10개 봇 전수 `RegimeManager` `perf_start_time` 필터 검증 및 `[SKIP] -4164 예방 스킵` 비오탐 계약 테스트 추가.
+
+### 수정 파일
+
+* `watchdog_entry.py`, `tests_watchdog_contracts.py`, `ver.md` (+ `8401·8402·8403·8405·8406·8407·8408·8409·8410` `core/regime_manager.py` 및 `ver.md`)
+
+### 비고
+
+* `tests_watchdog_contracts.py (24/24 PASS)`, 전 10봇 `RegimeManager.get_dynamic_flags()` `margin_scale=1.0` 실측 확인, `hourly_self_audit.py`, `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.62.1
 
 Date: 2026-12-31

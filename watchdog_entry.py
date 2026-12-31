@@ -608,8 +608,10 @@ def check_entry_failure_readiness(b: int, cwd: str) -> tuple:
                     pass
 
                 lower_line = line_str.lower()
-                # 정상 포스트온리 폴백(-5022) 및 정상 리스크 방어 차단은 장애 카운트에서 제외
+                # 정상 포스트온리 폴백(-5022), 사전 안전 스킵([SKIP] 예방 스킵), 및 정상 리스크 방어 차단은 장애 카운트에서 제외
                 if "-5022" in lower_line or "could not be executed as maker" in lower_line:
+                    continue
+                if "[skip]" in lower_line and "예방 스킵" in lower_line:
                     continue
                 if "[risk block]" in lower_line or "[entry block]" in lower_line:
                     if any(ok_blk in lower_line for ok_blk in ("일일 손실 한도", "종목별 쿨다운", "최대 포지션 수", "이미 포지션 보유")):

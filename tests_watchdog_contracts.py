@@ -1079,6 +1079,31 @@ def test_m48_spread_unit_and_r45_monotonic_cooldown_patch():
         assert "self.symbol_cooldown_until.pop" not in patched and "_cur > _new" in patched
 
 
+def test_prereset_regime_manager_and_preflight_skip_alert():
+    """Contract 24: RegimeManager filters pre-reset losses & watchdog_entry ignores [SKIP] -4164 예방 스킵."""
+    import importlib
+    import watchdog_entry
+    import datetime as _dt
+
+    # 1) All 10 bots' RegimeManager must ignore trades older than stats.json perf_start_time
+    for bid in range(8401, 8411):
+        p = f"/Users/l/project/{bid}/core/regime_manager.py"
+        txt = open(p, encoding="utf-8").read()
+        assert "perf_start_time" in txt and "_tdt < perf_dt" in txt, f"{bid} RegimeManager missing perf_start_time filter!"
+
+    # 2) watchdog_entry must NOT classify '[SKIP] ... -4164 예방 스킵' as NOTIONAL_MIN_ERROR
+    with tempfile.TemporaryDirectory() as tmp:
+        bdir = os.path.join(tmp, "8498")
+        os.makedirs(bdir, exist_ok=True)
+        now_s = _dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        with open(os.path.join(bdir, "bot_engine.log"), "w", encoding="utf-8") as lf:
+            lf.write(f"{now_s},100 [INFO] [SKIP] BNB/USDT:USDT 최소 명목가($5.10) 충족 필요증거금($3.17) > 상한($2.60) — -4164 예방 스킵\n")
+            lf.write(f"{now_s},200 [INFO] [SKIP] BNB/USDT:USDT 최소 명목가($5.10) 충족 필요증거금($3.17) > 상한($2.60) — -4164 예방 스킵\n")
+        with patch.object(watchdog_entry, "_record_and_count_entry_errors", return_value=(0, "", "")):
+            issue, reason, etype = watchdog_entry.check_entry_failure_readiness(8498, bdir)
+        assert not issue, f"Safe preflight [SKIP] triggered false entry error: {(issue, reason, etype)}"
+
+
 def run_all():
     test_m79_partial_fill_dedup_and_ai14_coexistence()
     test_ai15_ignores_recursive_signature()
@@ -1103,7 +1128,8 @@ def run_all():
     test_watchdog_entry_auto_heals_prereset_daily_loss_and_cooldowns()
     test_m68_ignores_8h_regime_roundtrip_and_r30_no_restart_label_only()
     test_m48_spread_unit_and_r45_monotonic_cooldown_patch()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (23/23)")
+    test_prereset_regime_manager_and_preflight_skip_alert()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (24/24)")
 
 
 if __name__ == "__main__":
