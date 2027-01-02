@@ -1243,7 +1243,41 @@ def run_all():
     test_seek_boundary_split_and_tracker_self_heal_and_devnull_subprocess()
     test_all_10_bots_exchange_pnl_and_live_roi_precedence()
     test_roi_parity_auditor_catches_zero_roi_freeze()
-    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (27/27)")
+    test_holding_pnl_win_loss_counts_in_8888_and_discord()
+    print("WATCHDOG_CONTRACT_TESTS_ALL_PASS (28/28)")
+
+
+def test_holding_pnl_win_loss_counts_in_8888_and_discord():
+    """Contract 28: '8/10 62 406' holding PnL win/loss counts match across app.py, dashboard.html, and discord_alert.py."""
+    import app
+    import discord_alert
+
+    bots = []
+    # 6 holding profit, 2 holding loss, 2 flat (4 profit total, 6 loss total)
+    upnls = [0.12, 0.25, 0.08, 0.30, 0.05, 0.19, -0.10, -0.22, None, None]
+    bals = [10.5, 10.4, 10.3, 10.2, 9.8, 9.7, 9.6, 9.5, 9.4, 9.3]
+    for idx in range(10):
+        bid = f"84{idx+1:02d}"
+        holding = idx < 8
+        bots.append({
+            "name": bid, "folder": bid, "ex_ok": True, "ex_balance": bals[idx], "seed": 10.0,
+            "total": bals[idx] - 10.0, "holding": holding, "ex_poslong": 0, "ex_posshort": 1 if holding else 0,
+            "positions": ["SOL"] if holding else [], "ex_upnl": upnls[idx],
+            "entries_by_period": {}, "since_w": 1, "since_l": 1, "w24": 0, "l24": 0, "w20": 1, "l20": 1,
+        })
+
+    vrs = app._build_virtual_reset_summary(bots)
+    assert vrs["pos_bots"] == 8 and vrs["pos_pb"] == 6 and vrs["pos_lb"] == 2
+    assert vrs["pos_wl_str"] == "62", f"Unexpected pos_wl_str: {vrs}"
+
+    posted = []
+    with patch.object(discord_alert, "_post", side_effect=lambda msg: (posted.append(msg), (True, "ok"))[1]), \
+         patch.object(discord_alert, "_save_state"):
+        discord_alert._process_total_summary({"bots": bots, "summary": {"days": 1.0}}, state_filename="_tmp_test_total_state.json")
+    assert posted and ": 8/10 62 406)" in posted[0], f"Discord Total missing '8/10 62 406': {posted}"
+
+    html_src = open("/Users/l/project/8888/dashboard.html", encoding="utf-8").read()
+    assert "${_dispPosBots}</span>/${_dispTotBots} <span style=\"color:#38bdf8\">${_dispPosWlStr}</span> <span style=\"color:#fde047\">${_dispWflStr}</span>" in html_src
 
 
 if __name__ == "__main__":

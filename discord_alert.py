@@ -965,7 +965,7 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
     YYYY-MM-DD HH:MM:SS
     ======================================
     📊 Total - 10개 봇 (xx.x일) : xx.xx +x.xx +xx.xx%
-      (00/00|00/03 38W/55L 4/2,10/10 : 4/10 541)
+      (00/00|00/03 38W/55L 4/2,10/10 : 8/10 62 406)
     ======================================
     """
     state_file = os.path.join(_DIR, state_filename)
@@ -1057,12 +1057,28 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
         w20 = sum(_safe_int(b.get("w20")) for b in bots)
         l20 = sum(_safe_int(b.get("l20")) for b in bots)
 
-    pos_bots = sum(
-        1 for b in bots
+    holding_bots = [
+        b for b in bots
         if (_safe_int(b.get("ex_poslong")) + _safe_int(b.get("ex_posshort"))) > 0
         or bool(b.get("positions"))
         or bool(b.get("holding"))
-    )
+    ]
+    pos_bots = len(holding_bots)
+    pos_pb = 0
+    pos_lb = 0
+    for b in holding_bots:
+        _up = b.get("ex_upnl")
+        if _up is None and isinstance(b.get("live_positions"), list):
+            _up = sum(float(p.get("upnl") or 0.0) for p in b["live_positions"] if isinstance(p, dict))
+        try:
+            _up_f = float(_up or 0.0)
+        except (ValueError, TypeError):
+            _up_f = 0.0
+        if _up_f > 0:
+            pos_pb += 1
+        elif _up_f < 0:
+            pos_lb += 1
+    pos_wl_str = f"{pos_pb}-{pos_lb}" if max(pos_pb, pos_lb) >= 10 else f"{pos_pb}{pos_lb}"
 
     flat_bots = max(0, len(bots) - profit_bots - loss_bots)
     if max(profit_bots, flat_bots, loss_bots) >= 10:
@@ -1076,7 +1092,7 @@ def _process_total_summary(data, state_filename="discord_state_total.json", head
     lines.extend([
         "=" * 38,
         f"📊 Total - {len(bots)}개 봇 ({head_days}) : {asset_str}{delta_str}{ret_str}",
-        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)} {wfl_str})",
+        f"  ({ent1:02d}/{ent4:02d}|{ent12:02d}/{ent24:02d} {sw:02d}W/{sl:02d}L {w24}/{l24},{w20}/{l20} : {pos_bots}/{len(bots)} {pos_wl_str} {wfl_str})",
         "=" * 38
     ])
     msg = "\n".join(lines)

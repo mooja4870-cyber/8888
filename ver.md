@@ -1,5 +1,29 @@
 # Version History
 
+## v1.62.7
+
+Date: 2027-01-02
+
+### 변경 내용
+
+* **`8888` 진입·운용 요약 카드 및 디스코드 Total 통합 알림에 「보유 포지션 수익·손실 봇 수」(`62`) 표기 추가**:
+  1. **백엔드·가상초기화 집계 ([app.py](file:///Users/l/project/8888/app.py))**:
+     * `_build_virtual_reset_summary()`에 보유 중 봇들의 미실현 손익(`ex_upnl`) 기준 수익 봇 수(`pos_pb`)·손실 봇 수(`pos_lb`) 및 결합 문자열(`pos_wl_str`, 10 이상 시 `-` 구분) 추가.
+  2. **웹 대시보드 ([dashboard.html](file:///Users/l/project/8888/dashboard.html))**:
+     * 실자산 기준(`_posPb`, `_posLb`, `_posWlStr`) 및 가상 초기화 기준(`_vrs.pos_wl_str`) 모두 반영해 `📋 진입·운용 요약` 카드 2번째 줄을 `8/10 406` → **`8/10 62 406`** 형태로 표시하고 툴팁·하단 범례(`보유승패·승보패`) 동기화.
+  3. **디스코드 Total 통합 요약 ([discord_alert.py](file:///Users/l/project/8888/discord_alert.py))**:
+     * `_process_total_summary()` 실자산·가상 초기화 양쪽 알림 모두 `: {pos_bots}/{len(bots)} {pos_wl_str} {wfl_str}` (`예: 8/10 62 406`) 형식으로 통일.
+  4. **회귀 계약 #28 추가 ([tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py)) (`28/28 PASS`)**:
+     * 8개 보유 중 6수익·2손실 봇 시나리오에서 `app.py`·`dashboard.html`·`discord_alert.py` 모두 `8/10 62 406` 일치 검증.
+
+### 수정 파일
+
+* `app.py`, `dashboard.html`, `discord_alert.py`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `tests_watchdog_contracts.py (28/28 PASS)`, `8888` 실서버 `/api/status`·HTML 검증 및 `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.62.6
 
 Date: 2027-01-01

@@ -1813,7 +1813,7 @@ def _build_virtual_reset_summary(bots):
 
     ent1 = ent4 = ent12 = ent24 = 0
     sw = sl = tw = tl = w24 = l24 = w20_fb = l20_fb = 0
-    pb = lb = pos_bots = 0
+    pb = lb = pos_bots = pos_pb = pos_lb = 0
     tot_assets = 0.0
     tot_seed = 0.0
     sim_daily_num = 0.0
@@ -1852,6 +1852,17 @@ def _build_virtual_reset_summary(bots):
 
         if (int(b.get("ex_poslong") or 0) + int(b.get("ex_posshort") or 0)) > 0 or bool(b.get("positions")) or bool(b.get("holding")):
             pos_bots += 1
+            _up = b.get("ex_upnl")
+            if _up is None and isinstance(b.get("live_positions"), list):
+                _up = sum(float(p.get("upnl") or 0.0) for p in b["live_positions"] if isinstance(p, dict))
+            try:
+                _up_f = float(_up or 0.0)
+            except (TypeError, ValueError):
+                _up_f = 0.0
+            if _up_f > 0:
+                pos_pb += 1
+            elif _up_f < 0:
+                pos_lb += 1
 
         folder = b.get("folder") or bid
         csv_path = os.path.join(BASE, str(folder), "data", "trade_history.csv")
@@ -1890,6 +1901,7 @@ def _build_virtual_reset_summary(bots):
 
     fb = max(0, len(bots) - pb - lb)
     wfl_str = f"{pb}-{fb}-{lb}" if max(pb, fb, lb) >= 10 else f"{pb}{fb}{lb}"
+    pos_wl_str = f"{pos_pb}-{pos_lb}" if max(pos_pb, pos_lb) >= 10 else f"{pos_pb}{pos_lb}"
 
     cum_delta = round(tot_assets - tot_seed, 2)
     cum_ret = round(((tot_assets - tot_seed) / tot_seed) * 100.0, 2) if tot_seed > 0 else 0.0
@@ -1962,6 +1974,9 @@ def _build_virtual_reset_summary(bots):
         "w20": w20,
         "l20": l20,
         "pos_bots": pos_bots,
+        "pos_pb": pos_pb,
+        "pos_lb": pos_lb,
+        "pos_wl_str": pos_wl_str,
         "total_bots": len(bots),
         "pb": pb,
         "fb": fb,
