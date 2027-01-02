@@ -1277,7 +1277,11 @@ def test_holding_pnl_win_loss_counts_in_8888_and_discord():
     assert posted and ": 8/10 62 406)" in posted[0], f"Discord Total missing '8/10 62 406': {posted}"
 
     html_src = open("/Users/l/project/8888/dashboard.html", encoding="utf-8").read()
-    assert "${_dispPosBots}</span>/${_dispTotBots} <span style=\"color:#38bdf8\">${_dispPosWlStr}</span> <span style=\"color:#fde047\">${_dispWflStr}</span>" in html_src
+    assert "${_dispPosBots}</span>/${_dispTotBots} ${_dispPosWlHtml} ${_dispWflHtml}" in html_src
+    assert '<span style="color:var(--profit)">${_dispPosPb}</span>' in html_src
+    assert '<span style="color:var(--loss)">${_dispPosLb}</span>' in html_src
+    assert '<span style="color:var(--profit)">${_dispPb}</span>' in html_src
+    assert '<span style="color:var(--loss)">${_dispLb}</span>' in html_src
 
 
 if __name__ == "__main__":

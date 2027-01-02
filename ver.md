@@ -1,5 +1,23 @@
 # Version History
 
+## v1.62.8
+
+Date: 2027-01-02
+
+### 변경 내용
+
+* **`8888` 진입·운용 요약 카드 수익·손실 자릿수 색상 분리 (`빨강=수익 / 파랑=손실`)**:
+  * [dashboard.html](file:///Users/l/project/8888/dashboard.html)의 `8/10 62 406` 표기에서 보유 수익 봇수(`6`) 및 전체 수익 봇수(`4`)는 `var(--profit)`(빨강), 보유 손실 봇수(`2`) 및 전체 손실 봇수(`6`)는 `var(--loss)`(파랑), 보합(`0`)은 노랑(`#fde047`)으로 자릿수별 색상을 개별 적용(실자산·가상초기화 양쪽 동일).
+  * [tests_watchdog_contracts.py](file:///Users/l/project/8888/tests_watchdog_contracts.py) Contract #28에 자릿수별 수익/손실 색상 마크업 검증 추가 (`28/28 PASS`).
+
+### 수정 파일
+
+* `dashboard.html`, `tests_watchdog_contracts.py`, `ver.md`
+
+### 비고
+
+* `tests_watchdog_contracts.py (28/28 PASS)`, `8888` 실서버 HTML 서빙 확인 및 `verify_all.py (10/10 PASS)` 3중 검증 완료
+
 ## v1.62.7
 
 Date: 2027-01-02

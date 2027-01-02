@@ -928,8 +928,15 @@ function render(d,anim){
  const _dispL20 = _mOps==='virtual_reset' ? _vrs.l20 : _l20;
  const _dispPosBots = _mOps==='virtual_reset' ? _vrs.pos_bots : _posBots;
  const _dispTotBots = _mOps==='virtual_reset' ? _vrs.total_bots : d.bots.length;
- const _dispPosWlStr = _mOps==='virtual_reset' ? (_vrs.pos_wl_str||_posWlStr) : _posWlStr;
- const _dispWflStr = _mOps==='virtual_reset' ? _vrs.wfl_str : _wflStr;
+ const _dispPosPb = _mOps==='virtual_reset' ? (_vrs.pos_pb!=null?_vrs.pos_pb:_posPb) : _posPb;
+ const _dispPosLb = _mOps==='virtual_reset' ? (_vrs.pos_lb!=null?_vrs.pos_lb:_posLb) : _posLb;
+ const _dispPosSep = Math.max(_dispPosPb,_dispPosLb)>=10 ? '-' : '';
+ const _dispPosWlHtml = `<span style="color:var(--profit)">${_dispPosPb}</span>${_dispPosSep}<span style="color:var(--loss)">${_dispPosLb}</span>`;
+ const _dispPb = _mOps==='virtual_reset' ? (_vrs.pb!=null?_vrs.pb:_pb) : _pb;
+ const _dispFb = _mOps==='virtual_reset' ? (_vrs.fb!=null?_vrs.fb:_fb) : _fb;
+ const _dispLb = _mOps==='virtual_reset' ? (_vrs.lb!=null?_vrs.lb:_lb) : _lb;
+ const _dispWflSep = Math.max(_dispPb,_dispFb,_dispLb)>=10 ? '-' : '';
+ const _dispWflHtml = `<span style="color:var(--profit)">${_dispPb}</span>${_dispWflSep}<span style="color:#fde047">${_dispFb}</span>${_dispWflSep}<span style="color:var(--loss)">${_dispLb}</span>`;
  const _sumCardTitle = _mOps==='virtual_reset'
   ? `디스코드 Total 통합 요약 [만약 지금 모든 봇 초기화한다면 ($10) 기준 · ${(_vrs&&_vrs.reset_at)||''}]`
   : '디스코드 Total 통합 요약 [기존 실자산 추이 기준]';
@@ -983,7 +990,7 @@ function render(d,anim){
    ${_lblRow('📋 진입·운용 요약'+tip('1줄: 1h/4h|12h/24h 진입건수 · 누적 W/L<br>2줄: 24h W/L, 최근20건 W/L : 보유봇/전체 보유수익·손실 승보합패 봇수<br>좌측 버튼: 기존 실자산 추이 기준<br>우측 버튼: 만약 지금 모든 봇 초기화한다면 기준'), 'ops', _mOps)}
    <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;margin:auto 0;font-variant-numeric:tabular-nums">
     <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#e2e8f0;white-space:nowrap">${_p2(_dispEnt1)}/${_p2(_dispEnt4)}|${_p2(_dispEnt12)}/${_p2(_dispEnt24)} <span style="color:var(--profit)">${_p2(_dispSw)}W</span>/<span style="color:var(--loss)">${_p2(_dispSl)}L</span></div>
-    <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#cbd5e1;white-space:nowrap">${_dispW24}/${_dispL24},${_dispW20}/${_dispL20} : <span style="color:#ff3b3b">${_dispPosBots}</span>/${_dispTotBots} <span style="color:#38bdf8">${_dispPosWlStr}</span> <span style="color:#fde047">${_dispWflStr}</span></div>
+    <div style="font-size:clamp(12.5px,1.05vw,15px);font-weight:700;line-height:1.25;color:#cbd5e1;white-space:nowrap">${_dispW24}/${_dispL24},${_dispW20}/${_dispL20} : <span style="color:#ff3b3b">${_dispPosBots}</span>/${_dispTotBots} ${_dispPosWlHtml} ${_dispWflHtml}</div>
    </div>
    <div style="font-size:10px;color:var(--muted);margin-top:2px;white-space:nowrap">1·4|12·24h · 24h,20건 · 보유승패·승보패</div>
   </div>`;
